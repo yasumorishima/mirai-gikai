@@ -23,12 +23,17 @@ CREATE TEMP TABLE sync_session_ids ON COMMIT DROP AS
   SELECT (e ->> 'id')::uuid AS id FROM sync_payload, jsonb_array_elements(doc -> 'sessions') e;
 CREATE TEMP TABLE sync_bill_ids ON COMMIT DROP AS
   SELECT (e ->> 'id')::uuid AS id FROM sync_payload, jsonb_array_elements(doc -> 'bills') e;
+CREATE TEMP TABLE sync_content_ids ON COMMIT DROP AS
+  SELECT (e ->> 'id')::uuid AS id
+  FROM sync_payload, jsonb_array_elements(coalesce(doc -> 'contents', '[]'::jsonb)) e;
 
 DO $$
 DECLARE
   doomed_published int;
   doomed_bills int;
   doomed_sessions int;
+  doomed_contents int;
+  doomed_published_contents int;
 BEGIN
   IF (SELECT count(*) FROM sync_session_ids) = 0 THEN
     RAISE EXCEPTION 'payload に会期がありません（全部消えるので止めます）';
@@ -41,9 +46,16 @@ BEGIN
     FROM public.bills b WHERE b.id NOT IN (SELECT id FROM sync_bill_ids);
   SELECT count(*) INTO doomed_sessions
     FROM public.council_sessions s WHERE s.id NOT IN (SELECT id FROM sync_session_ids);
-  IF doomed_published > 0 OR doomed_sessions > 0 OR doomed_bills > 20 THEN
-    RAISE EXCEPTION '消える行が多すぎます（公開中の議案 %・議案 %・会期 %）。意図どおりなら allow_delete=1 で流してください',
-      doomed_published, doomed_bills, doomed_sessions;
+  -- 要約は、議案ごと消えるもの（CASCADE）も、要約だけ消えるものも数える
+  -- サイトは要約のある議案だけを出すので、公開中の議案の要約が 1 件でも消えるなら止める
+  SELECT count(*), count(*) FILTER (WHERE b.publish_status <> 'draft')
+    INTO doomed_contents, doomed_published_contents
+    FROM public.bill_contents c JOIN public.bills b ON b.id = c.bill_id
+    WHERE c.id NOT IN (SELECT id FROM sync_content_ids);
+  IF doomed_published > 0 OR doomed_published_contents > 0 OR doomed_sessions > 0
+     OR doomed_bills > 20 OR doomed_contents > 40 THEN
+    RAISE EXCEPTION '消える行が多すぎます（公開中の議案 %・公開中の議案の要約 %・議案 %・会期 %・要約 %）。意図どおりなら allow_delete=1 で流してください',
+      doomed_published, doomed_published_contents, doomed_bills, doomed_sessions, doomed_contents;
   END IF;
 END
 $$;
@@ -89,12 +101,35 @@ WHERE (t.council_session_id, t.bill_number, t.name, t.status, t.status_note,
   (EXCLUDED.council_session_id, EXCLUDED.bill_number, EXCLUDED.name, EXCLUDED.status,
    EXCLUDED.status_note, EXCLUDED.pdf_url, EXCLUDED.published_at);
 
+-- 要約は先に消してから入れる：id が v5 でない行（admin で作った行など）が
+-- 同じ (bill_id, difficulty_level) にあると、ON CONFLICT (id) では受けられず一意制約で落ちるため。
+-- payload に contents が無い（古い build-sync の）ときは「要約を全部消す」になる＝上の安全装置で止まる。
+DELETE FROM public.bill_contents WHERE id NOT IN (SELECT id FROM sync_content_ids);
+
+INSERT INTO public.bill_contents AS t
+  (id, bill_id, difficulty_level, title, summary, content)
+SELECT id, bill_id, difficulty_level::public.difficulty_level_enum, title, summary, content
+FROM sync_payload,
+  jsonb_to_recordset(coalesce(doc -> 'contents', '[]'::jsonb)) AS x(
+    id uuid, bill_id uuid, difficulty_level text, title text, summary text, content text)
+ON CONFLICT (id) DO UPDATE SET
+  bill_id = EXCLUDED.bill_id,
+  difficulty_level = EXCLUDED.difficulty_level,
+  title = EXCLUDED.title,
+  summary = EXCLUDED.summary,
+  content = EXCLUDED.content
+WHERE (t.bill_id, t.difficulty_level, t.title, t.summary, t.content)
+  IS DISTINCT FROM
+  (EXCLUDED.bill_id, EXCLUDED.difficulty_level, EXCLUDED.title, EXCLUDED.summary,
+   EXCLUDED.content);
+
 DELETE FROM public.bills WHERE id NOT IN (SELECT id FROM sync_bill_ids);
 DELETE FROM public.council_sessions WHERE id NOT IN (SELECT id FROM sync_session_ids);
 
 -- 反映した件数（GHA のログ用）
 SELECT
   (SELECT count(*) FROM public.council_sessions) AS sessions,
-  (SELECT count(*) FROM public.bills) AS bills;
+  (SELECT count(*) FROM public.bills) AS bills,
+  (SELECT count(*) FROM public.bill_contents) AS contents;
 
 COMMIT;
