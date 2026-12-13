@@ -3,8 +3,8 @@
 --    neondb_owner では外せない（2026-12-13 に 42501 で確認）。そのため SQL で作る。
 -- パスワードは Neon が発行する：パスワード無しのロールは画面の Reset password が
 -- 422 ROLE_PASSWORD_NOT_AVAILABLE で断られるので、誰も見ない乱数のパスワードを先に付けておき、
--- そのあと Connect（Role=sync_writer）の Reset password で発行した接続文字列を
--- GitHub の Secret NEON_SYNC_DATABASE_URL にだけ置く。
+-- そのあと Connect（Role=sync_writer）でパスワードを発行し、「Copy snippet」の接続文字列（postgresql://…）を
+-- GitHub の Secret NEON_SYNC_DATABASE_URL にだけ置く（Reset password の画面はパスワードしか出さない）。
 CREATE ROLE sync_writer LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB;
 DO $$ BEGIN
   EXECUTE format('ALTER ROLE sync_writer PASSWORD %L', md5(random()::text) || md5(random()::text));

@@ -7,8 +7,9 @@ merge されると GitHub Actions（`sync_neon.yml`）が Neon に反映しま�
 |---|---|
 | `schema.sql` | サイトが読む 10 表だけを元の Supabase の migration から取り出したもの。`anonymous` ロールは読むだけ |
 | `migrations/0001_bill_number_per_session.sql` | 議案番号の一意を「会期の中で」に変える（横浜市会の番号は年度ごとに振り直すため） |
-| `migrations/0002_sync_writer_grants.sql` | 同期専用ロール `sync_writer` の権限（会期と議案の表の読み書きだけ） |
-| `sync.sql` | `build-sync` が作る payload を 1 つのトランザクションで反映する。payload に無い行は消す。`publish_status` は触らない |
+| `migrations/0002_sync_writer_grants.sql` | 同期専用ロール `sync_writer` を作り、会期と議案の表の読み書きだけを許す |
+| `migrations/0003_sync_writer_bill_contents.sql` | `sync_writer` に要約の表（`bill_contents`）の読み書きを足す |
+| `sync.sql` | `build-sync` が作る payload を 1 つのトランザクションで反映する。payload に無い行は消す。公開状態もここで決める |
 | `jwks.json` | Data API が読み出し用の鍵（JWT）を確かめる公開鍵。Neon の Settings → Postgres → Data API に `yokohama/develop` の raw URL を登録してある |
 
 ## 読み出し
@@ -19,17 +20,18 @@ Neon の Data API（PostgREST 互換）に、`role: anonymous` の JWT を付け
 
 ## 書き込み（同期）
 
-- ロール `sync_writer` は `0002` の SQL で作ります（画面で作ると neon_superuser に入り、外せません）。パスワードは Neon の Connect（Role=sync_writer）の Reset password で発行します。
-- 接続文字列は GitHub の Secret `NEON_SYNC_DATABASE_URL` にだけ置きます。
+- ロール `sync_writer` は `0002` の SQL で作ります（画面で作ると neon_superuser に入り、外せません）。
+- 接続文字列は Neon の Connect で Role=sync_writer を選び、「Copy snippet」の 1 行（`postgresql://sync_writer:…`）を GitHub の Secret `NEON_SYNC_DATABASE_URL` にだけ置きます。Roles の Reset password の画面はパスワードしか出さないので、そのままでは使えません。
 - 手元で試すときは Neon に向けず、使い捨ての Postgres に `schema.sql` → `migrations/*` → `sync.sql` の順に流します。
 
 ## 公開について
 
-`build-sync` が入れる議案は、すべて下書き（`draft`）のままです。サイトに出るのは要約（`bill_contents`）を書いて公開にした議案だけです。
-市のサイトの「内容」「要旨」の文は横浜市の著作物なので、ここには入れません。
+- 要約が `normal`・`hard` の 2 つそろった議案は、同期のたびに `published` になります。それ以外の議案は `draft` のままでサイトに出ません。要約の PR を merge することが、その議案を公開する判断です。
+- 公開中の議案の要約を消すと公開が外れるので、同期は止まります。意図どおりなら、Actions の Sync Neon を手で走らせて `allow_delete` を `1` にします。
+- 画面などで手で付けた公開状態（`coming_soon` を含む）は、次の同期でリポジトリの状態に戻ります。
+- 市のサイトの「内容」「要旨」の文は横浜市の著作物なので、ここには入れません。
 
 ## 要約（bill_contents）
 
 - 置き場所は `data/yokohama/contents/<会期>/<議案番号>.normal.md` と `.hard.md`。先頭は `---`・`title: …`・`summary: …`・`---` の 4 行だけ。サイトは選んだ難易度の要約がある議案だけを出すので、2 つは必ずそろえる（片方だけなら同期が止まる）。
 - 議案 PDF を読み、自分の言葉で書く。市の議案一覧の文や PDF の文を写さない（横浜市サイトポリシー）。資料に無いこと・評価（賛否・メリット・懸念）は書かない。
-- 同期用のロールに要約の表への権限を足すのが `migrations/0003`。
