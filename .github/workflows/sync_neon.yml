@@ -63,6 +63,14 @@ jobs:
             echo "Secret NEON_SYNC_DATABASE_URL がありません" >&2
             exit 1
           fi
+          # 値の形が違うと psql は手元のソケットへつなぎに行き、原因の分からないエラーになる
+          case "$NEON_SYNC_DATABASE_URL" in
+            postgresql://*|postgres://*) ;;
+            *)
+              echo "Secret NEON_SYNC_DATABASE_URL が postgresql:// で始まっていません。Neon の Connect（Role=sync_writer）の Copy snippet の 1 行を入れてください" >&2
+              exit 1
+              ;;
+          esac
           psql --version
           psql "$NEON_SYNC_DATABASE_URL" -X -v ON_ERROR_STOP=1 \
             -v allow_delete="$ALLOW_DELETE" \
