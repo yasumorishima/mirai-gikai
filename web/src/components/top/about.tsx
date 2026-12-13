@@ -95,8 +95,9 @@ export function About() {
                   開発者の
                   <a
                     href={siteConfig.operator.contactUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    {...(siteConfig.operator.contactUrl.startsWith("/")
+                      ? {}
+                      : { target: "_blank", rel: "noreferrer" })}
                     className="underline underline-offset-2 hover:opacity-70 transition-opacity"
                   >
                     {siteConfig.operator.name}

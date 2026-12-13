@@ -96,7 +96,7 @@ export const siteConfig = {
     /** 運営者名（個人名・団体名） */
     name: "yasumorishima" as string,
     /** 問い合わせ先 URL（SNS アカウント・フォーム等） */
-    contactUrl: "https://github.com/yasumorishima/mirai-gikai/issues" as string,
+    contactUrl: "/contact" as string,
     /** 利用規約の準拠法・管轄裁判所（第一審の専属的合意管轄） */
     jurisdiction: "横浜地方裁判所" as string,
     /**

@@ -136,11 +136,14 @@ export default function PrivacyPage() {
           <LegalParagraph>
             <a
               href={siteConfig.operator.contactUrl}
-              target="_blank"
-              rel="noreferrer"
+              {...(siteConfig.operator.contactUrl.startsWith("/")
+                ? {}
+                : { target: "_blank", rel: "noreferrer" })}
               className="underline underline-offset-2"
             >
-              {siteConfig.operator.contactUrl}
+              {siteConfig.operator.contactUrl.startsWith("/")
+                ? "お問い合わせフォーム"
+                : siteConfig.operator.contactUrl}
             </a>
           </LegalParagraph>
         </section>
