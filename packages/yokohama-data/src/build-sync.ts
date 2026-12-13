@@ -51,7 +51,56 @@ export type BillRow = {
   published_at: string | null;
 };
 
-export type SyncPayload = { sessions: SessionRow[]; bills: BillRow[] };
+export type DifficultyLevel = "normal" | "hard";
+const LEVELS: DifficultyLevel[] = ["normal", "hard"];
+
+export type ContentRow = {
+  id: string;
+  bill_id: string;
+  difficulty_level: DifficultyLevel;
+  title: string;
+  summary: string;
+  content: string;
+};
+
+/** data/yokohama/contents/<slug>/<議案番号>.<normal|hard>.md の 1 枚 */
+export type ContentFile = {
+  slug: string;
+  billNumber: string;
+  level: DifficultyLevel;
+  title: string;
+  summary: string;
+  content: string;
+};
+
+export type SyncPayload = {
+  sessions: SessionRow[];
+  bills: BillRow[];
+  contents: ContentRow[];
+};
+
+/**
+ * 要約の Markdown を読む。先頭は次の形だけを受け付ける（それ以外は止める）：
+ *   ---
+ *   title: …
+ *   summary: …
+ *   ---
+ */
+export function parseContentFile(
+  text: string,
+  where: string
+): Pick<ContentFile, "title" | "summary" | "content"> {
+  const m = text
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n")
+    .match(/^---\ntitle: (.+)\nsummary: (.+)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`要約の先頭の形が違います: ${where}`);
+  const [title, summary, content] = [m[1].trim(), m[2].trim(), m[3].trim()];
+  if (!title || !summary || !content) {
+    throw new Error(`要約の title・summary・本文のどれかが空です: ${where}`);
+  }
+  return { title, summary, content };
+}
 
 /** 会期の最初の提出日（並べ替えと start_date に使う） */
 function firstDate(s: ScrapedSession): string {
@@ -70,7 +119,10 @@ const toJstMidnight = (date: string | null) =>
  * 継続した議案・請願は、前の会期の「継続審査」の行に最終の結果を書き、重複の行は作らない。
  * 前の会期に元の行が無いもの（閉会中に受け付けた請願など）は、その会期の行として残す。
  */
-export function buildSyncPayload(sessions: ScrapedSession[]): SyncPayload {
+export function buildSyncPayload(
+  sessions: ScrapedSession[],
+  contentFiles: ContentFile[] = []
+): SyncPayload {
   // 臨時会（r03-r1 など）も時間の順に並ぶよう、slug でなく最初の提出日で並べる
   const ordered = [...sessions].sort(
     (a, b) =>
@@ -125,7 +177,58 @@ export function buildSyncPayload(sessions: ScrapedSession[]): SyncPayload {
     }
   });
 
-  return { sessions: sessionRows, bills: [...billRows.values()] };
+  return {
+    sessions: sessionRows,
+    bills: [...billRows.values()],
+    contents: buildContentRows(billRows, contentFiles),
+  };
+}
+
+/**
+ * 要約の行を作る。サイトは難易度ごとに要約のある議案だけを出すので、
+ * normal と hard は必ず両方そろえる（片方だけだと、その表示で議案が消える）。
+ */
+function buildContentRows(
+  billRows: Map<string, BillRow>,
+  files: ContentFile[]
+): ContentRow[] {
+  const byBill = new Map<string, Map<DifficultyLevel, ContentFile>>();
+  for (const f of files) {
+    const key = `${f.slug}:${f.billNumber}`;
+    if (!billRows.has(key)) {
+      // 番号の打ち間違いや、前の会期の行にまとめた継続の議案に書いたもの
+      throw new Error(
+        `要約に対応する議案がありません: ${key}.${f.level}.md（番号の打ち間違いか、継続の議案なら最初に出た会期のフォルダに置く）`
+      );
+    }
+    const levels = byBill.get(key) ?? new Map<DifficultyLevel, ContentFile>();
+    if (levels.has(f.level))
+      throw new Error(`要約が重複しています: ${key}.${f.level}`);
+    levels.set(f.level, f);
+    byBill.set(key, levels);
+  }
+  const rows: ContentRow[] = [];
+  for (const [key, levels] of byBill) {
+    const missing = LEVELS.filter((l) => !levels.has(l));
+    if (missing.length > 0) {
+      throw new Error(
+        `要約が片方だけです（${missing.join("・")} が無い）: ${key}`
+      );
+    }
+    const bill = billRows.get(key) as BillRow;
+    for (const level of LEVELS) {
+      const f = levels.get(level) as ContentFile;
+      rows.push({
+        id: uuidV5(`content:${key}:${level}`),
+        bill_id: bill.id,
+        difficulty_level: level,
+        title: f.title,
+        summary: f.summary,
+        content: f.content,
+      });
+    }
+  }
+  return rows;
 }
 
 /** 年度（4 月始まり）。2026-02-10 → 2025 */
@@ -193,6 +296,46 @@ export async function readSessions(dir: string): Promise<ScrapedSession[]> {
   );
 }
 
+/** contents/<slug>/<議案番号>.<normal|hard>.md を全部読む（フォルダが無ければ空） */
+export async function readContentFiles(dir: string): Promise<ContentFile[]> {
+  let entries: import("node:fs").Dirent[];
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw e;
+  }
+  // 知らないものは黙って読み飛ばさずに止める（置き間違いで要約が出ないのを防ぐ）
+  const stray = entries.filter((d) => !d.isDirectory()).map((d) => d.name);
+  if (stray.length > 0) {
+    throw new Error(
+      `contents の直下は会期のフォルダだけです: ${stray.join(", ")}`
+    );
+  }
+  const slugs = entries.map((d) => d.name).sort();
+  const out: ContentFile[] = [];
+  for (const slug of slugs) {
+    const files = await readdir(path.join(dir, slug), { withFileTypes: true });
+    for (const d of files.sort((a, b) => a.name.localeCompare(b.name))) {
+      const name = d.name;
+      const m = d.isFile() ? name.match(/^(.+)\.(normal|hard)\.md$/) : null;
+      if (!m) {
+        throw new Error(
+          `要約のファイル名の形が違います（<議案番号>.normal.md か .hard.md）: ${slug}/${name}`
+        );
+      }
+      const text = await readFile(path.join(dir, slug, name), "utf8");
+      out.push({
+        slug,
+        billNumber: m[1].normalize("NFC"),
+        level: m[2] as DifficultyLevel,
+        ...parseContentFile(text, `${slug}/${name}`),
+      });
+    }
+  }
+  return out;
+}
+
 async function main() {
   const out = process.argv[2];
   if (!out) throw new Error("usage: build-sync <out.json>");
@@ -201,11 +344,12 @@ async function main() {
     "../../.."
   );
   const payload = buildSyncPayload(
-    await readSessions(path.join(repoRoot, "data/yokohama/sessions"))
+    await readSessions(path.join(repoRoot, "data/yokohama/sessions")),
+    await readContentFiles(path.join(repoRoot, "data/yokohama/contents"))
   );
   await writeFile(out, JSON.stringify(payload));
   console.log(
-    `会期 ${payload.sessions.length}・議案 ${payload.bills.length} → ${out}`
+    `会期 ${payload.sessions.length}・議案 ${payload.bills.length}・要約 ${payload.contents.length} → ${out}`
   );
 }
 

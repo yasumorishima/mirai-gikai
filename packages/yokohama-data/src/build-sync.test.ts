@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildSyncPayload, uuidV5 } from "./build-sync";
+import {
+  buildSyncPayload,
+  type ContentFile,
+  parseContentFile,
+  uuidV5,
+} from "./build-sync";
 import type { ScrapedBill, ScrapedSession } from "./types";
 
 const bill = (over: Partial<ScrapedBill>): ScrapedBill => ({
@@ -209,5 +214,97 @@ describe("buildSyncPayload", () => {
       status_note: "附帯意見を付し可決／修正の動議（架空君ほか3名）：否決",
       published_at: "2021-11-30T00:00:00+09:00",
     });
+  });
+});
+
+describe("要約（bill_contents）", () => {
+  const s = session("r08-4", [
+    bill({
+      billNumber: "市第58号議案",
+      submittedOn: "2026-11-20",
+      result: null,
+    }),
+    bill({
+      billNumber: "市第59号議案",
+      submittedOn: "2026-11-20",
+      result: null,
+    }),
+  ]);
+  const file = (billNumber: string, level: "normal" | "hard"): ContentFile => ({
+    slug: "r08-4",
+    billNumber,
+    level,
+    title: `題 ${level}`,
+    summary: `要約 ${level}`,
+    content: `# 題 ${level}\n\n本文`,
+  });
+
+  it("normal と hard の 2 行を、議案の id に結んで作る", () => {
+    const p = buildSyncPayload(
+      [s],
+      [file("市第58号議案", "normal"), file("市第58号議案", "hard")]
+    );
+    const billId = uuidV5("bill:r08-4:市第58号議案");
+    expect(p.contents).toEqual([
+      {
+        id: uuidV5("content:r08-4:市第58号議案:normal"),
+        bill_id: billId,
+        difficulty_level: "normal",
+        title: "題 normal",
+        summary: "要約 normal",
+        content: "# 題 normal\n\n本文",
+      },
+      expect.objectContaining({ bill_id: billId, difficulty_level: "hard" }),
+    ]);
+  });
+
+  it("要約が無い議案は行を作らない（要約ファイルが無くても動く）", () => {
+    expect(buildSyncPayload([s]).contents).toEqual([]);
+  });
+
+  it("片方だけ・重複・対応する議案が無いときは止める", () => {
+    expect(() =>
+      buildSyncPayload([s], [file("市第58号議案", "normal")])
+    ).toThrow(/片方だけ/);
+    expect(() =>
+      buildSyncPayload(
+        [s],
+        [file("市第58号議案", "normal"), file("市第58号議案", "normal")]
+      )
+    ).toThrow(/重複/);
+    expect(() =>
+      buildSyncPayload(
+        [s],
+        [file("市第99号議案", "normal"), file("市第99号議案", "hard")]
+      )
+    ).toThrow(/対応する議案がありません/);
+  });
+
+  it("先頭の title・summary を読み、形が違えば止める", () => {
+    expect(
+      parseContentFile(
+        "---\ntitle: 題\nsummary: 要約\n---\n# 題\n\n本文\n",
+        "x"
+      )
+    ).toEqual({
+      title: "題",
+      summary: "要約",
+      content: "# 題\n\n本文",
+    });
+    expect(
+      parseContentFile(
+        "\uFEFF---\r\ntitle: 題\r\nsummary: 要約\r\n---\r\n本文",
+        "x"
+      ).content
+    ).toBe("本文");
+    expect(() =>
+      parseContentFile("title: 題\nsummary: 要約\n本文", "x")
+    ).toThrow(/先頭の形/);
+    expect(() =>
+      parseContentFile("---\nsummary: 要約\ntitle: 題\n---\n本文", "x")
+    ).toThrow(/先頭の形/);
+    expect(() =>
+      parseContentFile("---\ntitle: 題\nsummary: 要約\n---\n  \n", "x")
+    ).toThrow(/空/);
   });
 });
