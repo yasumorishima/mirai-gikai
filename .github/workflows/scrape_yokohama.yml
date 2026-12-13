@@ -1,0 +1,96 @@
+name: Scrape Yokohama Bills
+
+# 横浜市会「議案及び審議結果」から事実データ（議案名・番号・提出日・結果・PDF のリンク）を取り込み、
+# 変わっていれば PR を作る（または同じ PR を更新する）。merge するかは人が決める。
+# 市のサイトの文（内容・要旨）は取り込まない（横浜市の著作物のため）。
+on:
+  schedule:
+    # 毎日 JST 06:17（会期中の結果の書き込みを翌朝に拾う）
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+    inputs:
+      memo:
+        description: "手動で走らせる理由"
+        required: false
+      sessions:
+        description: "取り込む会期の数（新しい順）"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: scrape-yokohama
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_BRANCH: yokohama/develop
+      BOT_BRANCH: bot/yokohama-bills
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.BASE_BRANCH }}
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061 # v4.2.0
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --filter @mirai-gikai/yokohama-data...
+
+      - name: Scrape
+        # pipefail で、読めなかった会期があれば tee を挟んでも失敗にする
+        shell: bash
+        env:
+          SESSIONS: ${{ inputs.sessions || '2' }}
+        run: |
+          if ! [[ "$SESSIONS" =~ ^[0-9]+$ ]]; then
+            echo "sessions は数字で指定してください: $SESSIONS" >&2
+            exit 1
+          fi
+          pnpm --filter @mirai-gikai/yokohama-data scrape -- --sessions "$SESSIONS" | tee "$RUNNER_TEMP/summary.txt"
+
+      - name: Open or update PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/yokohama; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BOT_BRANCH"
+          git add data/yokohama
+          git commit -m "data: 横浜市会の議案データを更新"
+          git push --force origin "$BOT_BRANCH"
+          {
+            echo "横浜市会「議案及び審議結果」から取り込んだ事実データの更新です（自動）。"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/summary.txt"
+            echo '```'
+            echo
+            echo "確認すること：議案名・番号・結果が市のページと合っているか。merge すると Neon へ反映されます。"
+          } > "$RUNNER_TEMP/body.md"
+          existing=$(gh pr list --head "$BOT_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "$BASE_BRANCH" --head "$BOT_BRANCH" \
+              --title "data: 横浜市会の議案データを更新" --body-file "$RUNNER_TEMP/body.md"
+          fi
