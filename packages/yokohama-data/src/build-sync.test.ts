@@ -124,6 +124,83 @@ describe("buildSyncPayload", () => {
     });
   });
 
+  it("継続が続き、臨時会をはさんでも、最初の行に最終の結果を書く。結果が空のあいだは継続のまま", () => {
+    const a = session("r05-3", [
+      bill({
+        billNumber: "市第9号議案",
+        submittedOn: "2023-09-01",
+        result: "継続審査",
+      }),
+    ]);
+    const r = session("r05-r1", [
+      bill({
+        billNumber: "市第1号議案",
+        submittedOn: "2023-10-01",
+        result: "同意",
+      }),
+    ]);
+    const b = session("r05-4", [
+      bill({
+        billNumber: "市第10号議案",
+        submittedOn: "2023-11-20",
+        result: "可決",
+      }),
+      bill({
+        billNumber: "市第9号議案",
+        submitter: "前の会期からの継続",
+        result: "継続審査",
+      }),
+    ]);
+    const c = session("r06-1", [
+      bill({
+        billNumber: "市第1号議案",
+        submittedOn: "2024-02-01",
+        result: null,
+      }),
+      bill({
+        billNumber: "令和5年度市第9号議案",
+        submitter: "前の会期からの継続",
+        result: null,
+      }),
+    ]);
+    const p = buildSyncPayload([a, r, b, c]);
+    const rows = p.bills.filter((x) => x.bill_number.endsWith("市第9号議案"));
+    expect(rows.map((x) => [x.id, x.status])).toEqual([
+      [uuidV5("bill:r05-3:市第9号議案"), "in_committee"],
+    ]);
+    const d = session("r06-2", [
+      bill({
+        billNumber: "市第20号議案",
+        submittedOn: "2024-05-20",
+        result: "可決",
+      }),
+      bill({
+        billNumber: "令和5年度市第9号議案",
+        submitter: "前の会期からの継続",
+        result: "否決",
+      }),
+      // 年度（2024）が違う同じ番号は、2023 年度の行に当てない
+      bill({
+        billNumber: "市第9号議案",
+        submitter: "前の会期からの継続",
+        result: "可決",
+      }),
+    ]);
+    const p2 = buildSyncPayload([a, r, b, c, d]);
+    expect(
+      p2.bills
+        .filter((x) => x.bill_number.endsWith("市第9号議案"))
+        .map((x) => [x.id, x.status])
+    ).toEqual([
+      [uuidV5("bill:r05-3:市第9号議案"), "rejected"],
+      [uuidV5("bill:r06-2:市第9号議案"), "approved"],
+    ]);
+  });
+
+  it("会期が 1 つも無ければ止める（空の payload で全部消さない）", () => {
+    expect(() => buildSyncPayload([])).toThrow();
+  });
+
   it("表記の原文と修正の動議を status_note に残す", () => {
     expect(
       payload.bills.find((b) => b.id === uuidV5("bill:r03-4:市第1号議案"))

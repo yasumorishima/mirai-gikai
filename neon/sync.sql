@@ -1,12 +1,52 @@
 -- data/yokohama の JSON（build-sync が作る payload）を Neon に反映する。
---   psql "$NEON_SYNC_DATABASE_URL" -v ON_ERROR_STOP=1 -v payload_file=/path/payload.json -f neon/sync.sql
+--   psql "$NEON_SYNC_DATABASE_URL" -X -v ON_ERROR_STOP=1 -v payload_file=/path/payload.json -f neon/sync.sql
 -- リポジトリの JSON が正：payload に無い会期・議案は消す。公開状態（publish_status）は触らない。
+--
+-- 消すときの安全装置：議案を消すと、つながる要約・会派の賛否・タグも ON DELETE CASCADE で消える。
+-- そのため次のどれかに当たるときは止める（-v allow_delete=1 を付けたときだけ通す）。
+--   ・公開中（draft 以外）の議案が消える
+--   ・会期が 1 つでも消える
+--   ・議案が 20 件より多く消える
 \set ON_ERROR_STOP 1
-\set payload `cat :payload_file`
+\if :{?allow_delete}
+\else
+\set allow_delete 0
+\endif
+\set payload `cat :'payload_file'`
 
 BEGIN;
 
+SELECT set_config('sync.allow_delete', :'allow_delete', true);
+
 CREATE TEMP TABLE sync_payload ON COMMIT DROP AS SELECT :'payload'::jsonb AS doc;
+CREATE TEMP TABLE sync_session_ids ON COMMIT DROP AS
+  SELECT (e ->> 'id')::uuid AS id FROM sync_payload, jsonb_array_elements(doc -> 'sessions') e;
+CREATE TEMP TABLE sync_bill_ids ON COMMIT DROP AS
+  SELECT (e ->> 'id')::uuid AS id FROM sync_payload, jsonb_array_elements(doc -> 'bills') e;
+
+DO $$
+DECLARE
+  doomed_published int;
+  doomed_bills int;
+  doomed_sessions int;
+BEGIN
+  IF (SELECT count(*) FROM sync_session_ids) = 0 THEN
+    RAISE EXCEPTION 'payload に会期がありません（全部消えるので止めます）';
+  END IF;
+  IF current_setting('sync.allow_delete') = '1' THEN
+    RETURN;
+  END IF;
+  SELECT count(*) FILTER (WHERE b.publish_status <> 'draft'), count(*)
+    INTO doomed_published, doomed_bills
+    FROM public.bills b WHERE b.id NOT IN (SELECT id FROM sync_bill_ids);
+  SELECT count(*) INTO doomed_sessions
+    FROM public.council_sessions s WHERE s.id NOT IN (SELECT id FROM sync_session_ids);
+  IF doomed_published > 0 OR doomed_sessions > 0 OR doomed_bills > 20 THEN
+    RAISE EXCEPTION '消える行が多すぎます（公開中の議案 %・議案 %・会期 %）。意図どおりなら allow_delete=1 で流してください',
+      doomed_published, doomed_bills, doomed_sessions;
+  END IF;
+END
+$$;
 
 INSERT INTO public.council_sessions AS t
   (id, slug, name, start_date, end_date, council_url, is_active)
@@ -49,15 +89,8 @@ WHERE (t.council_session_id, t.bill_number, t.name, t.status, t.status_note,
   (EXCLUDED.council_session_id, EXCLUDED.bill_number, EXCLUDED.name, EXCLUDED.status,
    EXCLUDED.status_note, EXCLUDED.pdf_url, EXCLUDED.published_at);
 
-DELETE FROM public.bills b
-WHERE NOT EXISTS (
-  SELECT 1 FROM sync_payload, jsonb_array_elements(doc -> 'bills') e
-  WHERE (e ->> 'id')::uuid = b.id);
-
-DELETE FROM public.council_sessions s
-WHERE NOT EXISTS (
-  SELECT 1 FROM sync_payload, jsonb_array_elements(doc -> 'sessions') e
-  WHERE (e ->> 'id')::uuid = s.id);
+DELETE FROM public.bills WHERE id NOT IN (SELECT id FROM sync_bill_ids);
+DELETE FROM public.council_sessions WHERE id NOT IN (SELECT id FROM sync_session_ids);
 
 -- 反映した件数（GHA のログ用）
 SELECT

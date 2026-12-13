@@ -78,10 +78,17 @@ export function buildSyncPayload(sessions: ScrapedSession[]): SyncPayload {
   );
   const latestSlug = ordered.at(-1)?.slug;
 
+  if (ordered.length === 0) {
+    // 空の payload を流すと Neon の議案が全部消えるので止める
+    throw new Error("会期のファイルが 1 つもありません");
+  }
+
   const sessionRows: SessionRow[] = [];
   const billRows = new Map<string, BillRow>();
+  // 継続審査で結果待ちの行（鍵は「年度:番号」）
+  const pending = new Map<string, BillRow>();
 
-  ordered.forEach((session, index) => {
+  ordered.forEach((session) => {
     const sessionId = uuidV5(`session:${session.slug}`);
     const dates = session.bills
       .map((b) => b.submittedOn)
@@ -99,40 +106,43 @@ export function buildSyncPayload(sessions: ScrapedSession[]): SyncPayload {
       is_active: isActive,
     });
 
-    const previous = index > 0 ? ordered[index - 1] : null;
+    const sessionFy = fiscalYear(dates[0]);
     for (const bill of session.bills) {
-      if (bill.submitter === CARRIED_OVER && previous) {
-        const original = findOriginal(previous, bill);
-        if (original) {
-          const row = billRows.get(original.key);
-          if (row) {
-            applyResult(row, bill);
-            continue;
-          }
-        }
+      const carried = bill.submitter === CARRIED_OVER;
+      // 番号は年度ごとに振り直すので「年度＋番号」で元の行を探す。
+      // 前の年度から来たものは番号に「令和N年度」が付く
+      const pendingKey = `${carried ? (fiscalYearOfNumber(bill.billNumber) ?? sessionFy) : sessionFy}:${stripFiscalYear(bill.billNumber)}`;
+      const original = carried ? pending.get(pendingKey) : undefined;
+      if (original) {
+        // 臨時会をはさんでも、何度継続しても、最初の行に最新の結果を書く
+        applyResult(original, bill);
+        if (original.status !== "in_committee") pending.delete(pendingKey);
+        continue;
       }
-      billRows.set(bill.key, toBillRow(bill, sessionId));
+      const row = toBillRow(bill, sessionId);
+      billRows.set(bill.key, row);
+      if (row.status === "in_committee") pending.set(pendingKey, row);
     }
   });
 
   return { sessions: sessionRows, bills: [...billRows.values()] };
 }
 
-function stripFiscalYear(number: string): string {
-  return number.replace(/^令和(\d+|元)年度/, "");
+/** 年度（4 月始まり）。2026-02-10 → 2025 */
+export function fiscalYear(date: string): number {
+  const [y, m] = date.split("-").map(Number);
+  return m >= 4 ? y : y - 1;
 }
 
-function findOriginal(
-  previous: ScrapedSession,
-  bill: ScrapedBill
-): ScrapedBill | undefined {
-  const number = stripFiscalYear(bill.billNumber);
-  return previous.bills.find(
-    (b) =>
-      b.billNumber === number &&
-      b.result !== null &&
-      mapResultToStatus(b.result) === "in_committee"
-  );
+/** 「令和6年度請願第24号」→ 2024。年度の付かない番号は null */
+export function fiscalYearOfNumber(number: string): number | null {
+  const m = number.match(/^令和(\d+|元)年度/);
+  if (!m) return null;
+  return 2018 + (m[1] === "元" ? 1 : Number(m[1]));
+}
+
+function stripFiscalYear(number: string): string {
+  return number.replace(/^令和(\d+|元)年度/, "");
 }
 
 function statusNote(bill: ScrapedBill): string | null {
@@ -166,6 +176,8 @@ function toBillRow(bill: ScrapedBill, sessionId: string): BillRow {
 }
 
 function applyResult(row: BillRow, later: ScrapedBill) {
+  // 継続先の会期でまだ結果が無いあいだは「継続審査」のままにする
+  if (later.result === null) return;
   row.status = mapResultToStatus(later.result);
   const note = statusNote(later);
   row.status_note = [row.status_note, note].filter(Boolean).join("／") || null;

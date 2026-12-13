@@ -8,14 +8,19 @@ on:
     paths:
       - "data/yokohama/**"
       - "neon/sync.sql"
-      - "packages/yokohama-data/src/build-sync.ts"
-      - "packages/yokohama-data/src/parse-session.ts"
+      - "packages/yokohama-data/src/**"
+      - "packages/yokohama-data/package.json"
+      - "pnpm-lock.yaml"
       - ".github/workflows/sync_neon.yml"
   workflow_dispatch:
     inputs:
       memo:
         description: "手動で走らせる理由"
         required: true
+      allow_delete:
+        description: "会期や公開中の議案、21 件以上の議案を消すのを許す（要約・賛否も一緒に消える）"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,6 +57,7 @@ jobs:
       - name: Apply to Neon
         env:
           NEON_SYNC_DATABASE_URL: ${{ secrets.NEON_SYNC_DATABASE_URL }}
+          ALLOW_DELETE: ${{ inputs.allow_delete && '1' || '0' }}
         run: |
           if [ -z "$NEON_SYNC_DATABASE_URL" ]; then
             echo "Secret NEON_SYNC_DATABASE_URL がありません" >&2
@@ -59,4 +65,5 @@ jobs:
           fi
           psql --version
           psql "$NEON_SYNC_DATABASE_URL" -X -v ON_ERROR_STOP=1 \
+            -v allow_delete="$ALLOW_DELETE" \
             -v payload_file="$RUNNER_TEMP/payload.json" -f neon/sync.sql
