@@ -64,7 +64,7 @@ jobs:
           fi
           # 読めなかった会期があっても、読めた会期の PR は作る（最後の手順で失敗にする）
           set +e
-          pnpm --filter @mirai-gikai/yokohama-data scrape -- --sessions "$SESSIONS" 2>&1 | tee "$RUNNER_TEMP/summary.txt"
+          pnpm --silent --filter @mirai-gikai/yokohama-data scrape -- --sessions "$SESSIONS" 2>&1 | tee "$RUNNER_TEMP/summary.txt"
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
       - name: Open or update PR

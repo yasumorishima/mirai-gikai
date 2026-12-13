@@ -143,14 +143,16 @@ describe("parseSessionPage", () => {
   it("事実の欄を読む", () => {
     const [b1, b2, pet, , b4, p] = session.bills;
     // 議案の見出しの下にあっても、請願の番号なら請願として読む（本文の strong で区切らない）
+    // 前の年度の番号のままの請願は、継続と分かるようにし、このページの日付を提出日にしない
     expect(pet).toMatchObject({
       kind: "petition",
-      submitter: "請願",
+      submitter: "前の会期からの継続",
       billType: null,
       category: "請願",
       result: "不採択",
-      submittedOn: "2026-09-09",
+      submittedOn: null,
     });
+    expect(p.submitter).toBe("請願");
     expect(b1).toMatchObject({
       name: "架空の議案その一",
       kind: "bill",

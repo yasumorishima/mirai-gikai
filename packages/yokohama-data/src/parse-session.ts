@@ -80,6 +80,24 @@ export function isPetitionNumber(number: string): boolean {
   return /請願第\d+号$/.test(number);
 }
 
+const CARRIED_OVER = "前の会期からの継続";
+
+/** 「令和6年度請願第24号」のように前の年度の番号のまま載っているもの（このページの日付は提出日ではない） */
+export function isCarriedOverNumber(number: string): boolean {
+  return /年度請願第\d+号$/.test(number);
+}
+
+/** 請願の提出者の区分。前の会期から継続しているものはそれと分かるようにする */
+export function petitionSubmitter(
+  number: string,
+  contextSubmitter: string | null
+): string {
+  if (isCarriedOverNumber(number) || contextSubmitter === CARRIED_OVER) {
+    return CARRIED_OVER;
+  }
+  return "請願";
+}
+
 /** 要素の文を行ごとに取り出す（<br>・li・p で改行） */
 function linesOf(el: Element | undefined): string[] {
   if (!el) return [];
@@ -180,11 +198,7 @@ export function parseTableCaption(
   }
   // 前の会期から継続審査になった議案・請願（提出者と提出日はこのページに無い）
   if (/^第\d+回(定例会|臨時会)継続/.test(text)) {
-    return {
-      submitter: "前の会期からの継続",
-      submittedOn: null,
-      billType: null,
-    };
+    return { submitter: CARRIED_OVER, submittedOn: null, billType: null };
   }
   if (!prev) return null;
   if (text === "") return prev;
@@ -305,8 +319,10 @@ export function parseSessionPage(
           billNumber: number,
           name,
           kind: isPetition ? "petition" : "bill",
-          submitter: isPetition ? "請願" : ctx.submitter,
-          submittedOn: ctx.submittedOn,
+          submitter: isPetition
+            ? petitionSubmitter(number, ctx.submitter)
+            : ctx.submitter,
+          submittedOn: isCarriedOverNumber(number) ? null : ctx.submittedOn,
           billType: isPetition ? null : ctx.billType,
           category: isPetition
             ? "請願"
@@ -428,7 +444,8 @@ export function parseSessionPage(
       // 令和6年第4回〜令和7年第4回は請願が「市長提出議案」の見出しの下にある＝番号で決める
       if (isPetitionNumber(bill.billNumber)) {
         bill.kind = "petition";
-        bill.submitter = "請願";
+        bill.submitter = petitionSubmitter(bill.billNumber, null);
+        if (isCarriedOverNumber(bill.billNumber)) bill.submittedOn = null;
         bill.billType = null;
         bill.category = "請願";
       }
