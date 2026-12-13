@@ -1,0 +1,29 @@
+# Neon（みらい議会＠横浜市のデータベース）
+
+サイトは Supabase でなく Neon（無料プラン）から読みます。データの正はリポジトリの `data/yokohama/` で、
+merge されると GitHub Actions（`sync_neon.yml`）が Neon に反映します。
+
+| ファイル | 中身 |
+|---|---|
+| `schema.sql` | サイトが読む 10 表だけを元の Supabase の migration から取り出したもの。`anonymous` ロールは読むだけ |
+| `migrations/0001_bill_number_per_session.sql` | 議案番号の一意を「会期の中で」に変える（横浜市会の番号は年度ごとに振り直すため） |
+| `migrations/0002_sync_writer_grants.sql` | 同期専用ロール `sync_writer` の権限（会期と議案の表の読み書きだけ） |
+| `sync.sql` | `build-sync` が作る payload を 1 つのトランザクションで反映する。payload に無い行は消す。`publish_status` は触らない |
+| `jwks.json` | Data API が読み出し用の鍵（JWT）を確かめる公開鍵。Neon の Settings → Postgres → Data API に `yokohama/develop` の raw URL を登録してある |
+
+## 読み出し
+
+Neon の Data API（PostgREST 互換）に、`role: anonymous` の JWT を付けて読みます。
+テンプレートの supabase-js はそのまま使え、接続先を `https://<endpoint>.apirest.<region>.aws.neon.tech/neondb` にするだけです。
+鍵が無いと 401、書き込みは 403 になることを確かめてあります。
+
+## 書き込み（同期）
+
+- ロール `sync_writer` は `0002` の SQL で作ります（画面で作ると neon_superuser に入り、外せません）。パスワードは Neon の Connect（Role=sync_writer）の Reset password で発行します。
+- 接続文字列は GitHub の Secret `NEON_SYNC_DATABASE_URL` にだけ置きます。
+- 手元で試すときは Neon に向けず、使い捨ての Postgres に `schema.sql` → `migrations/*` → `sync.sql` の順に流します。
+
+## 公開について
+
+`build-sync` が入れる議案は、すべて下書き（`draft`）のままです。サイトに出るのは要約（`bill_contents`）を書いて公開にした議案だけです。
+市のサイトの「内容」「要旨」の文は横浜市の著作物なので、ここには入れません。
