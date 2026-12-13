@@ -1,7 +1,7 @@
 {
-  "name": "みらい議会＠サンプル市",
-  "short_name": "みらい議会＠サンプル市",
-  "description": "サンプル市議会で今どんな議案が検討されているか、わかりやすく伝えるプラットフォーム",
+  "name": "みらい議会＠横浜市",
+  "short_name": "みらい議会＠横浜市",
+  "description": "横浜市会で今どんな議案が検討されているか、わかりやすく伝えるプラットフォーム",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7F4F0",

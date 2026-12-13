@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site.config";
 import { getChatSupabaseUser } from "@/features/chat/server/utils/supabase-server";
 import {
   checkSystemDailyCostLimit,
@@ -9,6 +10,11 @@ import { jsonResponse } from "@/lib/api/response";
 import { registerNodeTelemetry } from "@/lib/telemetry/register";
 
 export async function POST(req: Request) {
+  // AIインタビューを無効にしている版では、画面だけでなくAPIも閉じる
+  if (!siteConfig.features.aiInterview) {
+    return jsonResponse({ error: "Not found" }, 404);
+  }
+
   // Vercel node環境でinstrumentationが自動で起動しない問題対応
   // 明示的にtelemetryを初期化
   await registerNodeTelemetry();

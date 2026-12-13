@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
+import { siteConfig } from "@/config/site.config";
 import { updateReportPublicSetting } from "@/features/interview-report/server/repositories/interview-report-repository";
 import { completeInterviewSession } from "@/features/interview-session/server/services/complete-interview-session";
 import { verifySessionOwnership } from "@/features/interview-session/server/utils/verify-session-ownership";
 
 export async function POST(req: Request) {
+  // AIインタビューを無効にしている版では、画面だけでなくAPIも閉じる
+  if (!siteConfig.features.aiInterview) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   const { sessionId, isPublic } = await req.json();
 
   if (!sessionId) {
