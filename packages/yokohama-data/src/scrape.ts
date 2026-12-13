@@ -1,0 +1,131 @@
+/**
+ * 横浜市会「議案及び審議結果」から会期ごとの事実データを取り込む。
+ *
+ *   pnpm --filter @mirai-gikai/yokohama-data scrape            # 一覧の新しい順に 2 会期
+ *   pnpm --filter @mirai-gikai/yokohama-data scrape -- --sessions 8
+ *   pnpm --filter @mirai-gikai/yokohama-data scrape -- --slug r08-3
+ *
+ * 書き出し先：
+ *   data/yokohama/sessions/<slug>.json  … 事実だけ（公開リポジトリに入れる）
+ *   .cache/yokohama-content/<slug>.json … 「内容：」の文（.gitignore 済・要約を書くときの参考）
+ *
+ * 市のサーバーに負担をかけないよう、1 ページずつ間を空けて取りに行く。
+ */
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseSessionIndex, parseSessionPage } from "./parse-session";
+import type { ScrapedSession } from "./types";
+
+export const INDEX_URL = "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/";
+const USER_AGENT =
+  "mirai-gikai-yokohama-bot (+https://github.com/yasumorishima/mirai-gikai)";
+const ALLOWED_HOST = "www.city.yokohama.lg.jp";
+const WAIT_MS = 2000;
+
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../.."
+);
+const factsDir = path.join(repoRoot, "data/yokohama/sessions");
+const contentDir = path.join(repoRoot, ".cache/yokohama-content");
+
+async function fetchHtml(url: string): Promise<string> {
+  const u = new URL(url);
+  if (u.protocol !== "https:" || u.host !== ALLOWED_HOST) {
+    throw new Error(`市のサイト以外の URL は取りに行きません: ${url}`);
+  }
+  const res = await fetch(u, {
+    headers: { "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(30000),
+    redirect: "error",
+  });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${url}`);
+  return await res.text();
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** 前回の JSON と比べて中身が変わったときだけ書く（PR の差分を小さくする） */
+async function writeIfChanged(file: string, data: unknown): Promise<boolean> {
+  const next = `${JSON.stringify(data, null, 2)}\n`;
+  const prev = await readFile(file, "utf8").catch(() => null);
+  if (prev === next) return false;
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, next);
+  return true;
+}
+
+function parseArgs(argv: string[]): { sessions: number; slug: string | null } {
+  let sessions = 2;
+  let slug: string | null = null;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--sessions") sessions = Number(argv[++i]);
+    else if (argv[i] === "--slug") slug = argv[++i] ?? null;
+  }
+  if (!Number.isInteger(sessions) || sessions < 1 || sessions > 40) {
+    throw new Error("--sessions は 1〜40 の整数で指定してください");
+  }
+  if (slug !== null && !/^r\d{2}-r?\d+$/.test(slug)) {
+    throw new Error(`--slug の形が違います: ${slug}`);
+  }
+  return { sessions, slug };
+}
+
+async function main() {
+  const { sessions, slug } = parseArgs(process.argv.slice(2));
+  const index = parseSessionIndex(await fetchHtml(INDEX_URL), INDEX_URL);
+  const targets = slug
+    ? index.filter((s) => s.name.slug === slug)
+    : index.slice(0, sessions);
+  if (targets.length === 0) throw new Error("取り込む会期が見つかりません");
+
+  const summary: string[] = [];
+  const errors: string[] = [];
+  for (const target of targets) {
+    await sleep(WAIT_MS);
+    try {
+      const { session, content } = parseSessionPage(
+        await fetchHtml(target.url),
+        target.url
+      );
+      if (session.slug !== target.name.slug) {
+        throw new Error(
+          `一覧（${target.name.slug}）とページ（${session.slug}）の会期が一致しません`
+        );
+      }
+      if (session.bills.length === 0) {
+        throw new Error(`議案が 1 件も読めません: ${target.url}`);
+      }
+      const changed = await writeIfChanged(
+        path.join(factsDir, `${session.slug}.json`),
+        session satisfies ScrapedSession
+      );
+      await writeIfChanged(
+        path.join(contentDir, `${session.slug}.json`),
+        content
+      );
+      const pending = session.bills.filter((b) => b.result === null).length;
+      summary.push(
+        `${session.slug} ${session.name}: ${session.bills.length} 件（結果未記入 ${pending}）${changed ? " 更新" : ""}`
+      );
+    } catch (e) {
+      // 1 つの会期が読めなくても、ほかの会期は取り込む（前回の JSON はそのまま残る）
+      errors.push(
+        `${target.name.slug}: ${e instanceof Error ? e.message : String(e)}`
+      );
+    }
+  }
+  console.log(summary.join("\n"));
+  if (errors.length > 0) {
+    console.error(`読めなかった会期:\n${errors.join("\n")}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e instanceof Error ? e.message : e);
+    process.exit(1);
+  });
+}

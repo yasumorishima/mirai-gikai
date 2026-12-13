@@ -1,0 +1,64 @@
+{
+  "slug": "r03-r1",
+  "name": "令和3年第1回臨時会",
+  "year": 2021,
+  "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR03-r1.html",
+  "bills": [
+    {
+      "key": "r03-r1:市第100号議案",
+      "billNumber": "市第100号議案",
+      "name": "横浜市におけるカジノを含む統合型リゾート施設（ＩＲ）誘致についての住民投票に関する条例の制定",
+      "kind": "bill",
+      "submitter": "市長提出議案",
+      "submittedOn": "2021-01-06",
+      "billType": null,
+      "category": "条例の制定",
+      "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR03-r1.files/s100.pdf",
+      "result": "否決",
+      "resultDocUrl": null,
+      "amendments": []
+    },
+    {
+      "key": "r03-r1:請願第60号",
+      "billNumber": "請願第60号",
+      "name": "ＩＲ誘致の賛否を問う住民投票条例の制定について",
+      "kind": "petition",
+      "submitter": "請願",
+      "submittedOn": "2021-01-06",
+      "billType": null,
+      "category": "請願",
+      "pdfUrl": null,
+      "result": "不採択",
+      "resultDocUrl": null,
+      "amendments": []
+    },
+    {
+      "key": "r03-r1:請願第61号",
+      "billNumber": "請願第61号",
+      "name": "住民投票条例の全会一致による制定について",
+      "kind": "petition",
+      "submitter": "請願",
+      "submittedOn": "2021-01-06",
+      "billType": null,
+      "category": "請願",
+      "pdfUrl": null,
+      "result": "不採択",
+      "resultDocUrl": null,
+      "amendments": []
+    },
+    {
+      "key": "r03-r1:請願第62号",
+      "billNumber": "請願第62号",
+      "name": "ＩＲ・カジノの是非を問う住民投票条例の全会一致による制定について",
+      "kind": "petition",
+      "submitter": "請願",
+      "submittedOn": "2021-01-06",
+      "billType": null,
+      "category": "請願",
+      "pdfUrl": null,
+      "result": "不採択",
+      "resultDocUrl": null,
+      "amendments": []
+    }
+  ]
+}

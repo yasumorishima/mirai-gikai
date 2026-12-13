@@ -50,6 +50,7 @@
       "admin/src/**/*",
       "tests/**/*",
       "packages/supabase/types/**/*",
+      "packages/yokohama-data/**/*",
       "!.claude/worktrees"
     ]
   },

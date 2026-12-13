@@ -1,0 +1,22 @@
+{
+  "name": "@mirai-gikai/yokohama-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "tsx src/scrape.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "jsdom": "^28.1.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^24.19.2",
+    "tsx": "^4.19.1",
+    "typescript": "~5.8.3",
+    "vitest": "^4.1.12"
+  }
+}

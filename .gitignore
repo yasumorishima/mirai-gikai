@@ -16,3 +16,5 @@ tmp_*
 
 # local claude permissions
 .claude/settings.local.json
+# 市のサイトの文（著作物）を手元にだけ置く
+/.cache/

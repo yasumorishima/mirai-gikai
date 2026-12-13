@@ -1,0 +1,50 @@
+{
+  "slug": "r05-r1",
+  "name": "令和5年第1回臨時会",
+  "year": 2023,
+  "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR05-r1.html",
+  "bills": [
+    {
+      "key": "r05-r1:市報第10号",
+      "billNumber": "市報第10号",
+      "name": "令和４年度横浜市繰越明許費繰越計算書報告",
+      "kind": "bill",
+      "submitter": "市長提出議案",
+      "submittedOn": "2023-06-27",
+      "billType": null,
+      "category": "繰越計算書等報告",
+      "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR05-r1.files/sh10.pdf",
+      "result": "了承",
+      "resultDocUrl": null,
+      "amendments": []
+    },
+    {
+      "key": "r05-r1:市報第11号",
+      "billNumber": "市報第11号",
+      "name": "令和４年度横浜市事故繰越し繰越計算書報告",
+      "kind": "bill",
+      "submitter": "市長提出議案",
+      "submittedOn": "2023-06-27",
+      "billType": null,
+      "category": "繰越計算書等報告",
+      "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR05-r1.files/sh11.pdf",
+      "result": "了承",
+      "resultDocUrl": null,
+      "amendments": []
+    },
+    {
+      "key": "r05-r1:市報第12号",
+      "billNumber": "市報第12号",
+      "name": "令和４年度横浜市公営企業会計予算の繰越額使用計画の報告",
+      "kind": "bill",
+      "submitter": "市長提出議案",
+      "submittedOn": "2023-06-27",
+      "billType": null,
+      "category": "繰越計算書等報告",
+      "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR05-r1.files/sh12.pdf",
+      "result": "了承",
+      "resultDocUrl": null,
+      "amendments": []
+    }
+  ]
+}
