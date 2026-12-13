@@ -1,4 +1,5 @@
 import { simulateReadableStream, type UIMessage } from "ai";
+import { siteConfig } from "@/config/site.config";
 import { getChatSupabaseUser } from "@/features/chat/server/utils/supabase-server";
 import {
   type ChatMessageMetadata,
@@ -49,6 +50,11 @@ async function _mockResponse(_req: Request) {
 }
 
 export async function POST(req: Request) {
+  // AIチャットを無効にしている版では、画面だけでなくAPIも閉じる
+  if (!siteConfig.features.aiChat) {
+    return jsonResponse({ error: "Not found" }, 404);
+  }
+
   // Vercel node環境でinstrumentationが自動で起動しない問題対応
   // 明示的にtelemetryを初期化
   await registerNodeTelemetry();
