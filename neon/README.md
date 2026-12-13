@@ -19,7 +19,7 @@ Neon の Data API（PostgREST 互換）に、`role: anonymous` の JWT を付け
 
 ## 書き込み（同期）
 
-- ロール `sync_writer` は Neon の画面（Roles）で作り、`0002` を実行して権限を付けます。
+- ロール `sync_writer` は `0002` の SQL で作ります（画面で作ると neon_superuser に入り、外せません）。パスワードは人が SQL エディタで設定します。
 - 接続文字列は GitHub の Secret `NEON_SYNC_DATABASE_URL` にだけ置きます。
 - 手元で試すときは Neon に向けず、使い捨ての Postgres に `schema.sql` → `migrations/*` → `sync.sql` の順に流します。
 
