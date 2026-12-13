@@ -126,10 +126,10 @@ pnpm typecheck
 
 ```bash
 # メインリポジトリのルートで実行
-git worktree add ../mirai-gikai-local-worktree/<branch-name> -b <branch-name>
-mkdir -p ../mirai-gikai-local-worktree/<branch-name>/.claude
-cp .claude/settings.local.json ../mirai-gikai-local-worktree/<branch-name>/.claude/
-cp .env ../mirai-gikai-local-worktree/<branch-name>/
+git worktree add ../mirai-gikai-yokohama-worktree/<branch-name> -b <branch-name>
+mkdir -p ../mirai-gikai-yokohama-worktree/<branch-name>/.claude
+cp .claude/settings.local.json ../mirai-gikai-yokohama-worktree/<branch-name>/.claude/
+cp .env ../mirai-gikai-yokohama-worktree/<branch-name>/
 ```
 
 - ブランチ名は `chore/codify-<変更内容の要約>` とする（例: `chore/codify-add-pr-step`）
@@ -138,7 +138,7 @@ cp .env ../mirai-gikai-local-worktree/<branch-name>/
 #### 7b. コミットとpush
 
 ```bash
-cd ../mirai-gikai-local-worktree/<branch-name>
+cd ../mirai-gikai-yokohama-worktree/<branch-name>
 git add <変更ファイル>
 git commit -m "<コミットメッセージ>"
 git push -u origin <branch-name>
@@ -156,5 +156,5 @@ gh pr create --title "<タイトル>" --body "<本文>"
 #### 7d. worktreeクリーンアップ
 
 ```bash
-git worktree remove ../mirai-gikai-local-worktree/<branch-name>
+git worktree remove ../mirai-gikai-yokohama-worktree/<branch-name>
 ```
