@@ -75,6 +75,11 @@ export function normalizeBillNumber(text: string): string {
     .replace(/[\s　]/g, "");
 }
 
+/** 請願の番号か（「請願第7号」「令和6年度請願第24号」） */
+export function isPetitionNumber(number: string): boolean {
+  return /請願第\d+号$/.test(number);
+}
+
 /** 要素の文を行ごとに取り出す（<br>・li・p で改行） */
 function linesOf(el: Element | undefined): string[] {
   if (!el) return [];
@@ -249,7 +254,9 @@ export function parseSessionPage(
     const grid = expandTable(table);
     const headerIndex = grid.findIndex((row) => row.some((c) => c.isHeader));
     if (headerIndex < 0) return;
-    const header = grid[headerIndex].map((c) => clean(c.el.textContent));
+    const header = Array.from(grid[headerIndex], (c) =>
+      c ? clean(c.el.textContent) : ""
+    );
     const col = {
       number: header.findIndex((h) => h.includes("番号")),
       name: header.findIndex((h) => h.includes("議案名") || h.includes("件名")),
@@ -285,7 +292,7 @@ export function parseSessionPage(
       const number = normalizeBillNumber(clean(numberCell?.textContent));
       const name = clean(nameCell?.textContent);
       if (number === "" && name === "") continue;
-      const isPetition = number.startsWith("請願");
+      const isPetition = isPetitionNumber(number);
       const resultCell = cellAt(col.result);
       const result = stripFileNote(clean(resultCell?.textContent));
       const link =
@@ -301,7 +308,9 @@ export function parseSessionPage(
           submitter: isPetition ? "請願" : ctx.submitter,
           submittedOn: ctx.submittedOn,
           billType: isPetition ? null : ctx.billType,
-          category: clean(cellAt(categoryCol)?.textContent),
+          category: isPetition
+            ? "請願"
+            : clean(cellAt(categoryCol)?.textContent),
           pdfUrl: absolute(link),
           result: result === "" ? null : result,
           resultDocUrl: absolute(
@@ -356,8 +365,10 @@ export function parseSessionPage(
     }
     if (!submitter) continue;
 
+    // 本文（p）の中の strong は日付の見出しではない
     if (
       tag === "strong" &&
+      !el.closest("p") &&
       /\d+\s*月\s*\d+\s*日\s*提出/.test(toHalfWidthDigits(text))
     ) {
       finish();
@@ -414,6 +425,13 @@ export function parseSessionPage(
       bill.pdfUrl = absolute(
         el.querySelector("a")?.getAttribute("href") ?? null
       );
+      // 令和6年第4回〜令和7年第4回は請願が「市長提出議案」の見出しの下にある＝番号で決める
+      if (isPetitionNumber(bill.billNumber)) {
+        bill.kind = "petition";
+        bill.submitter = "請願";
+        bill.billType = null;
+        bill.category = "請願";
+      }
       continue;
     }
     if (tag === "h6") {
@@ -523,7 +541,9 @@ export function mapResultToStatus(
   // 専決処分報告などの「了承」（サイトでは「専決処分報告」と表示される）
   if (result.includes("了承")) return "reported";
   // 撤回・取り下げは列挙型に無いので rejected にする（status_note に原文を残す）
-  if (/不採択|否決|撤回|取り下げ|取下げ/.test(result)) return "rejected";
+  if (/不採択|否決|不認定|不承認|不同意|撤回|取り下げ|取下げ/.test(result)) {
+    return "rejected";
+  }
   if (result.includes("採択")) return "adopted";
   if (/可決|認定|同意|承認|追認|答申/.test(result)) return "approved";
   throw new Error(`結果の表記を読み取れません: ${result}`);

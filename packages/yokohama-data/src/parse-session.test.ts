@@ -23,6 +23,9 @@ const PAGE = `<!doctype html><html><head><title>議案一覧（令和８年第�
 <div class="h4bg"><div><h4>議案名：架空の議案その二</h4></div></div>
 <div class="h5bg"><div><h5><span>議案番号：<a href="gianR08-3.files/x.pdf" class="resourceLink">市第42号議案（PDF：229KB）</a></span></h5></div></div>
 <h6>内容：</h6><p>説明</p><h6>結果：<a href="gianR08-3.files/y.pdf">附帯意見を付し可決（PDF：87KB）</a></h6>
+<div class="h4bg"><div><h4>件名：架空の継続請願</h4></div></div>
+<div class="h5bg"><div><h5><span>請願番号：令和6年度請願第24号</span></h5></div></div>
+<h6>内容：</h6><p><strong>9月1日提出</strong>の文</p><h6>結果：不採択</h6>
 <div class="h5bg"><div><h5><span><strong>9月25日提出（予算議案）</strong></span></h5></div></div>
 <div class="h3bg"><div><h3><span>分類B</span></h3></div></div>
 <div class="h4bg"><div><h4>議案名：架空の補正予算</h4></div></div>
@@ -97,6 +100,7 @@ describe("parseSessionPage", () => {
     expect(session.bills.map((b) => b.key)).toEqual([
       "r08-3:市報第7号",
       "r08-3:市第42号議案",
+      "r08-3:令和6年度請願第24号",
       "r08-3:市第50号議案",
       "r08-3:市第51号議案",
       "r08-3:請願第7号",
@@ -104,7 +108,7 @@ describe("parseSessionPage", () => {
   });
 
   it("修正の動議の結果で議案の結果を上書きしない", () => {
-    const b = session.bills[2];
+    const b = session.bills[3];
     expect(b.result).toBe("可決");
     expect(b.amendments).toEqual([
       {
@@ -137,7 +141,16 @@ describe("parseSessionPage", () => {
   });
 
   it("事実の欄を読む", () => {
-    const [b1, b2, , b4, p] = session.bills;
+    const [b1, b2, pet, , b4, p] = session.bills;
+    // 議案の見出しの下にあっても、請願の番号なら請願として読む（本文の strong で区切らない）
+    expect(pet).toMatchObject({
+      kind: "petition",
+      submitter: "請願",
+      billType: null,
+      category: "請願",
+      result: "不採択",
+      submittedOn: "2026-09-09",
+    });
     expect(b1).toMatchObject({
       name: "架空の議案その一",
       kind: "bill",
@@ -359,6 +372,9 @@ describe("mapResultToStatus", () => {
     ["継続審査", "in_committee"],
     ["追認", "approved"],
     ["取り下げ", "rejected"],
+    ["不認定", "rejected"],
+    ["不承認", "rejected"],
+    ["不同意", "rejected"],
   ] as const)("%s → %s", (input, expected) => {
     expect(mapResultToStatus(input)).toBe(expected);
   });
