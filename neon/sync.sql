@@ -1,6 +1,8 @@
 -- data/yokohama の JSON（build-sync が作る payload）を Neon に反映する。
 --   psql "$NEON_SYNC_DATABASE_URL" -X -v ON_ERROR_STOP=1 -v payload_file=/path/payload.json -f neon/sync.sql
--- リポジトリの JSON が正：payload に無い会期・議案は消す。公開状態（publish_status）は触らない。
+-- リポジトリの JSON が正：payload に無い会期・議案は消す。
+-- 公開状態（publish_status）もリポジトリから決める：要約が normal・hard の 2 つそろった議案は published、
+-- それ以外は draft（要約の PR を merge することが、その議案を公開する判断になる）。
 --
 -- 消すときの安全装置：議案を消すと、つながる要約・会派の賛否・タグも ON DELETE CASCADE で消える。
 -- そのため次のどれかに当たるときは止める（-v allow_delete=1 を付けたときだけ通す）。
@@ -123,6 +125,22 @@ WHERE (t.bill_id, t.difficulty_level, t.title, t.summary, t.content)
   (EXCLUDED.bill_id, EXCLUDED.difficulty_level, EXCLUDED.title, EXCLUDED.summary,
    EXCLUDED.content);
 
+-- 公開状態：payload の要約が normal・hard そろった議案だけ published。
+-- coming_soon など手で付けた状態も、リポジトリに合わせて draft に戻る。
+UPDATE public.bills b
+SET publish_status = x.want
+FROM (
+  SELECT b2.id,
+    CASE WHEN b2.id IN (
+      SELECT (e ->> 'bill_id')::uuid
+      FROM sync_payload, jsonb_array_elements(coalesce(doc -> 'contents', '[]'::jsonb)) e
+      GROUP BY 1
+      HAVING count(DISTINCT e ->> 'difficulty_level') = 2
+    ) THEN 'published' ELSE 'draft' END::public.bill_publish_status AS want
+  FROM public.bills b2
+) x
+WHERE b.id = x.id AND b.publish_status IS DISTINCT FROM x.want;
+
 DELETE FROM public.bills WHERE id NOT IN (SELECT id FROM sync_bill_ids);
 DELETE FROM public.council_sessions WHERE id NOT IN (SELECT id FROM sync_session_ids);
 
@@ -130,6 +148,7 @@ DELETE FROM public.council_sessions WHERE id NOT IN (SELECT id FROM sync_session
 SELECT
   (SELECT count(*) FROM public.council_sessions) AS sessions,
   (SELECT count(*) FROM public.bills) AS bills,
-  (SELECT count(*) FROM public.bill_contents) AS contents;
+  (SELECT count(*) FROM public.bill_contents) AS contents,
+  (SELECT count(*) FROM public.bills WHERE publish_status = 'published') AS published;
 
 COMMIT;
