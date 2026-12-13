@@ -121,7 +121,7 @@ export async function GET(request: Request) {
         alignItems: "center",
         justifyContent: "center",
         backgroundImage:
-          "linear-gradient(177deg, rgb(226, 246, 243) 0%, rgb(238, 246, 226) 100%)",
+          "linear-gradient(177deg, rgb(234, 243, 250) 0%, rgb(251, 241, 232) 100%)",
       }}
     >
       {/* グラデーションborder用ラッパー */}

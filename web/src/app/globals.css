@@ -110,8 +110,8 @@
    * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --color-mirai-gradient-start: #9fc0d8;
-  --color-mirai-gradient-end: #cfe1ec;
+  --color-mirai-gradient-start: #a9d3ee;
+  --color-mirai-gradient-end: #f4ddcb;
 }
 
 :root {
@@ -132,8 +132,8 @@
    * theme_color も合わせて更新すること。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --primary: #4f6d8c;
-  --primary-accent: #37506b;
+  --primary: #1d5a94;
+  --primary-accent: #143f69;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -255,7 +255,7 @@
   }
 
   .bg-mirai-light-gradient {
-    background-image: linear-gradient(to bottom, #e2f6f3, #eef6e2);
+    background-image: linear-gradient(to bottom, #eaf3fa, #fbf1e8);
   }
 
   .bg-mirai-white-fade {
