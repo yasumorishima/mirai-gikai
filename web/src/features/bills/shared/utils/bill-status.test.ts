@@ -18,6 +18,13 @@ describe("getCardStatusLabel", () => {
     expect(getCardStatusLabel("rejected")).toBe("否決");
   });
 
+  it.each([
+    ["adopted", "採択"],
+    ["partially_adopted", "趣旨採択"],
+  ] as const)("請願 %s → %s", (status, expected) => {
+    expect(getCardStatusLabel(status)).toBe(expected);
+  });
+
   it("preparing → 議案上程前", () => {
     expect(getCardStatusLabel("preparing")).toBe("議案上程前");
   });
@@ -38,6 +45,13 @@ describe("getStatusVariant", () => {
 
   it("rejected → dark", () => {
     expect(getStatusVariant("rejected")).toBe("dark");
+  });
+
+  it.each([
+    ["adopted", "default"],
+    ["partially_adopted", "default"],
+  ] as const)("請願 %s → %s", (status, expected) => {
+    expect(getStatusVariant(status)).toBe(expected);
   });
 
   it("preparing → muted", () => {

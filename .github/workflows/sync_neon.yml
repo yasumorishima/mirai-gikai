@@ -1,7 +1,7 @@
 name: Sync Neon
 
 # data/yokohama の JSON（リポジトリが正）を Neon に反映する。
-# 書き込みに使うのは同期専用のロール sync_writer（会期と議案の表だけに書ける）。
+# 書き込みに使うのは同期専用のロール sync_writer（会期・議案・要約の表だけに書ける）。
 on:
   push:
     branches: [yokohama/develop]
@@ -18,7 +18,7 @@ on:
         description: "手動で走らせる理由"
         required: true
       allow_delete:
-        description: "会期や公開中の議案、21 件以上の議案を消すのを許す（要約・賛否も一緒に消える）"
+        description: "会期・公開中の議案・公開中の議案の要約・21 件以上の議案・41 件以上の要約を消すのを許す（議案を消すと要約・賛否も一緒に消える）"
         type: boolean
         default: false
 
