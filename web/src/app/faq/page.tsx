@@ -40,8 +40,9 @@ const faqs: FaqItem[] = [
         ご意見・不具合等は、チームみらい公式ではなく、開発者（
         <a
           href={siteConfig.operator.contactUrl}
-          target="_blank"
-          rel="noreferrer"
+          {...(siteConfig.operator.contactUrl.startsWith("/")
+            ? {}
+            : { target: "_blank", rel: "noreferrer" })}
           className="underline underline-offset-2"
         >
           {siteConfig.operator.name}
@@ -90,8 +91,9 @@ const faqs: FaqItem[] = [
         開発者（
         <a
           href={siteConfig.operator.contactUrl}
-          target="_blank"
-          rel="noreferrer"
+          {...(siteConfig.operator.contactUrl.startsWith("/")
+            ? {}
+            : { target: "_blank", rel: "noreferrer" })}
           className="underline underline-offset-2"
         >
           {siteConfig.operator.name}

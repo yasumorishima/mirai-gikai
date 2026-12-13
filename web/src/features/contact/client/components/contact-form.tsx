@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   CONTACT_CATEGORIES,
   CONTACT_LIMITS,
+  HONEYPOT_FIELD,
 } from "../../shared/contact-categories";
 
 type Status =
@@ -23,10 +24,16 @@ export function ContactForm() {
   const [detail, setDetail] = useState("");
   const [replyEmail, setReplyEmail] = useState("");
   const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   const needsConsent = replyEmail.trim() !== "";
+  const missing = [
+    category === "" && "お問い合わせの種類",
+    subject.trim() === "" && "件名",
+    detail.trim() === "" && "内容",
+    needsConsent && !consent && "メールアドレスの利用への同意",
+  ].filter((x): x is string => typeof x === "string");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,7 +48,7 @@ export function ContactForm() {
           detail,
           replyEmail,
           consent,
-          website,
+          [HONEYPOT_FIELD]: honeypot,
         }),
       });
       if (res.ok) {
@@ -164,15 +171,15 @@ export function ContactForm() {
         aria-hidden="true"
         className="absolute -left-[10000px] h-px w-px overflow-hidden"
       >
-        <label htmlFor="contact-website">website</label>
+        <label htmlFor="contact-hp">この欄は空のままにしてください</label>
         <input
-          id="contact-website"
-          name="website"
+          id="contact-hp"
+          name={HONEYPOT_FIELD}
           type="text"
           tabIndex={-1}
           autoComplete="off"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
         />
       </div>
 
@@ -182,15 +189,16 @@ export function ContactForm() {
         </p>
       )}
 
+      {missing.length > 0 && (
+        <p id="contact-missing" className="text-sm text-[#6B7280]">
+          送信するには、{missing.join("・")}を入力してください。
+        </p>
+      )}
+
       <Button
         type="submit"
-        disabled={
-          status.kind === "sending" ||
-          category === "" ||
-          subject.trim() === "" ||
-          detail.trim() === "" ||
-          (needsConsent && !consent)
-        }
+        aria-describedby={missing.length > 0 ? "contact-missing" : undefined}
+        disabled={status.kind === "sending" || missing.length > 0}
       >
         {status.kind === "sending" ? "送信しています…" : "送信する"}
       </Button>

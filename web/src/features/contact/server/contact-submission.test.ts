@@ -10,7 +10,7 @@ const valid = {
   detail: "削除をお願いします",
   replyEmail: "",
   consent: false,
-  website: "",
+  hp_x7q: "",
 };
 
 describe("parseContactSubmission", () => {
@@ -32,7 +32,7 @@ describe("parseContactSubmission", () => {
   });
 
   it("隠し欄が埋まっていたら spam として扱う", () => {
-    expect(parseContactSubmission({ ...valid, website: "http://x" })).toEqual({
+    expect(parseContactSubmission({ ...valid, hp_x7q: "http://x" })).toEqual({
       ok: true,
       spam: true,
     });
@@ -88,6 +88,23 @@ describe("parseContactSubmission", () => {
     });
     expect(r.ok && "value" in r && r.value.replyEmail).toBe("a@example.jp");
   });
+
+  it("バッククォートを含むメールアドレスは受け付けない", () => {
+    expect(
+      parseContactSubmission({
+        ...valid,
+        replyEmail: "a`b@example.jp",
+        consent: true,
+      }).ok
+    ).toBe(false);
+  });
+
+  it("以前の隠し欄の名前（website）は隠し欄として扱わない", () => {
+    expect(parseContactSubmission({ ...valid, website: "x" })).toMatchObject({
+      ok: true,
+      value: { subject: "掲載内容の削除" },
+    });
+  });
 });
 
 describe("buildContactIssue", () => {
@@ -105,7 +122,7 @@ describe("buildContactIssue", () => {
     );
     expect(issue.title).toBe("[その他] 1行目 2行目");
     expect(issue.body).toContain("**返信先**: （なし）");
-    expect(issue.body).toContain("2026-12-13T12:00:00.000Z");
+    expect(issue.body).toContain("**受付日時**: 2026-12-13 21:00:00 JST");
   });
 
   it("本文はコードブロックに入れ、@メンションが働かないようにする", () => {

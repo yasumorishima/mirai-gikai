@@ -2,6 +2,7 @@ import {
   CONTACT_CATEGORIES,
   CONTACT_LIMITS,
   type ContactCategory,
+  HONEYPOT_FIELD,
 } from "../shared/contact-categories";
 
 export type ContactSubmission = {
@@ -16,23 +17,24 @@ export type ParseResult =
   | { ok: true; spam: true }
   | { ok: false; error: string };
 
-// 形式の確認は「@ の前後に空白以外があり、後ろに . がある」程度にとどめる
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// 形式の確認は「@ の前後に空白以外があり、後ろに . がある」程度にとどめる。
+// Issue の本文でバッククォートに包むため、バッククォートを含むアドレスは受け付けない
+const EMAIL_PATTERN = /^[^\s@`]+@[^\s@`]+\.[^\s@`]+$/;
 
 /**
  * フォームから届いた JSON を確かめて、Issue にできる形にする。
  *
- * `website` は人には見えない隠し欄（機械の送信を見分けるため）。
- * 値が入っていたら、送信したように見せて何もしない。
+ * 隠し欄（HONEYPOT_FIELD）に値が入っていたら、送信したように見せて何もしない。
  */
 export function parseContactSubmission(data: unknown): ParseResult {
   if (typeof data !== "object" || data === null || Array.isArray(data)) {
     return { ok: false, error: "リクエストの形式が正しくありません。" };
   }
-  const { category, subject, detail, replyEmail, consent, website } =
-    data as Record<string, unknown>;
+  const record = data as Record<string, unknown>;
+  const { category, subject, detail, replyEmail, consent } = record;
+  const honeypot = record[HONEYPOT_FIELD];
 
-  if (typeof website === "string" && website.trim() !== "") {
+  if (typeof honeypot === "string" && honeypot.trim() !== "") {
     return { ok: true, spam: true };
   }
 
@@ -104,6 +106,12 @@ function fence(text: string): string {
   return `${marker}text\n${text}\n${marker}`;
 }
 
+/** 運営者が読みやすいよう、受付日時は日本時間で書く（例 2026-12-13 21:00:00 JST） */
+export function formatJst(date: Date): string {
+  const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return `${jst.toISOString().slice(0, 19).replace("T", " ")} JST`;
+}
+
 export function buildContactIssue(
   submission: ContactSubmission,
   receivedAt: Date
@@ -112,8 +120,8 @@ export function buildContactIssue(
   const oneLineSubject = submission.subject.replace(/\s+/g, " ");
   const lines = [
     `**種類**: ${submission.category}`,
-    `**受付日時**: ${receivedAt.toISOString()}`,
-    `**返信先**: ${submission.replyEmail === "" ? "（なし）" : `\`${submission.replyEmail.replace(/`/g, "")}\``}`,
+    `**受付日時**: ${formatJst(receivedAt)}`,
+    `**返信先**: ${submission.replyEmail === "" ? "（なし）" : `\`${submission.replyEmail}\``}`,
     "",
     "**件名**",
     fence(submission.subject),

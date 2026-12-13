@@ -19,7 +19,7 @@ const valid = {
   detail: "内容",
   replyEmail: "",
   consent: false,
-  website: "",
+  hp_x7q: "",
 };
 
 function post(body: unknown, ip = "203.0.113.1") {
@@ -41,6 +41,7 @@ describe("POST /api/contact", () => {
     getInstallationToken.mockResolvedValue("ghs_test");
     fetchMock.mockResolvedValue(new Response("{}", { status: 201 }));
     vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -60,7 +61,7 @@ describe("POST /api/contact", () => {
 
   it("隠し欄が埋まっていたら 201 を返すが Issue は作らない", async () => {
     const { POST } = await import("./route");
-    const res = await POST(post({ ...valid, website: "spam" }));
+    const res = await POST(post({ ...valid, hp_x7q: "spam" }));
     expect(res.status).toBe(201);
     expect(getInstallationToken).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
@@ -91,8 +92,12 @@ describe("POST /api/contact", () => {
     expect(getInstallationToken).not.toHaveBeenCalled();
   });
 
-  it("届け先の書式がおかしければ 503", async () => {
-    vi.stubEnv("CONTACT_INBOX_REPO", "owner/inbox/../x");
+  it.each([
+    "owner/inbox/../x",
+    "../..",
+    ".x/inbox",
+  ])("届け先の書式がおかしければ 503（%s）", async (repo) => {
+    vi.stubEnv("CONTACT_INBOX_REPO", repo);
     const { POST } = await import("./route");
     expect((await POST(post(valid))).status).toBe(503);
   });
@@ -107,6 +112,26 @@ describe("POST /api/contact", () => {
     getInstallationToken.mockRejectedValue(new Error("boom"));
     const { POST } = await import("./route");
     expect((await POST(post(valid))).status).toBe(502);
+  });
+
+  it("申告された大きさが 64KB を超えたら本文を読まずに 413", async () => {
+    const { POST } = await import("./route");
+    const req = new Request("http://localhost/api/contact", {
+      method: "POST",
+      headers: { "content-length": String(70_000) },
+      body: JSON.stringify(valid),
+    });
+    expect((await POST(req)).status).toBe(413);
+  });
+
+  it("入力の誤りや送信失敗は回数に数えない", async () => {
+    const { POST } = await import("./route");
+    for (let i = 0; i < 6; i++) {
+      expect(
+        (await POST(post({ ...valid, subject: "" }, "192.0.2.9"))).status
+      ).toBe(400);
+    }
+    expect((await POST(post(valid, "192.0.2.9"))).status).toBe(201);
   });
 
   it("同じ IP から 1 時間に 6 回目は 429", async () => {

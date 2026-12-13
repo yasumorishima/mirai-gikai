@@ -10,6 +10,12 @@ export const CONTACT_CATEGORIES = [
 
 export type ContactCategory = (typeof CONTACT_CATEGORIES)[number];
 
+/**
+ * 人には見えない隠し欄の名前。パスワード管理ソフトや住所の自動入力が
+ * 埋めないよう、意味の読み取れない名前にしてある（"website" 等は埋められる）。
+ */
+export const HONEYPOT_FIELD = "hp_x7q";
+
 export const CONTACT_LIMITS = {
   subject: 200,
   detail: 5000,

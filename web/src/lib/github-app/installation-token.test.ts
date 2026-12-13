@@ -1,6 +1,10 @@
 import { createVerify, generateKeyPairSync } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { createAppJwt, getInstallationToken } from "./installation-token";
+import {
+  createAppJwt,
+  decodePrivateKey,
+  getInstallationToken,
+} from "./installation-token";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", {
   modulusLength: 2048,
@@ -24,10 +28,25 @@ describe("createAppJwt", () => {
   });
 });
 
+describe("decodePrivateKey", () => {
+  it("base64 の PEM を戻す", () => {
+    expect(decodePrivateKey(Buffer.from(privateKey).toString("base64"))).toBe(
+      privateKey
+    );
+  });
+
+  it("PEM そのものはそのまま使い、\\n と書いた改行も戻す", () => {
+    expect(decodePrivateKey(privateKey)).toBe(privateKey.trim());
+    expect(decodePrivateKey(privateKey.trim().replace(/\n/g, "\\n"))).toBe(
+      privateKey.trim()
+    );
+  });
+});
+
 describe("getInstallationToken", () => {
   const credentials = {
     appId: "12345",
-    privateKeyBase64: Buffer.from(privateKey).toString("base64"),
+    privateKey: Buffer.from(privateKey).toString("base64"),
     installationId: "678",
   };
 

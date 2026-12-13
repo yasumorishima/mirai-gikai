@@ -35,18 +35,27 @@ export function createAppJwt(
 
 export type GitHubAppCredentials = {
   appId: string;
-  privateKeyBase64: string;
+  /** PEM を base64 にした文字列。PEM そのもの（-----BEGIN で始まる）でも受け付ける */
+  privateKey: string;
   installationId: string;
 };
+
+const TOKEN_TIMEOUT_MS = 10_000;
+
+export function decodePrivateKey(value: string): string {
+  const trimmed = value.trim();
+  if (trimmed.startsWith("-----BEGIN")) {
+    // 環境変数に改行を \n と書いて入れた場合にも戻す
+    return trimmed.replace(/\\n/g, "\n");
+  }
+  return Buffer.from(trimmed, "base64").toString("utf8");
+}
 
 export async function getInstallationToken(
   credentials: GitHubAppCredentials,
   fetchImpl: typeof fetch = fetch
 ): Promise<string> {
-  const privateKeyPem = Buffer.from(
-    credentials.privateKeyBase64,
-    "base64"
-  ).toString("utf8");
+  const privateKeyPem = decodePrivateKey(credentials.privateKey);
   const jwt = createAppJwt(credentials.appId, privateKeyPem);
   const res = await fetchImpl(
     `https://api.github.com/app/installations/${encodeURIComponent(credentials.installationId)}/access_tokens`,
@@ -57,6 +66,7 @@ export async function getInstallationToken(
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
       },
+      signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS),
     }
   );
   if (!res.ok) {

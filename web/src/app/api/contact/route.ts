@@ -15,25 +15,63 @@ import { getInstallationToken } from "@/lib/github-app/installation-token";
  */
 
 const MAX_BODY_BYTES = 64 * 1024;
+const GITHUB_TIMEOUT_MS = 10_000;
+// owner/name の形だけを通す（先頭の . を弾き、../ で別の API に向かないようにする）
+const REPO_PATTERN = /^[\w-][\w.-]*\/[\w-][\w.-]*$/;
 
 function readConfig() {
   const appId = process.env.CONTACT_GITHUB_APP_ID;
-  const privateKeyBase64 = process.env.CONTACT_GITHUB_APP_PRIVATE_KEY;
+  const privateKey = process.env.CONTACT_GITHUB_APP_PRIVATE_KEY;
   const installationId = process.env.CONTACT_GITHUB_APP_INSTALLATION_ID;
   const inboxRepo = process.env.CONTACT_INBOX_REPO;
   if (
     !appId ||
-    !privateKeyBase64 ||
+    !privateKey ||
     !installationId ||
     !inboxRepo ||
-    !/^[\w.-]+\/[\w.-]+$/.test(inboxRepo)
+    !REPO_PATTERN.test(inboxRepo)
   ) {
     return null;
   }
-  return { appId, privateKeyBase64, installationId, inboxRepo };
+  return { appId, privateKey, installationId, inboxRepo };
 }
 
+const tooLarge = () => jsonResponse({ error: "内容が長すぎます。" }, 413);
+const sendFailed = () =>
+  jsonResponse(
+    { error: "送信に失敗しました。しばらく時間をおいてからお試しください。" },
+    502
+  );
+
 export async function POST(req: Request) {
+  // 本文を読む前に、申告された大きさで弾く
+  const declared = Number(req.headers.get("content-length") ?? "0");
+  if (declared > MAX_BODY_BYTES) {
+    return tooLarge();
+  }
+
+  let data: unknown;
+  try {
+    const text = await req.text();
+    if (Buffer.byteLength(text, "utf8") > MAX_BODY_BYTES) {
+      return tooLarge();
+    }
+    data = JSON.parse(text);
+  } catch {
+    return jsonResponse({ error: "リクエストの形式が正しくありません。" }, 400);
+  }
+
+  const parsed = parseContactSubmission(data);
+  if (!parsed.ok) {
+    return jsonResponse({ error: parsed.error }, 400);
+  }
+  if ("spam" in parsed) {
+    // 隠し欄が埋まっている送信は、受け付けたように見せて捨てる（件数だけ残す）
+    console.warn("contact honeypot hit");
+    return jsonResponse({ ok: true }, 201);
+  }
+
+  // 回数は、検証を通った送信だけ数える（入力の誤りでやり直した人を締め出さない）
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     req.headers.get("x-real-ip") ||
@@ -46,26 +84,6 @@ export async function POST(req: Request) {
       },
       429
     );
-  }
-
-  let data: unknown;
-  try {
-    const text = await req.text();
-    if (Buffer.byteLength(text, "utf8") > MAX_BODY_BYTES) {
-      return jsonResponse({ error: "内容が長すぎます。" }, 413);
-    }
-    data = JSON.parse(text);
-  } catch {
-    return jsonResponse({ error: "リクエストの形式が正しくありません。" }, 400);
-  }
-
-  const parsed = parseContactSubmission(data);
-  if (!parsed.ok) {
-    return jsonResponse({ error: parsed.error }, 400);
-  }
-  if ("spam" in parsed) {
-    // 隠し欄が埋まっている送信は、受け付けたように見せて捨てる
-    return jsonResponse({ ok: true }, 201);
   }
 
   const config = readConfig();
@@ -94,23 +112,16 @@ export async function POST(req: Request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(issue),
+        signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
       }
     );
     if (!res.ok) {
       console.error("Contact issue creation failed", res.status);
-      return jsonResponse(
-        {
-          error: "送信に失敗しました。しばらく時間をおいてからお試しください。",
-        },
-        502
-      );
+      return sendFailed();
     }
   } catch (error) {
     console.error("Contact submission error", error);
-    return jsonResponse(
-      { error: "送信に失敗しました。しばらく時間をおいてからお試しください。" },
-      502
-    );
+    return sendFailed();
   }
 
   return jsonResponse({ ok: true }, 201);
