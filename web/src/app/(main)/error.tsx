@@ -1,6 +1,6 @@
 "use client";
 
-// 議案ページ以外（トップ・定例会の一覧・探す）で読み込みに失敗したときの案内。
+// 議案ページ以外（トップ・定例会の一覧・探す・問い合わせなど）で読み込みに失敗したときの案内。
 // 議案ページは bills/[id]/error.tsx が受ける
 
 import { useRouter } from "next/navigation";
