@@ -1,5 +1,5 @@
 /**
- * data/yokohama/sessions/*.json から、Neon に書く行（council_sessions・bills）を作る。
+ * data/yokohama の JSON と要約から、Neon に書く行（会期・議案・要約・テーマ）を作る。
  *
  *   pnpm --filter @mirai-gikai/yokohama-data build-sync <出力先.json>
  *
@@ -11,6 +11,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mapResultToStatus } from "./parse-session";
+import { MAX_TAGS_PER_BILL, readTags, type Tag, tagLabel } from "./tags";
 import type { ScrapedBill, ScrapedSession } from "./types";
 
 // 名前空間（この値を変えると全行の id が変わるので変えない）
@@ -71,12 +72,26 @@ export type ContentFile = {
   title: string;
   summary: string;
   content: string;
+  /** テーマの名前（normal にだけ書く。無ければ空） */
+  tags: string[];
 };
+
+export type TagRow = {
+  id: string;
+  label: string;
+  description: string;
+  featured_priority: number | null;
+};
+
+export type BillTagRow = { bill_id: string; tag_id: string };
 
 export type SyncPayload = {
   sessions: SessionRow[];
   bills: BillRow[];
   contents: ContentRow[];
+  /** テーマの一覧を渡したときだけ付ける（無ければ sync.sql はテーマに触れない） */
+  tags?: TagRow[];
+  bill_tags?: BillTagRow[];
 };
 
 /**
@@ -84,22 +99,33 @@ export type SyncPayload = {
  *   ---
  *   title: …
  *   summary: …
+ *   tags: 子育て・教育, 福祉・医療   ← 無くてよい（テーマ。「,」か「、」で区切る）
  *   ---
  */
 export function parseContentFile(
   text: string,
   where: string
-): Pick<ContentFile, "title" | "summary" | "content"> {
+): Pick<ContentFile, "title" | "summary" | "content" | "tags"> {
   const m = text
     .replace(/^\uFEFF/, "")
     .replace(/\r\n/g, "\n")
-    .match(/^---\ntitle: (.+)\nsummary: (.+)\n---\n([\s\S]*)$/);
+    .match(/^---\ntitle: (.+)\nsummary: (.+)\n(?:tags:(.*)\n)?---\n([\s\S]*)$/);
   if (!m) throw new Error(`要約の先頭の形が違います: ${where}`);
-  const [title, summary, content] = [m[1].trim(), m[2].trim(), m[3].trim()];
+  const [title, summary, content] = [m[1].trim(), m[2].trim(), m[4].trim()];
   if (!title || !summary || !content) {
     throw new Error(`要約の title・summary・本文のどれかが空です: ${where}`);
   }
-  return { title, summary, content };
+  const tags =
+    m[3] === undefined
+      ? []
+      : m[3]
+          .split(/[,、]/)
+          .map((t) => t.trim().normalize("NFC"))
+          .filter(Boolean);
+  if (m[3] !== undefined && tags.length === 0) {
+    throw new Error(`tags: の行がありますが、テーマが空です: ${where}`);
+  }
+  return { title, summary, content, tags };
 }
 
 /** 会期の最初の提出日（並べ替えと start_date に使う） */
@@ -121,7 +147,8 @@ const toJstMidnight = (date: string | null) =>
  */
 export function buildSyncPayload(
   sessions: ScrapedSession[],
-  contentFiles: ContentFile[] = []
+  contentFiles: ContentFile[] = [],
+  tags?: Tag[]
 ): SyncPayload {
   // 臨時会（r03-r1 など）も時間の順に並ぶよう、slug でなく最初の提出日で並べる
   const ordered = [...sessions].sort(
@@ -181,6 +208,58 @@ export function buildSyncPayload(
     sessions: sessionRows,
     bills: [...billRows.values()],
     contents: buildContentRows(billRows, contentFiles),
+    ...(tags ? buildTagRows(billRows, contentFiles, tags) : {}),
+  };
+}
+
+export const tagId = (name: string) => uuidV5(`tag:${name}`);
+
+/**
+ * テーマの行と、議案とテーマのつながりの行を作る。テーマは normal の要約の先頭にだけ書く
+ * （hard に書くと、どちらが正か分からなくなるので止める）。
+ */
+function buildTagRows(
+  billRows: Map<string, BillRow>,
+  files: ContentFile[],
+  tags: Tag[]
+): Pick<SyncPayload, "tags" | "bill_tags"> {
+  const known = new Set(tags.map((t) => t.name));
+  const billTags: BillTagRow[] = [];
+  for (const f of files) {
+    const where = `${f.slug}/${f.billNumber}.${f.level}.md`;
+    if (f.tags.length === 0) continue;
+    if (f.level !== "normal") {
+      throw new Error(
+        `テーマ（tags:）は normal の要約にだけ書きます: ${where}`
+      );
+    }
+    const unknown = f.tags.filter((t) => !known.has(t));
+    if (unknown.length > 0) {
+      throw new Error(
+        `テーマの一覧（data/yokohama/tags.json）に無いテーマです: ${unknown.join("、")}（${where}）`
+      );
+    }
+    if (new Set(f.tags).size !== f.tags.length) {
+      throw new Error(`テーマが重複しています: ${where}`);
+    }
+    if (f.tags.length > MAX_TAGS_PER_BILL) {
+      throw new Error(
+        `テーマは ${MAX_TAGS_PER_BILL} つまでです（${f.tags.length} つある）: ${where}`
+      );
+    }
+    // 議案があることは buildContentRows で確かめ済み
+    const bill = billRows.get(`${f.slug}:${f.billNumber}`) as BillRow;
+    for (const t of f.tags)
+      billTags.push({ bill_id: bill.id, tag_id: tagId(t) });
+  }
+  return {
+    tags: tags.map((t) => ({
+      id: tagId(t.name),
+      label: tagLabel(t),
+      description: t.description,
+      featured_priority: t.featuredPriority ?? null,
+    })),
+    bill_tags: billTags,
   };
 }
 
@@ -345,11 +424,12 @@ async function main() {
   );
   const payload = buildSyncPayload(
     await readSessions(path.join(repoRoot, "data/yokohama/sessions")),
-    await readContentFiles(path.join(repoRoot, "data/yokohama/contents"))
+    await readContentFiles(path.join(repoRoot, "data/yokohama/contents")),
+    await readTags(path.join(repoRoot, "data/yokohama/tags.json"))
   );
   await writeFile(out, JSON.stringify(payload));
   console.log(
-    `会期 ${payload.sessions.length}・議案 ${payload.bills.length}・要約 ${payload.contents.length} → ${out}`
+    `会期 ${payload.sessions.length}・議案 ${payload.bills.length}・要約 ${payload.contents.length}・テーマ ${payload.tags?.length ?? 0}（付けた数 ${payload.bill_tags?.length ?? 0}） → ${out}`
   );
 }
 

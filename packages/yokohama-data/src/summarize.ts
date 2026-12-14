@@ -30,6 +30,7 @@ import {
   readSessions,
   uuidV5,
 } from "./build-sync";
+import { MAX_TAGS_PER_BILL, pickTags, readTags, type Tag } from "./tags";
 import type { ContentCache, ScrapedBill, ScrapedSession } from "./types";
 
 const repoRoot = path.resolve(
@@ -40,6 +41,7 @@ const sessionsDir = path.join(repoRoot, "data/yokohama/sessions");
 const contentsDir = path.join(repoRoot, "data/yokohama/contents");
 const cacheDir = path.join(repoRoot, ".cache");
 const promptDir = path.join(repoRoot, "packages/yokohama-data/prompts");
+const tagsFile = path.join(repoRoot, "data/yokohama/tags.json");
 
 const USER_AGENT =
   "mirai-gikai-yokohama-bot (+https://github.com/yasumorishima/mirai-gikai)";
@@ -107,7 +109,13 @@ export type Usage = {
 
 export type Report = {
   model: string;
-  done: { key: string; check: string; warnings: string[]; usage: Usage }[];
+  done: {
+    key: string;
+    check: string;
+    tags: string[];
+    warnings: string[];
+    usage: Usage;
+  }[];
   failed: { key: string; reason: string }[];
   /** API が断って止めた理由（残高・認証・混雑）。止めていなければ null（費用の上限で止めたときも null） */
   stopped: string | null;
@@ -292,7 +300,13 @@ export function safeLine(s: string, max = 200): string {
 }
 
 export type Level = { title: string; summary: string; content: string };
-export type Draft = { normal: Level; hard: Level; note: string };
+export type Draft = {
+  normal: Level;
+  hard: Level;
+  /** テーマの名前（一覧から 1〜2 つ。数は形で縛れないので、書く前に pickTags でそろえる） */
+  tags: string[];
+  note: string;
+};
 
 const LEVEL_SCHEMA = {
   type: "object",
@@ -304,22 +318,43 @@ const LEVEL_SCHEMA = {
   required: ["title", "summary", "content"],
   additionalProperties: false,
 };
-/** 書く回も直す回も同じ形で返させる（形が同じなら、先頭のキャッシュも同じに保てる） */
-const DRAFT_SCHEMA = {
-  type: "object",
-  properties: {
-    normal: LEVEL_SCHEMA,
-    hard: LEVEL_SCHEMA,
-    note: { type: "string" },
-  },
-  required: ["normal", "hard", "note"],
-  additionalProperties: false,
-};
+/**
+ * 書く回も直す回も同じ形で返させる（形が同じなら、先頭のキャッシュも同じに保てる）。
+ * テーマは一覧の名前の中からだけ選ばせる。
+ */
+export function draftSchema(tags: readonly Tag[]) {
+  return {
+    type: "object",
+    properties: {
+      normal: LEVEL_SCHEMA,
+      hard: LEVEL_SCHEMA,
+      tags: {
+        type: "array",
+        items: { type: "string", enum: tags.map((t) => t.name) },
+      },
+      note: { type: "string" },
+    },
+    required: ["normal", "hard", "tags", "note"],
+    additionalProperties: false,
+  };
+}
 
-/** サイトの形（先頭の 4 行＋本文）にする。title・summary は 1 行にそろえる */
-export function toContentFile(level: Level): string {
+/** 決まり（system.md）の {{TAGS}} に入れる、テーマの一覧 */
+export function tagGuide(tags: readonly Tag[]): string {
+  return tags.map((t) => `- ${t.name}：${t.description}`).join("\n");
+}
+
+/**
+ * サイトの形（先頭の行＋本文）にする。title・summary は 1 行にそろえる。
+ * テーマは normal にだけ書く（tags を渡したときだけ tags: の行を足す）。
+ */
+export function toContentFile(
+  level: Level,
+  tags: readonly string[] = []
+): string {
   const one = (s: string) => s.replace(/\s*\n\s*/g, " ").trim();
-  return `---\ntitle: ${one(level.title)}\nsummary: ${one(level.summary)}\n---\n${level.content.trim()}\n`;
+  const tagLine = tags.length > 0 ? `tags: ${tags.join(", ")}\n` : "";
+  return `---\ntitle: ${one(level.title)}\nsummary: ${one(level.summary)}\n${tagLine}---\n${level.content.trim()}\n`;
 }
 
 // ── API ───────────────────────────────────────────────
@@ -484,7 +519,8 @@ function buildRequest(system: string, material: string, task: string): Request {
 
 async function ask(
   client: Anthropic,
-  req: Request
+  req: Request,
+  schema: ReturnType<typeof draftSchema>
 ): Promise<{ draft: Draft; usage: Usage }> {
   let message: Anthropic.Beta.Messages.BetaMessage;
   try {
@@ -497,7 +533,7 @@ async function ask(
         fallbacks: "default",
         output_config: {
           effort: EFFORT,
-          format: { type: "json_schema", schema: DRAFT_SCHEMA },
+          format: { type: "json_schema", schema },
         },
         ...req,
       })
@@ -622,12 +658,14 @@ async function writeOne(
   bill: ScrapedBill,
   sourceText: string,
   prompts: { write: string; check: string },
+  tags: readonly Tag[],
   spent: (u: Usage) => void
-): Promise<{ check: string; warnings: string[] }> {
+): Promise<{ check: string; tags: string[]; warnings: string[] }> {
+  const schema = draftSchema(tags);
   const call = async (task: string) => {
     await refreshIdentityToken();
     try {
-      const r = await ask(client, buildRequest(system, material, task));
+      const r = await ask(client, buildRequest(system, material, task), schema);
       spent(r.usage);
       return r.draft;
     } catch (e) {
@@ -641,7 +679,7 @@ async function writeOne(
   const checked = await call(
     fill(prompts.check, {
       DRAFT: JSON.stringify(
-        { normal: first.normal, hard: first.hard },
+        { normal: first.normal, hard: first.hard, tags: first.tags },
         null,
         2
       ),
@@ -649,13 +687,24 @@ async function writeOne(
   );
 
   const warnings: string[] = [];
+  // テーマは要約を止める理由にしない（合わなければ PR で人が直す）。そろわなかったことだけ書く
+  const { picked, dropped } = pickTags(
+    Array.isArray(checked.tags) ? checked.tags : [],
+    tags
+  );
+  if (picked.length === 0) warnings.push("テーマを選べなかった（人が付ける）");
+  if (dropped.length > 0) {
+    warnings.push(
+      `テーマを ${MAX_TAGS_PER_BILL} つまでにそろえた（外した：${safeLine(dropped.join("、"), 80)}）`
+    );
+  }
   const bodies: [string, string][] = [];
   for (const [level, value] of [
     ["normal", checked.normal],
     ["hard", checked.hard],
   ] as const) {
     const rel = `data/yokohama/contents/${t.slug}/${t.billNumber}.${level}.md`;
-    const body = toContentFile(value);
+    const body = toContentFile(value, level === "normal" ? picked : []);
     let parsed: ReturnType<typeof parseContentFile>;
     try {
       parsed = parseContentFile(body, rel);
@@ -681,6 +730,7 @@ async function writeOne(
   for (const [file, body] of bodies) await writeFile(file, body);
   return {
     check: safeLine(checked.note.trim().split("\n").at(-1) ?? "", 160),
+    tags: picked,
     warnings,
   };
 }
@@ -782,7 +832,11 @@ export async function run(
     };
 
     const client = new Anthropic({ maxRetries: 3, ...clientOptions });
-    const system = await readFile(path.join(promptDir, "system.md"), "utf8");
+    const tags = await readTags(tagsFile);
+    const system = fill(
+      await readFile(path.join(promptDir, "system.md"), "utf8"),
+      { TAGS: tagGuide(tags) }
+    );
     const prompts = {
       write: await readFile(path.join(promptDir, "write.md"), "utf8"),
       check: `${await readFile(path.join(promptDir, "check.md"), "utf8")}\n<下書き>\n{{DRAFT}}\n</下書き>\n`,
@@ -833,6 +887,7 @@ export async function run(
           bill,
           source.text,
           prompts,
+          tags,
           spent
         );
         report.done.push({ key: t.key, ...r, usage });

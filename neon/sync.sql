@@ -3,6 +3,8 @@
 -- リポジトリの JSON が正：payload に無い会期・議案は消す。
 -- 公開状態（publish_status）もリポジトリから決める：要約が normal・hard の 2 つそろった議案は published、
 -- それ以外は draft（要約の PR を merge することが、その議案を公開する判断になる）。
+-- テーマ（tags・bills_tags）も、payload に tags があるときだけリポジトリに合わせる
+-- （data/yokohama/tags.json と、要約の normal の先頭の tags:）。無ければテーマには触れない。
 --
 -- 消すときの安全装置：議案を消すと、つながる要約・会派の賛否・タグも ON DELETE CASCADE で消える。
 -- そのため次のどれかに当たるときは止める（-v allow_delete=1 を付けたときだけ通す）。
@@ -141,6 +143,39 @@ FROM (
 ) x
 WHERE b.id = x.id AND b.publish_status IS DISTINCT FROM x.want;
 
+-- テーマ：一覧に無いテーマを先に消す（label は一意なので、id の違う同じ名前の行が残っていると入らない）。
+-- テーマを消すと、そのつながり（bills_tags）も ON DELETE CASCADE で消える。
+DELETE FROM public.tags
+WHERE (SELECT doc ? 'tags' FROM sync_payload)
+  AND id NOT IN (
+    SELECT (e ->> 'id')::uuid FROM sync_payload, jsonb_array_elements(doc -> 'tags') e);
+
+INSERT INTO public.tags AS t (id, label, description, featured_priority)
+SELECT id, label, description, featured_priority
+FROM sync_payload,
+  jsonb_to_recordset(coalesce(doc -> 'tags', '[]'::jsonb)) AS x(
+    id uuid, label text, description text, featured_priority integer)
+ON CONFLICT (id) DO UPDATE SET
+  label = EXCLUDED.label,
+  description = EXCLUDED.description,
+  featured_priority = EXCLUDED.featured_priority
+WHERE (t.label, t.description, t.featured_priority)
+  IS DISTINCT FROM (EXCLUDED.label, EXCLUDED.description, EXCLUDED.featured_priority);
+
+CREATE TEMP TABLE sync_bill_tags ON COMMIT DROP AS
+  SELECT DISTINCT (e ->> 'bill_id')::uuid AS bill_id, (e ->> 'tag_id')::uuid AS tag_id
+  FROM sync_payload, jsonb_array_elements(coalesce(doc -> 'bill_tags', '[]'::jsonb)) e;
+
+DELETE FROM public.bills_tags bt
+WHERE (SELECT doc ? 'tags' FROM sync_payload)
+  AND NOT EXISTS (
+    SELECT 1 FROM sync_bill_tags s WHERE s.bill_id = bt.bill_id AND s.tag_id = bt.tag_id);
+
+INSERT INTO public.bills_tags (bill_id, tag_id)
+SELECT bill_id, tag_id FROM sync_bill_tags
+WHERE (SELECT doc ? 'tags' FROM sync_payload)
+ON CONFLICT (bill_id, tag_id) DO NOTHING;
+
 DELETE FROM public.bills WHERE id NOT IN (SELECT id FROM sync_bill_ids);
 DELETE FROM public.council_sessions WHERE id NOT IN (SELECT id FROM sync_session_ids);
 
@@ -149,6 +184,8 @@ SELECT
   (SELECT count(*) FROM public.council_sessions) AS sessions,
   (SELECT count(*) FROM public.bills) AS bills,
   (SELECT count(*) FROM public.bill_contents) AS contents,
-  (SELECT count(*) FROM public.bills WHERE publish_status = 'published') AS published;
+  (SELECT count(*) FROM public.bills WHERE publish_status = 'published') AS published,
+  (SELECT count(*) FROM public.tags) AS tags,
+  (SELECT count(*) FROM public.bills_tags) AS bills_tags;
 
 COMMIT;
