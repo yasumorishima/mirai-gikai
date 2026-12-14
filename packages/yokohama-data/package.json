@@ -8,9 +8,11 @@
     "build-sync": "tsx src/build-sync.ts",
     "test": "vitest run",
     "test:coverage": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "summarize": "tsx src/summarize.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "jsdom": "^28.1.0"
   },
   "devDependencies": {
