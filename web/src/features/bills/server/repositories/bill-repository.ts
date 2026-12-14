@@ -538,7 +538,8 @@ export async function findAllBillPublishStatuses(): Promise<
   const PAGE = 1000;
   const rows: { council_session_id: string | null; publish_status: string }[] =
     [];
-  for (let from = 0; ; from += PAGE) {
+  // 返ってきた行数だけ進める（行数上限が PAGE より小さくても飛ばさない）
+  for (let from = 0; ; ) {
     const { data, error } = await supabase
       .from("bills")
       .select("council_session_id, publish_status")
@@ -550,6 +551,7 @@ export async function findAllBillPublishStatuses(): Promise<
     }
     rows.push(...(data ?? []));
     if (!data || data.length === 0) break;
+    from += data.length;
   }
   return rows;
 }

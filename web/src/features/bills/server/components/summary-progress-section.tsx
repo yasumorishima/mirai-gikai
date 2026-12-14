@@ -14,7 +14,9 @@ export function SummaryProgressSection({
     return null;
   }
   const { total, summarized, completeSinceName, inProgress } = progress;
-  const percent = Math.floor((summarized / total) * 100);
+  // 切り捨て（100% を早く見せない）。1 件でもあれば棒が見えるよう最小 1%
+  const percent =
+    summarized > 0 ? Math.max(1, Math.floor((summarized / total) * 100)) : 0;
 
   return (
     <section

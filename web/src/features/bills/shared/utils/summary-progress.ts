@@ -17,7 +17,7 @@ export type BillForProgress = {
 export type SessionProgress = { name: string; done: number; total: number };
 
 export type SummaryProgress = {
-  /** 全議案の数 */
+  /** 全議案の数（会期の無い議案も含む） */
   total: number;
   /** 要約がある（公開している）議案の数 */
   summarized: number;
@@ -52,14 +52,11 @@ export function computeSummaryProgress(
         : b.start_date.localeCompare(a.start_date)
     );
 
-  let total = 0;
-  let summarized = 0;
-  for (const s of ordered) {
-    const c = counts.get(s.id);
-    if (!c) continue;
-    total += c.total;
-    summarized += c.done;
-  }
+  // 全体の数は全議案（会期が無い・会期表に無い議案も数える）
+  const total = bills.length;
+  const summarized = bills.filter(
+    (b) => b.publish_status === "published"
+  ).length;
 
   let completeSinceName: string | null = null;
   let inProgress: SessionProgress | null = null;

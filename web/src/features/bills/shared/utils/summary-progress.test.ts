@@ -27,8 +27,8 @@ describe("computeSummaryProgress", () => {
       { council_session_id: null, publish_status: "published" },
     ]);
     expect(p).toEqual({
-      total: 183,
-      summarized: 69,
+      total: 184,
+      summarized: 70,
       oldestSessionName: "令和8年第2回定例会",
       newestSessionName: "令和8年第4回定例会",
       completeSinceName: "令和8年第4回定例会",
