@@ -65,6 +65,19 @@ describe("groupSessionsByYear", () => {
     ]);
   });
 
+  it("元号の無い名前は開始日の令和の年に入り、平成も扱う", () => {
+    const groups = groupSessionsByYear([
+      s("a", "令和8年第1回定例会", "2026-02-01"),
+      s("b", "特別な会議", "2026-07-01"),
+      s("c", "平成31年第1回定例会", "2019-02-01"),
+    ]);
+    expect(groups.map((g) => g.year)).toEqual(["令和8年", "平成31年"]);
+    expect(groups[0].sessions.map((x) => x.label)).toEqual([
+      "第1回",
+      "特別な会議",
+    ]);
+  });
+
   it("空なら空", () => {
     expect(groupSessionsByYear([])).toEqual([]);
   });

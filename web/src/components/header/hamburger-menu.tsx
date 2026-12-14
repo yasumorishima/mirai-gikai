@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { routes } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -10,7 +11,6 @@ import {
 } from "@/components/ui/popover";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { groupSessionsByYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
-import { RubyToggle } from "@/lib/rubyful";
 
 interface HamburgerMenuProps {
   sessions: CouncilSession[];
@@ -33,7 +33,6 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
       </PopoverTrigger>
       <PopoverContent className="w-56" align="end">
         <div className="flex flex-col gap-3">
-          <RubyToggle />
           {yearGroups.length > 0 && (
             <div>
               <p className="text-sm font-semibold text-gray-600 mb-1">
@@ -46,7 +45,7 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
                   return (
                     <li key={group.year}>
                       <Link
-                        href={`/sessions/${latest.slug}/bills`}
+                        href={routes.sessionBills(latest.slug)}
                         className="block text-base py-2 hover:underline"
                       >
                         {group.year}

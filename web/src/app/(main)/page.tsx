@@ -1,7 +1,6 @@
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 
-import { Hero } from "@/components/top/hero";
 import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
@@ -16,6 +15,7 @@ import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
+import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { getJapanTime } from "@/lib/utils/date";
@@ -52,10 +52,17 @@ export default async function Home() {
 
   return (
     <>
-      <Hero sessions={allSessions} />
-
-      {/* 本日の定例会セクション */}
+      {/* 本日の定例会（本家と同じく、背景画像は置かずこのカードから始める） */}
       <CurrentCouncilSession session={currentSession} />
+
+      {/* 年ごとに各回の議案一覧へ（お年寄りは下まで読まないので上に置く） */}
+      <Container>
+        <div className="pt-4">
+          <div className="rounded-2xl bg-white p-4">
+            <SessionYearNav sessions={allSessions} />
+          </div>
+        </div>
+      </Container>
 
       {/* 議案一覧セクション */}
       <Container className="">

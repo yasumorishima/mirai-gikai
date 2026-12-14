@@ -38,7 +38,7 @@ export async function PublicReportPage({
   const ogImageUrl = `${origin}/api/og/report?id=${reportId}`;
 
   return (
-    <div className="min-h-dvh bg-mirai-surface pb-12 pt-20 md:pt-4">
+    <div className="min-h-dvh bg-mirai-surface pb-12 pt-40 md:pt-4">
       {/* ヘッダーセクション */}
       <div className="px-4 pt-8">
         <div className="flex flex-col items-center gap-2">

@@ -20,7 +20,9 @@ interface HeaderClientProps {
 
 export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
   const pathname = usePathname();
-  const showDifficultySelector = isMainPage(pathname);
+  // 議案一覧のカードも説明の詳しさで文が変わるので、そこでも出す
+  const showDifficultySelector =
+    isMainPage(pathname) || /^\/sessions\/[^/]+\/bills$/.test(pathname);
   const showInterviewActions = isInterviewPage(pathname);
 
   return (

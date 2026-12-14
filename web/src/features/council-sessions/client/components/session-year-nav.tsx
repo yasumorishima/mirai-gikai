@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
 import { groupSessionsByYear } from "../../shared/utils/group-sessions-by-year";
 
@@ -36,8 +37,8 @@ export function SessionYearNav({
                 return (
                   <li key={session.slug}>
                     <Link
-                      href={`/sessions/${session.slug}/bills`}
-                      aria-label={`${session.name}の議案一覧`}
+                      href={routes.sessionBills(session.slug)}
+                      aria-label={`${session.label}（${session.name}）の議案一覧`}
                       aria-current={isCurrent ? "page" : undefined}
                       className={`inline-flex h-11 min-w-[4.5em] items-center justify-center rounded-full border px-3 text-base font-bold ${
                         isCurrent

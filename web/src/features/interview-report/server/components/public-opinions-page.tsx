@@ -59,7 +59,7 @@ export async function PublicOpinionsPage({ billId }: PublicOpinionsPageProps) {
 
       <Container>
         {/* 議案タイトル（議案詳細へのリンク） */}
-        <div className="py-6">
+        <div className={bill.thumbnail_url ? "py-6" : "pt-40 pb-6 md:py-6"}>
           <Link href={routes.billDetail(billId)}>
             <h1 className="text-2xl font-bold leading-[1.5] text-black hover:underline">
               {billTitle}

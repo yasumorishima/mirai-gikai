@@ -13,8 +13,6 @@ interface DifficultySelectorProps {
   label?: string;
   labelStyle?: CSSProperties;
   scrollToTop?: boolean;
-  /** 以前はページを読み直していたので位置を保つ指定があった。いまは読み直さないので不要 */
-  maintainScrollFromBottom?: boolean;
 }
 
 // 切り替わる文章（data-difficulty-content を付けた所）を、薄く→ふちを光らせる
@@ -36,6 +34,14 @@ export function DifficultySelector({
   const [isPending, startTransition] = useTransition();
   const [notice, setNotice] = useState<string | null>(null);
   const waitingForRefresh = useRef(false);
+
+  // 切り替えの途中でほかのページへ移っても、薄いまま・光ったままにしない
+  useEffect(() => {
+    return () => {
+      document.documentElement.removeAttribute(CHANGING_ATTR);
+      document.documentElement.removeAttribute(CHANGED_ATTR);
+    };
+  }, []);
 
   // ほかの場所のスイッチで切り替わったときも揃える
   useEffect(() => {
@@ -116,7 +122,7 @@ export function DifficultySelector({
         checked={selectedLevel === "hard"}
         onCheckedChange={handleToggle}
         disabled={isSaving || isPending}
-        aria-label="説明を詳しくする"
+        aria-label="説明をもっと詳しく"
       />
       {/* 何が起きたかを文字でも出す（読み上げにも届く） */}
       <div

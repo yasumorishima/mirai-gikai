@@ -22,7 +22,12 @@ const EXTRA_PATTERN = /第(\d+)回臨時会/;
 function yearOf(session: CouncilSession): string {
   const m = session.name.match(YEAR_PATTERN);
   if (m) return m[1];
-  // 名前に元号が無いときは開始日の西暦
+  // 名前に元号が無いときは開始日から令和の年を出す（ほかの回と同じ行に入れる）
+  const y = Number(session.start_date.slice(0, 4));
+  if (Number.isFinite(y) && y >= 2019) {
+    const reiwa = y - 2018;
+    return `令和${reiwa === 1 ? "元" : reiwa}年`;
+  }
   return `${session.start_date.slice(0, 4)}年`;
 }
 

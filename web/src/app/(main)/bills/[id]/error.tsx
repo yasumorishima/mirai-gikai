@@ -15,7 +15,7 @@ export default function BillDetailError({
   }, [error]);
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 pt-40 pb-8 md:py-8">
       <div className="text-center">
         <Button onClick={reset}>ページ再読み込み</Button>
       </div>
