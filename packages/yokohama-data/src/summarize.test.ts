@@ -5,6 +5,7 @@ import {
   checkRules,
   classifyApiError,
   costOf,
+  draftSchema,
   finalText,
   longestCommonRun,
   periodStart,
@@ -12,6 +13,7 @@ import {
   safeLine,
   selectTargets,
   spentSince,
+  tagGuide,
   toContentFile,
   usageOf,
 } from "./summarize";
@@ -173,6 +175,37 @@ describe("toContentFile", () => {
     const parsed = parseContentFile(body, "x.normal.md");
     expect(parsed.title).toBe("見出し つづき");
     expect(parsed.summary).toBe("要約です。");
+  });
+
+  it("テーマを渡したときだけ tags: の行を足し、読み直せる", () => {
+    const level = { title: "題", summary: "要約", content: "本文" };
+    expect(toContentFile(level)).not.toContain("tags:");
+    const body = toContentFile(level, ["交通", "予算・税・料金"]);
+    expect(body).toBe(
+      "---\ntitle: 題\nsummary: 要約\ntags: 交通, 予算・税・料金\n---\n本文\n"
+    );
+    expect(parseContentFile(body, "x.normal.md").tags).toEqual([
+      "交通",
+      "予算・税・料金",
+    ]);
+  });
+});
+
+describe("draftSchema・tagGuide", () => {
+  const tags = [
+    { name: "交通", emoji: "🚌", description: "バスなど" },
+    { name: "福祉・医療", emoji: "🏥", description: "病院など" },
+  ];
+  it("テーマは一覧の名前だけを選べる形にする", () => {
+    const schema = draftSchema(tags);
+    expect(schema.required).toEqual(["normal", "hard", "tags", "note"]);
+    expect(schema.properties.tags).toEqual({
+      type: "array",
+      items: { type: "string", enum: ["交通", "福祉・医療"] },
+    });
+  });
+  it("決まりに入れる一覧は「名前：説明」の行", () => {
+    expect(tagGuide(tags)).toBe("- 交通：バスなど\n- 福祉・医療：病院など");
   });
 });
 

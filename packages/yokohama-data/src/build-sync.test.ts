@@ -5,6 +5,7 @@ import {
   parseContentFile,
   uuidV5,
 } from "./build-sync";
+import type { Tag } from "./tags";
 import type { ScrapedBill, ScrapedSession } from "./types";
 
 const bill = (over: Partial<ScrapedBill>): ScrapedBill => ({
@@ -230,13 +231,18 @@ describe("要約（bill_contents）", () => {
       result: null,
     }),
   ]);
-  const file = (billNumber: string, level: "normal" | "hard"): ContentFile => ({
+  const file = (
+    billNumber: string,
+    level: "normal" | "hard",
+    tags: string[] = []
+  ): ContentFile => ({
     slug: "r08-4",
     billNumber,
     level,
     title: `題 ${level}`,
     summary: `要約 ${level}`,
     content: `# 題 ${level}\n\n本文`,
+    tags,
   });
 
   it("normal と hard の 2 行を、議案の id に結んで作る", () => {
@@ -290,6 +296,7 @@ describe("要約（bill_contents）", () => {
       title: "題",
       summary: "要約",
       content: "# 題\n\n本文",
+      tags: [],
     });
     expect(
       parseContentFile(
@@ -306,5 +313,102 @@ describe("要約（bill_contents）", () => {
     expect(() =>
       parseContentFile("---\ntitle: 題\nsummary: 要約\n---\n  \n", "x")
     ).toThrow(/空/);
+  });
+
+  it("tags: の行（無くてよい）を「,」「、」で区切って読む", () => {
+    expect(
+      parseContentFile(
+        "---\ntitle: 題\nsummary: 要約\ntags: 交通, 予算・税・料金\n---\n本文",
+        "x"
+      ).tags
+    ).toEqual(["交通", "予算・税・料金"]);
+    expect(
+      parseContentFile(
+        "---\ntitle: 題\nsummary: 要約\ntags:交通、 福祉・医療 \n---\n本文",
+        "x"
+      ).tags
+    ).toEqual(["交通", "福祉・医療"]);
+    expect(() =>
+      parseContentFile("---\ntitle: 題\nsummary: 要約\ntags: \n---\n本文", "x")
+    ).toThrow(/テーマが空/);
+    // tags は summary のあとだけ
+    expect(() =>
+      parseContentFile(
+        "---\ntags: 交通\ntitle: 題\nsummary: 要約\n---\n本文",
+        "x"
+      )
+    ).toThrow(/先頭の形/);
+  });
+});
+
+describe("テーマ（tags・bills_tags）", () => {
+  const s = session("r08-4", [
+    bill({
+      billNumber: "市第58号議案",
+      submittedOn: "2026-11-20",
+      result: null,
+    }),
+  ]);
+  const tags: Tag[] = [
+    { name: "交通", emoji: "🚌", description: "バスなど" },
+    {
+      name: "予算・税・料金",
+      emoji: "💴",
+      description: "予算など",
+      featuredPriority: 1,
+    },
+    { name: "福祉・医療", emoji: "🏥", description: "病院など" },
+  ];
+  const file = (level: "normal" | "hard", t: string[] = []): ContentFile => ({
+    slug: "r08-4",
+    billNumber: "市第58号議案",
+    level,
+    title: "題",
+    summary: "要約",
+    content: "本文",
+    tags: t,
+  });
+
+  it("一覧の行と、normal に書いたテーマのつながりを作る", () => {
+    const p = buildSyncPayload(
+      [s],
+      [file("normal", ["交通", "予算・税・料金"]), file("hard")],
+      tags
+    );
+    expect(p.tags).toEqual([
+      {
+        id: uuidV5("tag:交通"),
+        label: "交通🚌",
+        description: "バスなど",
+        featured_priority: null,
+      },
+      expect.objectContaining({
+        label: "予算・税・料金💴",
+        featured_priority: 1,
+      }),
+      expect.objectContaining({ label: "福祉・医療🏥" }),
+    ]);
+    const billId = uuidV5("bill:r08-4:市第58号議案");
+    expect(p.bill_tags).toEqual([
+      { bill_id: billId, tag_id: uuidV5("tag:交通") },
+      { bill_id: billId, tag_id: uuidV5("tag:予算・税・料金") },
+    ]);
+  });
+
+  it("一覧を渡さなければテーマに触れない（payload に tags を付けない）", () => {
+    const p = buildSyncPayload([s], [file("normal", ["交通"]), file("hard")]);
+    expect(p).not.toHaveProperty("tags");
+    expect(p).not.toHaveProperty("bill_tags");
+  });
+
+  it("一覧に無い・hard に書いた・重複・多すぎるテーマは止める", () => {
+    const run =
+      (n: string[], h: string[] = []) =>
+      () =>
+        buildSyncPayload([s], [file("normal", n), file("hard", h)], tags);
+    expect(run(["道路"])).toThrow(/一覧.*に無いテーマ/);
+    expect(run(["交通"], ["交通"])).toThrow(/normal の要約にだけ/);
+    expect(run(["交通", "交通"])).toThrow(/重複/);
+    expect(run(["交通", "予算・税・料金", "福祉・医療"])).toThrow(/2 つまで/);
   });
 });
