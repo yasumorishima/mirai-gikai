@@ -1,31 +1,32 @@
-import { getBillsByFeaturedTags } from "@/features/bills/server/loaders/get-bills-by-featured-tags";
 import { getActiveCouncilSession } from "@/features/council-sessions/server/loaders/get-active-council-session";
 import { getBillsByCouncilSession } from "./get-bills-by-council-session";
 import { getFeaturedBills } from "./get-featured-bills";
 import { getPreviousSessionBills } from "./get-previous-session-bills";
+import { getThemeChips } from "./get-theme-chips";
 
 /**
  * トップページ用のデータを並列取得する
  * BFF (Backend For Frontend) パターン
+ *
+ * テーマはトップではボタンだけを出し（ページを短く保つ）、
+ * 押すとテーマの議案の一覧へ移る。議案は開会中の定例会のものを出す。
  */
 export async function loadHomeData() {
-  const [featuredBills, billsByTag, previousSessionData, activeSession] =
+  const [featuredBills, themeChips, previousSessionData, activeSession] =
     await Promise.all([
       getFeaturedBills(),
-      getBillsByFeaturedTags(),
+      getThemeChips(),
       getPreviousSessionBills(),
       getActiveCouncilSession(),
     ]);
 
-  // タグがまだ無い（議案に付けていない）ときは、開会中の定例会の議案を代わりに出す
-  const activeSessionBills =
-    billsByTag.length === 0 && activeSession
-      ? await getBillsByCouncilSession(activeSession.id)
-      : [];
+  const activeSessionBills = activeSession
+    ? await getBillsByCouncilSession(activeSession.id)
+    : [];
 
   return {
-    billsByTag,
     featuredBills,
+    themeChips,
     previousSessionData,
     activeSessionSlug: activeSession?.slug ?? null,
     activeSessionName: activeSession?.name ?? null,

@@ -61,25 +61,12 @@ export type BillTag = {
   label: string;
 };
 
-export type FeaturedTag = {
-  id: string;
-  label: string;
-  priority: number;
-};
-
 export type BillWithContent = Bill & {
   bill_content?: BillContent;
   faction_stances?: FactionStance[];
   committee_id: string | null;
   tags: BillTag[];
-  featured_tag?: FeaturedTag;
   hasPublicInterview?: boolean;
-};
-
-// タグごとにグループ化された議案
-export type BillsByTag = {
-  tag: BillTag & { description?: string; priority: number };
-  bills: BillWithContent[];
 };
 
 // ステータスのソート順（DBのstatus_order generated columnと一致させる）

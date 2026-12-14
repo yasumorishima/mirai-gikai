@@ -11,6 +11,7 @@ import {
 } from "../../shared/utils/search-query";
 import {
   findBillIdsWithPublicInterview,
+  findPublishedBillCandidatesByTag,
   findPublishedBillCandidatesByTerm,
   findPublishedBillsByIds,
   findTagsByBillIds,
@@ -58,44 +59,7 @@ const _getCachedSearch = unstable_cache(
       const ids = new Set(next.map((c) => c.id));
       candidates = candidates.filter((c) => ids.has(c.id));
     }
-    if (candidates.length === 0) return { bills: [], total: 0 };
-
-    const sessions = await getAllCouncilSessions();
-    const startById = new Map(sessions.map((s) => [s.id, s.start_date]));
-    const top = rankSearchCandidates(
-      candidates,
-      startById,
-      SEARCH_RESULTS_LIMIT
-    );
-
-    const ids = top.map((c) => c.id);
-    const [rows, tagsByBillId, interviewBillIds] = await Promise.all([
-      findPublishedBillsByIds(ids, difficultyLevel),
-      findTagsByBillIds(ids),
-      findBillIdsWithPublicInterview(ids),
-    ]);
-
-    const byId = new Map<string, BillWithContent>();
-    for (const item of rows) {
-      const { bill_contents, ...bill } = item;
-      byId.set(item.id, {
-        ...bill,
-        // 本文は取っていない（結果のカードは題と状態だけを出す）
-        bill_content:
-          Array.isArray(bill_contents) && bill_contents[0]
-            ? { ...bill_contents[0], content: "" }
-            : undefined,
-        tags: tagsByBillId.get(item.id) ?? [],
-        hasPublicInterview: interviewBillIds.has(item.id),
-      });
-    }
-
-    // 並びは rankSearchCandidates の順（新しい定例会から）
-    const bills = ids
-      .map((id) => byId.get(id))
-      .filter((b): b is BillWithContent => b !== undefined);
-
-    return { bills, total: candidates.length };
+    return toSearchResult(candidates, difficultyLevel);
   },
   ["search-published-bills"],
   {
@@ -103,3 +67,76 @@ const _getCachedSearch = unstable_cache(
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
   }
 );
+
+/**
+ * テーマが付いた公開議案（言葉で探すときと同じく、新しい定例会から）。
+ *
+ * @param tagId 形を確かめた（UUID の）テーマの id
+ */
+export async function listPublishedBillsByTag(
+  tagId: string
+): Promise<BillSearchResult> {
+  const difficultyLevel = await getDifficultyLevel();
+  return _getCachedTagList(tagId, difficultyLevel);
+}
+
+const _getCachedTagList = unstable_cache(
+  async (
+    tagId: string,
+    difficultyLevel: DifficultyLevelEnum
+  ): Promise<BillSearchResult> => {
+    const candidates = await findPublishedBillCandidatesByTag(
+      tagId,
+      difficultyLevel
+    );
+    return toSearchResult(candidates, difficultyLevel);
+  },
+  ["published-bills-by-tag"],
+  {
+    revalidate: 600, // 10分
+    tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
+  }
+);
+
+/**
+ * 当たった議案を新しい定例会から並べ、先頭の SEARCH_RESULTS_LIMIT 件に説明とテーマを付ける。
+ */
+async function toSearchResult(
+  candidates: Parameters<typeof rankSearchCandidates>[0],
+  difficultyLevel: DifficultyLevelEnum
+): Promise<BillSearchResult> {
+  if (candidates.length === 0) return { bills: [], total: 0 };
+
+  const sessions = await getAllCouncilSessions();
+  const startById = new Map(sessions.map((s) => [s.id, s.start_date]));
+  const top = rankSearchCandidates(candidates, startById, SEARCH_RESULTS_LIMIT);
+
+  const ids = top.map((c) => c.id);
+  const [rows, tagsByBillId, interviewBillIds] = await Promise.all([
+    findPublishedBillsByIds(ids, difficultyLevel),
+    findTagsByBillIds(ids),
+    findBillIdsWithPublicInterview(ids),
+  ]);
+
+  const byId = new Map<string, BillWithContent>();
+  for (const item of rows) {
+    const { bill_contents, ...bill } = item;
+    byId.set(item.id, {
+      ...bill,
+      // 本文は取っていない（結果のカードは題と状態だけを出す）
+      bill_content:
+        Array.isArray(bill_contents) && bill_contents[0]
+          ? { ...bill_contents[0], content: "" }
+          : undefined,
+      tags: tagsByBillId.get(item.id) ?? [],
+      hasPublicInterview: interviewBillIds.has(item.id),
+    });
+  }
+
+  // 並びは rankSearchCandidates の順（新しい定例会から）
+  const bills = ids
+    .map((id) => byId.get(id))
+    .filter((b): b is BillWithContent => b !== undefined);
+
+  return { bills, total: candidates.length };
+}

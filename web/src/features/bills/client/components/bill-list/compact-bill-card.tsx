@@ -4,6 +4,7 @@ import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
+import { BillTag } from "./bill-tag";
 
 interface CompactBillCardProps {
   bill: BillWithContent;
@@ -38,6 +39,14 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
             )}
           </div>
           {!bill.thumbnail_url && <BillStatusMini status={bill.status} />}
+          {/* テーマ（カード全体がリンクなので、ここは文字だけ） */}
+          {bill.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {bill.tags.map((tag) => (
+                <BillTag key={tag.id} tag={tag} />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* サムネイル画像 */}

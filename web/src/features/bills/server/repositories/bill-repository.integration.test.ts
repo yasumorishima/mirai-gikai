@@ -1,31 +1,32 @@
-import { describe, it, expect, afterEach } from "vitest";
 import {
-  createTestBill,
   cleanupTestBill,
-  createTestBillContent,
-  createTestTag,
-  cleanupTestTag,
-  createTestBillTag,
-  createTestPreviewToken,
-  createTestDietSession,
   cleanupTestDietSession,
+  cleanupTestTag,
+  createTestBill,
+  createTestBillContent,
+  createTestBillTag,
+  createTestDietSession,
+  createTestPreviewToken,
+  createTestTag,
 } from "@test-utils/utils";
+import { afterEach, describe, expect, it } from "vitest";
 import {
-  findPublishedBillsWithContents,
-  findPublishedBillById,
-  findBillById,
-  findMiraiStanceByBillId,
-  findTagsByBillId,
-  findBillContentByDifficulty,
-  findTagsByBillIds,
-  findPublishedBillsByDietSession,
-  findPreviousSessionBills,
   countPublishedBillsByDietSession,
-  findFeaturedTags,
-  findPublishedBillsByTag,
-  findFeaturedBillsWithContents,
+  findBillById,
+  findBillContentByDifficulty,
   findComingSoonBills,
+  findFeaturedBillsWithContents,
+  findFeaturedTags,
+  findMiraiStanceByBillId,
   findPreviewToken,
+  findPreviousSessionBills,
+  findPublishedBillById,
+  findPublishedBillCandidatesByTag,
+  findPublishedBillsByDietSession,
+  findPublishedBillsWithContents,
+  findPublishedBillTagLinks,
+  findTagsByBillId,
+  findTagsByBillIds,
 } from "./bill-repository";
 
 describe("bill-repository 統合テスト", () => {
@@ -448,55 +449,73 @@ describe("bill-repository 統合テスト", () => {
   });
 
   // ============================================================
-  // findPublishedBillsByTag
+  // findPublishedBillTagLinks
   // ============================================================
 
-  describe("findPublishedBillsByTag", () => {
-    it("特定タグに紐づく公開済み議案を取得できる", async () => {
+  describe("findPublishedBillTagLinks", () => {
+    it("公開議案のテーマだけを数える（下書きの議案は入らない）", async () => {
+      const published = await createTestBill({
+        publish_status: "published",
+        published_at: new Date().toISOString(),
+      });
+      billIds.push(published.id);
+      const draft = await createTestBill({ publish_status: "draft" });
+      billIds.push(draft.id);
+      const tag = await createTestTag({ label: `tag-links-${Date.now()}` });
+      tagIds.push(tag.id);
+      await createTestBillTag(published.id, tag.id);
+      await createTestBillTag(draft.id, tag.id);
+
+      const result = await findPublishedBillTagLinks();
+
+      expect(result.filter((r) => r.tag_id === tag.id)).toHaveLength(1);
+    });
+  });
+
+  // ============================================================
+  // findPublishedBillCandidatesByTag
+  // ============================================================
+
+  describe("findPublishedBillCandidatesByTag", () => {
+    it("テーマが付いた公開議案を、選んだ説明があるものだけ返す", async () => {
       const session = await createTestDietSession();
       councilSessionIds.push(session.id);
+      const tag = await createTestTag({ label: `tag-cand-${Date.now()}` });
+      tagIds.push(tag.id);
 
-      const bill = await createTestBill({
+      const withNormal = await createTestBill({
         publish_status: "published",
         council_session_id: session.id,
         published_at: new Date().toISOString(),
       });
-      billIds.push(bill.id);
-      await createTestBillContent(bill.id, { difficulty_level: "normal" });
-      const tag = await createTestTag({ label: `tag-by-tag-${Date.now()}` });
-      tagIds.push(tag.id);
-      await createTestBillTag(bill.id, tag.id);
+      billIds.push(withNormal.id);
+      await createTestBillContent(withNormal.id, {
+        difficulty_level: "normal",
+      });
+      await createTestBillTag(withNormal.id, tag.id);
 
-      const result = await findPublishedBillsByTag(
-        tag.id,
-        "normal",
-        session.id
-      );
-
-      expect(result).not.toBeNull();
-      expect(result?.length).toBeGreaterThanOrEqual(1);
-      const found = result?.find((r) => r.bill_id === bill.id);
-      expect(found).toBeDefined();
-    });
-
-    it("councilSessionIdがnullの場合は全会期から取得できる", async () => {
-      const bill = await createTestBill({
+      const hardOnly = await createTestBill({
         publish_status: "published",
         published_at: new Date().toISOString(),
       });
-      billIds.push(bill.id);
-      await createTestBillContent(bill.id, { difficulty_level: "normal" });
-      const tag = await createTestTag({
-        label: `tag-no-session-${Date.now()}`,
-      });
-      tagIds.push(tag.id);
-      await createTestBillTag(bill.id, tag.id);
+      billIds.push(hardOnly.id);
+      await createTestBillContent(hardOnly.id, { difficulty_level: "hard" });
+      await createTestBillTag(hardOnly.id, tag.id);
 
-      const result = await findPublishedBillsByTag(tag.id, "normal", null);
+      const draft = await createTestBill({ publish_status: "draft" });
+      billIds.push(draft.id);
+      await createTestBillContent(draft.id, { difficulty_level: "normal" });
+      await createTestBillTag(draft.id, tag.id);
 
-      expect(result).not.toBeNull();
-      const found = result?.find((r) => r.bill_id === bill.id);
-      expect(found).toBeDefined();
+      const result = await findPublishedBillCandidatesByTag(tag.id, "normal");
+
+      expect(result).toEqual([
+        {
+          id: withNormal.id,
+          name: withNormal.name,
+          council_session_id: session.id,
+        },
+      ]);
     });
   });
 

@@ -1,22 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
 import type {
   BillTag,
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
-import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
+import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
 
 type StatusFilterType = "all" | "approved" | "rejected" | "other";
 
 type Props = {
   bills: BillWithContent[];
   comingSoonBills?: ComingSoonBill[];
+  /** テーマのボタンの並び（tag id の順。トップのテーマのボタンと同じ） */
+  tagOrder?: string[];
 };
 
 function filterBillsByStatus(
@@ -88,6 +91,7 @@ function getUniqueTags(
 export function BillListWithStatusFilter({
   bills,
   comingSoonBills = [],
+  tagOrder = [],
 }: Props) {
   const searchParams = useSearchParams();
   const initialTagId = searchParams.get("tag");
@@ -97,8 +101,8 @@ export function BillListWithStatusFilter({
   const [activeTagId, setActiveTagId] = useState<string | null>(initialTagId);
 
   const uniqueTags = useMemo(
-    () => getUniqueTags(bills, comingSoonBills),
-    [bills, comingSoonBills]
+    () => sortTagsByOrder(getUniqueTags(bills, comingSoonBills), tagOrder),
+    [bills, comingSoonBills, tagOrder]
   );
 
   const filteredBills = useMemo(() => {

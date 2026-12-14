@@ -1,10 +1,11 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getBillsByCouncilSession } from "@/features/bills/server/loaders/get-bills-by-council-session";
 import { getComingSoonBillsBySession } from "@/features/bills/server/loaders/get-coming-soon-bills-by-session";
 import { getCouncilSessionBillCount } from "@/features/bills/server/loaders/get-council-session-bill-count";
+import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import { CouncilSessionBillList } from "@/features/council-sessions/client/components/council-session-bill-list";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
@@ -35,12 +36,14 @@ export default async function SessionBillsPage({ params }: Props) {
     notFound();
   }
 
-  const [bills, comingSoonBills, allSessions, totalBillCount] =
+  const [bills, comingSoonBills, allSessions, totalBillCount, themeChips] =
     await Promise.all([
       getBillsByCouncilSession(session.id),
       getComingSoonBillsBySession(session.id),
       getAllCouncilSessions(),
       getCouncilSessionBillCount(session.id),
+      // 並べる順に使うだけなので、読めなくてもページは出す（並びは出てきた順）
+      getThemeChips().catch(() => []),
     ]);
 
   return (
@@ -53,6 +56,7 @@ export default async function SessionBillsPage({ params }: Props) {
           bills={bills}
           comingSoonBills={comingSoonBills}
           totalBillCount={totalBillCount}
+          tagOrder={themeChips.map((chip) => chip.id)}
         />
       </Suspense>
     </Container>
