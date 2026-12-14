@@ -1,9 +1,14 @@
+import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
+import { parseContentFile } from "./build-sync";
 import {
   checkRules,
-  isFatal,
+  classifyApiError,
+  costOf,
   longestCommonRun,
+  StopError,
   selectTargets,
+  toContentFile,
 } from "./summarize";
 import type { ScrapedBill, ScrapedSession } from "./types";
 
@@ -74,6 +79,18 @@ describe("selectTargets", () => {
     ]);
   });
 
+  it("何度も書けなかった議案は選ばない", () => {
+    const t = selectTargets(
+      sessions,
+      new Set(),
+      10,
+      null,
+      new Set(["r08-4:市第3号議案"])
+    );
+    expect(t.map((x) => x.key)).not.toContain("r08-4:市第3号議案");
+    expect(t).toHaveLength(3);
+  });
+
   it("会期を絞れる", () => {
     const t = selectTargets(sessions, new Set(), 10, "r08-3");
     expect(t.map((x) => x.slug)).toEqual(["r08-3", "r08-3"]);
@@ -96,16 +113,64 @@ describe("checkRules", () => {
   });
 });
 
-describe("isFatal", () => {
-  it("プランの上限・認証の問題は全体を止める", () => {
-    expect(isFatal("Claude AI usage limit reached|1734000000")).toBe(true);
-    expect(isFatal("Invalid API key · Please run /login")).toBe(true);
-    expect(isFatal("OAuth token has expired")).toBe(true);
-    expect(isFatal("API Error: 429 rate_limit_error")).toBe(true);
+describe("classifyApiError", () => {
+  const err = (status: number, type: string, message: string) =>
+    Anthropic.APIError.generate(
+      status,
+      { type: "error", error: { type, message } },
+      message,
+      new Headers()
+    );
+
+  it("残高・認証・混雑は全体を止める", () => {
+    for (const e of [
+      err(
+        400,
+        "invalid_request_error",
+        "Your credit balance is too low to access the Anthropic API."
+      ),
+      err(402, "billing_error", "billing"),
+      err(401, "authentication_error", "invalid x-api-key"),
+      err(403, "permission_error", "no"),
+      err(429, "rate_limit_error", "slow down"),
+      err(529, "overloaded_error", "overloaded"),
+    ]) {
+      expect(classifyApiError(e)).toBeInstanceOf(StopError);
+    }
   });
 
-  it("ほかの失敗は、その議案だけ飛ばす", () => {
-    expect(isFatal("書けていない: data/yokohama/contents/x.md")).toBe(false);
-    expect(isFatal("Reached max turns (40)")).toBe(false);
+  it("ほかの 400 は、その議案だけ飛ばす", () => {
+    const e = classifyApiError(
+      err(400, "invalid_request_error", "prompt is too long")
+    );
+    expect(e).not.toBeInstanceOf(StopError);
+  });
+});
+
+describe("toContentFile", () => {
+  it("サイトの形にし、title・summary を 1 行にそろえる", () => {
+    const body = toContentFile({
+      title: "見出し\nつづき",
+      summary: "要約です。",
+      content: "# 見出し\n\n本文",
+    });
+    const parsed = parseContentFile(body, "x.normal.md");
+    expect(parsed.title).toBe("見出し つづき");
+    expect(parsed.summary).toBe("要約です。");
+  });
+});
+
+describe("costOf", () => {
+  it("Opus 5.5 の単価で数える", () => {
+    const usd = costOf(
+      {
+        input: 1_000_000,
+        output: 1_000_000,
+        cacheWrite: 1_000_000,
+        cacheRead: 1_000_000,
+      },
+      "claude-opus-5-5"
+    );
+    expect(usd).toBeCloseTo(4 + 20 + 5 + 0.2);
   });
 });
