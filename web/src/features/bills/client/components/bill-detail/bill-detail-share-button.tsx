@@ -28,12 +28,12 @@ export function BillDetailShareButton({
       >
         <Image
           src="/icons/ios-share.svg"
-          alt="共有アイコン"
+          alt=""
           width={20}
           height={20}
           className="shrink-0"
         />
-        共有する
+        人に教える
       </Button>
 
       <BillShareModal

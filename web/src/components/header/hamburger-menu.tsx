@@ -10,7 +10,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
-import { groupSessionsByYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import {
+  groupSessionsByYear,
+  withWesternYear,
+} from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 
 interface HamburgerMenuProps {
   sessions: CouncilSession[];
@@ -54,7 +57,7 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
                         href={routes.sessionBills(latest.slug)}
                         className="block text-base py-2 hover:underline"
                       >
-                        {group.year}
+                        {withWesternYear(group.year)}
                       </Link>
                     </li>
                   );

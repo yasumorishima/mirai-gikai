@@ -2,6 +2,34 @@
 
 > **Note**: `CLAUDE.md` は `AGENTS.md` へのシンボリックリンクです。ルールの追加・編集は必ず `AGENTS.md` を直接編集してください。
 
+## みらい議会＠横浜市（このブランチ `yokohama/develop`）
+
+横浜市会の議案（令和元年〜）を、市民がやさしい言葉で読めるようにするサイト。運営は yasumorishima（個人・チームみらいの公式ではない）。以下はこの版だけの決まりで、下の「必須ルール」より優先する。運営の決まり・経緯・次にやることは運営者の非公開の作業メモ（`yasumorishima/mirai-gikai-yokohama-notes` の `CLAUDE.md`）にあるので、作業の前に読む。
+
+### どこで何が動くか
+| もの | 場所 |
+|---|---|
+| サイト | https://mirai-gikai-yokohama.vercel.app （Vercel・Root `web`・`yokohama/develop` への push だけ自動デプロイ。ほかのブランチはプレビューを作らない） |
+| データの正 | このリポジトリの `data/yokohama/sessions/*.json`（会期と議案）と `data/yokohama/contents/<会期>/<議案>.{normal,hard}.md`（要約）。取り込みと整形は `packages/yokohama-data` |
+| DB | Neon（Data API＝PostgREST）。`sync_neon.yml` が `data/yokohama` の変更を push のたびに反映する。DB を手で書き換えない |
+| 取り込み | `scrape_yokohama.yml`（毎日）が市のサイトから会期・議案を読み、bot の PR を出す |
+| 要約 | `summarize_yokohama.yml`（毎日と `data/yokohama/sessions` への push・件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |
+| 問い合わせ | サイトの `/contact` → GitHub App が非公開の受け取り用リポジトリに Issue を立てる |
+
+要約がそろった議案だけが公開（`publish_status = published`）。要約は新しい定例会から順に足しているので、古い回は「まだ要約を作っていないため載せていない」と表示する（議案が無いとは書かない）。
+
+### データとサイトの決まり
+- サイトの利用者のために AI を動かさない（AI チャット・AI インタビューは `siteConfig.features` で切ってある）。AI は運営者の要約作りだけ
+- 市のページの「内容：」の文を写さない。事実（番号・題名・日付・結果）だけ取り込み、要約は PDF から自分の言葉で書く
+- 意見・誤りの知らせはサイトの `/contact` で受ける（`siteConfig.externalLinks.report`）
+- 画面を変えるときは本家 https://gikai.team-mir.ai/ の今の画面とコードを先に見る（この版の土台のテンプレートは本家よりかなり古い）
+
+### 確かめ方（技術の注意）
+- 変更後は `pnpm --filter web exec tsc --noEmit -p .`・`pnpm --filter web exec vitest run <対象>`・`pnpm --filter web exec biome lint <対象>`
+- DB を読むコード（PostgREST）は実データに当てて件数を確かめる。Data API は `like`/`ilike` の値の `*` を「何でも」に置き換える・行数に上限がある（`range` で 1000 行ずつ読む）
+- 結合テストは CI（`integration_test.yml`・手元の Supabase を立てる）で走る。`web/vitest.integration.config.mts` は `maxWorkers: 1`（Vitest 4 では `poolOptions.forks.singleFork` が効かない）
+- このリポジトリには秘密の値（鍵・接続文字列・JWT）を書かない
+
 ## 必須ルール
 
 ### 新地域の立ち上げは調査から始める

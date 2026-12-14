@@ -4,6 +4,7 @@ import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
 import {
   groupSessionsByYear,
+  withWesternYear,
   type SessionYearGroup,
 } from "../../shared/utils/group-sessions-by-year";
 
@@ -79,7 +80,9 @@ export function SessionYearNav({
   return (
     <nav aria-label="定例会ごとの議案一覧">
       <h2 className="text-lg font-bold text-black mb-1">{heading}</h2>
-      <p className="text-base font-bold text-black py-2">{latest.year}</p>
+      <p className="text-base font-bold text-black py-2">
+        {withWesternYear(latest.year)}
+      </p>
       <SessionButtons group={latest} currentSlug={currentSlug} />
 
       {past.length > 0 && (
@@ -99,7 +102,7 @@ export function SessionYearNav({
                   open={group.year === currentPastYear}
                 >
                   <summary className={SUMMARY_CLASS}>
-                    {group.year}
+                    {withWesternYear(group.year)}
                     <Chevron openClass="group-open/year:rotate-180" />
                   </summary>
                   <SessionButtons group={group} currentSlug={currentSlug} />
