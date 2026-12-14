@@ -12,11 +12,13 @@ import "@fontsource/lexend-giga/800.css";
 import "@fontsource/lexend-giga/900.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
+import type { ReactNode } from "react";
 import { brandColors } from "@/config/brand";
 import { siteConfig } from "@/config/site.config";
-import type { ReactNode } from "react";
 import { env } from "@/lib/env";
+import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
 
 const isDev = process.env.NODE_ENV === "development";
 const ogImage = {
@@ -66,7 +68,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  // 指で広げて拡大できるようにする（maximumScale: 1 だと Android で拡大できない）
   /** globals.css の --primary と揃えること（FORK_GUIDELINES 4. カラーテーマの変更） */
   themeColor: "#1d5a94",
 };
@@ -77,7 +79,13 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="ja">
+    // 文字の大きさの印は、開いた直後のスクリプトが html に付ける
+    <html lang="ja" suppressHydrationWarning>
+      <head>
+        <Script id="font-size-init" strategy="beforeInteractive">
+          {FONT_SIZE_INIT_SCRIPT}
+        </Script>
+      </head>
       <body className="font-sans antialiased bg-mirai-surface-light">
         <NextTopLoader showSpinner={false} color={brandColors.primary} />
         {children}

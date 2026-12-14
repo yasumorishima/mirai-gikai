@@ -21,7 +21,7 @@ function StaticDisclosureSection() {
         AIインタビューに関する情報開示
       </h1>
       <div className="bg-white rounded-2xl p-6 space-y-4">
-        <h2 className="text-[22px] font-bold text-black leading-[1.64]">
+        <h2 className="text-[1.375rem] font-bold text-black leading-[1.64]">
           AIインタビューの透明性および技術仕様に関する開示事項
         </h2>
         <div className="text-sm leading-[1.83] text-black space-y-4">
@@ -135,7 +135,7 @@ function PromptSection({
       </h1>
 
       <div className="bg-white rounded-2xl p-6 space-y-4">
-        <p className="text-[15px] font-normal text-black leading-[1.87]">
+        <p className="text-[0.9375rem] font-normal text-black leading-[1.87]">
           {billName}に関するAIインタビューにおけるプロンプト
         </p>
 

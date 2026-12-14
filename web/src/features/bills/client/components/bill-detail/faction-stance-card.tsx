@@ -72,7 +72,7 @@ export function FactionStanceCard({
 
   return (
     <>
-      <h2 className="text-[22px] font-bold mb-4">🗳️会派の賛否</h2>
+      <h2 className="text-[1.375rem] font-bold mb-4">🗳️会派の賛否</h2>
       <div className="rounded-2xl border bg-white px-6 py-2">
         {isPreparing && stances.length === 0 ? (
           <p className="py-6 text-center text-sm text-gray-500">

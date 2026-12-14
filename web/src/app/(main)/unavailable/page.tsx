@@ -37,7 +37,7 @@ export default async function FeatureUnavailablePage({
           priority
         />
         <div className="flex flex-col gap-4">
-          <h1 className="text-[22px] font-bold leading-[1.48] text-black">
+          <h1 className="text-[1.375rem] font-bold leading-[1.48] text-black">
             この機能は、このサイトではご利用いただけません
           </h1>
           <p className="text-sm leading-relaxed text-mirai-text">

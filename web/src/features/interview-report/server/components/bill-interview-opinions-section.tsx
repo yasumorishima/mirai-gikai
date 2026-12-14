@@ -37,10 +37,10 @@ export async function BillInterviewOpinionsSection({
     <div className="flex flex-col gap-4">
       {/* セクションヘッダー */}
       <div className="flex items-center gap-4">
-        <h2 className="text-[22px] font-bold leading-[1.636]">
+        <h2 className="text-[1.375rem] font-bold leading-[1.636]">
           <span className="mr-1">💬</span>議案に寄せられた意見
         </h2>
-        <span className="text-[22px] font-bold leading-[1.636]">
+        <span className="text-[1.375rem] font-bold leading-[1.636]">
           {totalCount}件
         </span>
       </div>

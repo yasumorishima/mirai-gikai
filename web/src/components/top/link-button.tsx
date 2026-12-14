@@ -36,7 +36,7 @@ export function LinkButton({
           height={icon.height}
           className="flex-shrink-0"
         />
-        <span className="text-[15px] font-bold">{children}</span>
+        <span className="text-[0.9375rem] font-bold">{children}</span>
         <Image
           src="/icons/arrow-right.svg"
           alt=""

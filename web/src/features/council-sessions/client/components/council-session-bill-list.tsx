@@ -50,7 +50,7 @@ export function CouncilSessionBillList({
     <div className="flex flex-col gap-8">
       {/* 見出し（英語の飾り文字はやめ、日本語だけにする） */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-[22px] font-bold text-black leading-[1.48]">
+        <h1 className="text-[1.375rem] font-bold text-black leading-[1.48]">
           {session.name}の議案
           <span className="ml-3 whitespace-nowrap">
             {unsummarized > 0 ? totalBillCount : bills.length}件
@@ -94,7 +94,7 @@ export function CouncilSessionBillList({
 
       {/* 議会リンク */}
       {session.council_url && (
-        <div className="flex items-center gap-1 text-[13px] font-medium text-mirai-text">
+        <div className="flex items-center gap-1 text-[0.8125rem] font-medium text-mirai-text">
           {session.name}のすべての議案は
           <a
             href={session.council_url}

@@ -35,7 +35,7 @@ export function CurrentSessionBillsSection({
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
-        <h2 className="text-[22px] font-bold text-black leading-[1.48]">
+        <h2 className="text-[1.375rem] font-bold text-black leading-[1.48]">
           {sessionName}の議案
         </h2>
         <p className="text-xs text-mirai-text-secondary">

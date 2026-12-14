@@ -21,7 +21,7 @@ export function ExpertRegistrationBanner({
           <h3 className="text-lg font-bold text-gray-800">
             有識者リストにご登録ください
           </h3>
-          <p className="text-[15px] text-gray-800">
+          <p className="text-[0.9375rem] text-gray-800">
             現場の知見を議案に活かすため、登録をいただいた方には、今後
             {siteConfig.managingParty || siteConfig.operator.name}
             から追加のインタビューをお願いする場合があります。

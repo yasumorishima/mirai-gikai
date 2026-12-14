@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import type { Route } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/config/site.config";
 import { usePathname } from "next/navigation";
+import { siteConfig } from "@/config/site.config";
 import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
 import { policyLinks, primaryLinks } from "./footer.config";
@@ -56,7 +56,7 @@ function FooterPrimaryLinks() {
     <nav aria-label="主要リンク" className="w-full mb-5">
       <ul
         className="
-      flex flex-col items-center gap-3 text-[14px] font-semibold text-slate-800
+      flex flex-col items-center gap-3 text-[0.875rem] font-semibold text-slate-800
       md:flex-row md:justify-center md:gap-5
       "
       >
@@ -79,7 +79,7 @@ function FooterPrimaryLinks() {
 
 function FooterPolicies() {
   return (
-    <div className="flex flex-col items-center text-[12px] font-semibold text-slate-800 mb-5">
+    <div className="flex flex-col items-center text-[0.75rem] font-semibold text-slate-800 mb-5">
       <ul className="flex flex-wrap justify-center gap-x-2 gap-y-1">
         {policyLinks.map((policy, index) => (
           <li key={policy.label} className="flex items-center gap-2">
@@ -107,7 +107,7 @@ function FooterPolicies() {
  */
 function FooterDisclaimer() {
   return (
-    <div className="mt-1 mb-3 flex flex-col gap-1 text-center text-[11px] text-slate-700">
+    <div className="mt-1 mb-3 flex flex-col gap-1 text-center text-[0.6875rem] text-slate-700">
       <p>このサービスは政党チームみらいが運営しているものではありません</p>
       {siteConfig.operator.disclosure && (
         <p>{siteConfig.operator.disclosure}</p>

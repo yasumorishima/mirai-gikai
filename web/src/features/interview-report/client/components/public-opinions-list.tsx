@@ -4,12 +4,12 @@ import { Loader2 } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAnonymousSupabaseUser } from "@/features/chat/client/hooks/use-anonymous-supabase-user";
+import { getPublicReportLink } from "@/features/interview-config/shared/utils/interview-links";
 import { ReactionButtonsInline } from "@/features/report-reaction/client/components/reaction-buttons-inline";
 import type { ReportReactionData } from "@/features/report-reaction/shared/types";
 import { cn } from "@/lib/utils";
 import { fetchMorePublicReports } from "../../server/actions/fetch-more-public-reports";
 import type { PublicInterviewReport } from "../../server/loaders/get-public-reports-by-bill-id";
-import { getPublicReportLink } from "@/features/interview-config/shared/utils/interview-links";
 import { ReportCard } from "../../shared/components/report-card";
 import {
   type SortOrder,
@@ -143,10 +143,10 @@ export function PublicOpinionsList({
     <div className="flex flex-col gap-4">
       {/* セクションヘッダー */}
       <div className="flex items-center gap-4">
-        <h2 className="text-[22px] font-bold leading-[1.636] text-mirai-text">
+        <h2 className="text-[1.375rem] font-bold leading-[1.636] text-mirai-text">
           <span className="mr-1">💬</span>議案に寄せられた意見
         </h2>
-        <span className="text-[22px] font-bold leading-[1.636] text-mirai-text">
+        <span className="text-[1.375rem] font-bold leading-[1.636] text-mirai-text">
           {stanceCounts.all}件
         </span>
       </div>

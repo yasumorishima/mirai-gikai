@@ -203,7 +203,7 @@ export function BillListWithStatusFilter({
           {filteredComingSoon.length > 0 && (
             <div className="flex flex-col gap-6 mt-4">
               <div className="flex flex-col gap-2">
-                <h3 className="text-[22px] font-bold text-black leading-[1.48]">
+                <h3 className="text-[1.375rem] font-bold text-black leading-[1.48]">
                   これから掲載される議案
                 </h3>
                 <p className="text-xs text-mirai-text-secondary">

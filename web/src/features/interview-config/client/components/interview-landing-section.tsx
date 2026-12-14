@@ -1,6 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
-import Image from "next/image";
 import type { Route } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
@@ -24,7 +24,7 @@ function _InterviewBadge() {
   return (
     <div className="flex">
       <div className="inline-flex items-center justify-center gap-2 px-3 py-1 bg-mirai-surface-tag rounded-2xl">
-        <span className="text-[11px] font-medium text-black leading-[1.09]">
+        <span className="text-[0.6875rem] font-medium text-black leading-[1.09]">
           議案の当事者の方へ
         </span>
       </div>
@@ -36,7 +36,7 @@ function _CheckPoint({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-1">
       <Check className="size-5 text-black flex-shrink-0" />
-      <span className="text-[13px] font-medium leading-[1.8]">{text}</span>
+      <span className="text-[0.8125rem] font-medium leading-[1.8]">{text}</span>
     </div>
   );
 }

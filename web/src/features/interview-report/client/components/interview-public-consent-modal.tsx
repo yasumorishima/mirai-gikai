@@ -4,13 +4,13 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site.config";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { siteConfig } from "@/config/site.config";
 
 interface InterviewPublicConsentModalProps {
   open: boolean;
@@ -47,7 +47,7 @@ export function InterviewPublicConsentModal({
           <p className="text-center text-primary-accent font-bold">
             あと少しです！
           </p>
-          <DialogTitle className="text-[22px] font-bold text-center">
+          <DialogTitle className="text-[1.375rem] font-bold text-center">
             公開設定
           </DialogTitle>
           <div className="h-[1px] bg-mirai-gradient mt-4" />

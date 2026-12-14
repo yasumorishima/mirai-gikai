@@ -25,12 +25,12 @@ export function About() {
         {/* コンテンツ */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            <h3 className="text-2xl font-bold leading-[43.2px]">
+            <h3 className="text-2xl font-bold leading-[2.7rem]">
               議会での議論を
               <br />
               できる限りわかりやすく
             </h3>
-            <p className="text-[15px] leading-[28px] text-black">
+            <p className="text-[0.9375rem] leading-[1.75rem] text-black">
               {siteConfig.siteName}は、{siteConfig.siteDescription}
               。皆さまの意見を政治に届けることを目指して、継続的にアップデートしていきます。
             </p>
@@ -54,7 +54,7 @@ export function About() {
           {/* 非公式運営時: 帰属・免責表記 */}
           {!siteConfig.features.showTeamMiraiSection && (
             <div className="flex flex-col gap-4 pt-2 border-t border-gray-200">
-              <div className="flex flex-col gap-2 text-[13px] leading-relaxed text-[#404040]">
+              <div className="flex flex-col gap-2 text-[0.8125rem] leading-relaxed text-[#404040]">
                 <p>
                   このサイトは「チームみらい」開発の「みらい議会」をベースに作成しています。
                 </p>
@@ -87,7 +87,7 @@ export function About() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1 text-[13px] leading-relaxed text-[#404040]">
+              <div className="flex flex-col gap-1 text-[0.8125rem] leading-relaxed text-[#404040]">
                 <p>
                   このサイトは「チームみらい」の公式ではない、非公式のサイトです。
                   <br />
