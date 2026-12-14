@@ -80,9 +80,11 @@ const _getCachedSearch = unstable_cache(
       const { bill_contents, ...bill } = item;
       byId.set(item.id, {
         ...bill,
-        bill_content: Array.isArray(bill_contents)
-          ? bill_contents[0]
-          : undefined,
+        // 本文は取っていない（結果のカードは題と状態だけを出す）
+        bill_content:
+          Array.isArray(bill_contents) && bill_contents[0]
+            ? { ...bill_contents[0], content: "" }
+            : undefined,
         tags: tagsByBillId.get(item.id) ?? [],
         hasPublicInterview: interviewBillIds.has(item.id),
       });

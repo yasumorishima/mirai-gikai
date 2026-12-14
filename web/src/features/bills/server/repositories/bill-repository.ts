@@ -560,8 +560,28 @@ export async function findAllBillPublishStatuses(): Promise<
 // 言葉で探す
 // ============================================================
 
-/** 1 語あたりに拾う候補の上限（公開議案の総数より大きく取る） */
-const SEARCH_CANDIDATES_MAX = 5000;
+/** Data API の行数上限が小さくても数え落とさないよう、この行数ずつ読む */
+const SEARCH_PAGE = 1000;
+
+/** 返ってきた行数だけ進めて、空になるまで読む（findAllBillPublishStatuses と同じ読み方） */
+async function readAllPages<T>(
+  fetchPage: (
+    from: number,
+    to: number
+  ) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; ; ) {
+    const { data, error } = await fetchPage(from, from + SEARCH_PAGE - 1);
+    if (error) {
+      throw new Error(`Failed to search bills: ${error.message}`);
+    }
+    if (!data || data.length === 0) break;
+    rows.push(...data);
+    from += data.length;
+  }
+  return rows;
+}
 
 type CandidateRow = {
   id: string;
@@ -573,7 +593,8 @@ type CandidateRow = {
  * 1 語に当たる公開議案の候補（議案名・題・要約のどれかに含む）。
  *
  * 題と要約は、いま選ばれている説明（やさしい／詳しい）のものを見る。
- * 画面に出ている文で当たるようにするため。
+ * 画面に出ている文で当たるようにするため。名前で当たった議案も、その説明が
+ * 無ければ一覧に出せないので数えない。
  */
 export async function findPublishedBillCandidatesByTerm(
   pattern: string,
@@ -581,37 +602,42 @@ export async function findPublishedBillCandidatesByTerm(
 ): Promise<CandidateRow[]> {
   const supabase = createAdminClient();
   const byContent = (column: "title" | "summary") =>
-    supabase
-      .from("bill_contents")
-      .select("bills!inner(id, name, council_session_id)")
-      .eq("difficulty_level", difficultyLevel)
-      .eq("bills.publish_status", "published")
-      .ilike(column, pattern)
-      .limit(SEARCH_CANDIDATES_MAX);
+    readAllPages((from, to) =>
+      supabase
+        .from("bill_contents")
+        .select("id, bills!inner(id, name, council_session_id)")
+        .eq("difficulty_level", difficultyLevel)
+        .eq("bills.publish_status", "published")
+        .ilike(column, pattern)
+        .order("id", { ascending: true })
+        .range(from, to)
+    );
 
   const [byName, byTitle, bySummary] = await Promise.all([
-    supabase
-      .from("bills")
-      .select("id, name, council_session_id")
-      .eq("publish_status", "published")
-      .ilike("name", pattern)
-      .limit(SEARCH_CANDIDATES_MAX),
+    readAllPages((from, to) =>
+      supabase
+        .from("bills")
+        .select("id, name, council_session_id, bill_contents!inner(id)")
+        .eq("publish_status", "published")
+        .eq("bill_contents.difficulty_level", difficultyLevel)
+        .ilike("name", pattern)
+        .order("id", { ascending: true })
+        .range(from, to)
+    ),
     byContent("title"),
     byContent("summary"),
   ]);
 
-  for (const res of [byName, byTitle, bySummary]) {
-    if (res.error) {
-      throw new Error(`Failed to search bills: ${res.error.message}`);
-    }
-  }
-
   const found = new Map<string, CandidateRow>();
-  for (const row of byName.data ?? []) {
-    found.set(row.id, row);
+  for (const row of byName) {
+    found.set(row.id, {
+      id: row.id,
+      name: row.name,
+      council_session_id: row.council_session_id,
+    });
   }
-  for (const res of [byTitle, bySummary]) {
-    for (const row of res.data ?? []) {
+  for (const rows of [byTitle, bySummary]) {
+    for (const row of rows) {
       const bill = Array.isArray(row.bills) ? row.bills[0] : row.bills;
       if (bill) found.set(bill.id, bill);
     }
@@ -621,6 +647,7 @@ export async function findPublishedBillCandidatesByTerm(
 
 /**
  * 公開議案を ID で取得（説明つき）。並びは呼び出し側で決める。
+ * 結果のカードは題と状態だけを出すので、本文（content）は取らない。
  */
 export async function findPublishedBillsByIds(
   ids: string[],
@@ -638,7 +665,6 @@ export async function findPublishedBillsByIds(
         bill_id,
         title,
         summary,
-        content,
         difficulty_level,
         created_at,
         updated_at

@@ -21,9 +21,17 @@ export function normalizeSearchQuery(
   return text.length > 0 ? text : null;
 }
 
-/** スペースで区切った語。どれも含む議案だけを出す（「保育 料金」）。 */
+/**
+ * スペースで区切った語。どれも含む議案だけを出す（「保育 料金」）。
+ *
+ * `*` は取り除く。Data API（PostgREST）は ILIKE の値の `*` を「何でも」に
+ * 置き換え、逃がす方法が無いため（`*` だけで全件に当たってしまう）。
+ */
 export function splitSearchTerms(query: string): string[] {
-  const terms = query.split(" ").filter((t) => t.length > 0);
+  const terms = query
+    .replace(/\*/g, " ")
+    .split(" ")
+    .filter((t) => t.length > 0);
   return [...new Set(terms)].slice(0, SEARCH_TERMS_MAX);
 }
 

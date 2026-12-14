@@ -25,6 +25,11 @@ describe("normalizeSearchQuery", () => {
 });
 
 describe("splitSearchTerms", () => {
+  it("* は取り除く（Data API では「何でも」になるため）", () => {
+    expect(splitSearchTerms("*")).toEqual([]);
+    expect(splitSearchTerms("保*育 *")).toEqual(["保", "育"]);
+  });
+
   it("重複を除き、3 語までにする", () => {
     expect(splitSearchTerms("保育 保育 料金 条例 予算")).toEqual([
       "保育",
