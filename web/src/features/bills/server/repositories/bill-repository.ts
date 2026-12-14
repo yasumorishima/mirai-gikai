@@ -2,6 +2,7 @@ import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import type { MiraiStance } from "../../shared/types";
+import { isRowNotFound } from "../../shared/utils/is-row-not-found";
 
 // ============================================================
 // Bills
@@ -55,7 +56,12 @@ export async function findPublishedBillById(id: string) {
     .single();
 
   if (error) {
-    return null;
+    // 「無い」ときだけ null。一時的な失敗まで「無い」にすると、
+    // 呼び出し側のキャッシュに残り、しばらく開けなくなる
+    if (isRowNotFound(error)) {
+      return null;
+    }
+    throw new Error(`Failed to fetch bill ${id}: ${error.message}`);
   }
 
   return data;
@@ -113,8 +119,8 @@ export async function findFactionStancesByBillId(billId: string) {
     .order("created_at", { ascending: true });
 
   if (error) {
-    console.error(`Failed to fetch faction stances: ${error.message}`);
-    return [];
+    // 空として返すと、議案ページのキャッシュに「見解なし」が残る
+    throw new Error(`Failed to fetch faction stances: ${error.message}`);
   }
 
   return data ?? [];
@@ -131,7 +137,8 @@ export async function findTagsByBillId(billId: string) {
     .eq("bill_id", billId);
 
   if (error) {
-    return null;
+    // 空として返すと、議案ページのキャッシュに「タグなし」が残る
+    throw new Error(`Failed to fetch tags: ${error.message}`);
   }
 
   return data;
@@ -157,8 +164,11 @@ export async function findBillContentByDifficulty(
     .single();
 
   if (error) {
-    console.error(`Failed to fetch bill content: ${error.message}`);
-    return null;
+    // 要約が無いときだけ null。一時的な失敗で「要約なし」をキャッシュに残さない
+    if (isRowNotFound(error)) {
+      return null;
+    }
+    throw new Error(`Failed to fetch bill content: ${error.message}`);
   }
 
   return data;

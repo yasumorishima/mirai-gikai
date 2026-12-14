@@ -4,15 +4,13 @@ import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
+import { isUuid } from "@/features/bills/shared/utils/is-uuid";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: `この機能はご利用いただけません | ${siteConfig.siteName}`,
   robots: { index: false },
 };
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface FeatureUnavailablePageProps {
   searchParams: Promise<{ bill?: string }>;
@@ -26,7 +24,7 @@ export default async function FeatureUnavailablePage({
   searchParams,
 }: FeatureUnavailablePageProps) {
   const { bill } = await searchParams;
-  const billId = bill && UUID_PATTERN.test(bill) ? bill : null;
+  const billId = bill && isUuid(bill) ? bill : null;
 
   return (
     <Container className="pt-40 pb-16 md:pt-12">
