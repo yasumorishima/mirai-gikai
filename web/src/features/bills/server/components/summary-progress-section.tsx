@@ -1,0 +1,65 @@
+import type { SummaryProgress } from "../../shared/utils/summary-progress";
+
+interface SummaryProgressSectionProps {
+  progress: SummaryProgress | null;
+}
+
+/**
+ * 要約の進み具合（トップページ）。要約は新しい定例会から順に毎日足している
+ */
+export function SummaryProgressSection({
+  progress,
+}: SummaryProgressSectionProps) {
+  if (!progress || progress.total === 0) {
+    return null;
+  }
+  const { total, summarized, completeSinceName, inProgress } = progress;
+  // 切り捨て（100% を早く見せない）。1 件でもあれば棒が見えるよう最小 1%
+  const percent =
+    summarized > 0 ? Math.max(1, Math.floor((summarized / total) * 100)) : 0;
+
+  return (
+    <section
+      aria-labelledby="summary-progress-heading"
+      className="flex flex-col gap-3 rounded-2xl border border-mirai-border bg-white p-5"
+    >
+      <h2
+        id="summary-progress-heading"
+        className="text-lg font-bold text-black leading-[1.48]"
+      >
+        議案の要約の進み具合
+      </h2>
+      <p className="text-sm text-black">
+        要約がある議案{" "}
+        <span className="font-bold">{summarized.toLocaleString("ja-JP")}</span>{" "}
+        件 ／ 全 {total.toLocaleString("ja-JP")} 件
+        {progress.oldestSessionName && progress.newestSessionName && (
+          <span className="text-mirai-text-secondary">
+            （{progress.oldestSessionName}〜{progress.newestSessionName}）
+          </span>
+        )}
+      </p>
+      <div
+        role="progressbar"
+        aria-label="要約がある議案の割合"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={summarized}
+        aria-valuetext={`${total}件中${summarized}件`}
+        className="h-2 w-full overflow-hidden rounded-full bg-mirai-progress-track"
+      >
+        <div
+          className="h-full rounded-full bg-mirai-progress-fill"
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+      <p className="text-xs leading-relaxed text-mirai-text-secondary">
+        {completeSinceName &&
+          `${completeSinceName}以降の議案には、すべて要約があります。`}
+        {inProgress
+          ? `いまは${inProgress.name}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
+          : "すべての議案に要約があります。"}
+      </p>
+    </section>
+  );
+}

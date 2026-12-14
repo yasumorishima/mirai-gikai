@@ -10,6 +10,8 @@ import { BillsByTagSection } from "@/features/bills/server/components/bills-by-t
 import { CurrentSessionBillsSection } from "@/features/bills/server/components/current-session-bills-section";
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
+import { SummaryProgressSection } from "@/features/bills/server/components/summary-progress-section";
+import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
@@ -28,10 +30,12 @@ export default async function Home() {
   } = await loadHomeData();
 
   // ゆくゆくタグ機能がマージされたらBFFに統合する
-  const [currentSession, currentDifficulty] = await Promise.all([
-    getCurrentCouncilSession(getJapanTime()),
-    getDifficultyLevel(),
-  ]);
+  const [currentSession, currentDifficulty, summaryProgress] =
+    await Promise.all([
+      getCurrentCouncilSession(getJapanTime()),
+      getDifficultyLevel(),
+      getSummaryProgress(),
+    ]);
 
   const featuredBillIds = new Set(featuredBills.map((b) => b.id));
 
@@ -55,6 +59,9 @@ export default async function Home() {
       <Container className="">
         <div className="py-10">
           <main className="flex flex-col gap-16">
+            {/* 要約の進み具合（新しい定例会から順に毎日足している） */}
+            <SummaryProgressSection progress={summaryProgress} />
+
             {/* 注目の議案セクション */}
             <FeaturedBillSection bills={featuredBills} />
 

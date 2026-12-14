@@ -522,3 +522,36 @@ export async function findBillIdsWithPublicInterview(
 
   return new Set(data.map((row) => row.bill_id));
 }
+
+// ============================================================
+// Summary progress
+// ============================================================
+
+/**
+ * 全議案の会期と公開状態（要約の進み具合を数えるため）。1000 行ずつ、空になるまで読む（Data API の行数上限が小さくても数え落とさない）。
+ * 読めなかったときは null（途中までの数で表示しない）
+ */
+export async function findAllBillPublishStatuses(): Promise<
+  { council_session_id: string | null; publish_status: string }[] | null
+> {
+  const supabase = createAdminClient();
+  const PAGE = 1000;
+  const rows: { council_session_id: string | null; publish_status: string }[] =
+    [];
+  // 返ってきた行数だけ進める（行数上限が PAGE より小さくても飛ばさない）
+  for (let from = 0; ; ) {
+    const { data, error } = await supabase
+      .from("bills")
+      .select("council_session_id, publish_status")
+      .order("id", { ascending: true })
+      .range(from, from + PAGE - 1);
+    if (error) {
+      console.error("Failed to fetch bill publish statuses:", error);
+      return null;
+    }
+    rows.push(...(data ?? []));
+    if (!data || data.length === 0) break;
+    from += data.length;
+  }
+  return rows;
+}
