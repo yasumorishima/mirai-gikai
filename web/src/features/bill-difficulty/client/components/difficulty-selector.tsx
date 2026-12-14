@@ -1,12 +1,22 @@
 "use client";
 
+import { X } from "lucide-react";
 import type { Route } from "next";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { CSSProperties } from "react";
-import { useEffect, useId, useRef, useState, useTransition } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { setDifficultyLevel } from "../../server/actions/set-difficulty-level";
 import type { DifficultyLevelEnum } from "../../shared/types";
+import { getDifficultyNoticeLines } from "../../shared/utils/difficulty-notice";
 
 interface DifficultySelectorProps {
   currentLevel: DifficultyLevelEnum;
@@ -18,7 +28,12 @@ interface DifficultySelectorProps {
 // 切り替わる文章（data-difficulty-content を付けた所）を、薄く→ふちを光らせる
 const CHANGING_ATTR = "data-difficulty-changing";
 const CHANGED_ATTR = "data-difficulty-changed";
-const HIGHLIGHT_MS = 2200;
+// 知らせを読み終わる前に消えないよう長めに出す（光る時間は globals.css の
+// difficulty-changed と同じ）。× を押せば、すぐに消える
+const HIGHLIGHT_MS = 8000;
+// 同じ画面にスイッチが複数ある（ヘッダー・議案の説明カードなど）。
+// どれかで切り替えたら、ほかのスイッチの知らせは閉じて 1 枚だけにする
+const NOTICE_EVENT = "difficulty-notice-shown";
 
 export function DifficultySelector({
   currentLevel,
@@ -32,16 +47,55 @@ export function DifficultySelector({
   const uniqueId = useId();
   const [isSaving, setIsSaving] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string[] | null>(null);
   const waitingForRefresh = useRef(false);
+  const noticeTimer = useRef<number | null>(null);
+  const switchRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const lastPathname = useRef(pathname);
+
+  const clearNoticeTimer = useCallback(() => {
+    if (noticeTimer.current !== null) {
+      window.clearTimeout(noticeTimer.current);
+      noticeTimer.current = null;
+    }
+  }, []);
+
+  const dismissNotice = useCallback(() => {
+    clearNoticeTimer();
+    document.documentElement.removeAttribute(CHANGED_ATTR);
+    setNotice(null);
+  }, [clearNoticeTimer]);
 
   // 切り替えの途中でほかのページへ移っても、薄いまま・光ったままにしない
   useEffect(() => {
     return () => {
+      clearNoticeTimer();
       document.documentElement.removeAttribute(CHANGING_ATTR);
       document.documentElement.removeAttribute(CHANGED_ATTR);
     };
-  }, []);
+  }, [clearNoticeTimer]);
+
+  // ヘッダーのスイッチはページを移っても残るので、移ったら知らせと光を消す
+  // （次のページでは何も変わっていない）
+  useEffect(() => {
+    if (lastPathname.current === pathname) return;
+    lastPathname.current = pathname;
+    waitingForRefresh.current = false;
+    dismissNotice();
+  }, [pathname, dismissNotice]);
+
+  // ほかのスイッチで切り替えたら、こちらの知らせは閉じる（光はそちらに任せる）
+  useEffect(() => {
+    const onOtherNotice = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === uniqueId) return;
+      clearNoticeTimer();
+      waitingForRefresh.current = false;
+      setNotice(null);
+    };
+    window.addEventListener(NOTICE_EVENT, onOtherNotice);
+    return () => window.removeEventListener(NOTICE_EVENT, onOtherNotice);
+  }, [uniqueId, clearNoticeTimer]);
 
   // ほかの場所のスイッチで切り替わったときも揃える
   useEffect(() => {
@@ -55,16 +109,15 @@ export function DifficultySelector({
     const root = document.documentElement;
     root.removeAttribute(CHANGING_ATTR);
     root.setAttribute(CHANGED_ATTR, "true");
-    const timer = window.setTimeout(() => {
-      root.removeAttribute(CHANGED_ATTR);
-      setNotice(null);
-    }, HIGHLIGHT_MS);
-    return () => window.clearTimeout(timer);
-  }, [isPending]);
+    clearNoticeTimer();
+    noticeTimer.current = window.setTimeout(dismissNotice, HIGHLIGHT_MS);
+  }, [isPending, dismissNotice, clearNoticeTimer]);
 
   const handleToggle = async (checked: boolean) => {
     const newLevel: DifficultyLevelEnum = checked ? "hard" : "normal";
     const root = document.documentElement;
+    clearNoticeTimer();
+    window.dispatchEvent(new CustomEvent(NOTICE_EVENT, { detail: uniqueId }));
     setIsSaving(true);
     setSelectedLevel(newLevel);
     root.removeAttribute(CHANGED_ATTR);
@@ -72,11 +125,7 @@ export function DifficultySelector({
 
     try {
       await setDifficultyLevel(newLevel);
-      setNotice(
-        newLevel === "hard"
-          ? "説明を詳しくしました。光っている所が変わりました"
-          : "説明をやさしくしました。光っている所が変わりました"
-      );
+      setNotice(getDifficultyNoticeLines(newLevel));
       if (scrollToTop) {
         window.scrollTo(0, 0);
       }
@@ -118,23 +167,48 @@ export function DifficultySelector({
         )}
       </span>
       <Switch
+        ref={switchRef}
         id={`${uniqueId}-difficulty-toggle`}
         checked={selectedLevel === "hard"}
         onCheckedChange={handleToggle}
         disabled={isSaving || isPending}
         aria-label="説明をもっと詳しく"
       />
-      {/* 何が起きたかを文字でも出す（読み上げにも届く） */}
+      {/* 何が起きたかを文字でも出す（読み上げにも届く）。文ごとに改行する */}
       <div
-        role="status"
-        aria-live="polite"
         className={
           notice
-            ? "fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-black px-5 py-3 text-base font-bold text-white shadow-lg"
+            ? "fixed bottom-6 left-1/2 z-[60] flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 rounded-2xl bg-black py-3 pr-1 pl-4 text-base leading-relaxed font-bold text-white shadow-lg"
             : "sr-only"
         }
       >
-        {notice}
+        <p
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="[word-break:auto-phrase]"
+        >
+          {notice?.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </p>
+        {notice && (
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => {
+              dismissNotice();
+              // 閉じるボタンが消えるので、押した人の居場所をスイッチに戻す
+              switchRef.current?.focus();
+            }}
+            aria-label="お知らせを閉じる"
+            className="size-11 text-white hover:bg-white/20 hover:text-white"
+          >
+            <X className="size-5" />
+          </Button>
+        )}
       </div>
     </div>
   );
