@@ -281,8 +281,7 @@ export async function findPreviousSessionBills(
     .limit(limit);
 
   if (error) {
-    console.error("Failed to fetch previous session bills:", error);
-    return [];
+    throw new Error(`Failed to fetch previous session bills: ${error.message}`);
   }
 
   return data ?? [];
@@ -307,20 +306,18 @@ export async function countPublishedBillsByDietSession(
     .eq("bill_contents.difficulty_level", difficultyLevel);
 
   if (error) {
-    console.error("Failed to count previous session bills:", error);
-    return 0;
+    throw new Error(`Failed to count previous session bills: ${error.message}`);
   }
 
   return count ?? 0;
 }
 
 /**
- * 定例会の議案の数（要約前で公開していない議案も数える）。
- * 読めなかったときは null（数を出さない）
+ * 定例会の議案の数（要約前で公開していない議案も数える）
  */
 export async function countAllBillsByCouncilSession(
   councilSessionId: string
-): Promise<number | null> {
+): Promise<number> {
   const supabase = createAdminClient();
   const { count, error } = await supabase
     .from("bills")
@@ -328,8 +325,9 @@ export async function countAllBillsByCouncilSession(
     .eq("council_session_id", councilSessionId);
 
   if (error) {
-    console.error("Failed to count bills of council session:", error);
-    return null;
+    throw new Error(
+      `Failed to count bills of council session: ${error.message}`
+    );
   }
 
   return count ?? 0;
@@ -400,8 +398,7 @@ export async function findFeaturedBillsWithContents(
   const { data, error } = await query;
 
   if (error) {
-    console.error("Failed to fetch featured bills:", error);
-    return [];
+    throw new Error(`Failed to fetch featured bills: ${error.message}`);
   }
 
   return data ?? [];
@@ -442,8 +439,7 @@ export async function findComingSoonBills(councilSessionId: string | null) {
   const { data, error } = await query;
 
   if (error) {
-    console.error("Failed to fetch coming soon bills:", error);
-    return [];
+    throw new Error(`Failed to fetch coming soon bills: ${error.message}`);
   }
 
   return data ?? [];
