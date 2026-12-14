@@ -350,11 +350,12 @@ html[data-difficulty-changing] [data-difficulty-content] {
   opacity: 0.3;
 }
 html[data-difficulty-changed] [data-difficulty-content] {
-  animation: difficulty-changed 2.2s ease-out;
+  /* 知らせの吹き出しと同じ時間（difficulty-selector.tsx の HIGHLIGHT_MS） */
+  animation: difficulty-changed 8s ease-out;
 }
 @keyframes difficulty-changed {
   0%,
-  40% {
+  85% {
     box-shadow: 0 0 0 4px #f5b301;
   }
   100% {
