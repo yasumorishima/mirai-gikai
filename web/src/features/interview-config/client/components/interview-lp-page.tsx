@@ -90,7 +90,7 @@ function _InterviewLPHero({
     <div className="flex flex-col items-center gap-6 px-4">
       <div className="flex flex-col items-center gap-3">
         <div className="inline-flex items-center justify-center gap-2 px-6 py-1 mb-3 bg-primary rounded-2xl">
-          <span className="text-[13px] font-medium text-white leading-tight">
+          <span className="text-[0.8125rem] font-medium text-white leading-tight">
             当事者・有識者の方へ
           </span>
         </div>
@@ -99,7 +99,7 @@ function _InterviewLPHero({
         </h1>
         <Link href={billLink as Route}>
           <div className="inline-flex items-center justify-center gap-2.5 px-4 py-2 bg-white rounded-xl hover:bg-gray-50 transition-opacity cursor-pointer">
-            <span className="text-[13px] font-medium text-black leading-[1.87]">
+            <span className="text-[0.8125rem] font-medium text-black leading-[1.87]">
               {bill.bill_content?.title ?? bill.name}
             </span>
           </div>
@@ -118,7 +118,7 @@ function _InterviewLPHero({
                 height={feature.iconSize.h}
               />
             </div>
-            <span className="text-[15px] font-medium text-black leading-[1.73] whitespace-pre-line">
+            <span className="text-[0.9375rem] font-medium text-black leading-[1.73] whitespace-pre-line">
               {feature.text}
             </span>
           </div>
@@ -151,10 +151,10 @@ function _InterviewOverviewSection({
 
   return (
     <div className="w-full max-w-[560px] mx-auto bg-white rounded-2xl p-6 space-y-4">
-      <h2 className="text-[22px] font-bold text-black leading-[1.64]">
+      <h2 className="text-[1.375rem] font-bold text-black leading-[1.64]">
         インタビュー概要
       </h2>
-      <div className="space-y-4 text-[15px] font-normal text-black leading-[1.87]">
+      <div className="space-y-4 text-[0.9375rem] font-normal text-black leading-[1.87]">
         <p>
           {siteConfig.councilName}で検討されている
           <Link
@@ -174,7 +174,7 @@ function _InterviewOverviewSection({
         <Link href={billLink as Route}>
           <Button
             variant="outline"
-            className="w-full border border-black rounded-[100px] h-[48px] px-6 font-bold text-[15px] hover:opacity-90 transition-opacity flex items-center justify-center gap-4"
+            className="w-full border border-black rounded-[100px] h-[48px] px-6 font-bold text-[0.9375rem] hover:opacity-90 transition-opacity flex items-center justify-center gap-4"
           >
             <span>議案詳細はこちら</span>
             <ArrowRight className="size-4" />
@@ -198,10 +198,10 @@ function _InterviewDurationSection({
 
   return (
     <div className="w-full max-w-[560px] mx-auto bg-white rounded-2xl p-6 space-y-2">
-      <h2 className="text-[22px] font-bold text-black leading-[1.64]">
+      <h2 className="text-[1.375rem] font-bold text-black leading-[1.64]">
         予定時間
       </h2>
-      <p className="text-[22px] font-bold text-primary-accent leading-[1.64]">
+      <p className="text-[1.375rem] font-bold text-primary-accent leading-[1.64]">
         {durationText}
       </p>
     </div>
@@ -219,7 +219,7 @@ function _InterviewThemesSection({
 
   return (
     <div className="w-full max-w-[560px] mx-auto bg-white rounded-2xl p-6 space-y-4">
-      <h2 className="text-[22px] font-bold text-black leading-[1.64]">
+      <h2 className="text-[1.375rem] font-bold text-black leading-[1.64]">
         質問テーマ
       </h2>
       <div className="flex flex-col gap-3">
@@ -234,7 +234,7 @@ function _InterviewThemesSection({
                 className="object-contain mt-2"
               />
             </div>
-            <span className="text-[15px] font-normal text-black leading-[1.87]">
+            <span className="text-[0.9375rem] font-normal text-black leading-[1.87]">
               {theme}
             </span>
           </div>
@@ -247,10 +247,10 @@ function _InterviewThemesSection({
 function _InterviewNoticeSection() {
   return (
     <div className="w-full max-w-[560px] mx-auto bg-white rounded-2xl p-6 space-y-4">
-      <h2 className="text-[22px] font-bold text-black leading-[1.64]">
+      <h2 className="text-[1.375rem] font-bold text-black leading-[1.64]">
         注意事項
       </h2>
-      <div className="space-y-3 text-[13px] font-normal text-black leading-[1.69]">
+      <div className="space-y-3 text-[0.8125rem] font-normal text-black leading-[1.69]">
         <p>
           このインタビューはAIが対話形式で実施します。
           リラックスして、ご自身の考えや経験をお聞かせください。

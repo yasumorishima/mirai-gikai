@@ -7,11 +7,25 @@ import { DifficultySelector } from "@/features/bill-difficulty/client/components
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
+import { FontSizeToggle } from "@/lib/font-size/font-size-toggle";
 import { isInterviewPage, isMainPage } from "@/lib/page-layout-utils";
 import { RubyToggle } from "@/lib/rubyful";
 import { siteConfig } from "@/config/site.config";
 import { routes } from "@/lib/routes";
 import { HamburgerMenu } from "./hamburger-menu";
+
+/** 「みらい議会」と「＠横浜市」の間だけで折る */
+function SiteName({ name }: { name: string }) {
+  const at = name.indexOf("＠");
+  if (at < 0) return name;
+  return (
+    <>
+      <span className="whitespace-nowrap">{name.slice(0, at)}</span>
+      <wbr />
+      <span className="whitespace-nowrap">{name.slice(at)}</span>
+    </>
+  );
+}
 
 interface HeaderClientProps {
   difficultyLevel: DifficultyLevelEnum;
@@ -44,7 +58,10 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
                   height={36}
                 />
               )}
-              <div className="text-xl font-bold">{siteConfig.siteName}</div>
+              {/* 狭い画面で 2 行になるときは「＠」の前で折る（言葉の途中で切らない） */}
+              <div className="text-xl font-bold leading-tight">
+                <SiteName name={siteConfig.siteName} />
+              </div>
             </Link>
           </div>
 
@@ -61,6 +78,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
               )}
             </div>
             {showInterviewActions && <InterviewHeaderActions />}
+            <FontSizeToggle />
             <HamburgerMenu sessions={sessions} />
           </nav>
         </div>

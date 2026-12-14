@@ -96,7 +96,7 @@ export function ContactForm() {
           required
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="h-10 w-full rounded-md border border-[#D1D5DB] bg-white px-3 text-sm"
+          className="h-10 w-full rounded-md border border-[#D1D5DB] bg-white px-3 text-base"
         >
           <option value="" disabled>
             選んでください

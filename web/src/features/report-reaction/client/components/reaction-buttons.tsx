@@ -66,7 +66,7 @@ export function ReactionButtons({
                   }`}
                 />
                 <span
-                  className={`text-[15px] font-bold transition-colors ${
+                  className={`text-[0.9375rem] font-bold transition-colors ${
                     isActive ? "text-mirai-reaction-active" : "text-gray-800"
                   }`}
                 >
@@ -74,7 +74,7 @@ export function ReactionButtons({
                 </span>
                 {data.counts.helpful > 0 && (
                   <span
-                    className={`text-[15px] font-bold transition-colors ${
+                    className={`text-[0.9375rem] font-bold transition-colors ${
                       isActive ? "text-mirai-reaction-active" : "text-gray-800"
                     }`}
                   >
@@ -98,7 +98,7 @@ export function ReactionButtons({
                   className="flex-1 flex items-center justify-center gap-2 h-auto py-5 rounded-none hover:bg-transparent active:bg-gray-50"
                 >
                   <Upload size={20} className="text-gray-800" />
-                  <span className="text-[15px] font-bold text-gray-800">
+                  <span className="text-[0.9375rem] font-bold text-gray-800">
                     共有する
                   </span>
                 </Button>

@@ -25,7 +25,7 @@ export function PageNotice({ title, children, actions }: PageNoticeProps) {
           priority
         />
         <div className="flex flex-col gap-4">
-          <h1 className="text-[22px] font-bold leading-[1.48] text-black">
+          <h1 className="text-[1.375rem] font-bold leading-[1.48] text-black">
             {title.map((phrase) => (
               <span key={phrase} className="inline-block">
                 {phrase}

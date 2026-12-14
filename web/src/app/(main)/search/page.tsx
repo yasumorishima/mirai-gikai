@@ -77,7 +77,7 @@ export default async function SearchPage({ searchParams }: Props) {
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
     <Container className="pt-40 pb-8 md:pt-12">
       <div className="flex flex-col gap-6">
-        <h1 className="text-[22px] font-bold text-black leading-[1.48]">
+        <h1 className="text-[1.375rem] font-bold text-black leading-[1.48]">
           議案を探す
         </h1>
 

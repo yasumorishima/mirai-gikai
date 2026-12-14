@@ -243,6 +243,11 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* 「大きく」：文字の基準を 16px → 18px に。Tailwind の rem の値がまとめて大きくなる */
+  html[data-font-size="large"] {
+    font-size: 112.5%;
+  }
 }
 
 @layer components {

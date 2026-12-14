@@ -82,7 +82,7 @@ export async function BillDetailHeader({
             className="flex items-center gap-1 mb-4 text-primary-accent hover:opacity-80"
           >
             <MessageSquare className="size-4 relative top-[1px]" />
-            <span className="text-[14px] font-bold leading-[14px] tracking-[0.14px]">
+            <span className="text-[0.875rem] font-bold leading-[0.875rem] tracking-[0.14px]">
               {opinionCount}
               件のご意見
             </span>
@@ -94,7 +94,7 @@ export async function BillDetailHeader({
               variant="default"
               size="sm"
               asChild
-              className="bg-mirai-light-gradient text-[13px] font-bold text-gray-800 gap-1.5 py-1 px-3"
+              className="bg-mirai-light-gradient text-[0.8125rem] font-bold text-gray-800 gap-1.5 py-1 px-3"
             >
               <Link href={getInterviewLPLink(bill.id) as Route}>
                 <Image

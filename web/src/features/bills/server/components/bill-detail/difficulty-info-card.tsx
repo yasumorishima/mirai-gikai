@@ -14,7 +14,7 @@ export async function DifficultyInfoCard() {
         </p>
         <DifficultySelector
           currentLevel={level}
-          labelStyle={{ fontSize: "16px" }}
+          labelStyle={{ fontSize: "1rem" }}
         />
       </div>
       <div className="absolute right-6 top-6 w-[121px] h-[128px]">

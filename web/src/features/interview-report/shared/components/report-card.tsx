@@ -106,7 +106,7 @@ export function ReportCard({
                   <span className="text-xs leading-3">{roleLabel}</span>
                 </div>
               )}
-              <span className="text-[13px] text-mirai-text-muted whitespace-nowrap flex-shrink-0">
+              <span className="text-[0.8125rem] text-mirai-text-muted whitespace-nowrap flex-shrink-0">
                 {relativeTime}
               </span>
             </div>

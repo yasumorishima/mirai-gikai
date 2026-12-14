@@ -79,7 +79,7 @@ function ThemeChipList({
             <Link
               href={routes.searchByTag(chip.id) as Route}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[15px] font-bold leading-snug transition-colors ${
+              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug transition-colors ${
                 active
                   ? "bg-mirai-gradient text-black"
                   : "bg-mirai-surface-grouped text-mirai-text hover:bg-mirai-surface-muted"

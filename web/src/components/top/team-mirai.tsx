@@ -38,7 +38,7 @@ export function TeamMirai() {
         {/* コンテンツ */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            <p className="text-[15px] leading-[28px] text-black">
+            <p className="text-[0.9375rem] leading-[1.75rem] text-black">
               テクノロジーで政治の課題を解決することを目指す政党です。
               {siteConfig.siteName}は、{siteConfig.councilName}
               の議論を届けるために運営しています。

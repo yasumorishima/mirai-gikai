@@ -50,7 +50,7 @@ export function OpinionsList({
                 href={
                   `${getInterviewChatLogLink(reportId, chatLogFrom)}#message-${opinion.source_message_id}` as Route
                 }
-                className="text-[15px] leading-6 text-mirai-text-muted underline"
+                className="text-[0.9375rem] leading-6 text-mirai-text-muted underline"
               >
                 元の回答を見る
               </Link>

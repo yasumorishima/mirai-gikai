@@ -74,7 +74,7 @@ function InlineReactionButton({
       </span>
       {count > 0 && (
         <span
-          className={`text-[13px] font-medium transition-colors ${colorClass} ml-1`}
+          className={`text-[0.8125rem] font-medium transition-colors ${colorClass} ml-1`}
         >
           {count}
         </span>

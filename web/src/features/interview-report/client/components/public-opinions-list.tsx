@@ -143,10 +143,10 @@ export function PublicOpinionsList({
     <div className="flex flex-col gap-4">
       {/* セクションヘッダー */}
       <div className="flex items-center gap-4">
-        <h2 className="text-[22px] font-bold leading-[1.636] text-mirai-text">
+        <h2 className="text-[1.375rem] font-bold leading-[1.636] text-mirai-text">
           <span className="mr-1">💬</span>議案に寄せられた意見
         </h2>
-        <span className="text-[22px] font-bold leading-[1.636] text-mirai-text">
+        <span className="text-[1.375rem] font-bold leading-[1.636] text-mirai-text">
           {stanceCounts.all}件
         </span>
       </div>
