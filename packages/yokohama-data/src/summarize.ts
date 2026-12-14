@@ -15,7 +15,7 @@
  *         残高・認証・混雑で API が断ったら、そこで止めて残りを報告する。
  *
  * state … 実行をまたいで持つもの（使った費用の記録・書けなかった回数）。workflow が artifact で引き継ぐ。
- *         利用枠は他のプロジェクトと共有なので、この要約だけの「期間の上限」（毎月 period-day 日から）も置く。
+ *         利用枠の中で止めるため、この要約の「期間の上限」（毎月 period-day 日から・既定は利用枠の全額）も置く。
  */
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -57,7 +57,7 @@ const EFFORT = "high";
 /** 1 回の出力の上限（要約 2 つ＋考える分。足りなければ「途中で切れた」で失敗になる） */
 const MAX_TOKENS = 16000;
 /** 先に見積もる 1 回の出力（実測が入ったら合わせる。見積もりは多めに） */
-const EXPECTED_OUTPUT = 8000;
+const EXPECTED_OUTPUT = 10000;
 /** 資料がこれより大きい議案は書かない（人が見る）。約 15 万トークン＝書く回の入力だけで約 0.75 ドル */
 const MAX_PROMPT_TOKENS = 150000;
 
@@ -697,7 +697,7 @@ export async function run(
       throw new Error("--plan と --state と --report が要ります");
     }
     const maxUsd = positive(argv, "--max-usd", "3");
-    const periodMax = positive(argv, "--period-max-usd", "30");
+    const periodMax = positive(argv, "--period-max-usd", "100");
     const periodDay = positive(argv, "--period-day", "26");
     if (!Number.isInteger(periodDay) || periodDay > 28) {
       throw new Error("--period-day は 1〜28 の整数で指定してください");

@@ -8,7 +8,7 @@ name: Summarize Yokohama Bills
 # 件数と費用の上限は、リポジトリの Variables で変えられる（Settings → Secrets and variables → Actions → Variables）
 #   SUMMARY_DAILY_LIMIT    … 1 回に書く議案の数（既定 5）
 #   SUMMARY_RUN_MAX_USD    … 1 回の費用の上限・米ドル（既定 3）
-#   SUMMARY_PERIOD_MAX_USD … 期間（毎月 26 日〜）にこの要約で使ってよい合計・米ドル（既定 30。利用枠はほかと共有）
+#   SUMMARY_PERIOD_MAX_USD … 期間（毎月 26 日〜）にこの要約で使ってよい合計・米ドル（既定 100＝利用枠の全額）
 # 使った費用と書けなかった回数は artifact「summarize-state」で次の実行に引き継ぐ。
 on:
   push:
@@ -82,6 +82,9 @@ jobs:
           # 無ければ base から作り直す（merge・close 済みの古いブランチは push のときに上書きする）
           open=$(gh pr list --head "$BOT_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number')
           echo "OPEN_PR=$open" >> "$GITHUB_ENV"
+          # 古いボットブランチの今の commit（上書きするときに、これから動いていないかを確かめる）
+          old=$(git ls-remote origin "refs/heads/$BOT_BRANCH" | cut -f1)
+          echo "BOT_OLD_SHA=$old" >> "$GITHUB_ENV"
           if [ -n "$open" ]; then
             git fetch origin "$BOT_BRANCH"
             git switch -C "$BOT_BRANCH" "origin/$BOT_BRANCH"
@@ -117,14 +120,18 @@ jobs:
         run: |
           # 前の実行の state（使った費用・書けなかった回数）。この workflow がこの repo で作ったものだけを使う
           mkdir -p "$RUNNER_TEMP/state"
-          if ! list=$(gh api "repos/$GH_REPO/actions/artifacts?name=summarize-state&per_page=50"); then
+          fail() {
             echo "前の実行の記録（artifact）を読めませんでした。費用の合計が分からないので止めます" > "$RUNNER_TEMP/reason.txt"
             exit 1
-          fi
-          id=$(jq -r --arg repo "$(gh api "repos/$GH_REPO" --jq .id)" '
-            [.artifacts[] | select(.expired | not)
+          }
+          repo_id=$(gh api "repos/$GH_REPO" --jq .id) || fail
+          [ -n "$repo_id" ] || fail
+          # 全ページを読み、作られた時刻がいちばん新しいものを使う
+          list=$(gh api --paginate "repos/$GH_REPO/actions/artifacts?name=summarize-state&per_page=100" --jq '.artifacts[]') || fail
+          id=$(jq -rs --arg repo "$repo_id" '
+            [.[] | select(.expired | not)
               | select((.workflow_run.repository_id|tostring) == $repo and (.workflow_run.head_repository_id|tostring) == $repo)]
-            | sort_by(.created_at) | last | .id // empty' <<< "$list")
+            | sort_by(.created_at) | last | .id // empty' <<< "$list") || fail
           if [ -n "$id" ]; then
             gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$RUNNER_TEMP/state.zip"
             unzip -o -q "$RUNNER_TEMP/state.zip" -d "$RUNNER_TEMP/state"
@@ -167,7 +174,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_USD: ${{ vars.SUMMARY_RUN_MAX_USD || '3' }}
-          PERIOD_MAX_USD: ${{ vars.SUMMARY_PERIOD_MAX_USD || '30' }}
+          PERIOD_MAX_USD: ${{ vars.SUMMARY_PERIOD_MAX_USD || '100' }}
         run: |
           pnpm --silent --filter @mirai-gikai/yokohama-data summarize write \
             --plan "$RUNNER_TEMP/plan.json" --state "$RUNNER_TEMP/state/state.json" \
@@ -194,9 +201,8 @@ jobs:
             git push origin "$BOT_BRANCH"
           else
             # 前の PR（merge・close 済み）の古いブランチが残っていても上書きする。
-            # ただし、いま見えている古いブランチから誰かが動かしていたら上書きしない
-            old=$(git ls-remote origin "refs/heads/$BOT_BRANCH" | cut -f1)
-            git push --force-with-lease="$BOT_BRANCH:$old" origin "$BOT_BRANCH"
+            # ただし、この実行の始めに見た commit から誰かが動かしていたら上書きしない
+            git push --force-with-lease="$BOT_BRANCH:$BOT_OLD_SHA" origin "$BOT_BRANCH"
           fi
           files=$(git diff --name-only "origin/$BASE_BRANCH...HEAD" -- data/yokohama/contents | grep -c '\.normal\.md$' || true)
           {
