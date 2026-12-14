@@ -69,6 +69,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     outputs:
       count: ${{ steps.plan.outputs.count }}
+      base_sha: ${{ steps.base.outputs.sha }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -76,6 +77,11 @@ jobs:
           ref: ${{ env.BASE_BRANCH }}
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Remember the base commit
+        id: base
+        # write も同じ commit から書く（間に人が push しても、選んだときと同じ中身で書く）
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Check federation settings
         env:
@@ -183,6 +189,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 3
+          overwrite: true
 
   # 要約を書く。ID トークンを取れるのはこのジョブだけ。書いた要約は artifact で publish に渡す
   write:
@@ -197,7 +204,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
         with:
-          ref: ${{ env.BASE_BRANCH }}
+          ref: ${{ needs.prepare.outputs.base_sha }}
           persist-credentials: false
 
       - name: Install pnpm
@@ -262,6 +269,7 @@ jobs:
           path: ${{ runner.temp }}/out
           if-no-files-found: ignore
           retention-days: 3
+          overwrite: true
 
   # PR を作り、記録を残し、止まったら Issue に書く（トークンは取れない）
   publish:
@@ -286,14 +294,23 @@ jobs:
         run: mkdir -p "$RUNNER_TEMP/work" "$RUNNER_TEMP/out"
 
       - name: Receive the plan
+        if: always()
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
           name: summarize-work
           path: ${{ runner.temp }}/work
 
+      # write が書き終えた（success）なら、結果は必ず受け取る（受け取れないと費用の記録が消えるので失敗にする）
       - name: Receive written summaries
-        if: needs.write.result != 'skipped'
+        if: always() && needs.write.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: summarize-written
+          path: ${{ runner.temp }}/out
+
+      - name: Receive partial results of a failed write
+        if: always() && (needs.write.result == 'failure' || needs.write.result == 'cancelled')
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -301,23 +318,33 @@ jobs:
           path: ${{ runner.temp }}/out
 
       - name: Pick the state to keep
+        if: always()
         shell: bash
+        env:
+          WRITE: ${{ needs.write.result }}
         run: |
           # write が走ったならその記録（費用を足したもの）、走らなかったなら prepare の記録を残す
-          mkdir -p "$RUNNER_TEMP/state"
+          mkdir -p "$RUNNER_TEMP/state" "$RUNNER_TEMP/out"
           if [ -f "$RUNNER_TEMP/out/state.json" ]; then
             cp "$RUNNER_TEMP/out/state.json" "$RUNNER_TEMP/state/state.json"
-          elif [ -f "$RUNNER_TEMP/work/state/state.json" ]; then
-            cp "$RUNNER_TEMP/work/state/state.json" "$RUNNER_TEMP/state/state.json"
+          else
+            if [ "$WRITE" != "skipped" ]; then
+              echo "要約を書くジョブの費用の記録を受け取れませんでした（前の記録のまま残します・Console の使用量で確かめてください）" > "$RUNNER_TEMP/reason.txt"
+            fi
+            if [ -f "$RUNNER_TEMP/work/state/state.json" ]; then
+              cp "$RUNNER_TEMP/work/state/state.json" "$RUNNER_TEMP/state/state.json"
+            fi
           fi
 
       - name: Save state
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: summarize-state
           path: ${{ runner.temp }}/state/state.json
           if-no-files-found: ignore
           retention-days: 90
+          overwrite: true
 
       - name: Install pnpm
         if: needs.write.result == 'success'
@@ -353,10 +380,15 @@ jobs:
           else
             git switch -C "$BOT_BRANCH"
           fi
-          [ -s "$RUNNER_TEMP/out/contents.tar" ] && tar -xf "$RUNNER_TEMP/out/contents.tar"
-          # 渡ってきたのが要約のファイルだけかを確かめる（ほかの場所に書かせない）
-          if git status --porcelain=v1 -z --untracked-files=all | tr '\0' '\n' | grep -v '^?? data/yokohama/contents/[^/]*/[^/]*\.\(normal\|hard\)\.md$' | grep -q .; then
-            echo "要約以外のファイルが渡ってきました。PR を作らずに止めます" > "$RUNNER_TEMP/reason.txt"
+          if [ -s "$RUNNER_TEMP/out/contents.tar" ]; then
+            tar --no-same-owner --no-same-permissions -xf "$RUNNER_TEMP/out/contents.tar"
+          fi
+          # 渡ってきたのが新しい要約のファイル（普通のファイル）だけかを確かめる（ほかの場所に書かせない・既存を上書きさせない）
+          changed=$(git status --porcelain=v1 -z --untracked-files=all | tr '\0' '\n')
+          bad=$(grep -v '^?? data/yokohama/contents/[^/]*/[^/]*\.\(normal\|hard\)\.md$' <<< "$changed" | grep -v '^$' || true)
+          links=$(find data/yokohama/contents -type l | head -1)
+          if [ -n "$bad" ] || [ -n "$links" ]; then
+            echo "要約以外のファイル（または既存の要約の書き換え・リンク）が渡ってきました。PR を作らずに止めます" > "$RUNNER_TEMP/reason.txt"
             exit 1
           fi
           pnpm install --frozen-lockfile --filter @mirai-gikai/yokohama-data...
