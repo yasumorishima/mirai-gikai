@@ -13,7 +13,7 @@
 | データの正 | このリポジトリの `data/yokohama/sessions/*.json`（会期と議案）と `data/yokohama/contents/<会期>/<議案>.{normal,hard}.md`（要約）。取り込みと整形は `packages/yokohama-data` |
 | DB | Neon（Data API＝PostgREST）。`sync_neon.yml` が `data/yokohama` の変更を push のたびに反映する。DB を手で書き換えない |
 | 取り込み | `scrape_yokohama.yml`（毎日）が市のサイトから会期・議案を読み、bot の PR を出す |
-| 要約 | `summarize_yokohama.yml`（毎日・件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |
+| 要約 | `summarize_yokohama.yml`（毎日と `data/yokohama/sessions` への push・件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |
 | 問い合わせ | サイトの `/contact` → GitHub App が非公開の受け取り用リポジトリに Issue を立てる |
 
 要約がそろった議案だけが公開（`publish_status = published`）。要約は新しい定例会から順に足しているので、古い回は「まだ要約を作っていないため載せていない」と表示する（議案が無いとは書かない）。
