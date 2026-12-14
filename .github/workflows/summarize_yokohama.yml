@@ -1,0 +1,209 @@
+name: Summarize Yokohama Bills
+
+# 要約（normal・hard）の無い議案の要約を Claude Code で書き、PR にする。merge すると公開になる。
+# Claude Code は運営者の定額プランのトークン（Secret CLAUDE_CODE_OAUTH_TOKEN・`claude setup-token` で発行）で動かす。
+# 従量課金の API キーは使わない。サイトの利用者のためには動かさない（運営者の作業のためだけ）。
+# プランの上限・トークンの問題で書けなかったときは、Issue「要約対応必要」に書く。
+on:
+  push:
+    branches: [yokohama/develop]
+    paths:
+      - "data/yokohama/sessions/**"
+  schedule:
+    # 毎日 JST 03:23（残っている議案を新しい会期から少しずつ）
+    - cron: "23 18 * * *"
+  workflow_dispatch:
+    inputs:
+      memo:
+        description: "手動で走らせる理由"
+        required: true
+      limit:
+        description: "書く議案の数（1〜100）"
+        required: false
+        default: "10"
+      slug:
+        description: "会期を絞るとき（例 r08-4）。空なら新しい会期から"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: summarize-yokohama
+  cancel-in-progress: false
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      BASE_BRANCH: yokohama/develop
+      BOT_BRANCH: bot/yokohama-summaries
+      ISSUE_TITLE: 要約対応必要
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.BASE_BRANCH }}
+          fetch-depth: 0
+
+      - name: Check token
+        id: token
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "reason=Secret CLAUDE_CODE_OAUTH_TOKEN が未設定です（手元で claude setup-token を実行して登録）" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: Continue on the open PR
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 開いている要約の PR があれば、その続きに書く（同じ議案を二度書かない）
+          open=$(gh pr list --head "$BOT_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$open" ] && git fetch origin "$BOT_BRANCH"; then
+            git switch -C "$BOT_BRANCH" "origin/$BOT_BRANCH"
+            git merge --no-edit "origin/$BASE_BRANCH"
+          else
+            git switch -C "$BOT_BRANCH"
+          fi
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061 # v4.2.0
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install tools
+        run: |
+          pnpm install --frozen-lockfile --filter @mirai-gikai/yokohama-data...
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+
+      - name: Plan
+        id: plan
+        shell: bash
+        env:
+          LIMIT: ${{ inputs.limit || '10' }}
+          SLUG: ${{ inputs.slug || '' }}
+        run: |
+          args=(--limit "$LIMIT" --out "$RUNNER_TEMP/plan.json")
+          if [ -n "$SLUG" ]; then args+=(--slug "$SLUG"); fi
+          pnpm --silent --filter @mirai-gikai/yokohama-data summarize plan "${args[@]}"
+          echo "count=$(jq length "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
+          echo "slugs=$(jq -r '[.[].slug] | unique | join(" ")' "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Read 内容 for the planned sessions
+        if: steps.plan.outputs.count != '0'
+        shell: bash
+        env:
+          SLUGS: ${{ steps.plan.outputs.slugs }}
+        run: |
+          # PDF の無い議案の資料（市の「内容：」の文）を .cache に取る。事実の JSON はこの PR では変えない
+          for s in $SLUGS; do
+            pnpm --silent --filter @mirai-gikai/yokohama-data scrape -- --slug "$s" || echo "::warning::$s の内容を取れませんでした"
+          done
+          git checkout -- data/yokohama/sessions
+          git clean -fdq -- data/yokohama/sessions
+
+      - name: Write summaries
+        id: write
+        if: steps.plan.outputs.count != '0'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          pnpm --silent --filter @mirai-gikai/yokohama-data summarize write \
+            --plan "$RUNNER_TEMP/plan.json" --report "$RUNNER_TEMP/report.json"
+
+      - name: Validate
+        if: steps.plan.outputs.count != '0'
+        run: |
+          pnpm --silent --filter @mirai-gikai/yokohama-data build-sync "$RUNNER_TEMP/payload.json"
+
+      - name: Open or update PR
+        if: steps.plan.outputs.count != '0'
+        shell: bash
+        run: |
+          git add data/yokohama/contents
+          if git diff --cached --quiet; then
+            echo "書けた要約なし"
+          else
+            n=$(jq '.done | length' "$RUNNER_TEMP/report.json")
+            git commit -q -m "data: 議案の要約を追加（自動・${n} 件）"
+          fi
+          if [ "$(git rev-list --count "origin/$BASE_BRANCH..HEAD")" = "0" ]; then
+            exit 0
+          fi
+          git push origin "$BOT_BRANCH"
+          files=$(git diff --name-only "origin/$BASE_BRANCH...HEAD" -- data/yokohama/contents | grep -c '\.normal\.md$' || true)
+          {
+            echo "Claude Code が議案 PDF（PDF が無い議案は市の「内容」の文）から書いた要約です（自動・運営者のプランで実行）。"
+            echo "書いてから、別の実行で資料と照らして直しています。**merge するとサイトに公開されます。**"
+            echo
+            echo "この PR の議案：${files} 件"
+            echo
+            echo "## 今回の実行（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})）"
+            jq -r '.done[] | "- \(.key)：\(.check)" + (if (.warnings|length) > 0 then "\n  - ⚠️ " + (.warnings|join("\n  - ⚠️ ")) else "" end)' "$RUNNER_TEMP/report.json"
+            jq -r 'if (.failed|length) > 0 then "\n### 書けなかった議案\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$RUNNER_TEMP/report.json"
+            echo
+            echo "## 見てほしいこと"
+            echo "- 数・日付・金額・条番号が議案と合っているか（⚠️ の付いた議案は特に、資料の文の写しになっていないか）"
+            echo "- 評価（よい・わるい・期待・懸念）を書いていないか、請願は請願者の主張として書いているか"
+            echo
+            echo "※ GITHUB_TOKEN で作った PR なので、ほかの workflow は自動では走りません（データだけの変更）。"
+          } > "$RUNNER_TEMP/body.md"
+          existing=$(gh pr list --head "$BOT_BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh pr comment "$existing" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "$BASE_BRANCH" --head "$BOT_BRANCH" \
+              --title "data: 議案の要約を追加（自動）" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: Report to issue when stopped
+        if: always()
+        shell: bash
+        env:
+          TOKEN_REASON: ${{ steps.token.outputs.reason }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          reason="$TOKEN_REASON"
+          if [ -z "$reason" ] && [ -f "$RUNNER_TEMP/report.json" ]; then
+            reason=$(jq -r '.stopped // empty' "$RUNNER_TEMP/report.json")
+          fi
+          if [ -z "$reason" ] && [ "$JOB_STATUS" != "success" ]; then
+            reason="workflow が途中で失敗しました（ログを見てください）"
+          fi
+          if [ -z "$reason" ] && [ -f "$RUNNER_TEMP/report.json" ] \
+            && [ "$(jq '.failed | length' "$RUNNER_TEMP/report.json")" != "0" ]; then
+            reason="書けなかった議案があります"
+          fi
+          [ -z "$reason" ] && exit 0
+          {
+            echo "要約の自動作成で対応が必要です（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})）。"
+            echo
+            echo "理由：${reason}"
+            if [ -f "$RUNNER_TEMP/report.json" ]; then
+              jq -r 'if (.pending|length) > 0 then "\n手を付けていない議案（次の実行で続きから書きます）：\n" + ([.pending[] | "- \(.)"] | join("\n")) else "" end' "$RUNNER_TEMP/report.json"
+              jq -r 'if (.failed|length) > 0 then "\n書けなかった議案：\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$RUNNER_TEMP/report.json"
+            fi
+          } > "$RUNNER_TEMP/issue.md"
+          existing=$(gh issue list --state open --search "in:title ${ISSUE_TITLE}" --json number,title --jq ".[] | select(.title == \"${ISSUE_TITLE}\") | .number" | head -1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/issue.md"
+          fi

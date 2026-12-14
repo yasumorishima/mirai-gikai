@@ -35,3 +35,11 @@ Neon の Data API（PostgREST 互換）に、`role: anonymous` の JWT を付け
 
 - 置き場所は `data/yokohama/contents/<会期>/<議案番号>.normal.md` と `.hard.md`。先頭は `---`・`title: …`・`summary: …`・`---` の 4 行だけ。サイトは選んだ難易度の要約がある議案だけを出すので、2 つは必ずそろえる（片方だけなら同期が止まる）。
 - 議案 PDF を読み、自分の言葉で書く。市の議案一覧の文や PDF の文を写さない（横浜市サイトポリシー）。資料に無いこと・評価（賛否・メリット・懸念）は書かない。
+
+## 要約の自動作成（`summarize_yokohama.yml`）
+
+- 要約の無い議案を新しい会期から選び（既定 10 件）、Claude Code が議案 PDF（PDF が無い議案は市の「内容」の文）から normal・hard を書き、別の実行で資料と照らして直します。書けたものは PR「data: 議案の要約を追加（自動）」に入ります。**merge すると公開になります。**
+- 走るのは、議案データの PR を merge したとき・毎日 JST 03:23・手動（`limit`・`slug` を指定できる）。
+- Claude Code は運営者の定額プランで動かします（従量課金の API キーは使いません）。手元で `claude setup-token` を実行し、出たトークンを GitHub の Secret `CLAUDE_CODE_OAUTH_TOKEN` に入れます。サイトの利用者のためには動かしません。
+- プランの上限・トークンの期限切れ・書けなかった議案があると、Issue「要約対応必要」に書きます。次の実行で続きから書きます。
+- 書き方の決まりは `packages/yokohama-data/prompts/`（`write.md`・`check.md`）。評価の言葉があるものは PR に入れず、資料と同じ文字が 50 字以上続くものは PR に ⚠️ を付けます。
