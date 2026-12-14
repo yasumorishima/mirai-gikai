@@ -16,12 +16,12 @@ export function ReportProblemButton() {
     >
       <Image
         src="/icons/report-error.svg"
-        alt="報告アイコン"
+        alt=""
         width={20}
         height={20}
         className="shrink-0"
       />
-      問題を報告する
+      このサイトの誤りを運営者に知らせる
     </a>
   );
 }

@@ -62,7 +62,7 @@ export const siteConfig = {
     "https://github.com/yasumorishima/mirai-gikai/tree/yokohama/develop" as string,
   externalLinks: {
     /** ★ 誤り報告フォーム（本家のフォームを流用せず、自前のものを用意すること） */
-    report: "https://github.com/yasumorishima/mirai-gikai/issues/new",
+    report: "/contact",
     /** サービス説明記事（note 等）。空文字列なら関連リンクを表示しない */
     aboutNote: "",
     /**

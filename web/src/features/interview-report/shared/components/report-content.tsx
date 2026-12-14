@@ -111,7 +111,7 @@ export function ReportContent({
       {children}
 
       <div className="flex flex-col gap-3 items-center">
-        {/* 記事を共有するボタン */}
+        {/* このページを人に教えるボタン */}
         {share && (
           <ShareArticleButton
             billName={share.billName}
@@ -122,7 +122,7 @@ export function ReportContent({
         )}
         {/* 議案の記事に戻るボタン */}
         <BackToBillButton billId={billId} from={from} />
-        {/* 問題を報告する */}
+        {/* このサイトの誤りを運営者に知らせる */}
         <ReportProblemButton />
       </div>
 

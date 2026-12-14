@@ -8,12 +8,10 @@ export default defineConfig({
     include: ["src/**/*.integration.test.ts"],
     setupFiles: [path.resolve(__dirname, "vitest.integration.setup.ts")],
     // テスト間のデータ干渉を防ぐためシーケンシャル実行
+    // （Vitest 4 で poolOptions.forks.singleFork は効かなくなり、maxWorkers: 1 に置き換わった。
+    //  効いていなかったため、テスト用ユーザーの作成が並んで走り、たまに失敗していた）
     pool: "forks",
-    poolOptions: {
-      forks: {
-        singleFork: true,
-      },
-    },
+    maxWorkers: 1,
     testTimeout: 30000,
     coverage: {
       provider: "v8",

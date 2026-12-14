@@ -85,7 +85,7 @@ export function BillShareModal({
       <div className="bg-white rounded-2xl p-7 w-[370px] max-w-full flex flex-col items-center gap-9">
         {/* タイトル */}
         <h2 className="text-xl font-bold text-gray-800 text-center w-full">
-          記事を共有する
+          このページを人に教える
         </h2>
 
         {/* サムネイル画像エリア */}
@@ -103,7 +103,7 @@ export function BillShareModal({
         {/* シェアセクション */}
         <div className="flex flex-col items-center gap-4 w-full">
           <p className="text-base font-bold text-gray-800 text-center">
-            シェアして議会の議論をオープンに
+            送り方を選んでください
           </p>
 
           {/* SNSアイコン */}

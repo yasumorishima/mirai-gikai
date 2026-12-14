@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CouncilSession } from "../types";
-import { groupSessionsByYear } from "./group-sessions-by-year";
+import { groupSessionsByYear, withWesternYear } from "./group-sessions-by-year";
 
 function s(
   id: string,
@@ -80,5 +80,17 @@ describe("groupSessionsByYear", () => {
 
   it("空なら空", () => {
     expect(groupSessionsByYear([])).toEqual([]);
+  });
+});
+
+describe("withWesternYear", () => {
+  it("和暦に西暦を添える", () => {
+    expect(withWesternYear("令和8年")).toBe("令和8年（2026年）");
+    expect(withWesternYear("令和元年")).toBe("令和元年（2019年）");
+    expect(withWesternYear("平成31年")).toBe("平成31年（2019年）");
+  });
+
+  it("和暦でなければそのまま", () => {
+    expect(withWesternYear("2018年")).toBe("2018年");
   });
 });

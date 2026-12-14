@@ -80,3 +80,15 @@ export function groupSessionsByYear(
   groups.sort((a, b) => b.latestStart.localeCompare(a.latestStart));
   return groups.map(({ year, sessions }) => ({ year, sessions }));
 }
+
+/**
+ * 「令和8年」→「令和8年（2026年）」。和暦だけだと西暦の年が分からない人がいるため。
+ * 和暦でなければそのまま返す。
+ */
+export function withWesternYear(year: string): string {
+  const m = year.match(/^(令和|平成)(元|\d+)年$/);
+  if (!m) return year;
+  const n = m[2] === "元" ? 1 : Number(m[2]);
+  const western = (m[1] === "令和" ? 2018 : 1988) + n;
+  return `${year}（${western}年）`;
+}

@@ -28,7 +28,7 @@ export function ShareArticleButton({
         className="w-full text-base"
       >
         <Upload className="w-5 h-5" />
-        記事を共有する
+        このページを人に教える（LINE・X など）
       </Button>
       <ReportShareModal
         isOpen={isShareModalOpen}

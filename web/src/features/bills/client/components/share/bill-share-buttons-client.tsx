@@ -44,12 +44,12 @@ export function BillShareButtonsClient({
         >
           <Image
             src="/icons/ios-share.svg"
-            alt="共有アイコン"
+            alt=""
             width={28}
             height={28}
             className="shrink-0"
           />
-          記事を共有する
+          このページを人に教える（LINE・X など）
         </Button>
         {reportUrl && (
           <Button
@@ -59,13 +59,18 @@ export function BillShareButtonsClient({
           >
             <Image
               src="/icons/report-error.svg"
-              alt="報告アイコン"
+              alt=""
               width={26}
               height={26}
               className="shrink-0"
             />
-            問題を報告する
+            このサイトの誤りを運営者に知らせる
           </Button>
+        )}
+        {reportUrl && (
+          <p className="text-center text-sm text-mirai-text">
+            横浜市会や市役所への連絡ではありません
+          </p>
         )}
       </div>
 
