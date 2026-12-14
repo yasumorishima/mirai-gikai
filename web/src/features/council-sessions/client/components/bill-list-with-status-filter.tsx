@@ -159,7 +159,7 @@ export function BillListWithStatusFilter({
                 : "bg-mirai-surface-grouped text-mirai-text-muted hover:bg-mirai-surface-muted"
             }`}
           >
-            すべてのタグ
+            すべてのテーマ
           </Button>
           {uniqueTags.map((tag) => (
             <Button
