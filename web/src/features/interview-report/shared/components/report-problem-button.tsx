@@ -12,7 +12,7 @@ export function ReportProblemButton() {
       href={EXTERNAL_LINKS.REPORT}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-center gap-1.5 py-2 text-base font-bold"
+      className="flex items-center justify-center gap-1.5 py-2 text-center text-base font-bold"
     >
       <Image
         src="/icons/report-error.svg"
@@ -21,7 +21,10 @@ export function ReportProblemButton() {
         height={20}
         className="shrink-0"
       />
-      このサイトの誤りを運営者に知らせる
+      <span>
+        <span className="inline-block">このサイトの誤りを</span>
+        <span className="inline-block">運営者に知らせる</span>
+      </span>
     </a>
   );
 }

@@ -26,7 +26,7 @@ export function LinkButton({
     <Button
       asChild
       variant="outline"
-      className="w-fit rounded-full px-6 py-3 h-auto"
+      className="w-fit max-w-full rounded-full px-6 py-3 h-auto whitespace-normal text-center"
     >
       <a href={href} target={target} rel={rel}>
         <Image

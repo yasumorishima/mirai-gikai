@@ -25,10 +25,13 @@ export function ShareArticleButton({
       <Button
         type="button"
         onClick={() => setIsShareModalOpen(true)}
-        className="w-full text-base"
+        className="w-full h-auto min-h-13 whitespace-normal text-center text-base"
       >
         <Upload className="w-5 h-5" />
-        このページを人に教える（LINE・X など）
+        <span>
+          <span className="inline-block">このページを人に教える</span>
+          <span className="inline-block">（LINE・X など）</span>
+        </span>
       </Button>
       <ReportShareModal
         isOpen={isShareModalOpen}

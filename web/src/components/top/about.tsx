@@ -81,7 +81,8 @@ export function About() {
                       height: 17,
                     }}
                   >
-                    本家「みらい議会」（国会版）を見に行く
+                    <span className="inline-block">本家「みらい議会」</span>
+                    <span className="inline-block">（国会版）を見に行く</span>
                   </LinkButton>
                 </div>
               </div>

@@ -40,7 +40,7 @@ export function BillShareButtonsClient({
         <Button
           variant="default"
           onClick={handleShare}
-          className="rounded-full px-6 py-3 h-auto font-bold text-base bg-mirai-gradient text-gray-800 hover:opacity-90 border border-gray-800"
+          className="rounded-full px-6 py-3 h-auto whitespace-normal text-center font-bold text-base bg-mirai-gradient text-gray-800 hover:opacity-90 border border-gray-800"
         >
           <Image
             src="/icons/ios-share.svg"
@@ -49,13 +49,16 @@ export function BillShareButtonsClient({
             height={28}
             className="shrink-0"
           />
-          このページを人に教える（LINE・X など）
+          <span>
+            <span className="inline-block">このページを人に教える</span>
+            <span className="inline-block">（LINE・X など）</span>
+          </span>
         </Button>
         {reportUrl && (
           <Button
             variant="outline"
             onClick={handleReport}
-            className="rounded-full px-6 py-3 h-auto font-bold text-base bg-white text-gray-800 hover:bg-gray-50 border-gray-800"
+            className="rounded-full px-6 py-3 h-auto whitespace-normal text-center font-bold text-base bg-white text-gray-800 hover:bg-gray-50 border-gray-800"
           >
             <Image
               src="/icons/report-error.svg"
@@ -64,7 +67,10 @@ export function BillShareButtonsClient({
               height={26}
               className="shrink-0"
             />
-            このサイトの誤りを運営者に知らせる
+            <span>
+              <span className="inline-block">このサイトの誤りを</span>
+              <span className="inline-block">運営者に知らせる</span>
+            </span>
           </Button>
         )}
         {reportUrl && (
