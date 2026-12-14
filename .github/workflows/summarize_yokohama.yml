@@ -5,9 +5,11 @@ name: Summarize Yokohama Bills
 # 枠が尽きて API が断ったらそこで止め、Issue「要約対応必要」に書く。1 回の費用にも上限を置く。
 # サイトの利用者のためには動かさない（運営者の作業のためだけ）。
 #
-# 件数と 1 回の費用の上限は、リポジトリの Variables で変えられる（Settings → Secrets and variables → Actions → Variables）
-#   SUMMARY_DAILY_LIMIT … 1 回に書く議案の数（既定 5）
-#   SUMMARY_RUN_MAX_USD … 1 回の費用の上限・米ドル（既定 3）
+# 件数と費用の上限は、リポジトリの Variables で変えられる（Settings → Secrets and variables → Actions → Variables）
+#   SUMMARY_DAILY_LIMIT    … 1 回に書く議案の数（既定 5）
+#   SUMMARY_RUN_MAX_USD    … 1 回の費用の上限・米ドル（既定 3）
+#   SUMMARY_PERIOD_MAX_USD … 期間（毎月 26 日〜）にこの要約で使ってよい合計・米ドル（既定 30。利用枠はほかと共有）
+# 使った費用と書けなかった回数は artifact「summarize-state」で次の実行に引き継ぐ。
 on:
   push:
     branches: [yokohama/develop]
@@ -29,11 +31,17 @@ on:
         description: "会期を絞るとき（例 r08-4）。空なら新しい会期から"
         required: false
         default: ""
+      reset_failures:
+        description: "書けなかった回数を消して、もう一度選ばれるようにする"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: read
 
 concurrency:
   group: summarize-yokohama
@@ -102,6 +110,32 @@ jobs:
           pnpm install --frozen-lockfile --filter @mirai-gikai/yokohama-data...
           sudo apt-get install -y --no-install-recommends poppler-utils
 
+      - name: Load state
+        shell: bash
+        env:
+          RESET: ${{ inputs.reset_failures || false }}
+        run: |
+          # 前の実行の state（使った費用・書けなかった回数）。この workflow がこの repo で作ったものだけを使う
+          mkdir -p "$RUNNER_TEMP/state"
+          if ! list=$(gh api "repos/$GH_REPO/actions/artifacts?name=summarize-state&per_page=50"); then
+            echo "前の実行の記録（artifact）を読めませんでした。費用の合計が分からないので止めます" > "$RUNNER_TEMP/reason.txt"
+            exit 1
+          fi
+          id=$(jq -r --arg repo "$(gh api "repos/$GH_REPO" --jq .id)" '
+            [.artifacts[] | select(.expired | not)
+              | select((.workflow_run.repository_id|tostring) == $repo and (.workflow_run.head_repository_id|tostring) == $repo)]
+            | sort_by(.created_at) | last | .id // empty' <<< "$list")
+          if [ -n "$id" ]; then
+            gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$RUNNER_TEMP/state.zip"
+            unzip -o -q "$RUNNER_TEMP/state.zip" -d "$RUNNER_TEMP/state"
+            echo "前の記録：artifact $id"
+          else
+            echo "前の記録なし（初回）"
+          fi
+          if [ "$RESET" = "true" ]; then
+            pnpm --silent --filter @mirai-gikai/yokohama-data summarize reset-failures --state "$RUNNER_TEMP/state/state.json"
+          fi
+
       - name: Plan
         id: plan
         shell: bash
@@ -109,7 +143,7 @@ jobs:
           LIMIT: ${{ inputs.limit || vars.SUMMARY_DAILY_LIMIT || '5' }}
           SLUG: ${{ inputs.slug || '' }}
         run: |
-          args=(--limit "$LIMIT" --out "$RUNNER_TEMP/plan.json")
+          args=(--limit "$LIMIT" --state "$RUNNER_TEMP/state/state.json" --out "$RUNNER_TEMP/plan.json")
           if [ -n "$SLUG" ]; then args+=(--slug "$SLUG"); fi
           pnpm --silent --filter @mirai-gikai/yokohama-data summarize plan "${args[@]}"
           echo "count=$(jq length "$RUNNER_TEMP/plan.json")" >> "$GITHUB_OUTPUT"
@@ -133,9 +167,12 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_USD: ${{ vars.SUMMARY_RUN_MAX_USD || '3' }}
+          PERIOD_MAX_USD: ${{ vars.SUMMARY_PERIOD_MAX_USD || '30' }}
         run: |
           pnpm --silent --filter @mirai-gikai/yokohama-data summarize write \
-            --plan "$RUNNER_TEMP/plan.json" --report "$RUNNER_TEMP/report.json" --max-usd "$MAX_USD"
+            --plan "$RUNNER_TEMP/plan.json" --state "$RUNNER_TEMP/state/state.json" \
+            --report "$RUNNER_TEMP/report.json" \
+            --max-usd "$MAX_USD" --period-max-usd "$PERIOD_MAX_USD" --period-day 26
 
       - name: Validate
         if: steps.plan.outputs.count != '0'
@@ -147,9 +184,8 @@ jobs:
         shell: bash
         run: |
           git add data/yokohama/contents
-          [ -f data/yokohama/summary-failures.json ] && git add data/yokohama/summary-failures.json
           if git diff --cached --quiet; then
-            echo "変更なし"
+            echo "書けた要約なし"
             exit 0
           fi
           n=$(jq '.done | length' "$RUNNER_TEMP/report.json")
@@ -157,8 +193,10 @@ jobs:
           if [ -n "$OPEN_PR" ]; then
             git push origin "$BOT_BRANCH"
           else
-            # 前の PR（merge・close 済み）の古いブランチが残っていても上書きする
-            git push --force origin "$BOT_BRANCH"
+            # 前の PR（merge・close 済み）の古いブランチが残っていても上書きする。
+            # ただし、いま見えている古いブランチから誰かが動かしていたら上書きしない
+            old=$(git ls-remote origin "refs/heads/$BOT_BRANCH" | cut -f1)
+            git push --force-with-lease="$BOT_BRANCH:$old" origin "$BOT_BRANCH"
           fi
           files=$(git diff --name-only "origin/$BASE_BRANCH...HEAD" -- data/yokohama/contents | grep -c '\.normal\.md$' || true)
           {
@@ -167,9 +205,12 @@ jobs:
             echo
             echo "この PR の議案：${files} 件"
             echo
-            echo "## 今回の実行（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})・費用 \$$(jq -r '.total.usd*100|round/100' "$RUNNER_TEMP/report.json")）"
+            echo "## 今回の実行（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})）"
+            jq -r '"費用：今回 $\(.total.usd*100|round/100)・期間（26 日〜）の合計 $\(.periodUsd*100|round/100)"' "$RUNNER_TEMP/report.json"
+            echo
             jq -r '.done[] | "- \(.key)：\(.check)（$\(.usage.usd*1000|round/1000)）" + (if (.warnings|length) > 0 then "\n  - ⚠️ " + (.warnings|join("\n  - ⚠️ ")) else "" end)' "$RUNNER_TEMP/report.json"
-            jq -r 'if (.failed|length) > 0 then "\n### 書けなかった議案（data/yokohama/summary-failures.json に記録・2 回で選ばなくなる）\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$RUNNER_TEMP/report.json"
+            jq -r 'if (.failed|length) > 0 then "\n### 書けなかった議案（2 回で選ばなくなる。手動実行の reset_failures で戻せる）\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$RUNNER_TEMP/report.json"
+            jq -r 'if .budget then "\n※ \(.budget)" else "" end' "$RUNNER_TEMP/report.json"
             echo
             echo "## 見てほしいこと"
             echo "- 数・日付・金額・条番号が議案と合っているか（⚠️ の付いた議案は特に、資料の文の写しになっていないか）"
@@ -183,6 +224,15 @@ jobs:
             gh pr create --base "$BASE_BRANCH" --head "$BOT_BRANCH" \
               --title "data: 議案の要約を追加（自動）" --body-file "$RUNNER_TEMP/body.md"
           fi
+
+      - name: Save state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: summarize-state
+          path: ${{ runner.temp }}/state/state.json
+          if-no-files-found: ignore
+          retention-days: 90
 
       - name: Report to issue when stopped
         if: always()
@@ -208,7 +258,7 @@ jobs:
             echo
             echo "理由：${reason}"
             if [ -f "$RUNNER_TEMP/report.json" ]; then
-              jq -r '"\n今回の費用：$\(.total.usd*100|round/100)（\(.model)）"' "$RUNNER_TEMP/report.json"
+              jq -r '"\n費用：今回 $\(.total.usd*100|round/100)・期間（26 日〜）の合計 $\(.periodUsd*100|round/100)（\(.model)）"' "$RUNNER_TEMP/report.json"
               jq -r 'if (.pending|length) > 0 then "\n手を付けていない議案（次の実行で続きから書きます）：\n" + ([.pending[] | "- \(.)"] | join("\n")) else "" end' "$RUNNER_TEMP/report.json"
               jq -r 'if (.failed|length) > 0 then "\n書けなかった議案：\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$RUNNER_TEMP/report.json"
             fi

@@ -5,10 +5,15 @@ import {
   checkRules,
   classifyApiError,
   costOf,
+  finalText,
   longestCommonRun,
+  periodStart,
   StopError,
+  safeLine,
   selectTargets,
+  spentSince,
   toContentFile,
+  usageOf,
 } from "./summarize";
 import type { ScrapedBill, ScrapedSession } from "./types";
 
@@ -172,5 +177,100 @@ describe("costOf", () => {
       "claude-opus-5-5"
     );
     expect(usd).toBeCloseTo(4 + 20 + 5 + 0.2);
+  });
+});
+
+describe("usageOf", () => {
+  it("拒否で別モデルに回ったら、断ったモデルの分も足し、表に無いモデルは高い単価で数える", () => {
+    const u = usageOf(
+      {
+        input_tokens: 0,
+        output_tokens: 1000,
+        iterations: [
+          {
+            type: "message",
+            model: "claude-opus-5-5",
+            input_tokens: 0,
+            output_tokens: 1_000_000,
+          },
+          {
+            type: "fallback_message",
+            model: "claude-opus-4-8",
+            input_tokens: 0,
+            output_tokens: 1_000_000,
+          },
+          {
+            type: "fallback_message",
+            model: "claude-new-model",
+            input_tokens: 0,
+            output_tokens: 1_000_000,
+          },
+        ],
+      },
+      "claude-opus-5-5"
+    );
+    expect(u.output).toBe(3_000_000);
+    expect(u.usd).toBeCloseTo(20 + 25 + 50);
+  });
+
+  it("iterations が無ければ top-level を主のモデルで数える", () => {
+    const u = usageOf(
+      { input_tokens: 1_000_000, output_tokens: 0 },
+      "claude-opus-5-5"
+    );
+    expect(u.usd).toBeCloseTo(4);
+  });
+});
+
+describe("finalText", () => {
+  it("最後の切り替えより後の text だけを読む", () => {
+    expect(
+      finalText([
+        { type: "text", text: '{"途中' },
+        { type: "fallback" },
+        { type: "thinking" },
+        { type: "text", text: '{"a":1}' },
+      ])
+    ).toBe('{"a":1}');
+    expect(
+      finalText([
+        { type: "text", text: "x" },
+        { type: "text", text: "y" },
+      ])
+    ).toBe("xy");
+  });
+});
+
+describe("periodStart / spentSince", () => {
+  it("毎月 26 日 0 時（日本時間）から数える", () => {
+    expect(
+      periodStart(new Date("2026-12-14T00:00:00Z"), 26).toISOString()
+    ).toBe("2026-11-25T15:00:00.000Z");
+    expect(
+      periodStart(new Date("2026-12-25T15:00:00Z"), 26).toISOString()
+    ).toBe("2026-12-25T15:00:00.000Z");
+    expect(
+      periodStart(new Date("2027-01-10T00:00:00Z"), 26).toISOString()
+    ).toBe("2026-12-25T15:00:00.000Z");
+  });
+
+  it("期間の始まり以降の費用だけを足す", () => {
+    const state = {
+      spend: [
+        { at: "2026-11-20T00:00:00Z", usd: 5 },
+        { at: "2026-11-30T00:00:00Z", usd: 2 },
+        { at: "2026-12-10T00:00:00Z", usd: 1.5 },
+      ],
+      failures: {},
+    };
+    expect(spentSince(state, new Date("2026-11-25T15:00:00Z"))).toBeCloseTo(
+      3.5
+    );
+  });
+});
+
+describe("safeLine", () => {
+  it("メンションと改行を無害にする", () => {
+    expect(safeLine("直した\n@someone へ")).toBe("直した ＠someone へ");
   });
 });
