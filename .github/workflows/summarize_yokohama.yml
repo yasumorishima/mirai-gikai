@@ -419,7 +419,7 @@ jobs:
             echo "## 今回の実行（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})）"
             jq -r '"費用：今回 $\(.total.usd*100|round/100)・期間（26 日〜）の合計 $\(.periodUsd*100|round/100)"' "$R"
             echo
-            jq -r '.done[] | "- \(.key)：\(.check)（$\(.usage.usd*1000|round/1000)）" + (if ((.tags // []) | length) > 0 then "\n  - テーマ：" + (.tags | join("・")) else "" end) + (if (.warnings|length) > 0 then "\n  - ⚠️ " + (.warnings|join("\n  - ⚠️ ")) else "" end)' "$R"
+            jq -r '.done[] | "- \(.key)：\(.check)（$\(.usage.usd*1000|round/1000)）" + (if ((.tags // []) | length) > 0 then "\n  - テーマ：" + (.tags | join("、")) else "" end) + (if (.warnings|length) > 0 then "\n  - ⚠️ " + (.warnings|join("\n  - ⚠️ ")) else "" end)' "$R"
             jq -r 'if (.failed|length) > 0 then "\n### 書けなかった議案（2 回で選ばなくなる。手動実行の reset_failures で戻せる）\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$R"
             jq -r 'if .budget then "\n※ \(.budget)" else "" end' "$R"
             echo

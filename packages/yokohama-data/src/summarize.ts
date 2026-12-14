@@ -695,7 +695,7 @@ async function writeOne(
   if (picked.length === 0) warnings.push("テーマを選べなかった（人が付ける）");
   if (dropped.length > 0) {
     warnings.push(
-      `テーマを ${MAX_TAGS_PER_BILL} つまでにそろえた（外した：${safeLine(dropped.join("・"), 80)}）`
+      `テーマを ${MAX_TAGS_PER_BILL} つまでにそろえた（外した：${safeLine(dropped.join("、"), 80)}）`
     );
   }
   const bodies: [string, string][] = [];

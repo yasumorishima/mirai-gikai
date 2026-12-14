@@ -34,6 +34,10 @@ export function parseTags(json: unknown, where: string): Tag[] {
     if (typeof name !== "string" || !name.trim() || name !== name.trim()) {
       throw new Error(`name が空か、前後に空白があります: ${at}`);
     }
+    // 要約の tags: は NFC にそろえて読むので、一覧の名前も NFC で書く（Mac の NFD のままだと合わない）
+    if (name !== name.normalize("NFC")) {
+      throw new Error(`name の文字の形が NFC ではありません: ${at}`);
+    }
     // 要約の tags: は「、」「,」で区切るので、名前には使えない
     if (/[,、\n]/.test(name))
       throw new Error(`name に区切りの文字があります: ${at}`);
@@ -83,12 +87,15 @@ export function pickTags(
   const picked: string[] = [];
   const dropped: string[] = [];
   for (const c of chosen) {
-    const name = typeof c === "string" ? c.trim() : String(c);
+    const name = (typeof c === "string" ? c : String(c))
+      .trim()
+      .normalize("NFC");
+    if (picked.includes(name) || dropped.includes(name)) continue;
     if (!known.has(name) || picked.length >= MAX_TAGS_PER_BILL) {
-      if (!picked.includes(name)) dropped.push(name);
+      dropped.push(name);
       continue;
     }
-    if (!picked.includes(name)) picked.push(name);
+    picked.push(name);
   }
   return { picked, dropped };
 }

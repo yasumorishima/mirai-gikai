@@ -29,6 +29,9 @@ describe("parseTags", () => {
     expect(() => parseTags([{ ...ok, name: "交通、バス" }], "t")).toThrow(
       /区切り/
     );
+    expect(() =>
+      parseTags([{ ...ok, name: "こども".normalize("NFD") }], "t")
+    ).toThrow(/NFC/);
     expect(() => parseTags([{ ...ok, emoji: "" }], "t")).toThrow(/emoji/);
     expect(() => parseTags([{ ...ok, description: "" }], "t")).toThrow(
       /description/
@@ -54,7 +57,7 @@ describe("pickTags", () => {
       picked: ["交通", "福祉・医療"],
       dropped: [],
     });
-    expect(pickTags(["交通", "交通", "道路"], tags)).toEqual({
+    expect(pickTags(["交通", "交通", "道路", "道路"], tags)).toEqual({
       picked: ["交通"],
       dropped: ["道路"],
     });

@@ -236,7 +236,7 @@ function buildTagRows(
     const unknown = f.tags.filter((t) => !known.has(t));
     if (unknown.length > 0) {
       throw new Error(
-        `テーマの一覧（data/yokohama/tags.json）に無いテーマです: ${unknown.join("・")}（${where}）`
+        `テーマの一覧（data/yokohama/tags.json）に無いテーマです: ${unknown.join("、")}（${where}）`
       );
     }
     if (new Set(f.tags).size !== f.tags.length) {
