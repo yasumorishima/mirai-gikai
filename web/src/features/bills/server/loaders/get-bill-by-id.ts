@@ -3,6 +3,7 @@ import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/ge
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent, FactionStance } from "../../shared/types";
+import { isUuid } from "../../shared/utils/is-uuid";
 import {
   findFactionStancesByBillId,
   findPublishedBillById,
@@ -11,6 +12,10 @@ import {
 import { getBillContentWithDifficulty } from "./helpers/get-bill-content";
 
 export async function getBillById(id: string): Promise<BillWithContent | null> {
+  // 形が違う ID は DB に問い合わせない（問い合わせると失敗扱いになる）
+  if (!isUuid(id)) {
+    return null;
+  }
   // キャッシュ外でcookiesにアクセス
   const difficultyLevel = await getDifficultyLevel();
   return _getCachedBillById(id, difficultyLevel);
