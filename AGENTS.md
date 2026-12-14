@@ -2,6 +2,41 @@
 
 > **Note**: `CLAUDE.md` は `AGENTS.md` へのシンボリックリンクです。ルールの追加・編集は必ず `AGENTS.md` を直接編集してください。
 
+## みらい議会＠横浜市（このブランチ `yokohama/develop`）
+
+横浜市会の議案（令和元年〜）を、市民がやさしい言葉で読めるようにするサイト。運営は yasumorishima（個人・チームみらいの公式ではない）。以下はこの版だけの決まりで、下の「必須ルール」より優先する。
+
+### どこで何が動くか
+| もの | 場所 |
+|---|---|
+| サイト | https://mirai-gikai-yokohama.vercel.app （Vercel・Root `web`・`yokohama/develop` への push だけ自動デプロイ。ほかのブランチはプレビューを作らない） |
+| データの正 | このリポジトリの `data/yokohama/sessions/*.json`（会期と議案）と `data/yokohama/contents/<会期>/<議案>.{normal,hard}.md`（要約）。取り込みと整形は `packages/yokohama-data` |
+| DB | Neon（Data API＝PostgREST）。`sync_neon.yml` が `data/yokohama` の変更を push のたびに反映する。DB を手で書き換えない |
+| 取り込み | `scrape_yokohama.yml`（毎日）が市のサイトから会期・議案を読み、bot の PR を出す |
+| 要約 | `summarize_yokohama.yml`（毎日・件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |
+| 問い合わせ | サイトの `/contact` → GitHub App が非公開の受け取り用リポジトリに Issue を立てる |
+
+要約がそろった議案だけが公開（`publish_status = published`）。要約は新しい定例会から順に足しているので、古い回は「まだ要約を作っていないため載せていない」と表示する（議案が無いとは書かない）。
+
+### 守ること
+- **サイトの利用者のために AI を動かさない**（AI チャット・AI インタビューは使わない。`siteConfig.features` で切ってある）。AI は運営者の要約作りだけ
+- **市のページの「内容：」の文を写さない**。事実（番号・題名・日付・結果）だけ取り込み、要約は PDF から自分の言葉で書く
+- **利用者を年齢で呼ぶ言葉を、画面・PR・コミット・コメントに書かない**。「読みやすさのため」など目的で書く（議案名・制度名は別）
+- **市民向けの画面から GitHub の Issue 画面に飛ばさない**。意見・誤りの知らせはサイトの `/contact` で受ける。例外はフッターの「ソースコード（GitHub）」（AGPL の公開の案内）だけ
+- ボタンや案内は、行き先が誰か（運営者か、市会・市役所か）が分かるように丁寧に書く。英語の飾り（Scroll・ALL など）は使わない
+- 画面を変えるときは本家 https://gikai.team-mir.ai/ の今の画面とコードを先に見る（この版の土台のテンプレートは本家よりかなり古い）。説明は短くし、長くなるものは畳む。過去の年・前回の定例会も畳む
+- Slack など外部へ投稿しない。有料のサービスを足さない
+- `yokohama/develop` への merge は運営者の承認を得てから
+
+### 確かめ方
+- 変更後は `pnpm --filter web exec tsc --noEmit -p .`・`pnpm --filter web exec vitest run <対象>`・`pnpm --filter web exec biome lint <対象>`
+- 画面の変更は、本番と同じ環境変数の控えで見る：`vercel deploy --prod --skip-domain`（本番のアドレスには付かない。Vercel の保護つき）→ `vercel curl <path> --deployment <URL>` で中身を読める
+- DB を読むコード（PostgREST）は、控えで実データに当てて件数を確かめる。Data API は `like`/`ilike` の値の `*` を「何でも」に置き換える・行数に上限がある（`range` で 1000 行ずつ読む）
+- 結合テストは CI（`integration_test.yml`・手元の Supabase を立てる）で走る。`web/vitest.integration.config.mts` は `maxWorkers: 1`（Vitest 4 では `poolOptions.forks.singleFork` が効かない）
+
+### 作業メモ
+経緯・設定の細部・次にやることは非公開の作業メモ（運営者の private リポジトリ）にある。このリポジトリには秘密の値（鍵・接続文字列・JWT）を書かない。
+
 ## 必須ルール
 
 ### 新地域の立ち上げは調査から始める
