@@ -12,6 +12,7 @@ export const routes = {
   terms: () => "/terms" as const,
   privacy: () => "/privacy" as const,
   contact: () => "/contact" as const,
+  featureUnavailable: () => "/unavailable" as const,
 
   // ── 議案 ──────────────────────────────────────────
   billDetail: (billId: string) => `/bills/${billId}` as const,

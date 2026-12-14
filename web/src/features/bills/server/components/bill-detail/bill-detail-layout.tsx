@@ -27,10 +27,13 @@ export async function BillDetailLayout({
     bill.status === "preparing" ||
     (bill.faction_stances && bill.faction_stances.length > 0);
 
-  const [interviewConfig, publicReportsResult] = await Promise.all([
-    getInterviewConfig(bill.id),
-    getPublicReportsByBillId(bill.id),
-  ]);
+  // インタビュー機能が無効なら読まない（無効のときはインタビューの表が無いデータベースもある）
+  const [interviewConfig, publicReportsResult] = siteConfig.features.aiInterview
+    ? await Promise.all([
+        getInterviewConfig(bill.id),
+        getPublicReportsByBillId(bill.id),
+      ])
+    : [null, { reports: [], totalCount: 0 }];
 
   return (
     <div className="container mx-auto pb-8 max-w-4xl">

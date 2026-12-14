@@ -1,0 +1,77 @@
+import type { Metadata, Route } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@/components/layouts/container";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site.config";
+import { routes } from "@/lib/routes";
+
+export const metadata: Metadata = {
+  title: `この機能はご利用いただけません | ${siteConfig.siteName}`,
+  robots: { index: false },
+};
+
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+interface FeatureUnavailablePageProps {
+  searchParams: Promise<{ bill?: string }>;
+}
+
+/**
+ * このサイトで提供していない機能（AI インタビュー・意見の公開）のページを開いたときの案内。
+ * middleware が /bills/<id>/interview・/opinions・/report/… をここへ書き換える（URL はそのまま）。
+ */
+export default async function FeatureUnavailablePage({
+  searchParams,
+}: FeatureUnavailablePageProps) {
+  const { bill } = await searchParams;
+  const billId = bill && UUID_PATTERN.test(bill) ? bill : null;
+
+  return (
+    <Container className="pt-24 pb-16 md:pt-12">
+      <div className="mx-auto flex max-w-xl flex-col items-center gap-8 text-center">
+        <Image
+          src="/images/readingbook_woman_green.png"
+          alt=""
+          width={180}
+          height={191}
+          priority
+        />
+        <div className="flex flex-col gap-4">
+          <h1 className="text-[22px] font-bold leading-[1.48] text-black">
+            この機能は、このサイトではご利用いただけません
+          </h1>
+          <p className="text-sm leading-relaxed text-mirai-text">
+            {siteConfig.siteName}では、AI
+            による聞き取り（インタビュー）と、そこで集まった意見の公開は行っていません。
+          </p>
+          <p className="text-sm leading-relaxed text-mirai-text">
+            議案の中身は、それぞれの議案のページで読めます。「説明をもっと詳しく」をオンにすると、くわしい説明に切り替わります。
+          </p>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          {billId && (
+            <Button
+              asChild
+              size="lg"
+              className="h-12 w-[240px] rounded-full text-base font-bold"
+            >
+              <Link href={routes.billDetail(billId) as Route}>
+                議案のページに戻る
+              </Link>
+            </Button>
+          )}
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="h-12 w-[240px] rounded-full border-mirai-text bg-white text-base font-bold hover:bg-gray-50"
+          >
+            <Link href={routes.home()}>トップページへ</Link>
+          </Button>
+        </div>
+      </div>
+    </Container>
+  );
+}

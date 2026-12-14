@@ -3,11 +3,18 @@
  * アプリケーション全体で使用する環境変数を一元管理
  */
 
-if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+import { siteConfig } from "@/config/site.config";
+
+// ブラウザ側の Supabase（匿名ログイン）は AI チャット・インタビューだけが使う。
+// どちらも無効なら URL・鍵は無くてよい（middleware もセッション更新をしない）。
+const usesSupabaseAuth =
+  siteConfig.features.aiChat || siteConfig.features.aiInterview;
+
+if (usesSupabaseAuth && !process.env.NEXT_PUBLIC_SUPABASE_URL) {
   throw new Error("環境変数 NEXT_PUBLIC_SUPABASE_URL が設定されていません");
 }
 
-if (!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+if (usesSupabaseAuth && !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
   throw new Error(
     "環境変数 NEXT_PUBLIC_SUPABASE_ANON_KEY が設定されていません"
   );
@@ -57,8 +64,8 @@ if (
 export const env = {
   webUrl: process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:3000",
   adminUrl: process.env.ADMIN_URL || "http://localhost:3001",
-  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
-  supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+  supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
   revalidateSecret: process.env.REVALIDATE_SECRET,
   analytics: {
     gaTrackingId: process.env.NEXT_PUBLIC_GA_TRACKING_ID,

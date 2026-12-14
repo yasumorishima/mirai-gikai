@@ -3,22 +3,29 @@ import { About } from "@/components/top/about";
 
 import { Hero } from "@/components/top/hero";
 import { TeamMirai } from "@/components/top/team-mirai";
+import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
 import { BillsByTagSection } from "@/features/bills/server/components/bills-by-tag-section";
+import { CurrentSessionBillsSection } from "@/features/bills/server/components/current-session-bills-section";
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
-import { siteConfig } from "@/config/site.config";
-import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
+import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { getJapanTime } from "@/lib/utils/date";
 
 export default async function Home() {
-  const { billsByTag, featuredBills, previousSessionData, activeSessionSlug } =
-    await loadHomeData();
+  const {
+    billsByTag,
+    featuredBills,
+    previousSessionData,
+    activeSessionSlug,
+    activeSessionName,
+    activeSessionBills,
+  } = await loadHomeData();
 
   // ゆくゆくタグ機能がマージされたらBFFに統合する
   const [currentSession, currentDifficulty] = await Promise.all([
@@ -57,6 +64,16 @@ export default async function Home() {
               featuredBillIds={featuredBillIds}
               sessionSlug={activeSessionSlug}
             />
+
+            {/* タグがまだ無いときは開会中の定例会の議案 */}
+            {activeSessionName && (
+              <CurrentSessionBillsSection
+                sessionName={activeSessionName}
+                sessionSlug={activeSessionSlug}
+                bills={activeSessionBills}
+                featuredBillIds={featuredBillIds}
+              />
+            )}
           </main>
         </div>
       </Container>
