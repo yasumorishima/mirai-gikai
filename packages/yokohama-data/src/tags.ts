@@ -10,7 +10,7 @@ export type Tag = {
   /** サイトで名前のうしろに付ける絵文字 */
   emoji: string;
   description: string;
-  /** トップに出す順（小さいほど先）。無ければトップには出さない */
+  /** テーマのボタンを並べる順（小さいほど先）。無ければトップのボタンに出さない */
   featuredPriority?: number;
 };
 

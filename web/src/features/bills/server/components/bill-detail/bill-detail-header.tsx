@@ -68,7 +68,7 @@ export async function BillDetailHeader({
         {bill.tags && bill.tags.length > 0 && (
           <div className="flex flex-wrap gap-3 mb-4">
             {bill.tags.map((tag) => (
-              <BillTag key={tag.id} tag={tag} />
+              <BillTag key={tag.id} tag={tag} linked />
             ))}
           </div>
         )}

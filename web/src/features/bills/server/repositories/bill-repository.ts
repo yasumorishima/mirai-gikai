@@ -340,7 +340,7 @@ export async function countAllBillsByCouncilSession(
 // ============================================================
 
 /**
- * featured_priorityが設定されているタグを取得
+ * featured_priorityが設定されているタグを取得（並び順＝テーマのボタンの順）
  */
 export async function findFeaturedTags() {
   const supabase = createAdminClient();
@@ -351,64 +351,11 @@ export async function findFeaturedTags() {
     .order("featured_priority", { ascending: true });
 
   if (error) {
-    console.error("Failed to fetch featured tags:", error);
-    return [];
+    // 空として返すと、テーマのボタンが消えたままキャッシュに残る
+    throw new Error(`Failed to fetch featured tags: ${error.message}`);
   }
 
   return data ?? [];
-}
-
-/**
- * 特定タグに紐づく公開済み議案を取得（bill_contents + タグ付き）
- */
-export async function findPublishedBillsByTag(
-  tagId: string,
-  difficultyLevel: DifficultyLevelEnum,
-  councilSessionId: string | null
-) {
-  const supabase = createAdminClient();
-  let query = supabase
-    .from("bills_tags")
-    .select(
-      `
-      bill_id,
-      bills!inner (
-        *,
-        bill_contents!inner (
-          id,
-          bill_id,
-          title,
-          summary,
-          content,
-          difficulty_level,
-          created_at,
-          updated_at
-        ),
-        bills_tags!inner (
-          tags (
-            id,
-            label
-          )
-        )
-      )
-    `
-    )
-    .eq("tag_id", tagId)
-    .eq("bills.publish_status", "published")
-    .eq("bills.bill_contents.difficulty_level", difficultyLevel);
-
-  if (councilSessionId) {
-    query = query.eq("bills.council_session_id", councilSessionId);
-  }
-
-  const { data, error } = await query;
-
-  if (error) {
-    console.error(`Failed to fetch bills for tag:`, error);
-    return null;
-  }
-
-  return data;
 }
 
 /**
@@ -605,7 +552,7 @@ async function readAllPages<T>(
   for (let from = 0; ; ) {
     const { data, error } = await fetchPage(from, from + SEARCH_PAGE - 1);
     if (error) {
-      throw new Error(`Failed to search bills: ${error.message}`);
+      throw new Error(`Failed to read rows: ${error.message}`);
     }
     if (!data || data.length === 0) break;
     rows.push(...data);
@@ -711,4 +658,58 @@ export async function findPublishedBillsByIds(
   }
 
   return data;
+}
+
+/**
+ * 公開議案とテーマの組をすべて取得（テーマごとの件数を数えるため）
+ */
+export async function findPublishedBillTagLinks(): Promise<
+  { tag_id: string }[]
+> {
+  const supabase = createAdminClient();
+  const rows = await readAllPages((from, to) =>
+    supabase
+      .from("bills_tags")
+      .select("bill_id, tag_id, bills!inner(id)")
+      .eq("bills.publish_status", "published")
+      .order("bill_id", { ascending: true })
+      .order("tag_id", { ascending: true })
+      .range(from, to)
+  );
+  return rows.map((row) => ({ tag_id: row.tag_id }));
+}
+
+/**
+ * テーマが付いた公開議案の候補（並べ替えと件数のため。説明は後で取る）。
+ * 言葉で探すときと同じく、いま選ばれている説明（やさしい／詳しい）がある議案だけ。
+ */
+export async function findPublishedBillCandidatesByTag(
+  tagId: string,
+  difficultyLevel: DifficultyLevelEnum
+): Promise<CandidateRow[]> {
+  const supabase = createAdminClient();
+  const rows = await readAllPages((from, to) =>
+    supabase
+      .from("bills_tags")
+      .select(
+        "bill_id, bills!inner(id, name, council_session_id, bill_contents!inner(id))"
+      )
+      .eq("tag_id", tagId)
+      .eq("bills.publish_status", "published")
+      .eq("bills.bill_contents.difficulty_level", difficultyLevel)
+      .order("bill_id", { ascending: true })
+      .range(from, to)
+  );
+  const found: CandidateRow[] = [];
+  for (const row of rows) {
+    const bill = Array.isArray(row.bills) ? row.bills[0] : row.bills;
+    if (bill) {
+      found.push({
+        id: bill.id,
+        name: bill.name,
+        council_session_id: bill.council_session_id,
+      });
+    }
+  }
+  return found;
 }

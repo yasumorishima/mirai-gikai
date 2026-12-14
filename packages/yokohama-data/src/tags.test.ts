@@ -11,14 +11,17 @@ const tags: Tag[] = [
 ];
 
 describe("parseTags", () => {
-  it("リポジトリの tags.json を読める（10 個・名前は重複なし）", async () => {
+  it("リポジトリの tags.json を読める（10 個・名前は重複なし・並びの番号は 1 から順）", async () => {
     const file = path.resolve(
       path.dirname(fileURLToPath(import.meta.url)),
       "../../../data/yokohama/tags.json"
     );
     const parsed = parseTags(JSON.parse(await readFile(file, "utf8")), file);
     expect(parsed).toHaveLength(10);
-    expect(parsed.every((t) => t.featuredPriority === undefined)).toBe(true);
+    // 並びはファイルの順（トップのテーマのボタンの順）
+    expect(parsed.map((t) => t.featuredPriority)).toEqual(
+      parsed.map((_, i) => i + 1)
+    );
   });
 
   it("名前の重複・空・区切りの文字・形の違いを止める", () => {

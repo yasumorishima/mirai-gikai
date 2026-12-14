@@ -17,7 +17,7 @@ interface CurrentSessionBillsSectionProps {
 }
 
 /**
- * 開会中の定例会の議案（タグがまだ無いときにトップページで代わりに出す）
+ * 開会中の定例会の議案（トップページ）
  */
 export function CurrentSessionBillsSection({
   sessionName,

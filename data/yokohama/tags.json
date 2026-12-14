@@ -2,51 +2,61 @@
   {
     "name": "子育て・教育",
     "emoji": "👶",
-    "description": "保育・学校・子どもの支援など"
+    "description": "保育・学校・子どもの支援など",
+    "featuredPriority": 1
   },
   {
     "name": "福祉・医療",
     "emoji": "🏥",
-    "description": "高齢の人・障害のある人の支援、病院、健康、国民健康保険など"
+    "description": "高齢の人・障害のある人の支援、病院、健康、国民健康保険など",
+    "featuredPriority": 2
   },
   {
     "name": "防災・防犯",
     "emoji": "☔",
-    "description": "災害への備え、消防・救急、地域の安全など"
+    "description": "災害への備え、消防・救急、地域の安全など",
+    "featuredPriority": 3
   },
   {
     "name": "まちづくり・道路",
     "emoji": "🏗️",
-    "description": "道路・橋、建物、住まい、土地の使い方、再開発など"
+    "description": "道路・橋、建物、住まい、土地の使い方、再開発など",
+    "featuredPriority": 4
   },
   {
     "name": "交通",
     "emoji": "🚌",
-    "description": "市営バス・地下鉄、駅、自転車、駐車場など"
+    "description": "市営バス・地下鉄、駅、自転車、駐車場など",
+    "featuredPriority": 5
   },
   {
     "name": "環境・ごみ・公園",
     "emoji": "🌳",
-    "description": "ごみ・リサイクル、水道・下水道、公園・緑、温暖化の対策など"
+    "description": "ごみ・リサイクル、水道・下水道、公園・緑、温暖化の対策など",
+    "featuredPriority": 6
   },
   {
     "name": "港・経済",
     "emoji": "⚓",
-    "description": "横浜港、商店・企業、仕事、観光、農業など"
+    "description": "横浜港、商店・企業、仕事、観光、農業など",
+    "featuredPriority": 7
   },
   {
     "name": "文化・スポーツ",
     "emoji": "⚽",
-    "description": "図書館、文化施設、スポーツ施設、催しなど"
+    "description": "図書館、文化施設、スポーツ施設、催しなど",
+    "featuredPriority": 8
   },
   {
     "name": "予算・税・料金",
     "emoji": "💴",
-    "description": "市の予算・決算、市税、施設の使用料・手数料など"
+    "description": "市の予算・決算、市税、施設の使用料・手数料など",
+    "featuredPriority": 9
   },
   {
     "name": "市役所・市会のしくみ",
     "emoji": "🏛️",
-    "description": "市の組織、職員、条例の決まり、選挙、市会の運営、契約など"
+    "description": "市の組織、職員、条例の決まり、選挙、市会の運営、契約など",
+    "featuredPriority": 10
   }
 ]

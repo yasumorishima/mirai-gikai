@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
-import { BillsByTagSection } from "@/features/bills/server/components/bills-by-tag-section";
+import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { CurrentSessionBillsSection } from "@/features/bills/server/components/current-session-bills-section";
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
@@ -23,8 +23,8 @@ import { getJapanTime } from "@/lib/utils/date";
 
 export default async function Home() {
   const {
-    billsByTag,
     featuredBills,
+    themeChips,
     previousSessionData,
     activeSessionSlug,
     activeSessionName,
@@ -56,7 +56,7 @@ export default async function Home() {
       {/* 本日の定例会（本家と同じく、背景画像は置かずこのカードから始める） */}
       <CurrentCouncilSession session={currentSession} />
 
-      {/* 言葉で探す・年ごとに各回の議案一覧へ（下まで読まなくても選べるよう上に置く） */}
+      {/* 言葉・テーマで探す・年ごとに各回の議案一覧へ（下まで読まなくても選べるよう上に置く） */}
       <Container>
         <div className="pt-4">
           <div className="flex flex-col gap-5 rounded-2xl bg-white p-4">
@@ -64,6 +64,7 @@ export default async function Home() {
               <h2 className="text-base font-bold">言葉で探す</h2>
               <BillSearchForm />
             </div>
+            <ThemeChipNav chips={themeChips} />
             <SessionYearNav sessions={allSessions} />
           </div>
         </div>
@@ -79,14 +80,7 @@ export default async function Home() {
             {/* 注目の議案セクション */}
             <FeaturedBillSection bills={featuredBills} />
 
-            {/* タグ別議案一覧セクション */}
-            <BillsByTagSection
-              billsByTag={billsByTag}
-              featuredBillIds={featuredBillIds}
-              sessionSlug={activeSessionSlug}
-            />
-
-            {/* タグがまだ無いときは開会中の定例会の議案 */}
+            {/* 開会中の定例会の議案 */}
             {activeSessionName && (
               <CurrentSessionBillsSection
                 sessionName={activeSessionName}
@@ -126,8 +120,7 @@ export default async function Home() {
       {siteConfig.features.aiChat && (
         <HomeChatClient
           currentDifficulty={currentDifficulty}
-          bills={billsByTag
-            .flatMap((x) => x.bills)
+          bills={activeSessionBills
             .concat(featuredBills)
             .map(toBillChatContext)}
         />

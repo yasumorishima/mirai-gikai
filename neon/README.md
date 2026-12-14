@@ -39,7 +39,7 @@ Neon の Data API（PostgREST 互換）に、`role: anonymous` の JWT を付け
 
 ## テーマ（tags・bills_tags）
 
-- テーマの一覧は `data/yokohama/tags.json`（`name`・`emoji`・`description`、トップに出す順の `featuredPriority` は任意）。サイトには `name` のうしろに `emoji` を付けた名前が出ます。id は名前から決まるので、名前を変えると付けたテーマが外れます（変えるときは要約の `tags:` もそろえる）。
+- テーマの一覧は `data/yokohama/tags.json`（`name`・`emoji`・`description`・`featuredPriority`）。`featuredPriority` はテーマのボタンを並べる順で、1 から順に付けます（無いテーマはトップのボタンに出ません）。サイトには `name` のうしろに `emoji` を付けた名前が出ます。id は名前から決まるので、名前を変えると付けたテーマが外れます（変えるときは要約の `tags:` もそろえる）。
 - 議案のテーマは、normal の要約の先頭に `tags: 子育て・教育, 福祉・医療` のように一覧の名前で書きます（「,」か「、」で区切る・2 つまで・hard には書かない）。一覧に無い名前は同期が止まります。
 - 同期は一覧と要約に合わせてテーマとつながりを入れ替えます（一覧から消したテーマは Neon からも消えます）。
 

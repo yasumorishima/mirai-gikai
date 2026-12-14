@@ -2,42 +2,76 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
-import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
-import { searchPublishedBills } from "@/features/bills/server/loaders/search-published-bills";
+import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
+import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
+import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
+import {
+  listPublishedBillsByTag,
+  searchPublishedBills,
+} from "@/features/bills/server/loaders/search-published-bills";
+import { groupConsecutiveBySession } from "@/features/bills/shared/utils/group-by-session";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { routes } from "@/lib/routes";
 
 type Props = {
-  searchParams: Promise<{ q?: string | string[] }>;
+  searchParams: Promise<{
+    q?: string | string[];
+    tag?: string | string[];
+  }>;
 };
 
-async function readQuery(searchParams: Props["searchParams"]) {
-  const { q } = await searchParams;
-  return normalizeSearchQuery(Array.isArray(q) ? q[0] : q);
+const first = (v: string | string[] | undefined) =>
+  Array.isArray(v) ? v[0] : v;
+
+/**
+ * 言葉（q）があれば言葉で、無ければテーマ（tag）で探す。
+ * テーマはボタンに出ているものだけを受け付ける（知らない id は DB に問い合わせない）。
+ */
+async function readParams(searchParams: Props["searchParams"]) {
+  const params = await searchParams;
+  const q = normalizeSearchQuery(first(params.q));
+  const chips = await getThemeChips();
+  const tagId = first(params.tag);
+  const theme = q ? undefined : chips.find((c) => c.id === tagId);
+  return { q, theme, chips };
 }
 
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
-  const q = await readQuery(searchParams);
+  const { q, theme } = await readParams(searchParams);
+  if (q) {
+    return {
+      title: `「${q}」の議案 | ${siteConfig.siteName}`,
+      // 検索結果のページは検索エンジンに載せない
+      robots: { index: false },
+    };
+  }
   return {
-    title: q
-      ? `「${q}」の議案 | ${siteConfig.siteName}`
+    title: theme
+      ? `テーマ「${theme.label}」の議案 | ${siteConfig.siteName}`
       : `議案を探す | ${siteConfig.siteName}`,
-    // 検索結果のページは検索エンジンに載せない
-    ...(q ? { robots: { index: false } } : {}),
   };
 }
 
 export default async function SearchPage({ searchParams }: Props) {
-  const q = await readQuery(searchParams);
+  const { q, theme, chips } = await readParams(searchParams);
   const [result, sessions] = await Promise.all([
-    q ? searchPublishedBills(q) : null,
+    q
+      ? searchPublishedBills(q)
+      : theme
+        ? listPublishedBillsByTag(theme.id)
+        : null,
     getAllCouncilSessions(),
   ]);
   const sessionNameById = new Map(sessions.map((s) => [s.id, s.name]));
+  const heading = q
+    ? `「${q}」の議案`
+    : theme
+      ? `「${theme.label}」の議案`
+      : "";
 
   return (
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
@@ -47,39 +81,66 @@ export default async function SearchPage({ searchParams }: Props) {
           議案を探す
         </h1>
 
-        <BillSearchForm defaultValue={q ?? ""} />
+        <div className="flex flex-col gap-5 rounded-2xl bg-white p-4">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-base font-bold">言葉で探す</h2>
+            <BillSearchForm defaultValue={q ?? ""} />
+          </div>
+          <ThemeChipNav
+            chips={chips}
+            activeTagId={theme?.id}
+            // 結果を出しているときは畳み、結果を先に見せる
+            collapsed={Boolean(result)}
+            heading={result ? "ほかのテーマで探す" : "テーマで探す"}
+          />
+        </div>
 
-        {q && result && result.total === 0 && (
+        {result && result.total === 0 && (
           <p className="py-6 text-base">
-            {`「${q}」が入った議案はありませんでした。ほかの言葉でも探してみてください。`}
+            {q
+              ? `「${q}」が入った議案はありませんでした。ほかの言葉でも探してみてください。`
+              : "このテーマの議案は、まだありません。"}
           </p>
         )}
 
-        {q && result && result.total > 0 && (
+        {result && result.total > 0 && (
           <div className="flex flex-col gap-4">
             <p className="text-lg font-bold">
-              {`「${q}」の議案 ${result.total.toLocaleString()}件`}
+              {`${heading} ${result.total.toLocaleString()}件`}
             </p>
-            {result.total > result.bills.length && (
+            {theme && (
               <p className="text-sm text-mirai-text">
-                {`新しい順に ${result.bills.length}件を出しています。言葉を足すと絞れます（例：保育 料金）`}
+                要約ができた議案だけを、新しい定例会から出しています。
               </p>
             )}
-            <ul className="flex flex-col gap-5">
-              {result.bills.map((bill) => (
-                <li key={bill.id} className="flex flex-col gap-1">
-                  {bill.council_session_id &&
-                    sessionNameById.has(bill.council_session_id) && (
-                      <p className="text-sm font-bold text-mirai-text">
-                        {sessionNameById.get(bill.council_session_id)}
-                      </p>
-                    )}
-                  <Link href={routes.billDetail(bill.id)}>
-                    <CompactBillCard bill={bill} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {result.total > result.bills.length && (
+              <p className="text-sm text-mirai-text">
+                {q
+                  ? `新しい順に ${result.bills.length}件を出しています。言葉を足すと絞れます（例：保育 料金）`
+                  : `新しい順に ${result.bills.length}件を出しています。それより前の議案は、定例会ごとの議案の一覧でテーマを選ぶと見られます。`}
+              </p>
+            )}
+            {groupConsecutiveBySession(result.bills).map((group) => (
+              <section
+                key={`${group.sessionId}-${group.bills[0].id}`}
+                className="flex flex-col gap-2"
+              >
+                {group.sessionId && sessionNameById.has(group.sessionId) && (
+                  <h2 className="text-base font-bold text-mirai-text">
+                    {sessionNameById.get(group.sessionId)}
+                  </h2>
+                )}
+                <ul className="flex flex-col gap-3">
+                  {group.bills.map((bill) => (
+                    <li key={bill.id}>
+                      <Link href={routes.billDetail(bill.id)}>
+                        <CompactBillCard bill={bill} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
         )}
       </div>

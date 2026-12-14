@@ -1,9 +1,9 @@
 import { ExternalLink } from "lucide-react";
+import { siteConfig } from "@/config/site.config";
 import type {
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
-import { siteConfig } from "@/config/site.config";
 import type { CouncilSession } from "../../shared/types";
 import { BillListWithStatusFilter } from "./bill-list-with-status-filter";
 import { SessionYearNav } from "./session-year-nav";
@@ -15,6 +15,8 @@ type Props = {
   comingSoonBills?: ComingSoonBill[];
   /** その回の議案の数（要約前も含む）。読めなければ null */
   totalBillCount?: number | null;
+  /** テーマのボタンの並び（tag id の順） */
+  tagOrder?: string[];
 };
 
 export function CouncilSessionBillList({
@@ -23,6 +25,7 @@ export function CouncilSessionBillList({
   bills,
   comingSoonBills = [],
   totalBillCount = null,
+  tagOrder = [],
 }: Props) {
   // 要約は新しい定例会から順に足しているので、まだ載せていない議案がある回がある
   const unsummarized =
@@ -85,6 +88,7 @@ export function CouncilSessionBillList({
         <BillListWithStatusFilter
           bills={bills}
           comingSoonBills={comingSoonBills}
+          tagOrder={tagOrder}
         />
       )}
 
