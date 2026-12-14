@@ -150,6 +150,17 @@ describe("classifyApiError", () => {
     );
     expect(e).not.toBeInstanceOf(StopError);
   });
+
+  it("ID 連携の交換・トークンのファイルの失敗は全体を止める", () => {
+    const wif = new Anthropic.AnthropicError("exchange failed");
+    wif.name = "WorkloadIdentityError";
+    expect(classifyApiError(wif)).toBeInstanceOf(StopError);
+    const file = new Anthropic.AnthropicError(
+      "Failed to read identity token file: ENOENT"
+    );
+    expect(classifyApiError(file)).toBeInstanceOf(StopError);
+    expect(classifyApiError(new Error("other"))).not.toBeInstanceOf(StopError);
+  });
 });
 
 describe("toContentFile", () => {

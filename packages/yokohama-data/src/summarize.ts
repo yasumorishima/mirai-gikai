@@ -411,7 +411,12 @@ export class StopError extends Error {}
 export function classifyApiError(e: unknown): Error {
   if (!(e instanceof Anthropic.APIError)) {
     // ID 連携でトークンを交換できない（ルール・組織の ID 違い、トークン切れ等）＝どの議案でも同じなので全体を止める
-    if (e instanceof Error && e.constructor.name === "WorkloadIdentityError") {
+    // SDK は name を明示で付ける（圧縮されても残る）。トークンのファイルを読めない場合も同じく止める
+    if (
+      e instanceof Anthropic.AnthropicError &&
+      (e.name === "WorkloadIdentityError" ||
+        /identity token file/i.test(e.message))
+    ) {
       return new StopError(`ID 連携でトークンを取れない: ${e.message}`);
     }
     return e instanceof Error ? e : new Error(String(e));
@@ -546,8 +551,14 @@ export async function refreshIdentityToken(): Promise<void> {
   }
   if (!value) throw new StopError("GitHub の ID トークンが空");
   const tmp = `${file}.new`;
-  await writeFile(tmp, value, { mode: 0o600 });
-  await rename(tmp, file);
+  try {
+    await writeFile(tmp, value, { mode: 0o600 });
+    await rename(tmp, file);
+  } catch (e) {
+    throw new StopError(
+      `ID トークンをファイルに書けない: ${e instanceof Error ? e.message : e}`
+    );
+  }
 }
 
 /** 書く回の入力トークン（無料の count_tokens）。上限を超えそうな議案を、払う前に止める */
