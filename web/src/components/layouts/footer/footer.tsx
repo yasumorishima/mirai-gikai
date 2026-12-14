@@ -1,10 +1,10 @@
 "use client";
 
-import type { Route } from "next";
 import Image from "next/image";
+import type { Route } from "next";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site.config";
+import { usePathname } from "next/navigation";
 import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
 import { policyLinks, primaryLinks } from "./footer.config";

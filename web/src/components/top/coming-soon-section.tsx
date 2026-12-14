@@ -1,5 +1,5 @@
-import { ExternalLink } from "lucide-react";
 import type { Route } from "next";
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
 import type { ComingSoonBill } from "@/features/bills/shared/types";

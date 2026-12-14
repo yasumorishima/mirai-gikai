@@ -1,6 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
-import type { Route } from "next";
 import Image from "next/image";
+import type { Route } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";

@@ -12,11 +12,10 @@ import "@fontsource/lexend-giga/800.css";
 import "@fontsource/lexend-giga/900.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
-import type { ReactNode } from "react";
 import { brandColors } from "@/config/brand";
 import { siteConfig } from "@/config/site.config";
+import type { ReactNode } from "react";
 import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
 
@@ -82,9 +81,11 @@ export default function RootLayout({
     // 文字の大きさの印は、開いた直後のスクリプトが html に付ける
     <html lang="ja" suppressHydrationWarning>
       <head>
-        <Script id="font-size-init" strategy="beforeInteractive">
-          {FONT_SIZE_INIT_SCRIPT}
-        </Script>
+        {/* 画面を描く前に、覚えている文字の大きさを付ける（next/script の beforeInteractive は描いたあとになる） */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
+          dangerouslySetInnerHTML={{ __html: FONT_SIZE_INIT_SCRIPT }}
+        />
       </head>
       <body className="font-sans antialiased bg-mirai-surface-light">
         <NextTopLoader showSpinner={false} color={brandColors.primary} />

@@ -29,7 +29,6 @@ export function FontSizeToggle() {
   }, []);
 
   const isLarge = size === "large";
-  const label = isLarge ? "文字を標準の大きさに戻す" : "文字を大きくする";
 
   const toggle = () => {
     const next: FontSize = isLarge ? "normal" : "large";
@@ -47,9 +46,10 @@ export function FontSizeToggle() {
     <Button
       variant="ghost"
       onClick={toggle}
-      aria-label={label}
+      // 名前は変えず、押されているか（大きくなっているか）で今の状態を伝える
+      aria-label="文字を大きくする"
       aria-pressed={isLarge}
-      title={label}
+      title={isLarge ? "文字を標準の大きさに戻す" : "文字を大きくする"}
       className="h-11 gap-1 rounded-lg px-2 text-black"
     >
       <span className="flex items-baseline gap-0.5 font-bold" aria-hidden>
