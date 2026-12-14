@@ -14,9 +14,9 @@ import {
 } from "./lib/basic-auth";
 import { updateSupabaseSession } from "./lib/supabase/middleware";
 
-// インタビュー機能（features.aiInterview）だけが使うページ。無効なら 404 にしてデータベースも読ませない
+// インタビュー機能（features.aiInterview）だけが使うページ。無効なら案内のページ（/unavailable）を出し、データベースも読ませない
 const INTERVIEW_ONLY_PATH =
-  /^\/(?:preview\/)?bills\/[^/]+\/(?:interview|opinions)(?:\/|$)|^\/report(?:\/|$)/;
+  /^\/(?:preview\/)?bills\/([^/]+)\/(?:interview|opinions)(?:\/|$)|^\/report(?:\/|$)/;
 
 export async function middleware(request: NextRequest) {
   // /dev routes: 本番では404、開発ではauthスキップ
@@ -27,11 +27,12 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (
-    !siteConfig.features.aiInterview &&
-    INTERVIEW_ONLY_PATH.test(request.nextUrl.pathname)
-  ) {
-    return NextResponse.rewrite(new URL("/not-found", request.url));
+  const interviewOnly = INTERVIEW_ONLY_PATH.exec(request.nextUrl.pathname);
+  if (!siteConfig.features.aiInterview && interviewOnly) {
+    // URL はそのまま、中身だけ案内のページにする（議案のページに戻れるよう議案 ID を渡す）
+    const url = new URL("/unavailable", request.url);
+    if (interviewOnly[1]) url.searchParams.set("bill", interviewOnly[1]);
+    return NextResponse.rewrite(url);
   }
 
   // Supabaseセッションをリフレッシュ（トークン期限切れ時に自動更新）

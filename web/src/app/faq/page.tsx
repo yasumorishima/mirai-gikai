@@ -17,7 +17,12 @@ export const metadata: Metadata = {
 type FaqItem = {
   question: string;
   answer: React.ReactNode;
+  /** false なら出さない（AI 機能を切っている版で、その機能の説明を出さないため） */
+  show?: boolean;
 };
+
+const usesAiInput =
+  siteConfig.features.aiChat || siteConfig.features.aiInterview;
 
 const faqs: FaqItem[] = [
   {
@@ -80,7 +85,9 @@ const faqs: FaqItem[] = [
         <Link href={routes.privacy()} className="underline underline-offset-2">
           プライバシーポリシー
         </Link>
-        をご確認ください。AIチャット・インタビュー機能への入力内容には個人情報を含めないようお願いします。
+        をご確認ください。
+        {usesAiInput &&
+          "AIチャット・インタビュー機能への入力内容には個人情報を含めないようお願いします。"}
       </>
     ),
   },
@@ -104,6 +111,7 @@ const faqs: FaqItem[] = [
   },
   {
     question: "AIアシスタントとの対話履歴はサーバー上に残りますか？",
+    show: siteConfig.features.aiChat,
     answer: (
       <>
         AIアシスタントとの対話内容（質問や回答など）をサーバー上に保管しています。これは、以下の目的のために行っています。
@@ -149,12 +157,14 @@ export default function FaqPage() {
       className="pt-24 md:pt-12"
     >
       <Container className="space-y-10">
-        {faqs.map((faq) => (
-          <section key={faq.question} className="space-y-3">
-            <LegalSectionTitle>{faq.question}</LegalSectionTitle>
-            <LegalParagraph>{faq.answer}</LegalParagraph>
-          </section>
-        ))}
+        {faqs
+          .filter((faq) => faq.show !== false)
+          .map((faq) => (
+            <section key={faq.question} className="space-y-3">
+              <LegalSectionTitle>{faq.question}</LegalSectionTitle>
+              <LegalParagraph>{faq.answer}</LegalParagraph>
+            </section>
+          ))}
       </Container>
     </LegalPageLayout>
   );

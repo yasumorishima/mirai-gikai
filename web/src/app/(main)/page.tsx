@@ -71,6 +71,7 @@ export default async function Home() {
                 sessionName={activeSessionName}
                 sessionSlug={activeSessionSlug}
                 bills={activeSessionBills}
+                featuredBillIds={featuredBillIds}
               />
             )}
           </main>

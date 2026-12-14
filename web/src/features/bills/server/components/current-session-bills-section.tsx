@@ -12,6 +12,8 @@ interface CurrentSessionBillsSectionProps {
   sessionName: string;
   sessionSlug: string | null;
   bills: BillWithContent[];
+  /** 注目の議案（上の注目セクションに出るので、ここでは出さない） */
+  featuredBillIds: Set<string>;
 }
 
 /**
@@ -20,8 +22,10 @@ interface CurrentSessionBillsSectionProps {
 export function CurrentSessionBillsSection({
   sessionName,
   sessionSlug,
-  bills,
+  bills: allBills,
+  featuredBillIds,
 }: CurrentSessionBillsSectionProps) {
+  const bills = allBills.filter((bill) => !featuredBillIds.has(bill.id));
   if (bills.length === 0) {
     return null;
   }
@@ -49,7 +53,7 @@ export function CurrentSessionBillsSection({
 
       {sessionSlug && bills.length > visibleBills.length && (
         <Link
-          href={`/sessions/${sessionSlug}/bills` as Route}
+          href={routes.sessionBills(sessionSlug) as Route}
           className="block"
         >
           <Card className="border border-black hover:bg-gray-50 transition-colors cursor-pointer">
