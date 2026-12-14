@@ -24,7 +24,8 @@ function yearOf(session: CouncilSession): string {
   if (m) return m[1];
   // 名前に元号が無いときは開始日から令和の年を出す（ほかの回と同じ行に入れる）
   const y = Number(session.start_date.slice(0, 4));
-  if (Number.isFinite(y) && y >= 2019) {
+  // 令和は 2019-05-01 から
+  if (Number.isFinite(y) && session.start_date >= "2019-05-01") {
     const reiwa = y - 2018;
     return `令和${reiwa === 1 ? "元" : reiwa}年`;
   }
