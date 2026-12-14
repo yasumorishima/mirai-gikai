@@ -37,7 +37,7 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
               </span>
             )}
           </div>
-          <BillStatusMini status={bill.status} />
+          {!bill.thumbnail_url && <BillStatusMini status={bill.status} />}
         </div>
 
         {/* サムネイル画像 */}

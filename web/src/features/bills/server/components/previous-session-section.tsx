@@ -34,10 +34,10 @@ export function PreviousSessionSection({
     <section>
       <details className="group rounded-2xl bg-white">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
-          <span className="text-lg font-bold text-black">
+          <h2 className="text-lg font-bold text-black">
             前回 {session.name}の議案
             <span className="ml-2 whitespace-nowrap">{totalBillCount}件</span>
-          </span>
+          </h2>
           <ChevronDown
             className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
             aria-hidden

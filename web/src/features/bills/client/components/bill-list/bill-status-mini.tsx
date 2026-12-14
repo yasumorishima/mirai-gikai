@@ -14,7 +14,7 @@ const RESULT_LABELS: Partial<Record<BillStatusEnum, string>> = {
  * 議案カード用の、審議の進み具合の小さな図（議案ページの図を簡単にしたもの）
  */
 export function BillStatusMini({ status }: { status: BillStatusEnum }) {
-  const current = status === "preparing" ? 0 : getCurrentStep(status);
+  const current = getCurrentStep(status);
   const labels = ["上程", "委員会", "本会議", RESULT_LABELS[status] ?? "結果"];
 
   return (

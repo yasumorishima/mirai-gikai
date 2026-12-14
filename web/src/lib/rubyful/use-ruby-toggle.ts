@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { rubyfulClient } from "./index";
 import { initRubyful } from "./init-rubyful";
 
+const RUBY_CHANGE_EVENT = "rubyful-change";
+
 /**
  * ルビ表示の切り替えロジックを管理するカスタムフック
  */
@@ -14,10 +16,18 @@ export function useRubyToggle() {
     // LocalStorageから初期状態を取得
     setRubyEnabled(rubyfulClient.getIsEnabledFromStorage());
     setReady(true);
+    // ヘッダーの 2 か所（幅で出し分け）を揃える
+    const sync = (e: Event) =>
+      setRubyEnabled((e as CustomEvent<boolean>).detail);
+    window.addEventListener(RUBY_CHANGE_EVENT, sync);
+    return () => window.removeEventListener(RUBY_CHANGE_EVENT, sync);
   }, []);
 
   const handleRubyToggle = (checked: boolean) => {
     setRubyEnabled(checked);
+    window.dispatchEvent(
+      new CustomEvent<boolean>(RUBY_CHANGE_EVENT, { detail: checked })
+    );
 
     if (checked) {
       rubyfulClient.show();
