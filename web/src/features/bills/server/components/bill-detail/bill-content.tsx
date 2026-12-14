@@ -16,6 +16,7 @@ export async function BillContent({ bill }: BillContentProps) {
 
   return (
     <div
+      data-difficulty-content
       className="
             markdown-content max-w-none text-base
             [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:mb-4

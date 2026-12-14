@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site.config";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { BillStatusBadge } from "./bill-status-badge";
+import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
 
 interface BillCardProps {
@@ -19,7 +20,10 @@ export function BillCard({ bill }: BillCardProps) {
     siteConfig.features.aiInterview && bill.hasPublicInterview;
 
   return (
-    <Card className="border border-black hover:bg-muted/50 transition-colors relative overflow-hidden max-w-[634px]">
+    <Card
+      data-difficulty-content
+      className="border border-black hover:bg-muted/50 transition-colors relative overflow-hidden max-w-[634px]"
+    >
       <div className="flex flex-col">
         {/* 注目バッジエリア */}
         {bill.is_featured && (
@@ -60,6 +64,7 @@ export function BillCard({ bill }: BillCardProps) {
                   )}
                 </div>
               </div>
+              <BillStatusMini status={bill.status} />
               <RubySafeLineClamp
                 text={summary}
                 maxLength={132}

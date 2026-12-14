@@ -42,10 +42,10 @@ export async function BillDetailHeader({
           />
         </div>
       ) : (
-        <div className="w-full h-20 bg-white-100" />
+        <div className="w-full h-32 md:h-20 bg-white-100" />
       )}
 
-      <div className="px-4 pt-8 mb-3">
+      <div data-difficulty-content className="px-4 pt-8 mb-3">
         {displayTitle && (
           <h1 className="text-2xl font-bold mb-3">{displayTitle}</h1>
         )}
@@ -59,7 +59,7 @@ export async function BillDetailHeader({
         </div>
       </div>
 
-      <div className="px-4 pb-8">
+      <div data-difficulty-content className="px-4 pb-8">
         {displaySummary && (
           <p className="mb-4 leading-relaxed">{displaySummary}</p>
         )}

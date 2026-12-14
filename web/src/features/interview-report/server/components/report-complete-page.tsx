@@ -56,7 +56,7 @@ export async function ReportCompletePage({
   return (
     <div className="min-h-dvh bg-mirai-surface">
       {/* ヘッダーセクション */}
-      <div className="bg-white rounded-b-[32px] px-4 pt-30 md:pt-16 pb-8">
+      <div className="bg-white rounded-b-[32px] px-4 pt-40 md:pt-16 pb-8">
         <div className="flex flex-col items-center gap-4">
           {/* 完了イラスト */}
           <Image

@@ -76,4 +76,26 @@ describe("useRubyToggle", () => {
 
     document.body.innerHTML = "";
   });
+
+  it("handleRubyToggle(true): スクリプトが読み込み済みなら読み直さず、その場で起動する", () => {
+    const init = vi.fn();
+    window.RubyfulV2 = { init };
+
+    const { result } = renderHook(() => useRubyToggle());
+
+    act(() => {
+      result.current.handleRubyToggle(true);
+    });
+
+    expect(result.current.rubyEnabled).toBe(true);
+    expect(init).toHaveBeenCalledTimes(1);
+    expect(window.location.reload).not.toHaveBeenCalled();
+
+    window.RubyfulV2 = undefined;
+  });
+
+  it("ready: 保存された設定を読んだあと true になる", () => {
+    const { result } = renderHook(() => useRubyToggle());
+    expect(result.current.ready).toBe(true);
+  });
 });

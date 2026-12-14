@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { BillStatusBadge } from "./bill-status-badge";
+import { BillStatusMini } from "./bill-status-mini";
 
 interface CompactBillCardProps {
   bill: BillWithContent;
@@ -19,6 +20,7 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
 
   return (
     <Card
+      data-difficulty-content
       className={`border-[0.5px] border-mirai-text-placeholder rounded-2xl shadow-none hover:bg-muted/50 transition-colors overflow-hidden ${className ?? ""}`}
     >
       <div className="flex">
@@ -35,6 +37,7 @@ export function CompactBillCard({ bill, className }: CompactBillCardProps) {
               </span>
             )}
           </div>
+          {!bill.thumbnail_url && <BillStatusMini status={bill.status} />}
         </div>
 
         {/* サムネイル画像 */}

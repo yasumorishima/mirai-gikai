@@ -2,7 +2,6 @@ import "server-only";
 
 import { Bot, ChevronLeft, UserRound } from "lucide-react";
 import type { Route } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -14,9 +13,7 @@ import { ReactionButtons } from "@/features/report-reaction/client/components/re
 import { getReportReactions } from "@/features/report-reaction/server/loaders/get-report-reactions";
 import { routes } from "@/lib/routes";
 import { getOrigin } from "@/lib/utils/url";
-import { BackToBillButton } from "../../shared/components/back-to-bill-button";
 import { BackToReportButton } from "../../shared/components/back-to-report-button";
-import { IntervieweeInfo } from "../../shared/components/interviewee-info";
 import { OpinionsList } from "../../shared/components/opinions-list";
 import { ReportBreadcrumb } from "../../shared/components/report-breadcrumb";
 import { ReportMetaInfo } from "../../shared/components/report-meta-info";
@@ -55,7 +52,7 @@ export async function ReportChatLogPage({
       : getPublicReportLink(reportId);
 
   return (
-    <div className="min-h-dvh bg-mirai-surface pt-20 md:pt-4">
+    <div className="min-h-dvh bg-mirai-surface pt-40 md:pt-4">
       {/* Back to Report Link */}
       <div className="px-4 pt-4">
         <Link

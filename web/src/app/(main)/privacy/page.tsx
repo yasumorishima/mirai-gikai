@@ -23,7 +23,7 @@ const interviewFeatureName = `${siteConfig.siteName}AIインタビュー機能`;
 export default function PrivacyPage() {
   return (
     <LegalPageLayout
-      className="bg-transparent pt-24 md:pt-12"
+      className="bg-transparent pt-40 md:pt-12"
       title="プライバシーポリシー"
       description={`${siteConfig.siteName}における個人情報の取り扱いについてご説明します。`}
     >
