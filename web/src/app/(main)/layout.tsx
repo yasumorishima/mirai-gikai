@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/header";
 import { AuthGate } from "@/components/layouts/auth-gate";
 import { Footer } from "@/components/layouts/footer/footer";
+import { FooterDisclaimer } from "@/components/layouts/footer/footer-disclaimer";
 import { MainLayout } from "@/components/layouts/main-layout";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
@@ -31,7 +32,7 @@ export default function MainGroupLayout({
         <main className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface">
           {children}
         </main>
-        <Footer />
+        <Footer disclaimer={<FooterDisclaimer />} />
       </MainLayout>
     </>
   );

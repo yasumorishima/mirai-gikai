@@ -1,15 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import type { Route } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/config/site.config";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { siteConfig } from "@/config/site.config";
 import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
 import { policyLinks, primaryLinks } from "./footer.config";
 
-export function Footer() {
+interface FooterProps {
+  /** 非公式運営時の断り書き（サーバーで描いたもの。footer-disclaimer.tsx） */
+  disclaimer: ReactNode;
+}
+
+export function Footer({ disclaimer }: FooterProps) {
   const pathname = usePathname();
 
   if (isInterviewPage(pathname)) {
@@ -25,7 +31,7 @@ export function Footer() {
         {siteConfig.features.showTeamMiraiSection ? (
           <FooterCopyright />
         ) : (
-          <FooterDisclaimer />
+          disclaimer
         )}
       </div>
     </footer>
@@ -95,23 +101,6 @@ function FooterPolicies() {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-/**
- * 非公式運営時の免責表示。
- * 本家サービスとの混同を防ぐため、FORK_GUIDELINES で表示が required とされている文言。
- * 運営者の立場（議員・会派等の利益相反）を開示する場合は siteConfig.operator.disclosure に設定する。
- * @see FORK_GUIDELINES.md 5. 免責文言の表示
- */
-function FooterDisclaimer() {
-  return (
-    <div className="mt-1 mb-3 flex flex-col gap-1 text-center text-[0.6875rem] text-slate-700">
-      <p>このサービスは政党チームみらいが運営しているものではありません</p>
-      {siteConfig.operator.disclosure && (
-        <p>{siteConfig.operator.disclosure}</p>
-      )}
     </div>
   );
 }
