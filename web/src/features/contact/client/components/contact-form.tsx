@@ -115,6 +115,7 @@ export function ContactForm() {
         </label>
         <Input
           id="contact-subject"
+          className="bg-white"
           required
           maxLength={CONTACT_LIMITS.subject}
           value={subject}
@@ -128,6 +129,8 @@ export function ContactForm() {
         </label>
         <Textarea
           id="contact-detail"
+          // 文に合わせて伸びる欄なので、書き始めから数行ぶんの高さを取っておく
+          className="min-h-40 bg-white"
           required
           rows={8}
           maxLength={CONTACT_LIMITS.detail}
@@ -145,6 +148,7 @@ export function ContactForm() {
         </label>
         <Input
           id="contact-email"
+          className="bg-white"
           type="email"
           autoComplete="email"
           maxLength={CONTACT_LIMITS.email}
