@@ -1,7 +1,10 @@
 name: Summarize Yokohama Bills
 
 # 要約（normal・hard）の無い議案の要約を Claude API で書き、PR にする。merge すると公開になる。
-# キーは運営者の Anthropic API キー（Secret ANTHROPIC_API_KEY）。月の利用枠の中だけで動かす：
+# 認証は ID 連携（Workload Identity Federation）＝GitHub が発行する数分だけ有効なトークンで呼ぶ。API キーは置かない。
+# Console の連携ルール・組織・サービスアカウントの ID を Variables に入れる（秘密ではない）：
+#   ANTHROPIC_FEDERATION_RULE_ID（fdrl_…）・ANTHROPIC_ORGANIZATION_ID・ANTHROPIC_SERVICE_ACCOUNT_ID（svac_…・任意）
+# 月の利用枠の中だけで動かす：
 # 枠が尽きて API が断ったらそこで止め、Issue「要約対応必要」に書く。1 回の費用にも上限を置く。
 # サイトの利用者のためには動かさない（運営者の作業のためだけ）。
 #
@@ -42,6 +45,7 @@ permissions:
   pull-requests: write
   issues: write
   actions: read
+  id-token: write
 
 concurrency:
   group: summarize-yokohama
@@ -64,12 +68,13 @@ jobs:
           ref: ${{ env.BASE_BRANCH }}
           fetch-depth: 0
 
-      - name: Check API key
+      - name: Check federation settings
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RULE: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ORG: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "Secret ANTHROPIC_API_KEY が未設定です（Console で作ったキーを登録）" > "$RUNNER_TEMP/reason.txt"
+          if [ -z "$RULE" ] || [ -z "$ORG" ]; then
+            echo "Variables の ANTHROPIC_FEDERATION_RULE_ID・ANTHROPIC_ORGANIZATION_ID が未設定です（Console の ID 連携）" > "$RUNNER_TEMP/reason.txt"
             exit 1
           fi
 
@@ -172,10 +177,16 @@ jobs:
       - name: Write summaries
         if: steps.plan.outputs.count != '0'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           MAX_USD: ${{ vars.SUMMARY_RUN_MAX_USD || '3' }}
           PERIOD_MAX_USD: ${{ vars.SUMMARY_PERIOD_MAX_USD || '100' }}
         run: |
+          # GitHub の ID トークンはコードが API を呼ぶ前に毎回取り直してこのファイルに書く（数分で切れるため）
+          export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/oidc.jwt"
+          [ -n "$SERVICE_ACCOUNT_ID" ] && export ANTHROPIC_SERVICE_ACCOUNT_ID="$SERVICE_ACCOUNT_ID"
+          trap 'rm -f "$ANTHROPIC_IDENTITY_TOKEN_FILE"' EXIT
           pnpm --silent --filter @mirai-gikai/yokohama-data summarize write \
             --plan "$RUNNER_TEMP/plan.json" --state "$RUNNER_TEMP/state/state.json" \
             --report "$RUNNER_TEMP/report.json" \

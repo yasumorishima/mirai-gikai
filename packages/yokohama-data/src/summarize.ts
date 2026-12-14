@@ -1,6 +1,6 @@
 /**
  * 要約がまだ無い議案の要約（normal・hard）を Claude API で書く。GitHub Actions から使う。
- * キーは運営者の Anthropic API キー（ANTHROPIC_API_KEY）。月の利用枠の中だけで動かし、
+ * 認証は運営者の組織への ID 連携（GitHub Actions の ID トークン）。月の利用枠の中だけで動かし、
  * 枠が尽きて API がエラーを返したらそこで止める。サイトの利用者のためには動かさない。
  *
  *   summarize plan  --limit 5 [--slug r08-4] --state state.json --out plan.json
@@ -19,7 +19,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
@@ -410,6 +410,10 @@ export class StopError extends Error {}
 /** API の失敗を、全体を止めるもの（StopError）とその議案だけのものに分ける */
 export function classifyApiError(e: unknown): Error {
   if (!(e instanceof Anthropic.APIError)) {
+    // ID 連携でトークンを交換できない（ルール・組織の ID 違い、トークン切れ等）＝どの議案でも同じなので全体を止める
+    if (e instanceof Error && e.constructor.name === "WorkloadIdentityError") {
+      return new StopError(`ID 連携でトークンを取れない: ${e.message}`);
+    }
     return e instanceof Error ? e : new Error(String(e));
   }
   const msg = `${e.status ?? ""} ${e.message}`.trim();
@@ -423,10 +427,10 @@ export function classifyApiError(e: unknown): Error {
     return new StopError(`API の残高が足りない（利用枠を使い切った）: ${msg}`);
   }
   if (e instanceof Anthropic.AuthenticationError) {
-    return new StopError(`API キーが通らない: ${msg}`);
+    return new StopError(`API の認証が通らない: ${msg}`);
   }
   if (e instanceof Anthropic.PermissionDeniedError) {
-    return new StopError(`API キーに権限が無い: ${msg}`);
+    return new StopError(`API の権限が無い: ${msg}`);
   }
   if (e instanceof Anthropic.RateLimitError) {
     return new StopError(`API の利用上限（レート）に当たった: ${msg}`);
@@ -514,8 +518,41 @@ async function ask(
   return { draft, usage };
 }
 
+/**
+ * GitHub Actions の ID トークンを取り直して ANTHROPIC_IDENTITY_TOKEN_FILE に書く（ID 連携）。
+ * トークンは数分で切れ、SDK は交換のたびにこのファイルを読むので、API を呼ぶ前に毎回新しくする。
+ * Actions の外（試験・手元）では何もしない。
+ */
+export async function refreshIdentityToken(): Promise<void> {
+  const url = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+  const bearer = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+  const file = process.env.ANTHROPIC_IDENTITY_TOKEN_FILE;
+  if (!url || !bearer || !file) return;
+  const u = new URL(url);
+  u.searchParams.set("audience", "https://api.anthropic.com");
+  // 取れないときはどの議案でも同じなので、全体を止める（議案の失敗として数えない）
+  let value: string | undefined;
+  try {
+    const res = await fetch(u, {
+      headers: { Authorization: `bearer ${bearer}` },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    value = ((await res.json()) as { value?: string }).value;
+  } catch (e) {
+    throw new StopError(
+      `GitHub の ID トークンを取れない: ${e instanceof Error ? e.message : e}`
+    );
+  }
+  if (!value) throw new StopError("GitHub の ID トークンが空");
+  const tmp = `${file}.new`;
+  await writeFile(tmp, value, { mode: 0o600 });
+  await rename(tmp, file);
+}
+
 /** 書く回の入力トークン（無料の count_tokens）。上限を超えそうな議案を、払う前に止める */
 async function countInput(client: Anthropic, req: Request): Promise<number> {
+  await refreshIdentityToken();
   try {
     const r = await client.messages.countTokens({
       model: MODEL,
@@ -577,6 +614,7 @@ async function writeOne(
   spent: (u: Usage) => void
 ): Promise<{ check: string; warnings: string[] }> {
   const call = async (task: string) => {
+    await refreshIdentityToken();
     try {
       const r = await ask(client, buildRequest(system, material, task));
       spent(r.usage);
