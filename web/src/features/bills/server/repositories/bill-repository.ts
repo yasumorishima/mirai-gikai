@@ -304,6 +304,27 @@ export async function countPublishedBillsByDietSession(
   return count ?? 0;
 }
 
+/**
+ * 定例会の議案の数（要約前で公開していない議案も数える）。
+ * 読めなかったときは null（数を出さない）
+ */
+export async function countAllBillsByCouncilSession(
+  councilSessionId: string
+): Promise<number | null> {
+  const supabase = createAdminClient();
+  const { count, error } = await supabase
+    .from("bills")
+    .select("id", { count: "exact", head: true })
+    .eq("council_session_id", councilSessionId);
+
+  if (error) {
+    console.error("Failed to count bills of council session:", error);
+    return null;
+  }
+
+  return count ?? 0;
+}
+
 // ============================================================
 // Featured
 // ============================================================

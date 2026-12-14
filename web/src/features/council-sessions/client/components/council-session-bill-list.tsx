@@ -13,6 +13,8 @@ type Props = {
   allSessions: CouncilSession[];
   bills: BillWithContent[];
   comingSoonBills?: ComingSoonBill[];
+  /** その回の議案の数（要約前も含む）。読めなければ null */
+  totalBillCount?: number | null;
 };
 
 export function CouncilSessionBillList({
@@ -20,7 +22,11 @@ export function CouncilSessionBillList({
   allSessions,
   bills,
   comingSoonBills = [],
+  totalBillCount = null,
 }: Props) {
+  // 要約は新しい定例会から順に足しているので、まだ載せていない議案がある回がある
+  const unsummarized =
+    totalBillCount != null ? Math.max(0, totalBillCount - bills.length) : 0;
   const startDate = new Date(session.start_date);
   const sy = startDate.getFullYear();
   const sm = startDate.getMonth() + 1;
@@ -43,11 +49,20 @@ export function CouncilSessionBillList({
       <div className="flex flex-col gap-1">
         <h1 className="text-[22px] font-bold text-black leading-[1.48]">
           {session.name}の議案
-          <span className="ml-3 whitespace-nowrap">{bills.length}件</span>
+          <span className="ml-3 whitespace-nowrap">
+            {unsummarized > 0 ? totalBillCount : bills.length}件
+          </span>
         </h1>
         <p className="text-sm font-medium text-mirai-text">
           {sessionDescription}
         </p>
+        {unsummarized > 0 && (
+          <p className="mt-2 text-base text-mirai-text">
+            {bills.length === 0
+              ? "まだ要約を作っていないため、議案を載せていません。新しい定例会から順に作っています。"
+              : `要約ができた ${bills.length}件を載せています。残りの ${unsummarized}件は要約を作っている途中です。`}
+          </p>
+        )}
       </div>
 
       {/* ほかの回・ほかの年へ */}
@@ -62,7 +77,9 @@ export function CouncilSessionBillList({
       {/* フィルター付き議案リスト（coming soon含む） */}
       {bills.length === 0 && comingSoonBills.length === 0 ? (
         <p className="text-center py-12 text-muted-foreground">
-          この定例会の議案はまだありません
+          {unsummarized > 0
+            ? "要約ができしだい、ここに載せます"
+            : "この定例会の議案は、まだありません"}
         </p>
       ) : (
         <BillListWithStatusFilter
