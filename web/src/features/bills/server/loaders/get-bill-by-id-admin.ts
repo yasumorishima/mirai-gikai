@@ -19,7 +19,7 @@ export async function getBillByIdAdmin(
 
   // 基本的なbill情報、会派見解、コンテンツ、タグを並列取得
   // ステータスに関係なく取得（管理者用）
-  const [bill, factionStancesResult, billContent, tagsResult] =
+  const [bill, _factionStancesResult, billContent, tagsResult] =
     await Promise.all([
       findBillById(id),
       findMiraiStanceByBillId(id),

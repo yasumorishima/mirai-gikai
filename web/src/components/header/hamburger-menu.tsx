@@ -33,6 +33,12 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
       </PopoverTrigger>
       <PopoverContent className="w-56" align="end">
         <div className="flex flex-col gap-3">
+          <Link
+            href={routes.search()}
+            className="block text-base font-semibold py-2 hover:underline"
+          >
+            議案を言葉で探す
+          </Link>
           {yearGroups.length > 0 && (
             <div>
               <p className="text-sm font-semibold text-gray-600 mb-1">

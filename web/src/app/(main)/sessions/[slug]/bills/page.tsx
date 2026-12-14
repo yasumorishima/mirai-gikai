@@ -4,6 +4,7 @@ import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getBillsByCouncilSession } from "@/features/bills/server/loaders/get-bills-by-council-session";
 import { getComingSoonBillsBySession } from "@/features/bills/server/loaders/get-coming-soon-bills-by-session";
+import { getCouncilSessionBillCount } from "@/features/bills/server/loaders/get-council-session-bill-count";
 import { CouncilSessionBillList } from "@/features/council-sessions/client/components/council-session-bill-list";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
@@ -34,11 +35,13 @@ export default async function SessionBillsPage({ params }: Props) {
     notFound();
   }
 
-  const [bills, comingSoonBills, allSessions] = await Promise.all([
-    getBillsByCouncilSession(session.id),
-    getComingSoonBillsBySession(session.id),
-    getAllCouncilSessions(),
-  ]);
+  const [bills, comingSoonBills, allSessions, totalBillCount] =
+    await Promise.all([
+      getBillsByCouncilSession(session.id),
+      getComingSoonBillsBySession(session.id),
+      getAllCouncilSessions(),
+      getCouncilSessionBillCount(session.id),
+    ]);
 
   return (
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
@@ -49,6 +52,7 @@ export default async function SessionBillsPage({ params }: Props) {
           allSessions={allSessions}
           bills={bills}
           comingSoonBills={comingSoonBills}
+          totalBillCount={totalBillCount}
         />
       </Suspense>
     </Container>

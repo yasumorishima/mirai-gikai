@@ -5,6 +5,7 @@ import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
+import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { BillsByTagSection } from "@/features/bills/server/components/bills-by-tag-section";
 import { CurrentSessionBillsSection } from "@/features/bills/server/components/current-session-bills-section";
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
@@ -55,10 +56,14 @@ export default async function Home() {
       {/* 本日の定例会（本家と同じく、背景画像は置かずこのカードから始める） */}
       <CurrentCouncilSession session={currentSession} />
 
-      {/* 年ごとに各回の議案一覧へ（お年寄りは下まで読まないので上に置く） */}
+      {/* 言葉で探す・年ごとに各回の議案一覧へ（下まで読まなくても選べるよう上に置く） */}
       <Container>
         <div className="pt-4">
-          <div className="rounded-2xl bg-white p-4">
+          <div className="flex flex-col gap-5 rounded-2xl bg-white p-4">
+            <div className="flex flex-col gap-2">
+              <h2 className="text-base font-bold">言葉で探す</h2>
+              <BillSearchForm />
+            </div>
             <SessionYearNav sessions={allSessions} />
           </div>
         </div>
