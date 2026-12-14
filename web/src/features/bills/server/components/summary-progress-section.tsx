@@ -29,15 +29,10 @@ export function SummaryProgressSection({
       >
         議案の要約の進み具合
       </h2>
-      <p className="text-sm text-black">
+      <p className="text-base text-black">
         要約がある議案{" "}
-        <span className="font-bold">{summarized.toLocaleString("ja-JP")}</span>{" "}
-        件 ／ 全 {total.toLocaleString("ja-JP")} 件
-        {progress.oldestSessionName && progress.newestSessionName && (
-          <span className="text-mirai-text-secondary">
-            （{progress.oldestSessionName}〜{progress.newestSessionName}）
-          </span>
-        )}
+        <span className="font-bold">{summarized.toLocaleString("ja-JP")}</span>
+        件 ／ 全{total.toLocaleString("ja-JP")}件
       </p>
       <div
         role="progressbar"
@@ -53,13 +48,31 @@ export function SummaryProgressSection({
           style={{ width: `${percent}%` }}
         />
       </div>
-      <p className="text-xs leading-relaxed text-mirai-text-secondary">
-        {completeSinceName &&
-          `${completeSinceName}以降の議案には、すべて要約があります。`}
-        {inProgress
-          ? `いまは${inProgress.name}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
-          : "すべての議案に要約があります。"}
-      </p>
+      {/* 説明は畳んでおき、知りたい人だけ開く */}
+      <details className="group text-sm leading-relaxed text-black">
+        <summary className="cursor-pointer select-none font-bold text-primary-accent py-1">
+          くわしく見る
+        </summary>
+        <div className="mt-2 flex flex-col gap-2">
+          <p>
+            要約は、ふつうの説明と、くわしい説明の 2
+            つがあります。上の「詳しく」のスイッチで切り替えられます。
+          </p>
+          {progress.oldestSessionName && progress.newestSessionName && (
+            <p>
+              数えているのは{progress.oldestSessionName}から
+              {progress.newestSessionName}までの議案です。
+            </p>
+          )}
+          <p>
+            {completeSinceName &&
+              `${completeSinceName}以降の議案には、すべて要約があります。`}
+            {inProgress
+              ? `いまは${inProgress.name}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
+              : "すべての議案に要約があります。"}
+          </p>
+        </div>
+      </details>
     </section>
   );
 }

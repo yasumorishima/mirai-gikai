@@ -341,3 +341,32 @@
 button {
   cursor: pointer;
 }
+
+/* 「詳しく」の切り替え：変わる文章を薄くしてから、ふちを光らせて知らせる */
+[data-difficulty-content] {
+  transition: opacity 0.25s ease;
+}
+html[data-difficulty-changing] [data-difficulty-content] {
+  opacity: 0.3;
+}
+html[data-difficulty-changed] [data-difficulty-content] {
+  animation: difficulty-changed 2.2s ease-out;
+}
+@keyframes difficulty-changed {
+  0%,
+  40% {
+    box-shadow: 0 0 0 4px #f5b301;
+  }
+  100% {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-difficulty-content] {
+    transition: none;
+  }
+  html[data-difficulty-changed] [data-difficulty-content] {
+    animation: none;
+    box-shadow: 0 0 0 4px #f5b301;
+  }
+}

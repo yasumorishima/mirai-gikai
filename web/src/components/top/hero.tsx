@@ -1,40 +1,44 @@
 import Image from "next/image";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
+import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
+import type { CouncilSession } from "@/features/council-sessions/shared/types";
 
-export function Hero() {
+interface HeroProps {
+  sessions: CouncilSession[];
+}
+
+/**
+ * トップの最初の画面。見出しの下に、年ごとの各回へのボタンを置く
+ * （空いた場所と英語の「Scroll」の飾りの代わりに、すぐ押せるものを出す）
+ */
+export function Hero({ sessions }: HeroProps) {
   return (
-    <div className="relative w-full h-[80vh] min-h-[400px] md:h-[70vh]">
+    <div className="relative w-full">
       <Image
         src="/img/hero_background.png"
-        alt={siteConfig.councilName}
+        alt=""
         fill
         priority
         className="object-cover"
         sizes="100vw"
         quality={85}
       />
-      <div className="absolute bottom-[30vh] left-0 right-0 py-4">
+      <div className="relative pt-40 pb-10 md:pt-32">
         <Container>
           <p className="font-bold text-xl md:text-2xl leading-relaxed">
             いま{siteConfig.councilName}で議論されていること <br />
             やさしい言葉で説明します
           </p>
-          <p className="mt-2 font-lexend text-xs">
-            {/* 表示したい場合は `powered by ${siteConfig.operator.name}` とかで*/}
-            {siteConfig.features.showTeamMiraiSection
-              ? "powered by Team Mirai & AI"
-              : ""}
-          </p>
+          {siteConfig.features.showTeamMiraiSection && (
+            <p className="mt-2 font-lexend text-xs">
+              powered by Team Mirai &amp; AI
+            </p>
+          )}
+          <div className="mt-6 rounded-2xl bg-white/90 p-4">
+            <SessionYearNav sessions={sessions} />
+          </div>
         </Container>
-      </div>
-
-      {/* スクロールインジケーター */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce-gentle">
-        <div className="w-[1px] h-[34px] bg-black"></div>
-        <p className="mt-2 font-lexend text-[10px] leading-[20px] text-black">
-          Scroll
-        </p>
       </div>
     </div>
   );

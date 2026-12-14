@@ -118,7 +118,7 @@ export function BillListWithStatusFilter({
     key: StatusFilterType;
     label: string;
   }[] = [
-    { key: "all", label: "ALL" },
+    { key: "all", label: "すべて" },
     { key: "approved", label: "可決" },
     { key: "rejected", label: "否決" },
     { key: "other", label: "その他" },

@@ -29,7 +29,7 @@ export default async function FeatureUnavailablePage({
   const billId = bill && UUID_PATTERN.test(bill) ? bill : null;
 
   return (
-    <Container className="pt-24 pb-16 md:pt-12">
+    <Container className="pt-40 pb-16 md:pt-12">
       <div className="mx-auto flex max-w-xl flex-col items-center gap-8 text-center">
         <Image
           src="/images/readingbook_woman_green.png"

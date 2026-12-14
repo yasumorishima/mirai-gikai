@@ -8,6 +8,7 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
 import { isInterviewPage, isMainPage } from "@/lib/page-layout-utils";
+import { RubyToggle } from "@/lib/rubyful";
 import { siteConfig } from "@/config/site.config";
 import { routes } from "@/lib/routes";
 import { HamburgerMenu } from "./hamburger-menu";
@@ -50,12 +51,23 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
             className="flex items-center space-x-2"
             aria-label="補助ナビゲーション"
           >
-            {showDifficultySelector && (
-              <DifficultySelector currentLevel={difficultyLevel} />
-            )}
+            {/* 幅のある画面では 1 行に並べる */}
+            <div className="hidden md:flex items-center gap-4 mr-2">
+              <RubyToggle compact />
+              {showDifficultySelector && (
+                <DifficultySelector currentLevel={difficultyLevel} />
+              )}
+            </div>
             {showInterviewActions && <InterviewHeaderActions />}
             <HamburgerMenu sessions={sessions} />
           </nav>
+        </div>
+        {/* スマホでは 2 行目に、メニューを開かなくても見えるように置く */}
+        <div className="flex md:hidden items-center justify-end gap-5 border-t border-mirai-border h-12">
+          <RubyToggle compact />
+          {showDifficultySelector && (
+            <DifficultySelector currentLevel={difficultyLevel} />
+          )}
         </div>
       </div>
     </header>

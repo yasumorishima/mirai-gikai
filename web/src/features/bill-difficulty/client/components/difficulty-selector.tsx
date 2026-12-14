@@ -1,13 +1,11 @@
 "use client";
 
+import type { Route } from "next";
+import { useRouter } from "next/navigation";
 import type { CSSProperties } from "react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { Switch } from "@/components/ui/switch";
 import { setDifficultyLevel } from "../../server/actions/set-difficulty-level";
-import {
-  saveScrollDistanceFromBottom,
-  useRestoreScrollFromBottom,
-} from "../hooks/use-scroll-from-bottom";
 import type { DifficultyLevelEnum } from "../../shared/types";
 
 interface DifficultySelectorProps {
@@ -15,58 +13,90 @@ interface DifficultySelectorProps {
   label?: string;
   labelStyle?: CSSProperties;
   scrollToTop?: boolean;
+  /** 以前はページを読み直していたので位置を保つ指定があった。いまは読み直さないので不要 */
   maintainScrollFromBottom?: boolean;
 }
+
+// 切り替わる文章（data-difficulty-content を付けた所）を、薄く→ふちを光らせる
+const CHANGING_ATTR = "data-difficulty-changing";
+const CHANGED_ATTR = "data-difficulty-changed";
+const HIGHLIGHT_MS = 2200;
 
 export function DifficultySelector({
   currentLevel,
   label,
   labelStyle,
   scrollToTop,
-  maintainScrollFromBottom,
 }: DifficultySelectorProps) {
+  const router = useRouter();
   const [selectedLevel, setSelectedLevel] =
     useState<DifficultyLevelEnum>(currentLevel);
   const uniqueId = useId();
-  const [isChanging, setIsChanging] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const [notice, setNotice] = useState<string | null>(null);
+  const waitingForRefresh = useRef(false);
 
-  // ページロード時にスクロール位置を復元
-  useRestoreScrollFromBottom(maintainScrollFromBottom ?? false);
+  // ほかの場所のスイッチで切り替わったときも揃える
+  useEffect(() => {
+    setSelectedLevel(currentLevel);
+  }, [currentLevel]);
+
+  // 新しい文章が届いたら、変わった所を光らせて知らせる
+  useEffect(() => {
+    if (isPending || !waitingForRefresh.current) return;
+    waitingForRefresh.current = false;
+    const root = document.documentElement;
+    root.removeAttribute(CHANGING_ATTR);
+    root.setAttribute(CHANGED_ATTR, "true");
+    const timer = window.setTimeout(() => {
+      root.removeAttribute(CHANGED_ATTR);
+      setNotice(null);
+    }, HIGHLIGHT_MS);
+    return () => window.clearTimeout(timer);
+  }, [isPending]);
 
   const handleToggle = async (checked: boolean) => {
-    const newLevel = checked ? "hard" : "normal";
-    setIsChanging(true);
+    const newLevel: DifficultyLevelEnum = checked ? "hard" : "normal";
+    const root = document.documentElement;
+    setIsSaving(true);
     setSelectedLevel(newLevel);
+    root.removeAttribute(CHANGED_ATTR);
+    root.setAttribute(CHANGING_ATTR, "true");
 
     try {
       await setDifficultyLevel(newLevel);
-
+      setNotice(
+        newLevel === "hard"
+          ? "説明を詳しくしました。光っている所が変わりました"
+          : "説明をやさしくしました。光っている所が変わりました"
+      );
       if (scrollToTop) {
-        // スクロール位置をトップに戻す
         window.scrollTo(0, 0);
-      } else if (maintainScrollFromBottom) {
-        // 画面下端からの距離を保存
-        saveScrollDistanceFromBottom();
       }
+      waitingForRefresh.current = true;
 
-      // URLから ?difficulty パラメータを削除
+      // ページを読み直さず、文章だけ入れ替える（画面が上に飛ばない）
       const url = new URL(window.location.href);
       if (url.searchParams.get("difficulty") !== null) {
         url.searchParams.delete("difficulty");
-        // パラメータを削除したURLでリロード
-        // ただし、スクロール位置は維持されない
-        window.location.replace(url.toString());
+        startTransition(() => {
+          router.replace(`${url.pathname}${url.search}${url.hash}` as Route, {
+            scroll: false,
+          });
+        });
       } else {
-        // パラメータがない場合は通常のリロード
-        // この場合はスクロール位置は維持される
-        window.location.reload();
+        startTransition(() => {
+          router.refresh();
+        });
       }
     } catch (error) {
       console.error("Failed to update difficulty level:", error);
-      // エラーの場合は元に戻す
+      root.removeAttribute(CHANGING_ATTR);
       setSelectedLevel(currentLevel);
+      setNotice(null);
     } finally {
-      setIsChanging(false);
+      setIsSaving(false);
     }
   };
 
@@ -85,9 +115,21 @@ export function DifficultySelector({
         id={`${uniqueId}-difficulty-toggle`}
         checked={selectedLevel === "hard"}
         onCheckedChange={handleToggle}
-        disabled={isChanging}
-        aria-label="難易度を切り替え"
+        disabled={isSaving || isPending}
+        aria-label="説明を詳しくする"
       />
+      {/* 何が起きたかを文字でも出す（読み上げにも届く） */}
+      <div
+        role="status"
+        aria-live="polite"
+        className={
+          notice
+            ? "fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-black px-5 py-3 text-base font-bold text-white shadow-lg"
+            : "sr-only"
+        }
+      >
+        {notice}
+      </div>
     </div>
   );
 }

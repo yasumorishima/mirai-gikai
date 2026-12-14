@@ -17,7 +17,7 @@ export default function ContactPage() {
     <LegalPageLayout
       title="お問い合わせ"
       description={`${siteConfig.siteName}の運営者（${siteConfig.operator.name}）へのお問い合わせフォームです。`}
-      className="pt-24 md:pt-12"
+      className="pt-40 md:pt-12"
     >
       <Container className="space-y-8">
         <LegalParagraph>

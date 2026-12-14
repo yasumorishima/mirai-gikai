@@ -19,7 +19,7 @@ export default function TermsPage() {
     <LegalPageLayout
       title="利用規約"
       description={`${siteConfig.siteName}をご利用いただくにあたっての基本的なルールを定めています。`}
-      className="pt-24 md:pt-12"
+      className="pt-40 md:pt-12"
     >
       <Container className="space-y-10">
         <LegalParagraph className="text-right">
