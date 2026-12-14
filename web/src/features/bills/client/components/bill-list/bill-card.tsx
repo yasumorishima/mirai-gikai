@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site.config";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { BillStatusBadge } from "./bill-status-badge";
+import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
 
 interface BillCardProps {
@@ -63,6 +64,7 @@ export function BillCard({ bill }: BillCardProps) {
                   )}
                 </div>
               </div>
+              <BillStatusMini status={bill.status} />
               <RubySafeLineClamp
                 text={summary}
                 maxLength={132}
