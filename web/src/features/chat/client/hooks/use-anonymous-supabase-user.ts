@@ -3,8 +3,13 @@
 import { createBrowserClient } from "@mirai-gikai/supabase";
 import { useEffect, useState } from "react";
 
-// Create a singleton Supabase client with persistent session
-const supabase = createBrowserClient();
+// Supabase client with persistent session. 読み込んだだけでは作らない
+// （AI 機能が無効で URL・鍵が無いとき、import の時点で落ちないように）
+let supabase: ReturnType<typeof createBrowserClient> | undefined;
+function getSupabase() {
+  supabase ??= createBrowserClient();
+  return supabase;
+}
 
 /**
  * Hook to ensure an anonymous Supabase user exists and return the user ID
@@ -19,7 +24,7 @@ export function useAnonymousSupabaseUser() {
         // Check if user already exists
         const {
           data: { user },
-        } = await supabase.auth.getUser();
+        } = await getSupabase().auth.getUser();
 
         if (user) {
           setUserId(user.id);
@@ -28,7 +33,7 @@ export function useAnonymousSupabaseUser() {
 
         // No valid session -> sign in anonymously
         const { data, error: signInError } =
-          await supabase.auth.signInAnonymously();
+          await getSupabase().auth.signInAnonymously();
 
         if (signInError) {
           console.error("Error creating anonymous user:", signInError);

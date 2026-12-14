@@ -1,5 +1,6 @@
 import { getBillsByFeaturedTags } from "@/features/bills/server/loaders/get-bills-by-featured-tags";
 import { getActiveCouncilSession } from "@/features/council-sessions/server/loaders/get-active-council-session";
+import { getBillsByCouncilSession } from "./get-bills-by-council-session";
 import { getFeaturedBills } from "./get-featured-bills";
 import { getPreviousSessionBills } from "./get-previous-session-bills";
 
@@ -16,10 +17,18 @@ export async function loadHomeData() {
       getActiveCouncilSession(),
     ]);
 
+  // タグがまだ無い（議案に付けていない）ときは、開会中の定例会の議案を代わりに出す
+  const activeSessionBills =
+    billsByTag.length === 0 && activeSession
+      ? await getBillsByCouncilSession(activeSession.id)
+      : [];
+
   return {
     billsByTag,
     featuredBills,
     previousSessionData,
     activeSessionSlug: activeSession?.slug ?? null,
+    activeSessionName: activeSession?.name ?? null,
+    activeSessionBills,
   };
 }

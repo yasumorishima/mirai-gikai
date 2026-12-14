@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { AuthGate } from "@/components/layouts/auth-gate";
 import { Footer } from "@/components/layouts/footer/footer";
 import { MainLayout } from "@/components/layouts/main-layout";
+import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 import { RubyfulInitializer } from "@/lib/rubyful";
 
@@ -16,9 +17,14 @@ export default function MainGroupLayout({
   return (
     <>
       <SpeedInsights />
-      <GoogleAnalytics gaId={env.analytics.gaTrackingId ?? ""} />
+      {env.analytics.gaTrackingId && (
+        <GoogleAnalytics gaId={env.analytics.gaTrackingId} />
+      )}
       <RubyfulInitializer />
-      <AuthGate />
+      {/* 匿名ログインは AI チャット・インタビューだけが使う */}
+      {(siteConfig.features.aiChat || siteConfig.features.aiInterview) && (
+        <AuthGate />
+      )}
 
       <MainLayout>
         <Header />

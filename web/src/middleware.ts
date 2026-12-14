@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { siteConfig } from "./config/site.config";
 import {
   DIFFICULTY_COOKIE_NAME,
   DIFFICULTY_COOKIE_OPTIONS,
@@ -13,6 +14,10 @@ import {
 } from "./lib/basic-auth";
 import { updateSupabaseSession } from "./lib/supabase/middleware";
 
+// インタビュー機能（features.aiInterview）だけが使うページ。無効なら 404 にしてデータベースも読ませない
+const INTERVIEW_ONLY_PATH =
+  /^\/(?:preview\/)?bills\/[^/]+\/(?:interview|opinions)(?:\/|$)|^\/report(?:\/|$)/;
+
 export async function middleware(request: NextRequest) {
   // /dev routes: 本番では404、開発ではauthスキップ
   if (request.nextUrl.pathname.startsWith("/dev")) {
@@ -20,6 +25,13 @@ export async function middleware(request: NextRequest) {
       return NextResponse.rewrite(new URL("/not-found", request.url));
     }
     return NextResponse.next();
+  }
+
+  if (
+    !siteConfig.features.aiInterview &&
+    INTERVIEW_ONLY_PATH.test(request.nextUrl.pathname)
+  ) {
+    return NextResponse.rewrite(new URL("/not-found", request.url));
   }
 
   // Supabaseセッションをリフレッシュ（トークン期限切れ時に自動更新）
