@@ -14,9 +14,17 @@ import { getThemeChips } from "./get-theme-chips";
 export async function loadHomeData() {
   const [featuredBills, themeChips, previousSessionData, activeSession] =
     await Promise.all([
-      getFeaturedBills(),
+      // 注目の議案と前回の定例会は添えるだけの欄なので、読めなくてもページは出す
+      // （失敗はキャッシュされないので、次の表示でまた読む）
+      getFeaturedBills().catch((e) => {
+        console.error("Failed to load featured bills:", e);
+        return [];
+      }),
       getThemeChips(),
-      getPreviousSessionBills(),
+      getPreviousSessionBills().catch((e) => {
+        console.error("Failed to load previous session bills:", e);
+        return null;
+      }),
       getActiveCouncilSession(),
     ]);
 

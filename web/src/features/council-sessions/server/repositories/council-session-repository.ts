@@ -3,6 +3,9 @@ import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
 import type { CouncilSession } from "../../shared/types";
 
+// 読めなかったときは throw する。null や空を返すと、呼び出し元の unstable_cache が
+// 「定例会なし」として最大 1 時間残してしまう
+
 /**
  * アクティブな定例会を取得
  */
@@ -16,8 +19,7 @@ export async function findActiveCouncilSession(): Promise<CouncilSession | null>
     .maybeSingle();
 
   if (error) {
-    console.error("Failed to fetch active council session:", error);
-    return null;
+    throw new Error(`Failed to fetch active council session: ${error.message}`);
   }
 
   return data;
@@ -41,8 +43,9 @@ export async function findCurrentCouncilSession(
     .maybeSingle();
 
   if (error) {
-    console.error("Failed to fetch current council session:", error);
-    return null;
+    throw new Error(
+      `Failed to fetch current council session: ${error.message}`
+    );
   }
 
   return data;
@@ -60,8 +63,7 @@ export async function findAllCouncilSessions(): Promise<CouncilSession[]> {
     .order("start_date", { ascending: false });
 
   if (error) {
-    console.error("Failed to fetch all council sessions:", error);
-    return [];
+    throw new Error(`Failed to fetch all council sessions: ${error.message}`);
   }
 
   return data ?? [];
@@ -84,8 +86,9 @@ export async function findPreviousCouncilSession(
     .maybeSingle();
 
   if (error) {
-    console.error("Failed to fetch previous council session:", error);
-    return null;
+    throw new Error(
+      `Failed to fetch previous council session: ${error.message}`
+    );
   }
 
   return data;

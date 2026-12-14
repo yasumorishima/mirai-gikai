@@ -23,8 +23,9 @@ const _getCachedCouncilSessionBySlug = unstable_cache(
       .maybeSingle();
 
     if (error) {
-      console.error("Failed to fetch council session by slug:", error);
-      return null;
+      throw new Error(
+        `Failed to fetch council session by slug: ${error.message}`
+      );
     }
 
     return data;
