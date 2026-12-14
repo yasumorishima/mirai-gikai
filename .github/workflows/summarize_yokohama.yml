@@ -407,7 +407,8 @@ jobs:
             # ただし、上で見た commit から誰かが動かしていたら上書きしない
             git push --force-with-lease="$BOT_BRANCH:$old" origin "$BOT_BRANCH"
           fi
-          files=$(git diff --name-only "origin/$BASE_BRANCH...HEAD" -- data/yokohama/contents | grep -c '\.normal\.md$' || true)
+          # -z：日本語のファイル名を git が "\345..." と引用符付きで出すと、末尾の $ が合わず 0 件になる
+          files=$(git diff --name-only -z "origin/$BASE_BRANCH...HEAD" -- data/yokohama/contents | tr '\0' '\n' | grep -c '\.normal\.md$' || true)
           R="$RUNNER_TEMP/out/report.json"
           {
             echo "Claude API（運営者の組織・ID 連携・$(jq -r .model "$R")）が議案 PDF（PDF が無い議案は市の「内容」の文）から書いた要約です（自動）。"
