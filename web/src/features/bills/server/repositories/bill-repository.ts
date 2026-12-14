@@ -555,3 +555,103 @@ export async function findAllBillPublishStatuses(): Promise<
   }
   return rows;
 }
+
+// ============================================================
+// 言葉で探す
+// ============================================================
+
+/** 1 語あたりに拾う候補の上限（公開議案の総数より大きく取る） */
+const SEARCH_CANDIDATES_MAX = 5000;
+
+type CandidateRow = {
+  id: string;
+  name: string;
+  council_session_id: string | null;
+};
+
+/**
+ * 1 語に当たる公開議案の候補（議案名・題・要約のどれかに含む）。
+ *
+ * 題と要約は、いま選ばれている説明（やさしい／詳しい）のものを見る。
+ * 画面に出ている文で当たるようにするため。
+ */
+export async function findPublishedBillCandidatesByTerm(
+  pattern: string,
+  difficultyLevel: DifficultyLevelEnum
+): Promise<CandidateRow[]> {
+  const supabase = createAdminClient();
+  const byContent = (column: "title" | "summary") =>
+    supabase
+      .from("bill_contents")
+      .select("bills!inner(id, name, council_session_id)")
+      .eq("difficulty_level", difficultyLevel)
+      .eq("bills.publish_status", "published")
+      .ilike(column, pattern)
+      .limit(SEARCH_CANDIDATES_MAX);
+
+  const [byName, byTitle, bySummary] = await Promise.all([
+    supabase
+      .from("bills")
+      .select("id, name, council_session_id")
+      .eq("publish_status", "published")
+      .ilike("name", pattern)
+      .limit(SEARCH_CANDIDATES_MAX),
+    byContent("title"),
+    byContent("summary"),
+  ]);
+
+  for (const res of [byName, byTitle, bySummary]) {
+    if (res.error) {
+      throw new Error(`Failed to search bills: ${res.error.message}`);
+    }
+  }
+
+  const found = new Map<string, CandidateRow>();
+  for (const row of byName.data ?? []) {
+    found.set(row.id, row);
+  }
+  for (const res of [byTitle, bySummary]) {
+    for (const row of res.data ?? []) {
+      const bill = Array.isArray(row.bills) ? row.bills[0] : row.bills;
+      if (bill) found.set(bill.id, bill);
+    }
+  }
+  return [...found.values()];
+}
+
+/**
+ * 公開議案を ID で取得（説明つき）。並びは呼び出し側で決める。
+ */
+export async function findPublishedBillsByIds(
+  ids: string[],
+  difficultyLevel: DifficultyLevelEnum
+) {
+  if (ids.length === 0) return [];
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("bills")
+    .select(
+      `
+      *,
+      bill_contents!inner (
+        id,
+        bill_id,
+        title,
+        summary,
+        content,
+        difficulty_level,
+        created_at,
+        updated_at
+      )
+    `
+    )
+    .in("id", ids)
+    .eq("publish_status", "published")
+    .eq("bill_contents.difficulty_level", difficultyLevel);
+
+  if (error) {
+    throw new Error(`Failed to fetch bills by ids: ${error.message}`);
+  }
+
+  return data;
+}

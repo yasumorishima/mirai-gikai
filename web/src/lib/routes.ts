@@ -42,6 +42,9 @@ export const routes = {
   // ── 定例会セッション ────────────────────────────────
   sessionBills: (slug: string) => `/sessions/${slug}/bills` as const,
 
+  // ── 言葉で探す ──────────────────────────────────────
+  search: () => "/search" as const,
+
   // ── その他 ────────────────────────────────────────
   faq: () => "/faq" as const,
 } as const;
