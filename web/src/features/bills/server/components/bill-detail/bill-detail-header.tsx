@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
+import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { formatDateWithDots } from "@/lib/utils/date";
 import { BillDetailShareButton } from "../../../client/components/bill-detail/bill-detail-share-button";
@@ -47,7 +48,9 @@ export async function BillDetailHeader({
 
       <div data-difficulty-content className="px-4 pt-8 mb-3">
         {displayTitle && (
-          <h1 className="text-2xl font-bold mb-3">{displayTitle}</h1>
+          <h1 className="text-2xl font-bold mb-3">
+            <Phrased text={displayTitle} />
+          </h1>
         )}
         <div className="flex flex-row gap-4">
           <BillStatusBadge status={bill.status} className="w-fit" />
@@ -61,7 +64,9 @@ export async function BillDetailHeader({
 
       <div data-difficulty-content className="px-4 pb-8">
         {displaySummary && (
-          <p className="mb-4 leading-relaxed">{displaySummary}</p>
+          <p className="mb-4 leading-relaxed">
+            <Phrased text={displaySummary} />
+          </p>
         )}
 
         {/* タグ表示 */}

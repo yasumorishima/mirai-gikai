@@ -1,12 +1,13 @@
 import { ExternalLink } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
+import { buildPhrasedBillTitles } from "@/features/bills/server/utils/phrased-bill-titles";
 import type {
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
+import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
+import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
-import { BillListWithStatusFilter } from "./bill-list-with-status-filter";
-import { SessionYearNav } from "./session-year-nav";
 
 type Props = {
   session: CouncilSession;
@@ -89,6 +90,7 @@ export function CouncilSessionBillList({
           bills={bills}
           comingSoonBills={comingSoonBills}
           tagOrder={tagOrder}
+          cardTitles={buildPhrasedBillTitles(bills)}
         />
       )}
 

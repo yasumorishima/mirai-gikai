@@ -17,3 +17,12 @@ https://www.youtube.com/watch?v=safe123`;
     expect(html).toContain('src="https://www.youtube.com/embed/safe123"');
   });
 });
+
+describe("parseMarkdown の文節の切れ目", () => {
+  it("本文に <wbr> が入り、文字は変わらない", async () => {
+    const text = "この議案は市の予算を変えるものです。";
+    const html = renderToStaticMarkup(await parseMarkdown(text));
+    expect(html).toContain("<wbr/>");
+    expect(html.replaceAll("<wbr/>", "")).toContain(text);
+  });
+});

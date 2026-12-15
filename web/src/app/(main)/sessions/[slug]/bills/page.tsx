@@ -6,7 +6,7 @@ import { getBillsByCouncilSession } from "@/features/bills/server/loaders/get-bi
 import { getComingSoonBillsBySession } from "@/features/bills/server/loaders/get-coming-soon-bills-by-session";
 import { getCouncilSessionBillCount } from "@/features/bills/server/loaders/get-council-session-bill-count";
 import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
-import { CouncilSessionBillList } from "@/features/council-sessions/client/components/council-session-bill-list";
+import { CouncilSessionBillList } from "@/features/council-sessions/server/components/council-session-bill-list";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
 

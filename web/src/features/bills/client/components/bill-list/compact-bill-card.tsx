@@ -1,7 +1,9 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
+import { getCompactBillTitle } from "../../../shared/utils/compact-bill-title";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
@@ -9,14 +11,20 @@ import { BillTag } from "./bill-tag";
 interface CompactBillCardProps {
   bill: BillWithContent;
   className?: string;
+  /** 題名の代わりに出すもの（サーバーで文節に分けた題名など）。無ければ題名の文字 */
+  title?: ReactNode;
 }
 
 /**
  * コンパクトな水平レイアウトの議案カード
  * 過去定例会セクションや過去定例会議案一覧ページで使用
  */
-export function CompactBillCard({ bill, className }: CompactBillCardProps) {
-  const displayTitle = bill.bill_content?.title || bill.name;
+export function CompactBillCard({
+  bill,
+  className,
+  title,
+}: CompactBillCardProps) {
+  const displayTitle = title ?? getCompactBillTitle(bill);
   const statusLabel = "提出";
 
   return (

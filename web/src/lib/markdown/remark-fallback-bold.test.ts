@@ -10,7 +10,8 @@ describe("remarkFallbackBold", () => {
     const html = renderToStaticMarkup(result);
 
     expect(html).toContain("<strong>");
-    expect(html).toContain("水道管の太さ（口径）");
+    // 文節の切れ目の <wbr/> を除いて文字を比べる
+    expect(html.replaceAll("<wbr/>", "")).toContain("水道管の太さ（口径）");
     expect(html).not.toContain("**");
   });
 
