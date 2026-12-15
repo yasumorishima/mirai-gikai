@@ -76,6 +76,19 @@ describe("sortTagsByPriority", () => {
     ]);
   });
 
+  it("順の値が同じなら名前順", () => {
+    expect(
+      sortTagsByPriority([
+        { id: "k", label: "交通", featured_priority: 3 },
+        { id: "b", label: "防災・防犯", featured_priority: 3 },
+      ]).map((t) => t.id)
+    ).toEqual(
+      ["交通", "防災・防犯"]
+        .sort((a, b) => a.localeCompare(b, "ja"))
+        .map((l) => (l === "交通" ? "k" : "b"))
+    );
+  });
+
   it("groupTagsByBillId も議案ごとに同じ順にする（読んだ順に左右されない）", () => {
     const a = { id: "a", label: "交通", featured_priority: 5 };
     const b = { id: "b", label: "福祉・医療", featured_priority: 2 };
