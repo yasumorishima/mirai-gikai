@@ -39,7 +39,7 @@
       "billType": "一般議案",
       "category": "専決処分報告（地方自治法第180条）",
       "pdfUrl": null,
-      "result": null,
+      "result": "了承",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -53,7 +53,7 @@
       "billType": "一般議案",
       "category": "専決処分報告（地方自治法第180条）",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_sh16.pdf",
-      "result": null,
+      "result": "了承",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -67,7 +67,7 @@
       "billType": "一般議案",
       "category": "専決処分報告（地方自治法第180条）",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_sh17.pdf",
-      "result": null,
+      "result": "了承",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -81,7 +81,7 @@
       "billType": "一般議案",
       "category": "専決処分報告（地方自治法第180条）",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_sh18.pdf",
-      "result": null,
+      "result": "了承",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -95,7 +95,7 @@
       "billType": "一般議案",
       "category": "諮問",
       "pdfUrl": null,
-      "result": null,
+      "result": "異議のない旨答申",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -109,7 +109,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si47.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -123,7 +123,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si48.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -137,7 +137,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si49.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -151,7 +151,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si50.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -165,7 +165,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si51.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -179,7 +179,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si52.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -193,7 +193,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si53.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -207,7 +207,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si54.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -221,7 +221,7 @@
       "billType": "一般議案",
       "category": "条例の全部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si55.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -235,7 +235,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si56.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -249,7 +249,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si57.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -263,7 +263,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si58.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -277,7 +277,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si59.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -291,7 +291,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si60.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -305,7 +305,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si61.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -319,7 +319,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si62.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -333,7 +333,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si63.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -347,7 +347,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si64.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -361,7 +361,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si65.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -375,7 +375,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si66.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -389,7 +389,7 @@
       "billType": "一般議案",
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si67.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -403,7 +403,7 @@
       "billType": "一般議案",
       "category": "町区域の変更",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si68.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -417,7 +417,7 @@
       "billType": "一般議案",
       "category": "道路の認定廃止",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si69.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -431,7 +431,7 @@
       "billType": "一般議案",
       "category": "財産の取得",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si70.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -445,7 +445,7 @@
       "billType": "一般議案",
       "category": "財産の取得",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si71.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -459,7 +459,7 @@
       "billType": "一般議案",
       "category": "財産の取得",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si72.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -473,7 +473,7 @@
       "billType": "一般議案",
       "category": "和解",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_su4.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -487,7 +487,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si73.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -501,7 +501,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si74.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -515,7 +515,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si75.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -529,7 +529,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si76.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -543,7 +543,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si77.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -557,7 +557,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si78.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -571,7 +571,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si79.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -585,7 +585,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si80.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -613,7 +613,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si82.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -627,7 +627,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si83.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -641,7 +641,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si84.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -655,7 +655,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si85.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -669,7 +669,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si86.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -683,7 +683,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si87.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -697,7 +697,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si88.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -711,7 +711,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_byo1.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -725,7 +725,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si89.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -739,7 +739,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si90.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -753,7 +753,7 @@
       "billType": "一般議案",
       "category": "指定管理者の指定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si91.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -767,7 +767,7 @@
       "billType": "一般議案",
       "category": "その他",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si92.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -781,7 +781,7 @@
       "billType": "一般議案",
       "category": "契約の締結",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si93.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -795,7 +795,7 @@
       "billType": "予算議案",
       "category": "補正予算",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si94.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -809,7 +809,7 @@
       "billType": "予算議案",
       "category": "補正予算",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_byo2.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -823,7 +823,7 @@
       "billType": "一般議案",
       "category": "条例の制定",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_si95.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -851,7 +851,7 @@
       "billType": null,
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_gi013.pdf",
-      "result": null,
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -865,7 +865,35 @@
       "billType": null,
       "category": "条例の一部改正",
       "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_gi014.pdf",
-      "result": null,
+      "result": "可決",
+      "resultDocUrl": null,
+      "amendments": []
+    },
+    {
+      "key": "r08-4:議第15号議案",
+      "billNumber": "議第15号議案",
+      "name": "国立大学法人運営費交付金等の基盤的経費の充実に関する意見書の提出",
+      "kind": "bill",
+      "submitter": "議員提出議案",
+      "submittedOn": "2026-12-15",
+      "billType": null,
+      "category": "意見書の提出",
+      "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_gi15.pdf",
+      "result": "可決",
+      "resultDocUrl": null,
+      "amendments": []
+    },
+    {
+      "key": "r08-4:議第16号議案",
+      "billNumber": "議第16号議案",
+      "name": "年金受給額の物価スライドに伴う課税化と社会保障負担の逆転現象の解消を求める意見書の提出",
+      "kind": "bill",
+      "submitter": "議員提出議案",
+      "submittedOn": "2026-12-15",
+      "billType": null,
+      "category": "意見書の提出",
+      "pdfUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/gianR08-4.files/r8_4t_gi16.pdf",
+      "result": "可決",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -879,7 +907,7 @@
       "billType": null,
       "category": "請願",
       "pdfUrl": null,
-      "result": null,
+      "result": "不採択",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -893,7 +921,7 @@
       "billType": null,
       "category": "請願",
       "pdfUrl": null,
-      "result": null,
+      "result": "不採択",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -907,7 +935,7 @@
       "billType": null,
       "category": "請願",
       "pdfUrl": null,
-      "result": null,
+      "result": "採択",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -921,7 +949,7 @@
       "billType": null,
       "category": "請願",
       "pdfUrl": null,
-      "result": null,
+      "result": "不採択",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -935,7 +963,7 @@
       "billType": null,
       "category": "請願",
       "pdfUrl": null,
-      "result": null,
+      "result": "不採択",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -949,7 +977,7 @@
       "billType": null,
       "category": "請願",
       "pdfUrl": null,
-      "result": null,
+      "result": "不採択",
       "resultDocUrl": null,
       "amendments": []
     },
@@ -963,7 +991,7 @@
       "billType": null,
       "category": "請願",
       "pdfUrl": null,
-      "result": null,
+      "result": "不採択",
       "resultDocUrl": null,
       "amendments": []
     }
