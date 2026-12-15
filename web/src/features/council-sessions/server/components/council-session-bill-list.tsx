@@ -5,9 +5,9 @@ import type {
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
+import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
+import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
-import { BillListWithStatusFilter } from "./bill-list-with-status-filter";
-import { SessionYearNav } from "./session-year-nav";
 
 type Props = {
   session: CouncilSession;
