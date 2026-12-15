@@ -12,6 +12,7 @@ import { BillStatusBadge } from "../../../client/components/bill-list/bill-statu
 import { BillTag } from "../../../client/components/bill-list/bill-tag";
 import { getBillShareData } from "../../../client/utils/share";
 import type { BillWithContent } from "../../../shared/types";
+import { getBillImage } from "../../../shared/utils/theme-photo";
 
 interface BillDetailHeaderProps {
   bill: BillWithContent;
@@ -26,22 +27,38 @@ export async function BillDetailHeader({
 }: BillDetailHeaderProps) {
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
+  // 議案の写真が無ければテーマのイメージ写真
+  const image = getBillImage(bill);
 
   const { shareUrl, shareMessage, thumbnailUrl } = await getBillShareData(bill);
 
   return (
     <div className="mb-8 bg-white rounded-b-4xl">
-      {bill.thumbnail_url ? (
-        <div className="relative w-full h-72 md:h-80">
-          <Image
-            src={bill.thumbnail_url}
-            alt={bill.name}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            priority
-          />
-        </div>
+      {image ? (
+        <figure>
+          <div className="relative w-full h-72 md:h-80">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              priority
+            />
+          </div>
+          {image.themePhoto && (
+            <figcaption className="px-4 pt-2 text-xs text-muted-foreground">
+              テーマ「{image.themePhoto.theme}
+              」のイメージ写真です（この議案の場所の写真ではありません）。
+              <Link
+                href={routes.photoCredits() as Route}
+                className="underline underline-offset-2"
+              >
+                写真の出典
+              </Link>
+            </figcaption>
+          )}
+        </figure>
       ) : (
         <div className="w-full h-32 md:h-20 bg-white-100" />
       )}

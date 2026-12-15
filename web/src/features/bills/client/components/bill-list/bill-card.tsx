@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
+import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
@@ -16,6 +17,8 @@ interface BillCardProps {
 export function BillCard({ bill }: BillCardProps) {
   const displayTitle = bill.bill_content?.title;
   const summary = bill.bill_content?.summary;
+  // 議案の写真が無ければテーマのイメージ写真
+  const image = getBillImage(bill);
   // インタビュー機能が無効なら、受付中の表示は出さない（ページも案内に変わるため）
   const showInterviewBadge =
     siteConfig.features.aiInterview && bill.hasPublicInterview;
@@ -29,7 +32,7 @@ export function BillCard({ bill }: BillCardProps) {
         {/* 注目バッジエリア */}
         {bill.is_featured && (
           <div
-            className={`${bill.thumbnail_url != null ? "absolute" : "relative"} top-3 left-3 z-1`}
+            className={`${image != null ? "absolute" : "relative"} top-3 left-3 z-1`}
           >
             <span className="inline-flex items-center justify-center px-3 py-0.5 text-xs font-medium text-mirai-text bg-mirai-highlight rounded-[20px]">
               注目🔥
@@ -38,11 +41,11 @@ export function BillCard({ bill }: BillCardProps) {
         )}
 
         {/* サムネイル画像 */}
-        {bill.thumbnail_url && (
+        {image && (
           <div className="relative w-full h-52 md:h-65">
             <Image
-              src={bill.thumbnail_url}
-              alt={bill.name}
+              src={image.src}
+              alt={image.alt}
               fill
               className="object-cover"
               sizes="100vw"

@@ -57,6 +57,10 @@ export const policyLinks: FooterPolicyLink[] = [
     label: "プライバシーポリシー",
     href: routes.privacy(),
   },
+  {
+    label: "写真の出典",
+    href: routes.photoCredits(),
+  },
   /**
    * AGPL-3.0 第13条により、稼働中のバージョンのソースコード入手手段の提示が必要。
    * siteConfig.sourceCodeUrl が未設定、またはテンプレートのプレースホルダのままの場合は

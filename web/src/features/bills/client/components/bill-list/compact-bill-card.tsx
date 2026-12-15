@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { getCompactBillTitle } from "../../../shared/utils/compact-bill-title";
+import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
@@ -25,6 +26,8 @@ export function CompactBillCard({
   title,
 }: CompactBillCardProps) {
   const displayTitle = title ?? getCompactBillTitle(bill);
+  // 議案の写真が無ければテーマのイメージ写真
+  const image = getBillImage(bill);
   const statusLabel = "提出";
 
   return (
@@ -58,11 +61,11 @@ export function CompactBillCard({
         </div>
 
         {/* サムネイル画像 */}
-        {bill.thumbnail_url && (
+        {image && (
           <div className="relative w-24 h-16 flex-shrink-0 self-center mr-4 rounded-lg overflow-hidden">
             <Image
-              src={bill.thumbnail_url}
-              alt={bill.name}
+              src={image.src}
+              alt={image.alt}
               fill
               className="object-cover"
               sizes="96px"

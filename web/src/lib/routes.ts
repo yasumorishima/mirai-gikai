@@ -49,4 +49,5 @@ export const routes = {
 
   // ── その他 ────────────────────────────────────────
   faq: () => "/faq" as const,
+  photoCredits: () => "/photo-credits" as const,
 } as const;
