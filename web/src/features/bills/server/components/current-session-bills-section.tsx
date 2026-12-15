@@ -18,6 +18,9 @@ interface CurrentSessionBillsSectionProps {
 
 /**
  * 開会中の定例会の議案（トップページ）
+ *
+ * 見出しは押すと市会の日程のページが開く（定例会がいつ開いて閉じるかが分かるように。
+ * 上の「開会中／閉会中」と同じ。横浜版だけ）。
  */
 export function CurrentSessionBillsSection({
   sessionName,
@@ -36,7 +39,16 @@ export function CurrentSessionBillsSection({
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
         <h2 className="text-[1.375rem] font-bold text-black leading-[1.48]">
-          {sessionName}の議案
+          <Link
+            href={routes.schedule()}
+            className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 transition-opacity hover:opacity-80"
+          >
+            {sessionName}の議案
+            <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-normal text-mirai-text-secondary underline underline-offset-2">
+              日程を見る
+              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+            </span>
+          </Link>
         </h2>
         <p className="text-xs text-mirai-text-secondary">
           全{bills.length}件のうち{visibleBills.length}件を表示しています
