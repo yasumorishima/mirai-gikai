@@ -75,3 +75,27 @@ jobs:
           psql "$NEON_SYNC_DATABASE_URL" -X -v ON_ERROR_STOP=1 \
             -v allow_delete="$ALLOW_DELETE" \
             -v payload_file="$RUNNER_TEMP/payload.json" -f neon/sync.sql
+
+      # サイトは DB の読み取りを最大 10 分ためている。反映したらすぐ新しい中身が出るよう、
+      # サイトの /api/revalidate でためた分を捨てさせる。
+      # 鍵は Secret REVALIDATE_SECRET（Vercel の環境変数 REVALIDATE_SECRET と同じ値）。
+      # 鍵がない・失敗したときは知らせるだけで止めない（DB への反映は済んでいて、10 分たてば出る）
+      - name: Refresh site cache
+        env:
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://mirai-gikai-yokohama.vercel.app' }}
+        run: |
+          if [ -z "$REVALIDATE_SECRET" ]; then
+            echo "::notice::Secret REVALIDATE_SECRET がないので、サイトのためた分は捨てていません（最大 10 分で新しくなります）"
+            exit 0
+          fi
+          code=$(curl -sS -o "$RUNNER_TEMP/revalidate.json" -w '%{http_code}' \
+            --max-time 30 -X POST \
+            -H "Authorization: Bearer $REVALIDATE_SECRET" \
+            "$SITE_URL/api/revalidate") || code="000"
+          if [ "$code" = "200" ]; then
+            cat "$RUNNER_TEMP/revalidate.json"; echo
+          else
+            head -c 500 "$RUNNER_TEMP/revalidate.json" 2>/dev/null; echo
+            echo "::warning::サイトのためた分を捨てられませんでした（HTTP $code）。最大 10 分で新しくなります。401 なら Secret と Vercel の REVALIDATE_SECRET が違う、403 なら Vercel のボット対策に止められた、500 なら Vercel に REVALIDATE_SECRET が入っていない可能性があります"
+          fi
