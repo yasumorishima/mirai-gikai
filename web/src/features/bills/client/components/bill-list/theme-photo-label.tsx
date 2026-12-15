@@ -8,7 +8,7 @@ export function ThemePhotoLabel({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "absolute right-1.5 bottom-1.5 rounded bg-black/60 px-1.5 py-0.5 text-xs leading-none text-white",
+        "absolute right-1.5 bottom-1.5 rounded bg-mirai-overlay/60 px-1.5 py-0.5 text-xs leading-none text-mirai-on-overlay",
         className
       )}
     >

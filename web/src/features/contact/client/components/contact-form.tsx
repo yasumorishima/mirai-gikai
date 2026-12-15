@@ -16,7 +16,7 @@ type Status =
   | { kind: "sent" }
   | { kind: "error"; message: string };
 
-const labelClass = "block text-sm font-bold text-[#1F2937]";
+const labelClass = "block text-sm font-bold text-mirai-text";
 
 export function ContactForm() {
   const [category, setCategory] = useState("");
@@ -76,7 +76,7 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-lg border border-[#D1D5DB] bg-white p-6 text-sm leading-relaxed"
+        className="rounded-lg border border-mirai-border bg-white p-6 text-sm leading-relaxed"
       >
         お問い合わせを受け付けました。内容は運営者だけが読みます。
         {replyEmail.trim() !== "" &&
@@ -96,7 +96,7 @@ export function ContactForm() {
           required
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="h-10 w-full rounded-md border border-[#D1D5DB] bg-white px-3 text-base"
+          className="h-10 w-full rounded-md border border-mirai-border bg-white px-3 text-base"
         >
           <option value="" disabled>
             選んでください
@@ -137,7 +137,7 @@ export function ContactForm() {
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
         />
-        <p className="text-xs text-[#6B7280]">
+        <p className="text-xs text-gray-500">
           {detail.length} / {CONTACT_LIMITS.detail} 文字
         </p>
       </div>
@@ -188,13 +188,13 @@ export function ContactForm() {
       </div>
 
       {status.kind === "error" && (
-        <p role="alert" className="text-sm text-[#B91C1C]">
+        <p role="alert" className="text-sm text-red-700">
           {status.message}
         </p>
       )}
 
       {missing.length > 0 && (
-        <p id="contact-missing" className="text-sm text-[#6B7280]">
+        <p id="contact-missing" className="text-sm text-gray-500">
           送信するには、{missing.join("・")}を入力してください。
         </p>
       )}

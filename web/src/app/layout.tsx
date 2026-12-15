@@ -17,6 +17,7 @@ import { brandColors } from "@/config/brand";
 import { siteConfig } from "@/config/site.config";
 import type { ReactNode } from "react";
 import { env } from "@/lib/env";
+import { COLOR_SCHEME_INIT_SCRIPT } from "@/lib/color-scheme/color-scheme";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -78,13 +79,18 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    // 文字の大きさの印は、開いた直後のスクリプトが html に付ける
+    // 文字の大きさ・明るさの印は、開いた直後のスクリプトが html に付ける
     <html lang="ja" suppressHydrationWarning>
       <head>
         {/* 画面を描く前に、覚えている文字の大きさを付ける（next/script の beforeInteractive は描いたあとになる） */}
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
           dangerouslySetInnerHTML={{ __html: FONT_SIZE_INIT_SCRIPT }}
+        />
+        {/* 同じく、覚えている明るさ（ダーク）を描く前に付ける */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
+          dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_INIT_SCRIPT }}
         />
       </head>
       <body className="font-sans antialiased bg-mirai-surface-light">

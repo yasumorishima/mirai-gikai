@@ -77,7 +77,7 @@ export function BillShareModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-3"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-mirai-overlay/50 p-3"
       onClick={handleBackgroundClick}
       onKeyDown={handleBackgroundKeyDown}
       tabIndex={-1}
@@ -122,7 +122,7 @@ export function BillShareModal({
                   alt={button.name}
                   width={48}
                   height={48}
-                  className="w-12 h-12"
+                  className="w-12 h-12 rounded-full dark:ring-1 dark:ring-mirai-border-muted"
                 />
               </button>
             ))}

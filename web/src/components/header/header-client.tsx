@@ -7,6 +7,7 @@ import { DifficultySelector } from "@/features/bill-difficulty/client/components
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
+import { ColorSchemeToggle } from "@/lib/color-scheme/color-scheme-toggle";
 import { FontSizeToggle } from "@/lib/font-size/font-size-toggle";
 import { isInterviewPage, isMainPage } from "@/lib/page-layout-utils";
 import { RubyToggle } from "@/lib/rubyful";
@@ -76,6 +77,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
               {showDifficultySelector && (
                 <DifficultySelector currentLevel={difficultyLevel} />
               )}
+              <ColorSchemeToggle />
             </div>
             {showInterviewActions && <InterviewHeaderActions />}
             <FontSizeToggle />
@@ -83,11 +85,15 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
           </nav>
         </div>
         {/* スマホでは 2 行目に、メニューを開かなくても見えるように置く */}
-        <div className="flex md:hidden items-center justify-end gap-5 border-t border-mirai-border h-12">
+        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12">
           <RubyToggle compact />
           {showDifficultySelector && (
             <DifficultySelector currentLevel={difficultyLevel} />
           )}
+          {/* 360px 未満は 3 つ並ばないので、≡ のメニューの中に出す */}
+          <div className="hidden min-[360px]:flex">
+            <ColorSchemeToggle />
+          </div>
         </div>
       </div>
     </header>

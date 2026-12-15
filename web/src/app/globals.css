@@ -53,56 +53,56 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --color-gray-300: #c7c7cc;
+  --color-gray-300: var(--gray-300);
 
   /* --- Mirai Design System Color Tokens --- */
 
   /* Text */
-  --color-mirai-text: #1f2937;
-  --color-mirai-text-secondary: #404040;
-  --color-mirai-text-muted: #8e8e93;
-  --color-mirai-text-placeholder: #aeaeb2;
-  --color-mirai-text-note: #4c4c4c;
-  --color-mirai-text-subtle: #666666;
-  --color-mirai-text-close: #9f9b9b;
+  --color-mirai-text: var(--mirai-text);
+  --color-mirai-text-secondary: var(--mirai-text-secondary);
+  --color-mirai-text-muted: var(--mirai-text-muted);
+  --color-mirai-text-placeholder: var(--mirai-text-placeholder);
+  --color-mirai-text-note: var(--mirai-text-note);
+  --color-mirai-text-subtle: var(--mirai-text-subtle);
+  --color-mirai-text-close: var(--mirai-text-close);
 
   /* Surface / Background */
-  --color-mirai-surface: #f7f4f0;
-  --color-mirai-surface-light: #eeeeee;
-  --color-mirai-surface-grouped: #f2f2f7;
-  --color-mirai-surface-muted: #e5e5ea;
-  --color-mirai-surface-tag: #e8e8e8;
-  --color-mirai-surface-warm: #eae6dd;
+  --color-mirai-surface: var(--mirai-surface);
+  --color-mirai-surface-light: var(--mirai-surface-light);
+  --color-mirai-surface-grouped: var(--mirai-surface-grouped);
+  --color-mirai-surface-muted: var(--mirai-surface-muted);
+  --color-mirai-surface-tag: var(--mirai-surface-tag);
+  --color-mirai-surface-warm: var(--mirai-surface-warm);
 
   /* Border */
-  --color-mirai-border: #d2d2d2;
-  --color-mirai-border-light: #b1b1b1;
-  --color-mirai-border-muted: #bebcbc;
+  --color-mirai-border: var(--mirai-border);
+  --color-mirai-border-light: var(--mirai-border-light);
+  --color-mirai-border-muted: var(--mirai-border-muted);
 
   /* Stance semantic colors */
-  --color-stance-for-bg: #ecfcf1;
-  --color-stance-for-badge-start: #e2f6f3;
-  --color-stance-for-badge-end: #eef6e2;
-  --color-stance-against: #c9272a;
-  --color-stance-against-light: #d23c3f;
-  --color-stance-against-bg: #fff1f1;
-  --color-stance-against-badge-bg: #ffeaea;
-  --color-stance-neutral: #805f34;
-  --color-stance-neutral-badge-bg: #f7e8db;
+  --color-stance-for-bg: var(--stance-for-bg);
+  --color-stance-for-badge-start: var(--stance-for-badge-start);
+  --color-stance-for-badge-end: var(--stance-for-badge-end);
+  --color-stance-against: var(--stance-against);
+  --color-stance-against-light: var(--stance-against-light);
+  --color-stance-against-bg: var(--stance-against-bg);
+  --color-stance-against-badge-bg: var(--stance-against-badge-bg);
+  --color-stance-neutral: var(--stance-neutral);
+  --color-stance-neutral-badge-bg: var(--stance-neutral-badge-bg);
 
   /* Reaction */
-  --color-mirai-reaction-active: #dd425f;
+  --color-mirai-reaction-active: var(--mirai-reaction-active);
   --color-mirai-reaction-inactive: var(--color-mirai-text-muted);
 
   /* Accent */
-  --color-mirai-star: #ff9500;
-  --color-mirai-highlight: #f4ff5f;
-  --color-mirai-badge-yellow: #fffd96;
-  --color-mirai-info-blue: #b2d3e8;
+  --color-mirai-star: var(--mirai-star);
+  --color-mirai-highlight: var(--mirai-highlight);
+  --color-mirai-badge-yellow: var(--mirai-badge-yellow);
+  --color-mirai-info-blue: var(--mirai-info-blue);
 
   /* Progress */
-  --color-mirai-progress-track: #d9d9d9;
-  --color-mirai-progress-fill: #a9e89d;
+  --color-mirai-progress-track: var(--mirai-progress-track);
+  --color-mirai-progress-fill: var(--mirai-progress-fill);
 
   /*
    * Gradient endpoints
@@ -110,8 +110,11 @@
    * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --color-mirai-gradient-start: #a9d3ee;
-  --color-mirai-gradient-end: #f4ddcb;
+  /* 暗く（ダーク）でも入れ替えない黒と白：画面にかける膜と、写真の上の札 */
+  --color-mirai-overlay: #000000;
+  --color-mirai-on-overlay: #ffffff;
+  --color-mirai-gradient-start: var(--mirai-gradient-start);
+  --color-mirai-gradient-end: var(--mirai-gradient-end);
 }
 
 :root {
@@ -159,6 +162,44 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --leading-relaxed: 1.875;
+  /* 色の値（.dark で入れ替える。@theme inline からは var で参照する） */
+  --gray-300: #c7c7cc;
+  --mirai-text: #1f2937;
+  --mirai-text-secondary: #404040;
+  --mirai-text-muted: #8e8e93;
+  --mirai-text-placeholder: #aeaeb2;
+  --mirai-text-note: #4c4c4c;
+  --mirai-text-subtle: #666666;
+  --mirai-text-close: #9f9b9b;
+  --mirai-surface: #f7f4f0;
+  --mirai-surface-light: #eeeeee;
+  --mirai-surface-grouped: #f2f2f7;
+  --mirai-surface-muted: #e5e5ea;
+  --mirai-surface-tag: #e8e8e8;
+  --mirai-surface-warm: #eae6dd;
+  --mirai-border: #d2d2d2;
+  --mirai-border-light: #b1b1b1;
+  --mirai-border-muted: #bebcbc;
+  --stance-for-bg: #ecfcf1;
+  --stance-for-badge-start: #e2f6f3;
+  --stance-for-badge-end: #eef6e2;
+  --stance-against: #c9272a;
+  --stance-against-light: #d23c3f;
+  --stance-against-bg: #fff1f1;
+  --stance-against-badge-bg: #ffeaea;
+  --stance-neutral: #805f34;
+  --stance-neutral-badge-bg: #f7e8db;
+  --mirai-reaction-active: #dd425f;
+  --mirai-star: #ff9500;
+  --mirai-highlight: #f4ff5f;
+  --mirai-badge-yellow: #fffd96;
+  --mirai-info-blue: #b2d3e8;
+  --mirai-progress-track: #d9d9d9;
+  --mirai-progress-fill: #a9e89d;
+  --mirai-gradient-start: #a9d3ee;
+  --mirai-gradient-end: #f4ddcb;
+  --mirai-light-gradient-start: #eaf3fa;
+  --mirai-light-gradient-end: #fbf1e8;
 }
 
 .dark {
@@ -193,6 +234,89 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  /*
+   * ダーク（ヘッダーの「暗く」）。サイトの色の部品と、白・黒・灰色を入れ替える。
+   * 画面の部品が bg-white / text-black / text-gray-* を直接使っていても、
+   * ここで値が入れ替わるので、ほとんどの画面はそのまま暗くなる。
+   */
+  --background: #121417;
+  --foreground: #ecedef;
+  --card: #1e2226;
+  --card-foreground: #ecedef;
+  --popover: #1e2226;
+  --popover-foreground: #ecedef;
+  /*
+   * 濃い青のままだと暗い背景で沈むので少し明るくする（白い字を乗せて 4.5 以上）。
+   * 暗い背景の上の青い字は primary-accent（明るい青）を使う（dark:text-primary-accent）。
+   */
+  --primary: #3570aa;
+  --primary-accent: #9cc8f0;
+  --primary-foreground: #ffffff;
+  --muted-foreground: #9ca3af;
+
+  --color-white: #1e2226;
+  --color-black: #ecedef;
+  --color-gray-50: #1a1d21;
+  --color-gray-100: #23272c;
+  --color-gray-200: #2d3237;
+  --gray-300: #3a3f45;
+  --color-gray-400: #8b919a;
+  --color-gray-500: #9ca3af;
+  --color-gray-600: #b4bac3;
+  --color-gray-700: #d1d5db;
+  --color-gray-800: #e5e7eb;
+  --color-gray-900: #f3f4f6;
+  --color-slate-200: #2f353d;
+  --color-slate-600: #b6beca;
+  --color-slate-700: #cbd2dc;
+  --color-slate-800: #e1e6ec;
+  --color-slate-900: #f1f4f8;
+  /* 誤りの知らせの赤は、暗い背景でも読める明るさに */
+  --color-red-500: #f87171;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+
+  --mirai-text: #e8eaed;
+  --mirai-text-secondary: #c9ccd1;
+  --mirai-text-muted: #9a9ea6;
+  --mirai-text-placeholder: #7d828a;
+  --mirai-text-note: #c0c4ca;
+  --mirai-text-subtle: #aab0b8;
+  --mirai-text-close: #8c9098;
+
+  --mirai-surface: #1a1d21;
+  --mirai-surface-light: #121417;
+  --mirai-surface-grouped: #262a30;
+  --mirai-surface-muted: #2e3339;
+  --mirai-surface-tag: #2e3339;
+  --mirai-surface-warm: #2b2925;
+
+  --mirai-border: #3a3f45;
+  --mirai-border-light: #4a5057;
+  --mirai-border-muted: #565c63;
+
+  --mirai-progress-track: #3a3f45;
+  --mirai-info-blue: #2c4a63;
+  --mirai-badge-yellow: #4a4520;
+  --mirai-highlight: #5c5a1a;
+
+  /* 「本日は」のカードと札のグラデーション（淡い青→淡い桃を、暗い青→暗い茶に） */
+  --mirai-gradient-start: #24425e;
+  --mirai-gradient-end: #4a3a2e;
+  --mirai-light-gradient-start: #18232e;
+  --mirai-light-gradient-end: #241e19;
+
+  /* 賛否の色（AI の機能は切ってあるが、部品が残っているので合わせておく） */
+  --stance-for-bg: #16281d;
+  --stance-for-badge-start: #1d3a35;
+  --stance-for-badge-end: #2a3a1d;
+  --stance-against: #f07173;
+  --stance-against-light: #f08a8c;
+  --stance-against-bg: #331a1b;
+  --stance-against-badge-bg: #3d1e1f;
+  --stance-neutral: #d2ad7c;
+  --stance-neutral-badge-bg: #3a2d20;
 }
 
 @layer base {
@@ -260,7 +384,11 @@
   }
 
   .bg-mirai-light-gradient {
-    background-image: linear-gradient(to bottom, #eaf3fa, #fbf1e8);
+    background-image: linear-gradient(
+      to bottom,
+      var(--mirai-light-gradient-start),
+      var(--mirai-light-gradient-end)
+    );
   }
 
   .bg-mirai-white-fade {
