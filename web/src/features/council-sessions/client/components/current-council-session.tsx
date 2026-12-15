@@ -16,7 +16,7 @@ type CurrentCouncilSessionProps = {
  * トップの大きな背景画像を外したので、このカードが最上部に来る。ヘッダーは
  * fixed で、スマホでは 2 行（ふりがな・詳しく）あるため、ここで上を空ける。
  * 会期は市会の日程のページから取り込む。最終日が分かれば本家と同じく「閉会まで◯日」を出す。
- * 右下にはロゴと同じ港の波を薄く敷く（横浜版だけの飾り。本家には無い）。
+ * 下には横浜の港の景色の線画を薄く敷く（横浜版だけの飾り。本家には無い）。
  */
 export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
   const inSession = session !== null;
@@ -24,15 +24,15 @@ export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
 
   return (
     <Container className="pt-40 md:pt-5">
-      <div className="relative isolate flex flex-col gap-2 overflow-hidden rounded-2xl bg-mirai-light-gradient px-5 py-5">
-        {/* biome-ignore lint/performance/noImgElement: 飾りの小さな SVG で、最適化の必要が無い */}
+      <div className="relative isolate flex min-h-28 flex-col gap-2 overflow-hidden rounded-2xl bg-mirai-light-gradient px-5 py-5 md:min-h-32">
+        {/* biome-ignore lint/performance/noImgElement: 飾りの線画の SVG で、最適化の必要が無い */}
         <img
-          src="/images/harbor-waves.svg"
+          src="/images/yokohama-skyline.svg"
           alt=""
           aria-hidden
-          width={240}
-          height={96}
-          className="pointer-events-none absolute -right-4 -bottom-5 -z-10 w-32 opacity-10 dark:opacity-30 md:-right-6 md:-bottom-3 md:w-60"
+          width={640}
+          height={160}
+          className="pointer-events-none absolute right-0 bottom-0 -z-10 w-72 opacity-20 dark:opacity-35 md:w-[30rem]"
         />
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
           <span

@@ -25,24 +25,35 @@ describe("THEME_PHOTOS", () => {
     }
   });
 
-  it("DB のテーマの名前（絵文字付き）で、そのテーマの写真が選ばれる", () => {
-    for (const photo of THEME_PHOTOS) {
-      const label = tagLabels[tagNames.indexOf(photo.theme)];
-      expect(getThemePhoto([{ label }])?.src).toBe(photo.src);
+  it("DB のテーマの名前（絵文字付き）で、そのテーマの写真か絵が選ばれる", () => {
+    for (const [i, label] of tagLabels.entries()) {
+      for (const seed of [0, 1, 2, 3]) {
+        expect(getThemePhoto([{ label }], seed)?.theme).toBe(tagNames[i]);
+      }
     }
   });
 
-  it("写真の無いテーマには写真が出ない（名前の先頭が別のテーマと重ならない）", () => {
-    const withPhoto = new Set(THEME_PHOTOS.map((p) => p.theme));
-    tags
-      .filter((t) => !withPhoto.has(t.name))
-      .forEach((t) => {
-        expect(getThemePhoto([{ label: `${t.name}${t.emoji}` }])).toBeNull();
-      });
+  it("テーマの名前が別のテーマの名前で始まらない（名前で始まるかで比べているので）", () => {
+    for (const a of tagNames) {
+      for (const b of tagNames) {
+        if (a !== b) expect(a.startsWith(b)).toBe(false);
+      }
+    }
   });
 
-  it("1 つのテーマに写真は 1 枚", () => {
-    const themes = THEME_PHOTOS.map((p) => p.theme);
-    expect(new Set(themes).size).toBe(themes.length);
+  it("どのテーマにも写真か絵がある", () => {
+    const withImage = new Set(THEME_PHOTOS.map((p) => p.theme));
+    expect(tagNames.filter((n) => !withImage.has(n))).toEqual([]);
+  });
+
+  it("どのテーマにも 3 枚ずつ（同じ絵ばかり並ばないように）", () => {
+    for (const name of tagNames) {
+      expect(THEME_PHOTOS.filter((p) => p.theme === name)).toHaveLength(3);
+    }
+  });
+
+  it("同じファイルを 2 回使っていない", () => {
+    const srcs = THEME_PHOTOS.map((p) => p.src);
+    expect(new Set(srcs).size).toBe(srcs.length);
   });
 });
