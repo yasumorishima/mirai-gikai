@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
+import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { getCompactBillTitle } from "../../../shared/utils/compact-bill-title";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
@@ -43,7 +44,11 @@ export function CompactBillCard({
             {displayTitle}
           </h3>
           <div className="flex items-center gap-3">
-            <BillStatusBadge status={bill.status} className="w-fit" />
+            <BillStatusBadge
+              status={bill.status}
+              resultLabel={getRejectedResultLabel(bill)}
+              className="w-fit"
+            />
             {bill.published_at && (
               <span className="text-xs text-muted-foreground">
                 {formatDateJST(bill.published_at)} {statusLabel}
@@ -51,7 +56,12 @@ export function CompactBillCard({
             )}
           </div>
           {/* 写真の横では進み具合の図を出さない（幅が足りない） */}
-          {!image && <BillStatusMini status={bill.status} />}
+          {!image && (
+            <BillStatusMini
+              status={bill.status}
+              resultLabel={getRejectedResultLabel(bill)}
+            />
+          )}
           {/* テーマ（カード全体がリンクなので、ここは文字だけ） */}
           {bill.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">

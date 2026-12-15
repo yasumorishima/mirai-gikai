@@ -12,6 +12,7 @@ import { BillStatusBadge } from "../../../client/components/bill-list/bill-statu
 import { BillTag } from "../../../client/components/bill-list/bill-tag";
 import { getBillShareData } from "../../../client/utils/share";
 import type { BillWithContent } from "../../../shared/types";
+import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 
 interface BillDetailHeaderProps {
@@ -71,7 +72,11 @@ export async function BillDetailHeader({
           </h1>
         )}
         <div className="flex flex-row gap-4">
-          <BillStatusBadge status={bill.status} className="w-fit" />
+          <BillStatusBadge
+            status={bill.status}
+            resultLabel={getRejectedResultLabel(bill)}
+            className="w-fit"
+          />
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
             {bill.published_at && (
               <time>{formatDateWithDots(bill.published_at)} 提出</time>

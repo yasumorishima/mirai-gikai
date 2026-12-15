@@ -8,6 +8,8 @@ import {
 interface BillStatusProgressProps {
   status: BillStatusEnum;
   statusNote?: string | null;
+  /** 結果の言葉を差し替えるとき（撤回・不採択など・getRejectedResultLabel） */
+  resultLabel?: string | null;
 }
 
 interface StatusBadgeProps {
@@ -106,10 +108,13 @@ function ProgressStep({
 export function BillStatusProgress({
   status,
   statusNote,
+  resultLabel,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
-  const statusMessage = STATUS_LABELS[status] ?? "";
+  const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
+  // 差し替えた言葉と同じ原文（「撤回」など）は、下に重ねて出さない
+  const note = statusNote === resultLabel ? null : statusNote;
 
   const getStepState = (stepNumber: number): "active" | "inactive" => {
     if (isPreparing) return "inactive";
@@ -127,10 +132,8 @@ export function BillStatusProgress({
           {/* ステータスメッセージバッジ */}
           <StatusBadge message={statusMessage} />
           {/* ステータス備考 */}
-          {statusNote && (
-            <p className="text-sm text-gray-600 text-center -mt-4">
-              {statusNote}
-            </p>
+          {note && (
+            <p className="text-sm text-gray-600 text-center -mt-4">{note}</p>
           )}
 
           {/* プログレスライン */}
@@ -155,7 +158,12 @@ export function BillStatusProgress({
                 return (
                   <ProgressStep
                     key={stepNumber}
-                    label={step.label}
+                    label={
+                      // 結果の言葉を差し替えたとき（撤回・不採択など）は、最後の段もその言葉に
+                      resultLabel && stepNumber === orderedSteps.length
+                        ? resultLabel
+                        : step.label
+                    }
                     stepNumber={stepNumber}
                     currentStep={currentStep}
                     isActive={isActive}
