@@ -21,8 +21,10 @@ export default function ContactPage() {
     >
       <Container className="space-y-8">
         <LegalParagraph>
-          個人情報の確認・訂正・削除のご依頼、議案の内容の誤り、サイトの不具合などはこちらからお送りください。
-          送信いただいた内容は運営者だけが読み、公開されることはありません。
+          {/* 1 つの文字列にする（JSX で行を分けると「。」のあとに空白が入る） */}
+          {
+            "個人情報の確認・訂正・削除のご依頼、議案の内容の誤り、サイトの不具合などはこちらからお送りください。送信いただいた内容は運営者だけが読み、公開されることはありません。"
+          }
         </LegalParagraph>
         <LegalParagraph>
           {siteConfig.siteName}

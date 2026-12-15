@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layouts/container";
+import { Phrased, PhrasedChildren } from "@/lib/phrase/phrased";
 import { cn } from "@/lib/utils";
+
+// 文は文節の切れ目でだけ折り返す（「ありま／せん」のように語の途中で切らない）
 
 interface LegalPageLayoutProps {
   title: string;
@@ -24,7 +27,7 @@ export function LegalPageLayout({
           </h1>
           {description ? (
             <p className="text-base leading-relaxed text-slate-600">
-              {description}
+              <Phrased text={description} />
             </p>
           ) : null}
         </header>
@@ -51,7 +54,7 @@ export function LegalSectionTitle({
         className
       )}
     >
-      {children}
+      <PhrasedChildren>{children}</PhrasedChildren>
     </h2>
   );
 }
@@ -72,7 +75,7 @@ export function LegalSubSectionTitle({
         className
       )}
     >
-      {children}
+      <PhrasedChildren>{children}</PhrasedChildren>
     </h3>
   );
 }
@@ -90,7 +93,7 @@ export function LegalParagraph({ children, className }: LegalParagraphProps) {
         className
       )}
     >
-      {children}
+      <PhrasedChildren>{children}</PhrasedChildren>
     </p>
   );
 }
@@ -118,7 +121,11 @@ export function LegalList({ items, ordered, className }: LegalListProps) {
         const key = typeof item === "string" ? item : item.id;
         const content = typeof item === "string" ? item : item.content;
 
-        return <li key={key}>{content}</li>;
+        return (
+          <li key={key}>
+            <PhrasedChildren>{content}</PhrasedChildren>
+          </li>
+        );
       })}
     </ListTag>
   );

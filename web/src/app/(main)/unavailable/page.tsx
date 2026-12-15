@@ -5,6 +5,7 @@ import { Container } from "@/components/layouts/container";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
 import { isUuid } from "@/features/bills/shared/utils/is-uuid";
+import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -38,14 +39,15 @@ export default async function FeatureUnavailablePage({
         />
         <div className="flex flex-col gap-4">
           <h1 className="text-[1.375rem] font-bold leading-[1.48] text-black">
-            この機能は、このサイトではご利用いただけません
+            <Phrased text="この機能は、このサイトではご利用いただけません" />
           </h1>
           <p className="text-sm leading-relaxed text-mirai-text">
-            {siteConfig.siteName}では、AI
-            による聞き取り（インタビュー）と、そこで集まった意見の公開は行っていません。
+            <Phrased
+              text={`${siteConfig.siteName}では、AI による聞き取り（インタビュー）と、そこで集まった意見の公開は行っていません。`}
+            />
           </p>
           <p className="text-sm leading-relaxed text-mirai-text">
-            議案の中身は、それぞれの議案のページで読めます。「説明をもっと詳しく」をオンにすると、くわしい説明に切り替わります。
+            <Phrased text="議案の中身は、それぞれの議案のページで読めます。「説明をもっと詳しく」をオンにすると、くわしい説明に切り替わります。" />
           </p>
         </div>
         <div className="flex flex-col items-center gap-3">

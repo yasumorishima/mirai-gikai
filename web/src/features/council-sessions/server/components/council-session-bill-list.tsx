@@ -5,6 +5,7 @@ import type {
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
+import { Phrased } from "@/lib/phrase/phrased";
 import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
 import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
@@ -62,9 +63,13 @@ export function CouncilSessionBillList({
         </p>
         {unsummarized > 0 && (
           <p className="mt-2 text-base text-mirai-text">
-            {bills.length === 0
-              ? "まだ要約を作っていないため、議案を載せていません。新しい定例会から順に作っています。"
-              : `要約ができた ${bills.length}件を載せています。残りの ${unsummarized}件は要約を作っている途中です。`}
+            <Phrased
+              text={
+                bills.length === 0
+                  ? "まだ要約を作っていないため、議案を載せていません。新しい定例会から順に作っています。"
+                  : `要約ができた ${bills.length}件を載せています。残りの ${unsummarized}件は要約を作っている途中です。`
+              }
+            />
           </p>
         )}
       </div>
@@ -81,9 +86,13 @@ export function CouncilSessionBillList({
       {/* フィルター付き議案リスト（coming soon含む） */}
       {bills.length === 0 && comingSoonBills.length === 0 ? (
         <p className="text-center py-12 text-muted-foreground">
-          {unsummarized > 0
-            ? "要約ができしだい、ここに載せます"
-            : "この定例会の議案は、まだありません"}
+          <Phrased
+            text={
+              unsummarized > 0
+                ? "要約ができしだい、ここに載せます"
+                : "この定例会の議案は、まだありません"
+            }
+          />
         </p>
       ) : (
         <BillListWithStatusFilter
