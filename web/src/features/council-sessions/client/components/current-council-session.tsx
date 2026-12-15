@@ -1,4 +1,7 @@
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/layouts/container";
+import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
 import {
   daysUntilEnd,
@@ -17,6 +20,7 @@ type CurrentCouncilSessionProps = {
  * fixed で、スマホでは 2 行（ふりがな・詳しく）あるため、ここで上を空ける。
  * 会期は市会の日程のページから取り込む。最終日が分かれば本家と同じく「閉会まで◯日」を出す。
  * 下には横浜の港の景色の線画を薄く敷く（横浜版だけの飾り。本家には無い）。
+ * 「開会中／閉会中」は押すと市会の日程のページが開く（いつ開いて閉じるかが分かるように。横浜版だけ）。
  */
 export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
   const inSession = session !== null;
@@ -42,15 +46,20 @@ export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
             aria-hidden
           />
           <span className="whitespace-nowrap text-xl font-bold">本日は</span>
-          <span
-            className={`rounded-full px-3.5 py-1 text-base font-bold ${
+          <Link
+            href={routes.schedule()}
+            className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-3.5 text-base font-bold transition-opacity hover:opacity-80 ${
               inSession
                 ? "bg-mirai-gradient text-black"
                 : "bg-mirai-surface-muted text-mirai-text-secondary"
             }`}
           >
             {inSession ? "市会の開会中" : "市会の閉会中"}
-          </span>
+            <span className="whitespace-nowrap text-xs font-normal underline underline-offset-2">
+              日程を見る
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+          </Link>
         </div>
         {inSession && (
           <p className="text-base font-bold text-primary-accent">
