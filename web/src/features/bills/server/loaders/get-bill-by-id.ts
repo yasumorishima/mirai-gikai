@@ -3,6 +3,7 @@ import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/ge
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent, FactionStance } from "../../shared/types";
+import { sortTagsByPriority } from "../../shared/utils/group-tags";
 import { isUuid } from "../../shared/utils/is-uuid";
 import {
   findFactionStancesByBillId,
@@ -65,11 +66,7 @@ const _getCachedBillById = unstable_cache(
       .sort((a, b) => a.faction.sort_order - b.faction.sort_order);
 
     // タグデータを整形
-    const tags =
-      billTags
-        ?.map((bt) => bt.tags)
-        .filter((tag): tag is { id: string; label: string } => tag !== null) ||
-      [];
+    const tags = sortTagsByPriority(billTags?.map((bt) => bt.tags) ?? []);
 
     return {
       ...bill,

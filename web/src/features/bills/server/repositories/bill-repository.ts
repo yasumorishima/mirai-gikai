@@ -133,7 +133,7 @@ export async function findTagsByBillId(billId: string) {
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("bills_tags")
-    .select("tags(id, label)")
+    .select("tags(id, label, featured_priority)")
     .eq("bill_id", billId);
 
   if (error) {
@@ -193,7 +193,7 @@ export async function findTagsByBillIds(
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("bills_tags")
-    .select("bill_id, tags(id, label)")
+    .select("bill_id, tags(id, label, featured_priority)")
     .in("bill_id", billIds);
 
   if (error) {
