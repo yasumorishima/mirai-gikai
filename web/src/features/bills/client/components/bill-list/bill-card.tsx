@@ -9,6 +9,7 @@ import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
+import { ThemePhotoLabel } from "./theme-photo-label";
 
 interface BillCardProps {
   bill: BillWithContent;
@@ -50,6 +51,7 @@ export function BillCard({ bill }: BillCardProps) {
               className="object-cover"
               sizes="100vw"
             />
+            {image.themePhoto && <ThemePhotoLabel />}
           </div>
         )}
 

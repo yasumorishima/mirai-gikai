@@ -48,8 +48,8 @@ export async function BillDetailHeader({
           </div>
           {image.themePhoto && (
             <figcaption className="px-4 pt-2 text-xs text-muted-foreground">
-              テーマ「{image.themePhoto.theme}
-              」のイメージ写真です（この議案の場所の写真ではありません）。
+              議案の内容とは関係のない、テーマ「{image.themePhoto.theme}
+              」のイメージ写真です。
               <Link
                 href={routes.photoCredits() as Route}
                 className="underline underline-offset-2"

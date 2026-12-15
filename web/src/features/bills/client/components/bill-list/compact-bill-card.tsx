@@ -8,6 +8,7 @@ import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
+import { ThemePhotoLabel } from "./theme-photo-label";
 
 interface CompactBillCardProps {
   bill: BillWithContent;
@@ -49,7 +50,8 @@ export function CompactBillCard({
               </span>
             )}
           </div>
-          {!bill.thumbnail_url && <BillStatusMini status={bill.status} />}
+          {/* 写真の横では進み具合の図を出さない（幅が足りない） */}
+          {!image && <BillStatusMini status={bill.status} />}
           {/* テーマ（カード全体がリンクなので、ここは文字だけ） */}
           {bill.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
@@ -70,6 +72,7 @@ export function CompactBillCard({
               className="object-cover"
               sizes="96px"
             />
+            {image.themePhoto && <ThemePhotoLabel />}
           </div>
         )}
       </div>

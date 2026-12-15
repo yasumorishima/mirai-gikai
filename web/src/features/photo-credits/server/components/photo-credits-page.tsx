@@ -21,7 +21,7 @@ export function PhotoCreditsPage() {
       <Container className="space-y-10">
         <section className="space-y-4">
           <LegalParagraph>
-            議案に写真が無いときは、その議案のテーマ（港・経済、交通など）のイメージ写真を出しています。写真は議案の内容や場所とは直接関係ありません。
+            議案に写真が無いときは、その議案のテーマ（港・経済、交通など）のイメージ写真を出しています。写真は議案の内容とは関係ありません。
           </LegalParagraph>
           <LegalParagraph>
             写真は、横浜市西区が公開している「
@@ -68,7 +68,15 @@ export function PhotoCreditsPage() {
                   <p className="font-bold">テーマ「{photo.theme}」</p>
                   <p>
                     この写真は、以下の写真を改変して利用しています。「
-                    {photo.originalTitle}」（{photo.description}）、
+                    <a
+                      href={photo.pageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {photo.originalTitle}
+                    </a>
+                    」（{photo.description}）、
                     {THEME_PHOTO_SOURCE.name}、
                     <a
                       href={THEME_PHOTO_SOURCE.licenseUrl}

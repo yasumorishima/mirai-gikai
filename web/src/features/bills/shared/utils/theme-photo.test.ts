@@ -3,8 +3,20 @@ import type { ThemePhoto } from "@/config/theme-photos";
 import { getBillImage, getThemePhoto } from "./theme-photo";
 
 const photos: ThemePhoto[] = [
-  { theme: "港・経済", src: "/a.webp", originalTitle: "a", description: "a" },
-  { theme: "交通", src: "/b.webp", originalTitle: "b", description: "b" },
+  {
+    theme: "港・経済",
+    src: "/a.webp",
+    originalTitle: "a",
+    pageUrl: "https://example.com/a",
+    description: "a",
+  },
+  {
+    theme: "交通",
+    src: "/b.webp",
+    originalTitle: "b",
+    pageUrl: "https://example.com/b",
+    description: "b",
+  },
 ];
 
 describe("getThemePhoto", () => {
