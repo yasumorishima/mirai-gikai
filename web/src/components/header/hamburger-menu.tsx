@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { ColorSchemeToggle } from "@/lib/color-scheme/color-scheme-toggle";
 import { routes } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +37,10 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
       </PopoverTrigger>
       <PopoverContent className="w-56" align="end">
         <div className="flex flex-col gap-3">
+          {/* とても狭い画面ではヘッダーの 2 行目に入らないので、ここに出す */}
+          <div className="min-[360px]:hidden border-b border-mirai-border pb-3">
+            <ColorSchemeToggle />
+          </div>
           <Link
             href={routes.search()}
             className="block text-base font-semibold py-2 hover:underline"
