@@ -54,7 +54,7 @@ export function BillStatusMini({ status }: { status: BillStatusEnum }) {
                     ? "font-bold text-black"
                     : done
                       ? "text-black"
-                      : "text-gray-400"
+                      : "text-gray-500"
                 }`}
               >
                 {label}

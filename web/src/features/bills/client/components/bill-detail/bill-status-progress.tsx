@@ -93,7 +93,7 @@ function ProgressStep({
       <div className="mt-2">
         <span
           className={`flex flex-col text-sm leading-6 whitespace-pre-line text-center ${
-            isActive && !isPreparing ? "text-black" : "text-gray-300"
+            isActive && !isPreparing ? "text-black" : "text-gray-500"
           } font-normal`}
         >
           {label}
