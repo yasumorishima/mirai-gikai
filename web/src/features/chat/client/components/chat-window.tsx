@@ -223,7 +223,7 @@ export function ChatWindow({
       {isOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-black/50 transition-opacity cursor-default pc:hidden"
+          className="fixed inset-0 z-40 bg-mirai-overlay/50 transition-opacity cursor-default pc:hidden"
           onClick={onClose}
           aria-label="モーダルを閉じる"
         />

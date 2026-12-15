@@ -110,6 +110,9 @@
    * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
+  /* 暗く（ダーク）でも入れ替えない黒と白：画面にかける膜と、写真の上の札 */
+  --color-mirai-overlay: #000000;
+  --color-mirai-on-overlay: #ffffff;
   --color-mirai-gradient-start: var(--mirai-gradient-start);
   --color-mirai-gradient-end: var(--mirai-gradient-end);
 }
@@ -243,10 +246,14 @@
   --card-foreground: #ecedef;
   --popover: #1e2226;
   --popover-foreground: #ecedef;
-  /* 濃い青のままだと暗い背景で読めないので明るくする（白い字を乗せても読める濃さ） */
-  --primary: #3f7fbf;
+  /*
+   * 濃い青のままだと暗い背景で沈むので少し明るくする（白い字を乗せて 4.5 以上）。
+   * 暗い背景の上の青い字は primary-accent（明るい青）を使う（dark:text-primary-accent）。
+   */
+  --primary: #3570aa;
   --primary-accent: #9cc8f0;
   --primary-foreground: #ffffff;
+  --muted-foreground: #9ca3af;
 
   --color-white: #1e2226;
   --color-black: #ecedef;
@@ -254,7 +261,7 @@
   --color-gray-100: #23272c;
   --color-gray-200: #2d3237;
   --gray-300: #3a3f45;
-  --color-gray-400: #6b7280;
+  --color-gray-400: #8b919a;
   --color-gray-500: #9ca3af;
   --color-gray-600: #b4bac3;
   --color-gray-700: #d1d5db;

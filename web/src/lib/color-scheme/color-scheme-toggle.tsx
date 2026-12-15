@@ -21,14 +21,19 @@ export function ColorSchemeToggle() {
   const [scheme, setScheme] = useState<ColorScheme>("light");
   const [ready, setReady] = useState(false);
 
-  // 開いた直後のスクリプトが付けた印に合わせる
+  // 開いた直後のスクリプトが付けた印に合わせる。ヘッダーにはスマホ用と
+  // パソコン用のスイッチが別々にあるので、html の印が変わったら両方とも合わせる
   useEffect(() => {
-    setScheme(
-      parseColorScheme(
-        document.documentElement.classList.contains("dark") ? "dark" : "light"
-      )
-    );
+    const root = document.documentElement;
+    const sync = () =>
+      setScheme(
+        parseColorScheme(root.classList.contains("dark") ? "dark" : "light")
+      );
+    sync();
     setReady(true);
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
   const onChange = (checked: boolean) => {
