@@ -200,6 +200,8 @@
   --mirai-gradient-end: #f4ddcb;
   --mirai-light-gradient-start: #eaf3fa;
   --mirai-light-gradient-end: #fbf1e8;
+  /* 読み込み中に画面の上に出る線（NextTopLoader）。ダークでは明るい青にする */
+  --mirai-loader: var(--primary);
 }
 
 .dark {
@@ -253,6 +255,7 @@
   --primary: #3570aa;
   --primary-accent: #9cc8f0;
   --primary-foreground: #ffffff;
+  --mirai-loader: var(--primary-accent);
   --muted-foreground: #9ca3af;
 
   --color-white: #1e2226;

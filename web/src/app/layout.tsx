@@ -13,7 +13,6 @@ import "@fontsource/lexend-giga/900.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import NextTopLoader from "nextjs-toploader";
-import { brandColors } from "@/config/brand";
 import { siteConfig } from "@/config/site.config";
 import type { ReactNode } from "react";
 import { env } from "@/lib/env";
@@ -94,7 +93,8 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-mirai-surface-light">
-        <NextTopLoader showSpinner={false} color={brandColors.primary} />
+        {/* 色は globals.css の --mirai-loader（ダークで明るい青に変わる） */}
+        <NextTopLoader showSpinner={false} color="var(--mirai-loader)" />
         {children}
       </body>
     </html>
