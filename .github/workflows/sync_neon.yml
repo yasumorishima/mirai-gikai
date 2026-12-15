@@ -96,5 +96,6 @@ jobs:
           if [ "$code" = "200" ]; then
             cat "$RUNNER_TEMP/revalidate.json"; echo
           else
+            head -c 500 "$RUNNER_TEMP/revalidate.json" 2>/dev/null; echo
             echo "::warning::サイトのためた分を捨てられませんでした（HTTP $code）。最大 10 分で新しくなります。401 なら Secret と Vercel の REVALIDATE_SECRET が違う、403 なら Vercel のボット対策に止められた、500 なら Vercel に REVALIDATE_SECRET が入っていない可能性があります"
           fi
