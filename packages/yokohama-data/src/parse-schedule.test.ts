@@ -115,6 +115,15 @@ describe("parseUpcomingSchedule", () => {
     ]);
   });
 
+  it("年をまたぐ回は、1 月の日付を翌年にする", () => {
+    const html = `<div class="h5bg"><div><h5>令和9年第4回市会定例会日程</h5></div></div>
+<h6>12月20日（月曜日）</h6><p>午前10時　本会議（第1日）会期決定</p>
+<h6>1月10日（月曜日）</h6><p>午前10時　本会議（第2日）議案議決</p>`;
+    expect(parseUpcomingSchedule(html)[0].plenaries.map((p) => p.date)).toEqual(
+      ["2027-12-20", "2028-01-10"]
+    );
+  });
+
   it("会期の見出しが無ければ空", () => {
     expect(parseUpcomingSchedule("<p>予定はありません</p>")).toEqual([]);
   });

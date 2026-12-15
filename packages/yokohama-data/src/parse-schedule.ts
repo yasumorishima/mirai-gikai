@@ -123,6 +123,9 @@ export function parseUpcomingSchedule(html: string): UpcomingSession[] {
     // h5 は div.h5bg > div > h5 の中にあるので、その外側の兄弟を順に見る
     let node = h5.closest(".h5bg") ?? h5;
     let date: string | null = null;
+    // 年をまたぐ回（12 月に始まり 1 月にも本会議がある）は、月が戻ったら翌年にする
+    let year = name.year;
+    let lastMonth = 0;
     while (node.nextElementSibling) {
       node = node.nextElementSibling;
       if (node.matches("h5, .h5bg, .h3bg, .h4bg") || node.querySelector("h5")) {
@@ -132,7 +135,14 @@ export function parseUpcomingSchedule(html: string): UpcomingSession[] {
         const d = toHalfWidthDigits(clean(node.textContent ?? "")).match(
           /(\d+)月(\d+)日/
         );
-        date = d ? isoDate(name.year, Number(d[1]), Number(d[2])) : null;
+        if (d) {
+          const month = Number(d[1]);
+          if (month < lastMonth) year += 1;
+          lastMonth = month;
+          date = isoDate(year, month, Number(d[2]));
+        } else {
+          date = null;
+        }
         continue;
       }
       if (node.tagName !== "P" || date === null) continue;
