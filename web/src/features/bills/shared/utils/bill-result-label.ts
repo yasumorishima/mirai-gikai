@@ -12,9 +12,13 @@ export function getRejectedResultLabel(bill: {
   bill_number: string | null;
 }): string | null {
   if (bill.status !== "rejected") return null;
-  const note = bill.status_note ?? "";
-  if (note.includes("撤回")) return "撤回";
-  if (/取り下げ|取下げ/.test(note)) return "取り下げ";
+  // status_note は「／」区切り（継続した会期の分・修正の動議の結果も入る）。
+  // 修正の動議の撤回は議案そのものの結果ではないので見ない
+  const notes = (bill.status_note ?? "")
+    .split("／")
+    .filter((part) => !part.startsWith("修正の動議"));
+  if (notes.some((part) => part.includes("撤回"))) return "撤回";
+  if (notes.some((part) => /取り下げ|取下げ/.test(part))) return "取り下げ";
   if (/^(令和(\d+|元)年度)?(請願|陳情)/.test(bill.bill_number ?? "")) {
     return "不採択";
   }

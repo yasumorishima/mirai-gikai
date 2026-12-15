@@ -158,7 +158,12 @@ export function BillStatusProgress({
                 return (
                   <ProgressStep
                     key={stepNumber}
-                    label={step.label}
+                    label={
+                      // 結果の言葉を差し替えたとき（撤回・不採択など）は、最後の段もその言葉に
+                      resultLabel && stepNumber === orderedSteps.length
+                        ? resultLabel
+                        : step.label
+                    }
                     stepNumber={stepNumber}
                     currentStep={currentStep}
                     isActive={isActive}

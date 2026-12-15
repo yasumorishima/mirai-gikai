@@ -64,4 +64,21 @@ describe("getRejectedResultLabel", () => {
       })
     ).toBeNull();
   });
+
+  it("修正の動議が撤回されただけなら、議案は否決のまま（継続した会期の分が付いていても）", () => {
+    expect(
+      getRejectedResultLabel({
+        status: "rejected",
+        status_note: "継続審査／修正の動議（架空君ほか3名）：撤回",
+        bill_number: "市第2号議案",
+      })
+    ).toBeNull();
+    expect(
+      getRejectedResultLabel({
+        status: "rejected",
+        status_note: "継続審査／撤回",
+        bill_number: "市第2号議案",
+      })
+    ).toBe("撤回");
+  });
 });
