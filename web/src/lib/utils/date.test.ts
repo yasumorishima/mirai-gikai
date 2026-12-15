@@ -33,6 +33,11 @@ describe("formatDateWithDots", () => {
   it("formats double-digit month and day", () => {
     expect(formatDateWithDots("2025-12-31")).toBe("2025.12.31");
   });
+
+  it("keeps the Japan date for midnight JST timestamps", () => {
+    // 2026-12-03T15:00:00Z。UTC の日付で出すと 12.3 になってしまう
+    expect(formatDateWithDots("2026-12-04T00:00:00+09:00")).toBe("2026.12.4");
+  });
 });
 
 describe("formatDateJST", () => {

@@ -8,15 +8,12 @@ export function formatDate(dateString: string): string {
 }
 
 /**
- * 日付をドット区切り形式でフォーマット (例: 2025.10.1)
- * ゼロ埋めなし
- * @deprecated formatDateJST を使用してください
+ * 日付を日本時間でドット区切り形式でフォーマット (例: 2025.10.1)
+ * タイムゾーンを Asia/Tokyo に固定してゼロ埋めなし。
+ * サーバー（UTC）で描画しても、日本時間 0 時の日付が前の日にならない。
  */
 export function formatDateWithDots(dateString: string): string {
-  const date = new Date(dateString);
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+  const [year, month, day] = formatDateJST(dateString).split("/").map(Number);
   return `${year}.${month}.${day}`;
 }
 
