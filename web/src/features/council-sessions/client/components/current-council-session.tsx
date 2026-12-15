@@ -27,7 +27,7 @@ export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
           aria-hidden
           width={240}
           height={96}
-          className="pointer-events-none absolute -right-6 -bottom-3 -z-10 w-48 opacity-10 md:w-60"
+          className="pointer-events-none absolute -right-4 -bottom-5 -z-10 w-32 opacity-10 md:-right-6 md:-bottom-3 md:w-60"
         />
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
           <span
