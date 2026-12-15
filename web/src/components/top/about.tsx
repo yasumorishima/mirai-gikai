@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { siteConfig } from "@/config/site.config";
+import { Phrased } from "@/lib/phrase/phrased";
 import { LinkButton } from "./link-button";
 
 export function About() {
@@ -31,8 +32,9 @@ export function About() {
               できる限りわかりやすく
             </h3>
             <p className="text-[0.9375rem] leading-[1.75rem] text-black">
-              {siteConfig.siteName}は、{siteConfig.siteDescription}
-              。皆さまの意見を政治に届けることを目指して、継続的にアップデートしていきます。
+              <Phrased
+                text={`${siteConfig.siteName}は、${siteConfig.siteDescription}。皆さまの意見を政治に届けることを目指して、継続的にアップデートしていきます。`}
+              />
             </p>
           </div>
 
@@ -56,7 +58,7 @@ export function About() {
             <div className="flex flex-col gap-4 pt-2 border-t border-gray-200">
               <div className="flex flex-col gap-2 text-[0.8125rem] leading-relaxed text-[#404040]">
                 <p>
-                  このサイトは「チームみらい」開発の「みらい議会」をベースに作成しています。
+                  <Phrased text="このサイトは「チームみらい」開発の「みらい議会」をベースに作成しています。" />
                 </p>
 
                 <div className="flex flex-col gap-4">
@@ -89,11 +91,10 @@ export function About() {
 
               <div className="flex flex-col gap-1 text-[0.8125rem] leading-relaxed text-[#404040]">
                 <p>
-                  このサイトは「チームみらい」の公式ではない、非公式のサイトです。
-                  <br />
-                  ご意見や不具合等がございましたら党公式への連絡ではなく、
-                  <br />
-                  開発者の
+                  <Phrased text="このサイトは「チームみらい」の公式ではない、非公式のサイトです。" />
+                </p>
+                <p>
+                  <Phrased text="ご意見や不具合等がございましたら党公式への連絡ではなく、開発者の" />
                   <a
                     href={siteConfig.operator.contactUrl}
                     {...(siteConfig.operator.contactUrl.startsWith("/")
@@ -103,7 +104,7 @@ export function About() {
                   >
                     {siteConfig.operator.name}
                   </a>
-                  にご連絡お願いします。
+                  <Phrased text="にご連絡お願いします。" />
                 </p>
               </div>
             </div>

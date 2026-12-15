@@ -1,3 +1,4 @@
+import { Phrased } from "@/lib/phrase/phrased";
 import type { SummaryProgress } from "../../shared/utils/summary-progress";
 
 interface SummaryProgressSectionProps {
@@ -55,21 +56,26 @@ export function SummaryProgressSection({
         </summary>
         <div className="mt-2 flex flex-col gap-2">
           <p>
-            要約は、ふつうの説明と、くわしい説明の 2
-            つがあります。上の「詳しく」のスイッチで切り替えられます。
+            <Phrased text="要約は、ふつうの説明と、くわしい説明の2つがあります。上の「詳しく」のスイッチで切り替えられます。" />
           </p>
           {progress.oldestSessionName && progress.newestSessionName && (
             <p>
-              数えているのは{progress.oldestSessionName}から
-              {progress.newestSessionName}までの議案です。
+              <Phrased
+                text={`数えているのは${progress.oldestSessionName}から${progress.newestSessionName}までの議案です。`}
+              />
             </p>
           )}
           <p>
-            {completeSinceName &&
-              `${completeSinceName}以降の議案には、すべて要約があります。`}
-            {inProgress
-              ? `いまは${inProgress.name}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
-              : "すべての議案に要約があります。"}
+            <Phrased
+              text={
+                (completeSinceName
+                  ? `${completeSinceName}以降の議案には、すべて要約があります。`
+                  : "") +
+                (inProgress
+                  ? `いまは${inProgress.name}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
+                  : "すべての議案に要約があります。")
+              }
+            />
           </p>
         </div>
       </details>
