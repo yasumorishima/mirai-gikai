@@ -28,9 +28,15 @@ function readRootCssVariable(css: string, name: string): string | undefined {
   return matched?.[1].trim();
 }
 
+/**
+ * `@theme` の値を読む。ダーク（.dark）で入れ替える色は `var(--x)` で :root を
+ * 指しているので、その先のライトの値まで読む
+ */
 function readThemeVariable(css: string, name: string): string | undefined {
   const matched = css.match(new RegExp(`--${name}\\s*:\\s*([^;]+);`, "i"));
-  return matched?.[1].trim();
+  const value = matched?.[1].trim();
+  const referenced = value?.match(/^var\(--([a-z0-9-]+)\)$/i);
+  return referenced ? readRootCssVariable(css, referenced[1]) : value;
 }
 
 describe("brandColors", () => {
