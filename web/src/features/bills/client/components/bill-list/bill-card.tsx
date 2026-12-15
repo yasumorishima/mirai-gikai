@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
+import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
@@ -63,14 +64,21 @@ export function BillCard({ bill }: BillCardProps) {
                 {displayTitle && <Phrased text={displayTitle} />}
               </CardTitle>
               <div className="flex flex-row gap-4">
-                <BillStatusBadge status={bill.status} className="w-fit" />
+                <BillStatusBadge
+                  status={bill.status}
+                  resultLabel={getRejectedResultLabel(bill)}
+                  className="w-fit"
+                />
                 <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   {bill.published_at && (
                     <time>{formatDateJST(bill.published_at)} 提出</time>
                   )}
                 </div>
               </div>
-              <BillStatusMini status={bill.status} />
+              <BillStatusMini
+                status={bill.status}
+                resultLabel={getRejectedResultLabel(bill)}
+              />
               <RubySafeLineClamp
                 text={summary}
                 maxLength={132}

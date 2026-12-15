@@ -10,6 +10,7 @@ import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disc
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import { FactionStanceCard } from "../../../client/components/bill-detail/faction-stance-card";
 import type { BillWithContent } from "../../../shared/types";
+import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
@@ -59,6 +60,7 @@ export async function BillDetailLayout({
             <BillStatusProgress
               status={bill.status}
               statusNote={bill.status_note}
+              resultLabel={getRejectedResultLabel(bill)}
             />
           </div>
 
