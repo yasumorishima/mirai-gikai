@@ -157,12 +157,16 @@ export function DifficultySelector({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-bold" style={labelStyle}>
+      <span className="whitespace-nowrap text-sm font-bold" style={labelStyle}>
         {label != null ? (
           label
         ) : (
           <span>
-            <span className="hidden md:inline-block">説明をもっと</span>詳しく
+            {/* 文字を大きくしているときは、広い画面になるまで短く出す（ヘッダーに入りきらない） */}
+            <span className="hidden md:inline large-font:max-pc:hidden">
+              説明をもっと
+            </span>
+            詳しく
           </span>
         )}
       </span>

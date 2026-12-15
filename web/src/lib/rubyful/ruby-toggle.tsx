@@ -27,7 +27,7 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
   if (compact) {
     return (
       <div className={`flex items-center gap-2 ${className ?? ""}`}>
-        <span className="text-sm font-bold">ふりがな</span>
+        <span className="whitespace-nowrap text-sm font-bold">ふりがな</span>
         {control}
       </div>
     );

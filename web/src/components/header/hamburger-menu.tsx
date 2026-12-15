@@ -18,9 +18,11 @@ import {
 
 interface HamburgerMenuProps {
   sessions: CouncilSession[];
+  /** ヘッダーの 2 行目に「詳しく」も並ぶページか（文字を大きくすると入りきらない） */
+  crowded?: boolean;
 }
 
-export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
+export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
   const yearGroups = groupSessionsByYear(sessions);
 
   return (
@@ -37,8 +39,10 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
       </PopoverTrigger>
       <PopoverContent className="w-56" align="end">
         <div className="flex flex-col gap-3">
-          {/* とても狭い画面ではヘッダーの 2 行目に入らないので、ここに出す */}
-          <div className="min-[360px]:hidden border-b border-mirai-border pb-3">
+          {/* 狭い画面ではヘッダーの 2 行目に入らないので、ここに出す（header-client と同じ条件） */}
+          <div
+            className={`min-[360px]:hidden border-b border-mirai-border pb-3 ${crowded ? "large-font:max-[408px]:block" : ""}`}
+          >
             <ColorSchemeToggle />
           </div>
           <Link
