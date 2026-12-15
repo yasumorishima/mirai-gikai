@@ -81,7 +81,10 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
             </div>
             {showInterviewActions && <InterviewHeaderActions />}
             <FontSizeToggle />
-            <HamburgerMenu sessions={sessions} />
+            <HamburgerMenu
+              sessions={sessions}
+              crowded={showDifficultySelector}
+            />
           </nav>
         </div>
         {/* スマホでは 2 行目に、メニューを開かなくても見えるように置く */}
@@ -90,8 +93,13 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
           {showDifficultySelector && (
             <DifficultySelector currentLevel={difficultyLevel} />
           )}
-          {/* 360px 未満は 3 つ並ばないので、≡ のメニューの中に出す */}
-          <div className="hidden min-[360px]:flex">
+          {/*
+            360px 未満は 3 つ並ばないので、≡ のメニューの中に出す。
+            文字を「大きく」していて「詳しく」もあるときは 408px 未満で同じにする
+          */}
+          <div
+            className={`hidden min-[360px]:flex ${showDifficultySelector ? "large-font:max-[408px]:hidden" : ""}`}
+          >
             <ColorSchemeToggle />
           </div>
         </div>
