@@ -51,6 +51,12 @@ export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
           >
             議案を言葉で探す
           </Link>
+          <Link
+            href={routes.schedule()}
+            className="block text-base font-semibold py-2 hover:underline"
+          >
+            定例会の日程
+          </Link>
           {yearGroups.length > 0 && (
             <div>
               <p className="text-sm font-semibold text-gray-600 mb-1">

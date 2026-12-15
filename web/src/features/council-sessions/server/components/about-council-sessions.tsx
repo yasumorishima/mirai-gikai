@@ -1,9 +1,6 @@
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { Phrased } from "@/lib/phrase/phrased";
-
-/** 横浜市会「定例会・委員会の予定」（今の回・次の回の日程。市のサイト） */
-const CITY_SCHEDULE_URL =
-  "https://www.city.yokohama.lg.jp/shikai/nittei/yotei/nittei.html";
+import { routes } from "@/lib/routes";
 
 /**
  * 「定例会とは」の短い説明（畳んでおき、知りたい人だけ開く）。
@@ -26,17 +23,11 @@ export function AboutCouncilSessions() {
           <Phrased text="議案の結果は、本会議で決まります。市のサイトに結果が載ったあと、このサイトにも順に入れています。要約は毎日少しずつ作っています。" />
         </p>
         <p>
-          本会議の日付は、
-          <a
-            href={CITY_SCHEDULE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium underline"
-          >
-            横浜市会の「定例会・委員会の予定」のページ（市のサイト）
-            <ExternalLink className="ml-0.5 inline h-3 w-3 align-baseline" />
-          </a>
-          で見られます。
+          今の回と次の回の本会議の日付は、
+          <Link href={routes.schedule()} className="font-medium underline">
+            定例会の日程
+          </Link>
+          のページにまとめています。
         </p>
       </div>
     </details>
