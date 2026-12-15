@@ -1,6 +1,7 @@
 import { LinkButton } from "@/components/top/link-button";
 import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
+import { routes } from "@/lib/routes";
 
 export function BillDisclaimer() {
   return (
@@ -30,7 +31,7 @@ export function BillDisclaimer() {
       </div>
 
       <LinkButton
-        href="/faq"
+        href={routes.faq()}
         icon={{
           src: "/icons/question-bubble.svg",
           alt: "note",

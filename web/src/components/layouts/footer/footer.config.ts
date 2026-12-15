@@ -16,7 +16,8 @@ export type FooterPolicyLink = {
 
 export const primaryLinks: FooterLink[] = [
   {
-    label: "TOP",
+    // 英語の飾りは使わず、行き先を日本語で書く
+    label: "トップページ",
     href: routes.home(),
   },
   ...(siteConfig.externalLinks.aboutNote
@@ -47,7 +48,7 @@ export const primaryLinks: FooterLink[] = [
 export const policyLinks: FooterPolicyLink[] = [
   {
     label: "よくあるご質問",
-    href: "/faq",
+    href: routes.faq(),
   },
   {
     label: "利用規約",
