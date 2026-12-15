@@ -3,6 +3,8 @@ import {
   calculateProgressWidth,
   getCurrentStep,
   getOrderedSteps,
+  isStepDone,
+  isWithdrawnResult,
 } from "../../../shared/utils/bill-progress";
 
 interface BillStatusProgressProps {
@@ -112,17 +114,21 @@ export function BillStatusProgress({
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
+  const withdrawn = isWithdrawnResult(resultLabel);
   const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
   // 差し替えた言葉と同じ原文（「撤回」など）は、下に重ねて出さない
   const note = statusNote === resultLabel ? null : statusNote;
 
   const getStepState = (stepNumber: number): "active" | "inactive" => {
     if (isPreparing) return "inactive";
-    return stepNumber <= currentStep ? "active" : "inactive";
+    return isStepDone(stepNumber, currentStep, withdrawn)
+      ? "active"
+      : "inactive";
   };
 
   const orderedSteps = getOrderedSteps(BASE_STEPS);
-  const progressWidth = calculateProgressWidth(currentStep);
+  // 撤回・取り下げは、線を上程の段までにする（審査・採決を通っていない）
+  const progressWidth = calculateProgressWidth(withdrawn ? 1 : currentStep);
 
   return (
     <>

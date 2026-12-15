@@ -5,6 +5,8 @@ import {
   getOrderedSteps,
   getStatusMessage,
   getStepState,
+  isStepDone,
+  isWithdrawnResult,
 } from "./bill-progress";
 
 const BASE_STEPS = [
@@ -124,5 +126,35 @@ describe("getCurrentStep", () => {
 
   test("rejected は 4", () => {
     expect(getCurrentStep("rejected")).toBe(4);
+  });
+});
+
+describe("isWithdrawnResult", () => {
+  test("撤回・取り下げだけ true", () => {
+    expect(isWithdrawnResult("撤回")).toBe(true);
+    expect(isWithdrawnResult("取り下げ")).toBe(true);
+    expect(isWithdrawnResult("不採択")).toBe(false);
+    expect(isWithdrawnResult(null)).toBe(false);
+    expect(isWithdrawnResult(undefined)).toBe(false);
+  });
+});
+
+describe("isStepDone", () => {
+  test("ふつうは今の段までが済み", () => {
+    expect([1, 2, 3, 4].map((s) => isStepDone(s, 3, false))).toEqual([
+      true,
+      true,
+      true,
+      false,
+    ]);
+  });
+
+  test("撤回・取り下げは上程と結果の段だけ済み（委員会・本会議は通っていない）", () => {
+    expect([1, 2, 3, 4].map((s) => isStepDone(s, 4, true))).toEqual([
+      true,
+      false,
+      false,
+      true,
+    ]);
   });
 });

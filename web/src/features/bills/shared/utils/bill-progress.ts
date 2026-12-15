@@ -57,6 +57,27 @@ export function calculateProgressWidth(currentStep: number): number {
 }
 
 /**
+ * 撤回・取り下げ（委員会の審査や本会議の採決をせずに終わった）か。
+ * 結果の言葉（getRejectedResultLabel）で見分ける。
+ */
+export function isWithdrawnResult(resultLabel: string | null | undefined) {
+  return resultLabel === "撤回" || resultLabel === "取り下げ";
+}
+
+/**
+ * その段が済んだか。撤回・取り下げは、上程と最後（結果）の段だけ済んだことにする
+ * （委員会・本会議の段を通ったように見せない）。
+ */
+export function isStepDone(
+  stepNumber: number,
+  currentStep: number,
+  withdrawn: boolean
+): boolean {
+  if (withdrawn) return stepNumber === 1 || stepNumber === currentStep;
+  return stepNumber <= currentStep;
+}
+
+/**
  * ステータスからステップ番号を取得する
  */
 export function getCurrentStep(status: BillStatusEnum): number {
