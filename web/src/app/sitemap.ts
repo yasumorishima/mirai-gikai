@@ -1,29 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getBills } from "@/features/bills/server/loaders/get-bills";
+import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { env } from "@/lib/env";
-import { routes } from "@/lib/routes";
+import { buildSitemapEntries } from "@/lib/seo/sitemap-entries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : env.webUrl;
-
-  const bills = await getBills();
-
-  const billUrls = bills.map((bill) => ({
-    url: `${baseUrl}${routes.billDetail(bill.id)}`,
-    lastModified: new Date(bill.updated_at),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
-      priority: 1,
-    },
-    ...billUrls,
-  ];
+  const [bills, sessions] = await Promise.all([
+    getBills(),
+    getAllCouncilSessions(),
+  ]);
+  return buildSitemapEntries(env.webUrl, bills, sessions, new Date());
 }
