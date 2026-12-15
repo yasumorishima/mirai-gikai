@@ -1,6 +1,6 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
 import { Header } from "@/components/header";
 import { AuthGate } from "@/components/layouts/auth-gate";
 import { Footer } from "@/components/layouts/footer/footer";
@@ -28,14 +28,7 @@ export default function MainGroupLayout({
       )}
 
       <MainLayout>
-        {/*
-          ヘッダーは本文と別に hydrate させる。本番でたまに、ヘッダーのあと
-          本文（main）で hydration が食い違うエラー（React #418）が出ていた。
-          ヘッダーは fixed なので、遅れて出ても本文の位置は動かない
-        */}
-        <Suspense fallback={null}>
-          <Header />
-        </Suspense>
+        <Header />
         <main className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface">
           {children}
         </main>
