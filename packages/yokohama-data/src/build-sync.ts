@@ -10,9 +10,10 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type { SessionPeriod } from "./parse-schedule";
 import { mapResultToStatus } from "./parse-session";
 import { MAX_TAGS_PER_BILL, readTags, type Tag, tagLabel } from "./tags";
-import type { ScrapedBill, ScrapedSession } from "./types";
+import type { ScheduleFile, ScrapedBill, ScrapedSession } from "./types";
 
 // 名前空間（この値を変えると全行の id が変わるので変えない）
 const NAMESPACE = "2f7d4b5e-6c1a-4e8b-9d3f-1a2b3c4d5e6f";
@@ -148,7 +149,9 @@ const toJstMidnight = (date: string | null) =>
 export function buildSyncPayload(
   sessions: ScrapedSession[],
   contentFiles: ContentFile[] = [],
-  tags?: Tag[]
+  tags?: Tag[],
+  /** 会期の初日・最終日（schedule.json）。無い会期は議案の提出日から目安を作る */
+  periods: Record<string, SessionPeriod> = {}
 ): SyncPayload {
   // 臨時会（r03-r1 など）も時間の順に並ぶよう、slug でなく最初の提出日で並べる
   const ordered = [...sessions].sort(
@@ -174,13 +177,15 @@ export function buildSyncPayload(
       .filter((d): d is string => d !== null)
       .sort();
     const isActive = session.slug === latestSlug;
+    const period = periods[session.slug];
     sessionRows.push({
       id: sessionId,
       slug: session.slug,
       name: session.name,
-      start_date: dates[0],
-      // 終わった会期は最後の提出日を目安にする（閉会日はこのページに無い）
-      end_date: isActive ? null : (dates.at(-1) ?? null),
+      // 市会の日程のページの会期。無ければ議案の提出日を目安にする
+      // （議案は会期の途中の本会議でも出るので、最初の提出日は初日と限らない）
+      start_date: period?.start ?? dates[0],
+      end_date: period?.end ?? (isActive ? null : (dates.at(-1) ?? null)),
       council_url: session.sourceUrl,
       is_active: isActive,
     });
@@ -415,6 +420,28 @@ export async function readContentFiles(dir: string): Promise<ContentFile[]> {
   return out;
 }
 
+/** schedule.json の会期の期間（無ければ空） */
+export async function readPeriods(
+  file: string
+): Promise<Record<string, SessionPeriod>> {
+  let text: string;
+  try {
+    text = await readFile(file, "utf8");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
+    throw e;
+  }
+  const periods = (JSON.parse(text) as ScheduleFile).periods ?? {};
+  const isDate = (d: unknown) =>
+    typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
+  for (const [slug, p] of Object.entries(periods)) {
+    if (!isDate(p.start) || !isDate(p.end) || p.start > p.end) {
+      throw new Error(`schedule.json の会期の日付が違います: ${slug}`);
+    }
+  }
+  return periods;
+}
+
 async function main() {
   const out = process.argv[2];
   if (!out) throw new Error("usage: build-sync <out.json>");
@@ -425,7 +452,8 @@ async function main() {
   const payload = buildSyncPayload(
     await readSessions(path.join(repoRoot, "data/yokohama/sessions")),
     await readContentFiles(path.join(repoRoot, "data/yokohama/contents")),
-    await readTags(path.join(repoRoot, "data/yokohama/tags.json"))
+    await readTags(path.join(repoRoot, "data/yokohama/tags.json")),
+    await readPeriods(path.join(repoRoot, "data/yokohama/schedule.json"))
   );
   await writeFile(out, JSON.stringify(payload));
   console.log(
