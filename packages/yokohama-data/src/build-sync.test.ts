@@ -101,6 +101,21 @@ describe("buildSyncPayload", () => {
     ]);
   });
 
+  it("市会の日程の会期があれば初日・最終日はそれを使い、無い会期は提出日の目安のまま", () => {
+    const p = buildSyncPayload([s4, s3, r1], [], undefined, {
+      "r03-3": { start: "2021-09-10", end: "2021-10-22", source: "past" },
+      "r03-4": { start: "2021-11-30", end: "2021-12-21", source: "schedule" },
+    });
+    expect(
+      p.sessions.map((s) => [s.slug, s.start_date, s.end_date, s.is_active])
+    ).toEqual([
+      ["r03-r1", "2021-05-20", "2021-05-20", false],
+      // 並び順は最初の提出日のまま（会期の初日に変えても順は変えない）
+      ["r03-3", "2021-09-10", "2021-10-22", false],
+      ["r03-4", "2021-11-30", "2021-12-21", true],
+    ]);
+  });
+
   it("番号が同じでも会期が違えば別の議案（id は会期つきの鍵から決まる）", () => {
     const ids = payload.bills
       .filter((b) => b.bill_number === "市第1号議案")

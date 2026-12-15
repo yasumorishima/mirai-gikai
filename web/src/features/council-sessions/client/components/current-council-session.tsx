@@ -1,6 +1,10 @@
 import { Container } from "@/components/layouts/container";
-import { formatDateWithDots } from "@/lib/utils/date";
 import type { CouncilSession } from "../../shared/types";
+import {
+  daysUntilEnd,
+  formatSessionPeriodWithDots,
+  todayInJapan,
+} from "../../shared/utils/session-period";
 
 type CurrentCouncilSessionProps = {
   session: CouncilSession | null;
@@ -11,11 +15,12 @@ type CurrentCouncilSessionProps = {
  *
  * トップの大きな背景画像を外したので、このカードが最上部に来る。ヘッダーは
  * fixed で、スマホでは 2 行（ふりがな・詳しく）あるため、ここで上を空ける。
- * 横浜のデータには閉会予定日が無いので、本家の「閉会まで◯日」は出さない。
+ * 会期は市会の日程のページから取り込む。最終日が分かれば本家と同じく「閉会まで◯日」を出す。
  * 右下にはロゴと同じ港の波を薄く敷く（横浜版だけの飾り。本家には無い）。
  */
 export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
   const inSession = session !== null;
+  const left = session ? daysUntilEnd(session.end_date, todayInJapan()) : null;
 
   return (
     <Container className="pt-40 md:pt-5">
@@ -51,8 +56,16 @@ export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
           <p className="text-base font-bold text-primary-accent">
             {session.name}
             <span className="ml-2 whitespace-nowrap text-sm text-mirai-text-secondary">
-              {formatDateWithDots(session.start_date)}から
+              {formatSessionPeriodWithDots(
+                session.start_date,
+                session.end_date
+              )}
             </span>
+          </p>
+        )}
+        {inSession && left !== null && left >= 0 && (
+          <p className="text-sm font-bold text-black">
+            {left === 0 ? "今日が最終日です" : `閉会まであと${left}日`}
           </p>
         )}
       </div>

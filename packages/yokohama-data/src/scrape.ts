@@ -7,6 +7,7 @@
  *
  * 書き出し先：
  *   data/yokohama/sessions/<slug>.json  … 事実だけ（公開リポジトリに入れる）
+ *   data/yokohama/schedule.json         … 会期の初日・最終日と、今の回・次の回の本会議の予定（市会の日程のページから）
  *   .cache/yokohama-content/<slug>.json … 「内容：」の文（.gitignore 済・要約を書くときの参考）
  *
  * 市のサーバーに負担をかけないよう、1 ページずつ間を空けて取りに行く。
@@ -14,13 +15,22 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  mergePeriods,
+  parsePastPeriods,
+  parseUpcomingSchedule,
+} from "./parse-schedule";
 import { parseSessionIndex, parseSessionPage } from "./parse-session";
-import type { ScrapedSession } from "./types";
+import type { ScheduleFile, ScrapedSession } from "./types";
 
 export const INDEX_URL = "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/";
 const USER_AGENT =
   "mirai-gikai-yokohama-bot (+https://github.com/yasumorishima/mirai-gikai)";
 const ALLOWED_HOST = "www.city.yokohama.lg.jp";
+const PAST_SCHEDULE_URL =
+  "https://www.city.yokohama.lg.jp/shikai/nittei/kako/kako.html";
+const UPCOMING_SCHEDULE_URL =
+  "https://www.city.yokohama.lg.jp/shikai/nittei/yotei/nittei.html";
 const WAIT_MS = 2000;
 
 const repoRoot = path.resolve(
@@ -29,6 +39,7 @@ const repoRoot = path.resolve(
 );
 const factsDir = path.join(repoRoot, "data/yokohama/sessions");
 const contentDir = path.join(repoRoot, ".cache/yokohama-content");
+const scheduleFile = path.join(repoRoot, "data/yokohama/schedule.json");
 
 async function fetchHtml(url: string): Promise<string> {
   const u = new URL(url);
@@ -116,11 +127,42 @@ async function main() {
       );
     }
   }
+  try {
+    summary.push(await scrapeSchedule());
+  } catch (e) {
+    // 日程が読めなくても議案は取り込む（前回の schedule.json はそのまま残る）
+    errors.push(`日程: ${e instanceof Error ? e.message : String(e)}`);
+  }
   console.log(summary.join("\n"));
   if (errors.length > 0) {
     console.error(`読めなかった会期:\n${errors.join("\n")}`);
     process.exitCode = 1;
   }
+}
+
+/** 市会の日程のページから会期の期間と本会議の予定を読み、schedule.json に書く */
+async function scrapeSchedule(): Promise<string> {
+  await sleep(WAIT_MS);
+  const past = parsePastPeriods(await fetchHtml(PAST_SCHEDULE_URL));
+  await sleep(WAIT_MS);
+  const upcoming = parseUpcomingSchedule(
+    await fetchHtml(UPCOMING_SCHEDULE_URL)
+  );
+  // ページの形が変わって読めなくなったときに、前回の値を消さないよう止める
+  if (Object.keys(past).length === 0) {
+    throw new Error(`過去の会期が 1 つも読めません: ${PAST_SCHEDULE_URL}`);
+  }
+  const previous = await readFile(scheduleFile, "utf8")
+    .then((s) => (JSON.parse(s) as ScheduleFile).periods)
+    .catch(() => ({}));
+  const data: ScheduleFile = {
+    periods: mergePeriods(previous, past, upcoming),
+    upcoming,
+  };
+  const changed = await writeIfChanged(scheduleFile, data);
+  return `日程: 会期 ${Object.keys(data.periods).length}・予定 ${upcoming
+    .map((u) => `${u.slug}（本会議 ${u.plenaries.length}）`)
+    .join("・")}${changed ? " 更新" : ""}`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -9,6 +9,11 @@ import { Phrased } from "@/lib/phrase/phrased";
 import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
 import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
+import {
+  describeSession,
+  todayInJapan,
+} from "../../shared/utils/session-period";
+import { AboutCouncilSessions } from "./about-council-sessions";
 
 type Props = {
   session: CouncilSession;
@@ -32,21 +37,11 @@ export function CouncilSessionBillList({
   // 要約は新しい定例会から順に足しているので、まだ載せていない議案がある回がある
   const unsummarized =
     totalBillCount != null ? Math.max(0, totalBillCount - bills.length) : 0;
-  const startDate = new Date(session.start_date);
-  const sy = startDate.getFullYear();
-  const sm = startDate.getMonth() + 1;
-  let sessionDescription: string;
-  if (session.end_date) {
-    const endDate = new Date(session.end_date);
-    const ey = endDate.getFullYear();
-    const em = endDate.getMonth() + 1;
-    sessionDescription =
-      ey === sy && em === sm
-        ? `${sy}年${sm}月に開かれました`
-        : `${sy}年${sm}月〜${ey === sy ? "" : `${ey}年`}${em}月に開かれました`;
-  } else {
-    sessionDescription = `${sy}年${sm}月${startDate.getDate()}日から開かれています`;
-  }
+  const sessionDescription = describeSession(
+    session.start_date,
+    session.end_date,
+    todayInJapan()
+  );
 
   return (
     <div className="flex flex-col gap-8">
@@ -59,7 +54,7 @@ export function CouncilSessionBillList({
           </span>
         </h1>
         <p className="text-sm font-medium text-mirai-text">
-          {sessionDescription}
+          <Phrased text={sessionDescription} />
         </p>
         {unsummarized > 0 && (
           <p className="mt-2 text-base text-mirai-text">
@@ -73,6 +68,8 @@ export function CouncilSessionBillList({
           </p>
         )}
       </div>
+
+      <AboutCouncilSessions />
 
       {/* ほかの回・ほかの年へ */}
       <div className="rounded-2xl bg-white p-4">

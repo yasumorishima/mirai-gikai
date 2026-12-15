@@ -1,3 +1,5 @@
+import type { SessionPeriod, UpcomingSession } from "./parse-schedule";
+
 /**
  * 横浜市会「議案及び審議結果」から取り込む事実のデータ。
  *
@@ -53,6 +55,14 @@ export type ScrapedSession = {
   /** 取り込んだページの URL */
   sourceUrl: string;
   bills: ScrapedBill[];
+};
+
+/** data/yokohama/schedule.json（市会の日程のページから。事実だけ） */
+export type ScheduleFile = {
+  /** 会期のスラッグ → 初日・最終日 */
+  periods: Record<string, SessionPeriod>;
+  /** 今の回・次の回の本会議の予定 */
+  upcoming: UpcomingSession[];
 };
 
 /** 手元だけに置く「内容：」の文（要約を書くときの参考。リポジトリには入れない） */
