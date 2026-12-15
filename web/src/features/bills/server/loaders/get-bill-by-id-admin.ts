@@ -1,5 +1,6 @@
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { BillWithContent, FactionStance } from "../../shared/types";
+import { sortTagsByPriority } from "../../shared/utils/group-tags";
 import {
   findBillById,
   findMiraiStanceByBillId,
@@ -37,11 +38,7 @@ export async function getBillByIdAdmin(
   const factionStances: FactionStance[] = [];
 
   // タグデータを整形
-  const tags =
-    billTags
-      ?.map((bt) => bt.tags)
-      .filter((tag): tag is { id: string; label: string } => tag !== null) ??
-    [];
+  const tags = sortTagsByPriority(billTags?.map((bt) => bt.tags) ?? []);
 
   return {
     ...bill,
