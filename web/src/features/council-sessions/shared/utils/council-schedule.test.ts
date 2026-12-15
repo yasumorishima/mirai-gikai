@@ -67,10 +67,13 @@ describe("buildScheduleView", () => {
     expect(view[1].days.every((d) => d.state === "future")).toBe(true);
   });
 
-  it("最後の本会議の日を過ぎた回は出さない", () => {
-    expect(
-      buildScheduleView([r084, r091], "2026-12-16").map((v) => v.slug)
-    ).toEqual(["r09-1"]);
+  it("最後の本会議の日を過ぎた回も、終わった回として最後に出す", () => {
+    const view = buildScheduleView([r084, r091], "2026-12-16");
+    expect(view.map((v) => [v.slug, v.status])).toEqual([
+      ["r09-1", "upcoming"],
+      ["r08-4", "closed"],
+    ]);
+    expect(view[1].days.every((d) => d.state === "past")).toBe(true);
   });
 
   it("本会議が無い回は出さない", () => {

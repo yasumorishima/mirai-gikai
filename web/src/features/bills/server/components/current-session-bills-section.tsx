@@ -40,7 +40,11 @@ export function CurrentSessionBillsSection({
       <div className="flex flex-col gap-1.5">
         <h2 className="text-[1.375rem] font-bold text-black leading-[1.48]">
           <Link
-            href={routes.schedule()}
+            href={
+              sessionSlug
+                ? routes.scheduleOfSession(sessionSlug)
+                : routes.schedule()
+            }
             className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 transition-opacity hover:opacity-80"
           >
             {sessionName}の議案
