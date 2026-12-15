@@ -8,6 +8,7 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
+import { Phrased } from "@/lib/phrase/phrased";
 
 export const metadata: Metadata = {
   title: `よくあるご質問 | ${siteConfig.siteName}`,
@@ -24,35 +25,55 @@ type FaqItem = {
 const usesAiInput =
   siteConfig.features.aiChat || siteConfig.features.aiInterview;
 
+/**
+ * 連絡先のリンク。サイトの中のフォームなら「お問い合わせフォーム」、
+ * 外のページ（SNS など）なら「連絡先」と書く（前に運営者の名前を書くので重ねない）
+ */
+const isContactForm = siteConfig.operator.contactUrl.startsWith("/");
+
+function ContactLink() {
+  const className = "whitespace-nowrap underline underline-offset-2";
+  if (isContactForm) {
+    return (
+      <Link href={routes.contact()} className={className}>
+        お問い合わせフォーム
+      </Link>
+    );
+  }
+  return (
+    <a
+      href={siteConfig.operator.contactUrl}
+      target="_blank"
+      rel="noreferrer"
+      className={className}
+    >
+      連絡先
+    </a>
+  );
+}
+
 const faqs: FaqItem[] = [
   {
     question: `${siteConfig.siteName}とは何ですか？`,
     answer: (
-      <>
-        {siteConfig.siteDescription}
-        。議案の情報収集や解説にAIを活用し、{siteConfig.residentTerm}
-        の皆さまが議会の動向を把握しやすくすることを目的としています。
-      </>
+      <Phrased
+        text={`${siteConfig.siteDescription}。議案の要約づくりにAIを活用し、${siteConfig.residentTerm}の皆さまが議会の動向を把握しやすくすることを目的としています。`}
+      />
     ),
   },
   {
     question: "チームみらいの公式サービスですか？",
     answer: (
       <>
-        いいえ、{siteConfig.siteName}
-        はチームみらいの公式サービスではありません。「チームみらい」が開発・公開した「みらい議会」をベースに、有志が独自に運営している非公式サービスです。
+        <Phrased
+          text={`いいえ、${siteConfig.siteName}はチームみらいの公式サービスではありません。「チームみらい」が開発・公開した「みらい議会」をベースに、有志が独自に運営している非公式サービスです。`}
+        />
         <br />
-        ご意見・不具合等は、チームみらい公式ではなく、開発者（
-        <a
-          href={siteConfig.operator.contactUrl}
-          {...(siteConfig.operator.contactUrl.startsWith("/")
-            ? {}
-            : { target: "_blank", rel: "noreferrer" })}
-          className="underline underline-offset-2"
-        >
-          {siteConfig.operator.name}
-        </a>
-        ）にご連絡ください。
+        <Phrased
+          text={`ご意見・不具合等は、チームみらい公式ではなく、運営者（${siteConfig.operator.name}）へ、`}
+        />
+        <ContactLink />
+        <Phrased text="からご連絡ください。" />
       </>
     ),
   },
@@ -68,24 +89,36 @@ const faqs: FaqItem[] = [
         >
           {siteConfig.councilName}公式サイト
         </a>
-        に公開されている情報をもとに掲載しています。最新情報や正確な内容については公式サイトをご確認ください。
+        <Phrased text="に公開されている情報をもとに掲載しています。最新情報や正確な内容については公式サイトをご確認ください。" />
       </>
     ),
   },
-  {
-    question: "AIによる解説・回答は正確ですか？",
-    answer:
-      "AIが生成する解説・回答は参考情報であり、正確性・完全性・最新性を保証するものではありません。重要な判断の際は必ず公式情報をご確認ください。",
-  },
+  usesAiInput
+    ? {
+        question: "AIによる解説・回答は正確ですか？",
+        answer: (
+          <Phrased text="AIが生成する解説・回答は参考情報であり、正確性・完全性・最新性を保証するものではありません。重要な判断の際は必ず公式情報をご確認ください。" />
+        ),
+      }
+    : {
+        question: "AIで作った要約は正確ですか？",
+        answer: (
+          <>
+            <Phrased text="議案の要約は、議会が公開している議案の資料をもとにAIで作っています。参考情報であり、正確性・完全性・最新性を保証するものではありません。重要な判断の際は必ず議案の原文や公式情報をご確認ください。誤りに気づいたときは、" />
+            <ContactLink />
+            <Phrased text="からお知らせください。" />
+          </>
+        ),
+      },
   {
     question: "個人情報はどのように扱われますか？",
     answer: (
       <>
-        詳細は
+        <Phrased text="詳細は" />
         <Link href={routes.privacy()} className="underline underline-offset-2">
           プライバシーポリシー
         </Link>
-        をご確認ください。
+        <Phrased text="をご確認ください。" />
         {usesAiInput &&
           "AIチャット・インタビュー機能への入力内容には個人情報を含めないようお願いします。"}
       </>
@@ -95,17 +128,9 @@ const faqs: FaqItem[] = [
     question: "不具合や意見はどこに連絡すればいいですか？",
     answer: (
       <>
-        開発者（
-        <a
-          href={siteConfig.operator.contactUrl}
-          {...(siteConfig.operator.contactUrl.startsWith("/")
-            ? {}
-            : { target: "_blank", rel: "noreferrer" })}
-          className="underline underline-offset-2"
-        >
-          {siteConfig.operator.name}
-        </a>
-        ）までご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。
+        <Phrased text={`運営者（${siteConfig.operator.name}）へ、`} />
+        <ContactLink />
+        <Phrased text="からご連絡ください。なお、チームみらいの公式窓口への連絡はご遠慮ください。" />
       </>
     ),
   },
@@ -131,19 +156,10 @@ const faqs: FaqItem[] = [
     ),
   },
   {
-    question: "「注目の議案」はどのような基準で選ばれているのでしょうか？",
-    answer: (
-      <>
-        議案の内容や報道の状況などを見ながら、注目度の高い議案を開発者で選定しています。
-      </>
-    ),
-  },
-  {
     question: "ふりがな（ルビ）はどのようにふっているのですか？",
     answer: (
       <>
-        ふりがな（ルビ）は、一般財団法人ルビ財団の「ルビフルボタン」というサービスを使用して、自動で表示しています。
-        固有名詞などふりがなが不正確な箇所については、今後手動で正しいふりがなに変更していく予定です。
+        <Phrased text="ふりがな（ルビ）は、一般財団法人ルビ財団の「ルビフルボタン」というサービスを使用して、自動で表示しています。固有名詞などふりがなが不正確な箇所については、今後手動で正しいふりがなに変更していく予定です。" />
       </>
     ),
   },
@@ -154,14 +170,16 @@ export default function FaqPage() {
     <LegalPageLayout
       title="よくあるご質問"
       description={`${siteConfig.siteName}に関するよくあるご質問をまとめています。`}
-      className="pt-24 md:pt-12"
+      className="pt-40 md:pt-12"
     >
       <Container className="space-y-10">
         {faqs
           .filter((faq) => faq.show !== false)
           .map((faq) => (
             <section key={faq.question} className="space-y-3">
-              <LegalSectionTitle>{faq.question}</LegalSectionTitle>
+              <LegalSectionTitle>
+                <Phrased text={faq.question} />
+              </LegalSectionTitle>
               <LegalParagraph>{faq.answer}</LegalParagraph>
             </section>
           ))}
