@@ -1,4 +1,5 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
+import { unstable_rethrow } from "next/navigation";
 import { Phrased } from "@/lib/phrase/phrased";
 import { scheduleSessionAnchor } from "@/lib/routes";
 import { CITY_SCHEDULE_URL } from "../../shared/constants";
@@ -6,6 +7,7 @@ import {
   buildScheduleView,
   type DayState,
   type ScheduleSessionView,
+  slugToLookUp,
 } from "../../shared/utils/council-schedule";
 import {
   formatSessionPeriod,
@@ -66,32 +68,27 @@ const GLOSSARY: { term: string; text: string }[] = [
   },
 ];
 
-/** 回の名前・状態・会期 */
-function SessionHeading({
+/** 回の名前と状態（畳んだ回では summary の中に置くので、見出し1つだけにする） */
+function SessionTitle({
   name,
   status,
-  period,
 }: {
   name: string;
   status: ScheduleSessionView["status"];
-  period: string;
 }) {
   return (
-    <div className="flex flex-col gap-1">
-      <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold text-black">
-        {name}
-        <span
-          className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-            status === "open"
-              ? "bg-primary text-primary-foreground"
-              : "bg-mirai-surface-light text-mirai-text"
-          }`}
-        >
-          {STATUS_LABEL[status]}
-        </span>
-      </h2>
-      <p className="text-sm text-mirai-text">{period}</p>
-    </div>
+    <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold text-black">
+      {name}
+      <span
+        className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+          status === "open"
+            ? "bg-primary text-primary-foreground"
+            : "bg-mirai-surface-light text-mirai-text"
+        }`}
+      >
+        {STATUS_LABEL[status]}
+      </span>
+    </h2>
   );
 }
 
@@ -141,8 +138,6 @@ function DayList({ session }: { session: ScheduleSessionView }) {
   );
 }
 
-const SESSION_SLUG_PATTERN = /^r\d{2}-(r?\d)$/;
-
 /** トップの見出しから #session-<slug> で飛んで来る。固定ヘッダーに隠れないよう上を空ける */
 const ANCHOR_CLASS = "scroll-mt-44 md:scroll-mt-24";
 
@@ -154,16 +149,13 @@ function SessionSchedule({
   /** 終わった回を開いて出す（トップの見出しから、その回を見に来たとき） */
   open: boolean;
 }) {
-  const heading = (
-    <SessionHeading
-      name={session.name}
-      status={session.status}
-      period={
-        session.periodUnknown
-          ? "会期の終わりは、まだ載っていません"
-          : `会期：${formatSessionPeriod(session.start, session.end)}`
-      }
-    />
+  const title = <SessionTitle name={session.name} status={session.status} />;
+  const period = (
+    <p className="text-sm text-mirai-text">
+      {session.periodUnknown
+        ? "会期の終わりは、まだ載っていません"
+        : `会期：${formatSessionPeriod(session.start, session.end)}`}
+    </p>
   );
 
   // 終わった回は畳む（今と次の回を先に見せる）
@@ -175,13 +167,14 @@ function SessionSchedule({
         className={`group rounded-2xl bg-white ${ANCHOR_CLASS}`}
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
-          {heading}
+          {title}
           <ChevronDown
             className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
             aria-hidden
           />
         </summary>
-        <div className="px-5 pb-5">
+        <div className="flex flex-col gap-4 px-5 pb-5">
+          {period}
           <DayList session={session} />
         </div>
       </details>
@@ -193,7 +186,10 @@ function SessionSchedule({
       id={scheduleSessionAnchor(session.slug)}
       className={`flex flex-col gap-4 rounded-2xl bg-white p-5 ${ANCHOR_CLASS}`}
     >
-      {heading}
+      <div className="flex flex-col gap-1">
+        {title}
+        {period}
+      </div>
       <DayList session={session} />
     </section>
   );
@@ -204,7 +200,13 @@ function SessionSchedule({
  * トップの見出しから見に来たのに何も出ない、を避ける。
  */
 async function EndedSessionFallback({ slug }: { slug: string }) {
-  const session = await getCouncilSessionBySlug(slug);
+  // 添えるだけの欄なので、DB が読めなくてもページ（市の予定）は出す。
+  // 動的に描く印など Next が投げる知らせは握りつぶさず投げ直す
+  const session = await getCouncilSessionBySlug(slug).catch((e) => {
+    unstable_rethrow(e);
+    console.error("Failed to load council session for schedule:", e);
+    return null;
+  });
   if (!session?.end_date) return null;
   if (
     sessionStatus(session.start_date, session.end_date, todayInJapan()) !==
@@ -216,11 +218,12 @@ async function EndedSessionFallback({ slug }: { slug: string }) {
       id={scheduleSessionAnchor(slug)}
       className={`flex flex-col gap-3 rounded-2xl bg-white p-5 ${ANCHOR_CLASS}`}
     >
-      <SessionHeading
-        name={session.name}
-        status="closed"
-        period={`会期：${formatSessionPeriod(session.start_date, session.end_date)}`}
-      />
+      <div className="flex flex-col gap-1">
+        <SessionTitle name={session.name} status="closed" />
+        <p className="text-sm text-mirai-text">
+          {`会期：${formatSessionPeriod(session.start_date, session.end_date)}`}
+        </p>
+      </div>
       <p className="text-sm text-mirai-text">
         <Phrased text="本会議の日ごとの予定は、市のサイトの予定のページから外れたため、ここには載せていません。" />
       </p>
@@ -239,11 +242,7 @@ export async function CouncilSchedule({
     await getUpcomingSessions(),
     todayInJapan()
   );
-  // URL から来る値なので、定例会の slug の形（r08-4・r02-r1 など）だけを DB に問い合わせる
-  const showFallback =
-    focusSlug !== undefined &&
-    SESSION_SLUG_PATTERN.test(focusSlug) &&
-    !sessions.some((s) => s.slug === focusSlug);
+  const fallbackSlug = slugToLookUp(focusSlug, sessions);
 
   return (
     <div className="flex flex-col gap-6">
@@ -270,7 +269,7 @@ export async function CouncilSchedule({
         ))
       )}
 
-      {showFallback && focusSlug && <EndedSessionFallback slug={focusSlug} />}
+      {fallbackSlug && <EndedSessionFallback slug={fallbackSlug} />}
 
       <details className="rounded-2xl bg-white px-4 py-3 text-sm leading-relaxed text-black">
         <summary className="cursor-pointer select-none py-1 font-bold text-primary-accent">

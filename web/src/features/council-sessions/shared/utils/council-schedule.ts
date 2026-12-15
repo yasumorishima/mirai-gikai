@@ -43,6 +43,21 @@ export function formatDayLabel(date: string): string {
   return `${m}月${d}日（${weekday}）`;
 }
 
+/** 定例会の slug の形（r08-4・臨時会は r02-r1） */
+const SESSION_SLUG_PATTERN = /^r\d{2}-(r?\d)$/;
+
+/**
+ * 日程のページに ?session= で来た回のうち、市の予定に無いので DB から会期だけを読む回。
+ * URL から来る値なので、slug の形をしたものだけを返す（それ以外は問い合わせない）。
+ */
+export function slugToLookUp(
+  focusSlug: string | undefined,
+  shown: { slug: string }[]
+): string | null {
+  if (!focusSlug || !SESSION_SLUG_PATTERN.test(focusSlug)) return null;
+  return shown.some((s) => s.slug === focusSlug) ? null : focusSlug;
+}
+
 /** 並び：開会中 → これから → 終わった回（日程を見に来た人が知りたいのは、今と次の回） */
 const STATUS_ORDER: Record<SessionStatus, number> = {
   open: 0,
