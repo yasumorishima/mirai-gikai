@@ -12,13 +12,23 @@ type CurrentCouncilSessionProps = {
  * トップの大きな背景画像を外したので、このカードが最上部に来る。ヘッダーは
  * fixed で、スマホでは 2 行（ふりがな・詳しく）あるため、ここで上を空ける。
  * 横浜のデータには閉会予定日が無いので、本家の「閉会まで◯日」は出さない。
+ * 右下にはロゴと同じ港の波を薄く敷く（横浜版だけの飾り。本家には無い）。
  */
 export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
   const inSession = session !== null;
 
   return (
     <Container className="pt-40 md:pt-5">
-      <div className="flex flex-col gap-2 rounded-2xl bg-mirai-light-gradient px-5 py-5">
+      <div className="relative isolate flex flex-col gap-2 overflow-hidden rounded-2xl bg-mirai-light-gradient px-5 py-5">
+        {/* biome-ignore lint/performance/noImgElement: 飾りの小さな SVG で、最適化の必要が無い */}
+        <img
+          src="/images/harbor-waves.svg"
+          alt=""
+          aria-hidden
+          width={240}
+          height={96}
+          className="pointer-events-none absolute -right-4 -bottom-5 -z-10 w-32 opacity-10 md:-right-6 md:-bottom-3 md:w-60"
+        />
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
           <span
             className={`h-2 w-2 shrink-0 rounded-full ${
