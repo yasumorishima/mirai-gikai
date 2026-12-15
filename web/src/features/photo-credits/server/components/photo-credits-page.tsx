@@ -124,16 +124,27 @@ export function PhotoCreditsPage() {
         <section className="space-y-4">
           <LegalSectionTitle>このサイトで描いた絵</LegalSectionTitle>
           <LegalParagraph>
-            使える写真が見つからなかったテーマには、このサイトで描いた絵を出しています。トップの「本日は」の欄の港の景色の絵も、このサイトで描いたものです。
+            写真のほかに、このサイトで描いた絵も出しています（1
+            つのテーマに写真と絵を合わせて 3
+            枚あり、議案ごとにどれかを出します）。トップの「本日は」の欄の港の景色の絵も、このサイトで描いたものです。
           </LegalParagraph>
-          <ul className="space-y-6">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {illustrations.map((image) => (
-              <li key={image.src} className="flex flex-col gap-2 sm:flex-row">
-                <Thumbnail image={image} />
-                <div className="space-y-1 text-sm leading-relaxed">
-                  <p className="font-bold">テーマ「{image.theme}」</p>
-                  <p>{image.description}</p>
+              <li key={image.src} className="space-y-1">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
+                  <Image
+                    src={image.src}
+                    alt={image.description}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 50vw, 208px"
+                  />
                 </div>
+                <p className="text-xs leading-relaxed">
+                  <span className="font-bold">{image.theme}</span>
+                  <br />
+                  {image.description}
+                </p>
               </li>
             ))}
           </ul>
