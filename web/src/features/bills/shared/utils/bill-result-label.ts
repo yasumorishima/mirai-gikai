@@ -1,5 +1,9 @@
 import type { BillStatusEnum } from "../types";
 
+/** 委員会の審査や本会議の採決をせずに終わった結果の言葉（進み具合の図でも使う） */
+export const WITHDRAWN_LABEL = "撤回";
+export const DROPPED_LABEL = "取り下げ";
+
 /**
  * 否決の段に出す言葉を、実際の結果に合わせる。
  * 列挙型（bills.status）に「撤回」「不採択」が無いので、どれも rejected（「否決」）になっている。
@@ -17,8 +21,8 @@ export function getRejectedResultLabel(bill: {
   const notes = (bill.status_note ?? "")
     .split("／")
     .filter((part) => !part.startsWith("修正の動議"));
-  if (notes.some((part) => part.includes("撤回"))) return "撤回";
-  if (notes.some((part) => /取り下げ|取下げ/.test(part))) return "取り下げ";
+  if (notes.some((part) => part.includes("撤回"))) return WITHDRAWN_LABEL;
+  if (notes.some((part) => /取り下げ|取下げ/.test(part))) return DROPPED_LABEL;
   if (/^(令和(\d+|元)年度)?(請願|陳情)/.test(bill.bill_number ?? "")) {
     return "不採択";
   }

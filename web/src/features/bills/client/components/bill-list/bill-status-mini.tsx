@@ -1,5 +1,9 @@
 import type { BillStatusEnum } from "../../../shared/types";
-import { getCurrentStep } from "../../../shared/utils/bill-progress";
+import {
+  getCurrentStep,
+  isStepDone,
+  isWithdrawnResult,
+} from "../../../shared/utils/bill-progress";
 
 // 結果の段は、決まったら結果そのものを出す
 const RESULT_LABELS: Partial<Record<BillStatusEnum, string>> = {
@@ -22,6 +26,7 @@ export function BillStatusMini({
   resultLabel?: string | null;
 }) {
   const current = getCurrentStep(status);
+  const withdrawn = isWithdrawnResult(resultLabel);
   const labels = [
     "上程",
     "委員会",
@@ -33,12 +38,16 @@ export function BillStatusMini({
     <div
       className="w-full max-w-[340px] px-6 pb-1"
       role="img"
-      aria-label={`審議の進み具合：${labels.slice(0, Math.max(current, 1)).join("、")}${current === 0 ? "の前" : "まで"}`}
+      aria-label={
+        withdrawn
+          ? `審議の進み具合：上程のあと、${labels[3]}`
+          : `審議の進み具合：${labels.slice(0, Math.max(current, 1)).join("、")}${current === 0 ? "の前" : "まで"}`
+      }
     >
       <div className="relative flex justify-between">
         {/* 線（点の中心から中心まで） */}
         <div className="absolute top-[5px] left-0 right-0 h-0.5 bg-gray-300" />
-        {current > 1 && (
+        {current > 1 && !withdrawn && (
           <div
             className="absolute top-[5px] left-0 h-0.5 bg-primary"
             style={{
@@ -48,7 +57,7 @@ export function BillStatusMini({
         )}
         {labels.map((label, i) => {
           const step = i + 1;
-          const done = step <= current;
+          const done = isStepDone(step, current, withdrawn);
           const isCurrent = step === current;
           return (
             <div

@@ -1,4 +1,5 @@
 import type { BillStatusEnum } from "../types";
+import { DROPPED_LABEL, WITHDRAWN_LABEL } from "./bill-result-label";
 
 // ステップ番号マッピング（地方議会: 一院制）
 const STATUS_TO_STEP: Record<BillStatusEnum, number> = {
@@ -54,6 +55,29 @@ export function getOrderedSteps(
 export function calculateProgressWidth(currentStep: number): number {
   const ratio = PROGRESS_RATIOS[currentStep] ?? 0;
   return ratio * 100;
+}
+
+/**
+ * 撤回・取り下げ（委員会の審査や本会議の採決をせずに終わった）か。
+ * 結果の言葉（getRejectedResultLabel）で見分ける。
+ */
+export function isWithdrawnResult(
+  resultLabel: string | null | undefined
+): boolean {
+  return resultLabel === WITHDRAWN_LABEL || resultLabel === DROPPED_LABEL;
+}
+
+/**
+ * その段が済んだか。撤回・取り下げは、上程と最後（結果）の段だけ済んだことにする
+ * （委員会・本会議の段を通ったように見せない）。
+ */
+export function isStepDone(
+  stepNumber: number,
+  currentStep: number,
+  withdrawn: boolean
+): boolean {
+  if (withdrawn) return stepNumber === 1 || stepNumber === currentStep;
+  return stepNumber <= currentStep;
 }
 
 /**
