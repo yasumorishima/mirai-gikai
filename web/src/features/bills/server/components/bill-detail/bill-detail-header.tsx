@@ -49,12 +49,13 @@ export async function BillDetailHeader({
           {image.themePhoto && (
             <figcaption className="px-4 pt-2 text-xs text-muted-foreground">
               議案の内容とは関係のない、テーマ「{image.themePhoto.theme}
-              」のイメージ写真です。
+              」のイメージ{image.themePhoto.kind === "photo" ? "写真" : "の絵"}
+              です。
               <Link
                 href={routes.photoCredits() as Route}
                 className="underline underline-offset-2"
               >
-                写真の出典
+                写真と絵の出典
               </Link>
             </figcaption>
           )}

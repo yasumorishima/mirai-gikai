@@ -32,16 +32,12 @@ describe("THEME_PHOTOS", () => {
     }
   });
 
-  it("写真の無いテーマには写真が出ない（名前の先頭が別のテーマと重ならない）", () => {
-    const withPhoto = new Set(THEME_PHOTOS.map((p) => p.theme));
-    tags
-      .filter((t) => !withPhoto.has(t.name))
-      .forEach((t) => {
-        expect(getThemePhoto([{ label: `${t.name}${t.emoji}` }])).toBeNull();
-      });
+  it("どのテーマにも写真か絵がある", () => {
+    const withImage = new Set(THEME_PHOTOS.map((p) => p.theme));
+    expect(tagNames.filter((n) => !withImage.has(n))).toEqual([]);
   });
 
-  it("1 つのテーマに写真は 1 枚", () => {
+  it("1 つのテーマに写真か絵は 1 枚", () => {
     const themes = THEME_PHOTOS.map((p) => p.theme);
     expect(new Set(themes).size).toBe(themes.length);
   });

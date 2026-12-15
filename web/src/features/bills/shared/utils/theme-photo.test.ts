@@ -4,6 +4,8 @@ import { getBillImage, getThemePhoto } from "./theme-photo";
 
 const photos: ThemePhoto[] = [
   {
+    kind: "photo",
+    source: "nishi",
     theme: "港・経済",
     src: "/a.webp",
     originalTitle: "a",
@@ -11,6 +13,8 @@ const photos: ThemePhoto[] = [
     description: "a",
   },
   {
+    kind: "photo",
+    source: "nishi",
     theme: "交通",
     src: "/b.webp",
     originalTitle: "b",
@@ -25,10 +29,19 @@ describe("getThemePhoto", () => {
     expect(getThemePhoto([{ label: "交通" }], photos)?.src).toBe("/b.webp");
   });
 
-  it("テーマが 2 つあれば、写真の一覧で先のものを返す（議案のテーマの並びによらない）", () => {
+  it("テーマが 2 つあれば、議案のテーマの並びで先のテーマのものを返す", () => {
     expect(
       getThemePhoto([{ label: "交通" }, { label: "港・経済" }], photos)?.src
+    ).toBe("/b.webp");
+    expect(
+      getThemePhoto([{ label: "港・経済" }, { label: "交通" }], photos)?.src
     ).toBe("/a.webp");
+  });
+
+  it("先のテーマに合うものが無ければ、次のテーマのもの", () => {
+    expect(
+      getThemePhoto([{ label: "福祉・医療" }, { label: "交通" }], photos)?.src
+    ).toBe("/b.webp");
   });
 
   it("写真のあるテーマが無ければ null", () => {

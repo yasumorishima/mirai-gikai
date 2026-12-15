@@ -2,17 +2,20 @@ import { THEME_PHOTOS, type ThemePhoto } from "@/config/theme-photos";
 import type { BillTag } from "../types";
 
 /**
- * 議案のテーマから、出すイメージ写真を 1 枚選ぶ。
- * テーマが 2 つあるときは THEME_PHOTOS の並びで先のもの。写真のあるテーマが無ければ null。
+ * 議案のテーマから、出すイメージ（写真か絵）を 1 枚選ぶ。
+ * テーマが 2 つあるときは、議案のテーマの並び（カードに並ぶ順＝テーマのボタンの順）で
+ * 先のテーマのもの。合うものが無ければ null。
  * DB のテーマの名前は「名前＋絵文字」（例「交通🚌」・yokohama-data の tagLabel）なので、名前で始まるかで比べる。
  */
 export function getThemePhoto(
   tags: Pick<BillTag, "label">[],
   photos: readonly ThemePhoto[] = THEME_PHOTOS
 ): ThemePhoto | null {
-  return (
-    photos.find((p) => tags.some((t) => t.label.startsWith(p.theme))) ?? null
-  );
+  for (const tag of tags) {
+    const photo = photos.find((p) => tag.label.startsWith(p.theme));
+    if (photo) return photo;
+  }
+  return null;
 }
 
 export type BillImage = {

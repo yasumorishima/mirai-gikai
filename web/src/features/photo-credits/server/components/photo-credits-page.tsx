@@ -6,42 +6,88 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
-import { THEME_PHOTO_SOURCE, THEME_PHOTOS } from "@/config/theme-photos";
+import {
+  PHOTO_LICENSE,
+  PHOTO_SOURCES,
+  THEME_PHOTOS,
+  type ThemePhoto,
+} from "@/config/theme-photos";
 
 const linkClass = "underline underline-offset-2";
 
-/** テーマのイメージ写真の出典（CC BY 4.0 の表示と、加工した旨） */
+type Photo = Extract<ThemePhoto, { kind: "photo" }>;
+type Illustration = Extract<ThemePhoto, { kind: "illustration" }>;
+
+/** 改変した旨の書き出し（区ごとの利用ルールの書き方に合わせる） */
+const MODIFIED_NOTE: Record<Photo["source"], string> = {
+  nishi: "この写真は、以下の写真を改変して利用しています。",
+  midori: "この写真は以下の写真を改変して作成しています。",
+};
+
+const photos = THEME_PHOTOS.filter((p): p is Photo => p.kind === "photo");
+const illustrations = THEME_PHOTOS.filter(
+  (p): p is Illustration => p.kind === "illustration"
+);
+
+function ExternalLinkText({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={linkClass}
+    >
+      {children}
+    </a>
+  );
+}
+
+function Thumbnail({ image }: { image: ThemePhoto }) {
+  return (
+    <div className="relative h-32 w-full shrink-0 overflow-hidden rounded-lg sm:w-52">
+      <Image
+        src={image.src}
+        alt={image.description}
+        fill
+        className="object-cover"
+        sizes="(max-width: 640px) 100vw, 208px"
+      />
+    </div>
+  );
+}
+
+/** テーマのイメージ写真の出典（CC BY 4.0 の表示と、加工した旨）と、自前の絵の説明 */
 export function PhotoCreditsPage() {
   return (
     <LegalPageLayout
-      title="写真の出典"
-      description="議案のカードと議案のページに出している、テーマのイメージ写真の出典です。"
+      title="写真と絵の出典"
+      description="議案のカードと議案のページに出している、テーマのイメージ写真と絵の出典です。"
       className="pt-40 md:pt-12"
     >
       <Container className="space-y-10">
         <section className="space-y-4">
           <LegalParagraph>
-            議案に写真が無いときは、その議案のテーマ（港・経済、交通など）のイメージ写真を出しています。写真は議案の内容とは関係ありません。
+            議案に写真が無いときは、その議案のテーマ（港・経済、交通など）のイメージ写真か絵を出しています。写真と絵は、議案の内容とは関係ありません。
           </LegalParagraph>
           <LegalParagraph>
             写真は、横浜市西区が公開している「
-            <a
-              href={THEME_PHOTO_SOURCE.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              {THEME_PHOTO_SOURCE.name}
-            </a>
+            <ExternalLinkText href={PHOTO_SOURCES.nishi.url}>
+              {PHOTO_SOURCES.nishi.name}
+            </ExternalLinkText>
+            」と、横浜市緑区が公開している「
+            <ExternalLinkText href={PHOTO_SOURCES.midori.url}>
+              {PHOTO_SOURCES.midori.name}
+            </ExternalLinkText>
             」の写真を、
-            <a
-              href={THEME_PHOTO_SOURCE.licenseUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              {THEME_PHOTO_SOURCE.license}
-            </a>
+            <ExternalLinkText href={PHOTO_LICENSE.url}>
+              {PHOTO_LICENSE.name}
+            </ExternalLinkText>
             のもとで使っています。{siteConfig.siteName}
             は個人が運営しているサイトで、横浜市が作ったり確かめたりしたものではありません。
           </LegalParagraph>
@@ -53,40 +99,40 @@ export function PhotoCreditsPage() {
         <section className="space-y-4">
           <LegalSectionTitle>写真ごとの出典</LegalSectionTitle>
           <ul className="space-y-6">
-            {THEME_PHOTOS.map((photo) => (
+            {photos.map((photo) => (
               <li key={photo.src} className="flex flex-col gap-2 sm:flex-row">
-                <div className="relative h-32 w-full shrink-0 overflow-hidden rounded-lg sm:w-52">
-                  <Image
-                    src={photo.src}
-                    alt={photo.description}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, 208px"
-                  />
-                </div>
+                <Thumbnail image={photo} />
                 <div className="space-y-1 text-sm leading-relaxed">
                   <p className="font-bold">テーマ「{photo.theme}」</p>
                   <p>
-                    この写真は、以下の写真を改変して利用しています。「
-                    <a
-                      href={photo.pageUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClass}
-                    >
+                    {MODIFIED_NOTE[photo.source]}「
+                    <ExternalLinkText href={photo.pageUrl}>
                       {photo.originalTitle}
-                    </a>
+                    </ExternalLinkText>
                     」（{photo.description}）、
-                    {THEME_PHOTO_SOURCE.name}、
-                    <a
-                      href={THEME_PHOTO_SOURCE.licenseUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClass}
-                    >
+                    {PHOTO_SOURCES[photo.source].name}、
+                    <ExternalLinkText href={PHOTO_LICENSE.url}>
                       CC BY 4.0
-                    </a>
+                    </ExternalLinkText>
                   </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="space-y-4">
+          <LegalSectionTitle>このサイトで描いた絵</LegalSectionTitle>
+          <LegalParagraph>
+            使える写真が見つからなかったテーマには、このサイトで描いた絵を出しています。トップの「本日は」の欄の港の景色の絵も、このサイトで描いたものです。
+          </LegalParagraph>
+          <ul className="space-y-6">
+            {illustrations.map((image) => (
+              <li key={image.src} className="flex flex-col gap-2 sm:flex-row">
+                <Thumbnail image={image} />
+                <div className="space-y-1 text-sm leading-relaxed">
+                  <p className="font-bold">テーマ「{image.theme}」</p>
+                  <p>{image.description}</p>
                 </div>
               </li>
             ))}

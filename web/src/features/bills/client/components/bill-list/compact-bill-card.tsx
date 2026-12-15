@@ -72,7 +72,10 @@ export function CompactBillCard({
               className="object-cover"
               sizes="96px"
             />
-            {image.themePhoto && <ThemePhotoLabel />}
+            {/* 小さい絵を隠しすぎないよう、字と余白を小さくする */}
+            {image.themePhoto && (
+              <ThemePhotoLabel className="right-1 bottom-1 px-1 text-[0.625rem]" />
+            )}
           </div>
         )}
       </div>
