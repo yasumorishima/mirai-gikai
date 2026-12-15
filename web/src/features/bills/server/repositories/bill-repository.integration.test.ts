@@ -564,6 +564,23 @@ describe("bill-repository 統合テスト", () => {
       expect(found).toBeUndefined();
     });
 
+    it.each([
+      "draft",
+      "coming_soon",
+    ] as const)("公開していない（%s）注目の議案は含まれない", async (publishStatus) => {
+      const bill = await createTestBill({
+        publish_status: publishStatus,
+        is_featured: true,
+      });
+      billIds.push(bill.id);
+      await createTestBillContent(bill.id, { difficulty_level: "normal" });
+
+      const result = await findFeaturedBillsWithContents("normal", null);
+
+      const found = result.find((b) => b.id === bill.id);
+      expect(found).toBeUndefined();
+    });
+
     it("councilSessionIdがnullの場合は全会期から取得できる", async () => {
       const bill = await createTestBill({
         publish_status: "published",

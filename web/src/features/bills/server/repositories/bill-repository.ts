@@ -357,7 +357,9 @@ export async function findFeaturedTags() {
 }
 
 /**
- * 注目の議案を取得（is_featured = true）
+ * 注目の議案を取得（is_featured = true・公開済みだけ）
+ *
+ * 要約がそろっていない議案（draft・coming_soon）は、注目に指定されていても出さない。
  */
 export async function findFeaturedBillsWithContents(
   difficultyLevel: DifficultyLevelEnum,
@@ -388,6 +390,7 @@ export async function findFeaturedBillsWithContents(
     `
     )
     .eq("is_featured", true)
+    .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
     .order("published_at", { ascending: false });
 
