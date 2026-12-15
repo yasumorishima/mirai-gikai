@@ -3,8 +3,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { routes } from "@/lib/routes";
-import { CompactBillCard } from "../../client/components/bill-list/compact-bill-card";
 import type { BillWithContent } from "../../shared/types";
+import { PhrasedCompactBillCard } from "./phrased-compact-bill-card";
 
 interface PreviousSessionSectionProps {
   session: CouncilSession;
@@ -47,7 +47,7 @@ export function PreviousSessionSection({
         <div className="flex flex-col gap-3 px-4 pb-4">
           {visibleBills.map((bill) => (
             <Link key={bill.id} href={routes.billDetail(bill.id) as Route}>
-              <CompactBillCard bill={bill} />
+              <PhrasedCompactBillCard bill={bill} />
             </Link>
           ))}
           <Link

@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import { Phrased } from "@/lib/phrase/phrased";
 import { cn } from "@/lib/utils";
 
 type RubySafeLineClampProps = {
@@ -36,7 +37,7 @@ export function RubySafeLineClamp({
       )}
       {...paragraphProps}
     >
-      {displayText}
+      <Phrased text={displayText} />
     </p>
   );
 }

@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
+import { buildPhrasedBillTitles } from "@/features/bills/server/utils/phrased-bill-titles";
 import type {
   BillWithContent,
   ComingSoonBill,
@@ -89,6 +90,7 @@ export function CouncilSessionBillList({
           bills={bills}
           comingSoonBills={comingSoonBills}
           tagOrder={tagOrder}
+          cardTitles={buildPhrasedBillTitles(bills)}
         />
       )}
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
@@ -20,6 +20,8 @@ type Props = {
   comingSoonBills?: ComingSoonBill[];
   /** テーマのボタンの並び（tag id の順。トップのテーマのボタンと同じ） */
   tagOrder?: string[];
+  /** 議案 ID ごとの、文節に分けた題名（サーバーで作る） */
+  cardTitles?: Record<string, ReactNode>;
 };
 
 function filterBillsByStatus(
@@ -92,6 +94,7 @@ export function BillListWithStatusFilter({
   bills,
   comingSoonBills = [],
   tagOrder = [],
+  cardTitles,
 }: Props) {
   const searchParams = useSearchParams();
   const initialTagId = searchParams.get("tag");
@@ -193,7 +196,7 @@ export function BillListWithStatusFilter({
             <div className="flex flex-col gap-3">
               {filteredBills.map((bill) => (
                 <Link key={bill.id} href={`/bills/${bill.id}`}>
-                  <CompactBillCard bill={bill} />
+                  <CompactBillCard bill={bill} title={cardTitles?.[bill.id]} />
                 </Link>
               ))}
             </div>

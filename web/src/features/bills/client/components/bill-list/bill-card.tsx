@@ -2,6 +2,7 @@ import Image from "next/image";
 import { RubySafeLineClamp } from "@/components/ruby-safe-line-clamp";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/config/site.config";
+import { Phrased } from "@/lib/phrase/phrased";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { BillStatusBadge } from "./bill-status-badge";
@@ -54,7 +55,7 @@ export function BillCard({ bill }: BillCardProps) {
           <CardHeader>
             <div className="flex flex-col gap-3">
               <CardTitle className="text-2xl/8 tracking-normal">
-                {displayTitle}
+                {displayTitle && <Phrased text={displayTitle} />}
               </CardTitle>
               <div className="flex flex-row gap-4">
                 <BillStatusBadge status={bill.status} className="w-fit" />

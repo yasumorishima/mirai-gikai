@@ -13,6 +13,7 @@ import { DifficultyInfoCard } from "@/features/bills/server/components/bill-deta
 import { rehypeEmbedYouTube } from "./rehype-embed-youtube";
 import { rehypeExternalLinks } from "./rehype-external-links";
 import { rehypeInjectElement } from "./rehype-inject-element";
+import { rehypePhraseBreaks } from "./rehype-phrase-breaks";
 import { rehypeWrapSections } from "./rehype-wrap-sections";
 import { remarkFallbackBold } from "./remark-fallback-bold";
 
@@ -73,6 +74,8 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     .use(rehypeSanitize, sanitizeSchema)
     .use(rehypeExternalLinks)
     .use(rehypeEmbedYouTube)
+    // <wbr> を消さないよう sanitize の後で文節に分ける
+    .use(rehypePhraseBreaks)
     .run(mdast);
 
   // hast → React Element（部分水和）

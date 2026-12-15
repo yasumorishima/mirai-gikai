@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
-import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
+import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
 import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import {
   listPublishedBillsByTag,
@@ -134,7 +134,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   {group.bills.map((bill) => (
                     <li key={bill.id}>
                       <Link href={routes.billDetail(bill.id)}>
-                        <CompactBillCard bill={bill} />
+                        <PhrasedCompactBillCard bill={bill} />
                       </Link>
                     </li>
                   ))}
