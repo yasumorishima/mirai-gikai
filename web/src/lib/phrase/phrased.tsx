@@ -1,6 +1,7 @@
 import "server-only";
 
-import { Fragment } from "react";
+import { Children, Fragment, isValidElement, type ReactNode } from "react";
+import { groupTextRuns } from "./group-text-runs";
 import { splitPhrases } from "./split-phrases";
 
 /**
@@ -25,5 +26,35 @@ export function Phrased({ text }: { text: string }) {
         );
       })}
     </span>
+  );
+}
+
+/**
+ * 子に混じった文（文字と数）だけを Phrased で包む。リンクなどの部品はそのまま。
+ * 隣り合う文はつないでから文節に分ける。
+ */
+export function PhrasedChildren({ children }: { children: ReactNode }) {
+  const runs = groupTextRuns<ReactNode>(flattenFragments(children));
+  return (
+    <>
+      {runs.map((run, i) =>
+        run.kind === "text" ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: 並びは描くたびに同じ
+          <Phrased key={i} text={run.text} />
+        ) : (
+          // biome-ignore lint/suspicious/noArrayIndexKey: 並びは描くたびに同じ
+          <Fragment key={i}>{run.node}</Fragment>
+        )
+      )}
+    </>
+  );
+}
+
+/** <>…</> の中身を外に出して並べる（Children.toArray は Fragment を開かない） */
+function flattenFragments(children: ReactNode): ReactNode[] {
+  return Children.toArray(children).flatMap((child) =>
+    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
+      ? flattenFragments(child.props.children)
+      : [child]
   );
 }
