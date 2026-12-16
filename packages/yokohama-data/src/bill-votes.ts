@@ -37,8 +37,16 @@ export type BillVotesFile = Record<string, BillVote[]>;
  * 会期のページと賛否一覧で「決算市第1号」と「決算市第1号議案」のように違うことがある。
  */
 export function normalizeVoteNumber(number: string): string {
-  const n = stripFiscalYear(number.normalize("NFKC").replace(/\s+/g, ""));
+  const n = stripFiscalYear(number.normalize("NFKC").replace(/\s+/g, ""))
+    // 会期のページの誤記「市第21議案」→「市第21号議案」
+    .replace(/第(\d+)議案$/, "第$1号議案");
   return n.startsWith("決算") ? n.replace(/議案$/, "") : n;
+}
+
+/** 同じ鍵に違う値が来たら null にする（黙って上書きしない） */
+function setOnce(map: Map<string, string | null>, k: string, v: string): void {
+  if (!map.has(k)) map.set(k, v);
+  else if (map.get(k) !== v) map.set(k, null);
 }
 
 export function buildBillVotes(
@@ -51,14 +59,21 @@ export function buildBillVotes(
 } {
   const { ordered, rowKeyOf } = resolveBillRows(sessions);
   // 会期と番号 → 行の鍵（その会期のページに載っている議案）
-  const inSession = new Map<string, string>();
+  // 同じ会期に同じ番号が 2 つあれば null（どちらか決められないので当てない）
+  const inSession = new Map<string, string | null>();
   // 年度と番号 → 行の鍵（決算のように、出された会期と別の会期で議決されるもの）
   const inFiscalYear = new Map<string, string>();
+  // 種類の字が無い番号 → 行の鍵（誤記の救い。同じ会期に 2 つあれば使わない）
+  const withoutKind = new Map<string, string | null>();
   for (const session of ordered) {
     for (const bill of session.bills) {
       const key = rowKeyOf.get(bill) as string;
       const number = normalizeVoteNumber(bill.billNumber);
-      inSession.set(`${session.slug}:${number}`, key);
+      setOnce(inSession, `${session.slug}:${number}`, key);
+      // 会期のページで種類の字が抜けた番号（「市第86号議案」が「第86号議案」）
+      if (number.startsWith("第")) {
+        setOnce(withoutKind, `${session.slug}:${number}`, key);
+      }
       const fy =
         fiscalYearOfNumber(bill.billNumber) ??
         (bill.submittedOn ? fiscalYear(bill.submittedOn) : null);
@@ -80,9 +95,16 @@ export function buildBillVotes(
     for (const { billNumber, ...vote } of file.votes) {
       const number = normalizeVoteNumber(billNumber);
       const fy = fiscalYearOfNumber(billNumber) ?? fiscalYear(vote.date);
+      const exact = inSession.get(`${file.slug}:${number}`);
+      const loose = withoutKind.get(
+        `${file.slug}:${number.replace(/^[^第]+/, "")}`
+      );
       const key =
-        inSession.get(`${file.slug}:${number}`) ??
-        inFiscalYear.get(`${fy}:${number}`);
+        exact === undefined
+          ? loose === undefined
+            ? inFiscalYear.get(`${fy}:${number}`)
+            : loose
+          : exact;
       if (!key) {
         unmatched.push({ slug: file.slug, billNumber, date: vote.date });
         continue;

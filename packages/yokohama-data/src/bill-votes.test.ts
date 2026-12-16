@@ -67,8 +67,36 @@ describe("normalizeVoteNumber", () => {
     ["決算市第1号", "決算市第1号"],
     ["令和6年度請願第24号", "請願第24号"],
     ["市第 128 号議案", "市第128号議案"],
+    ["市第21議案", "市第21号議案"],
   ])("%s → %s", (raw, want) => {
     expect(normalizeVoteNumber(raw)).toBe(want);
+  });
+});
+
+describe("buildBillVotes（会期のページの誤記と重なり）", () => {
+  it("種類の字が抜けた番号（第86号議案）にも当てる", () => {
+    const s = session("r04-4", [
+      bill({ billNumber: "第86号議案", submittedOn: "2022-11-30" }),
+    ]);
+    const { votes, unmatched } = buildBillVotes(
+      [s],
+      [voteFile("r04-4", [vote("市第86号議案", "2022-12-23")])]
+    );
+    expect(unmatched).toEqual([]);
+    expect(votes[idOf("r04-4:第86号議案")]).toHaveLength(1);
+  });
+
+  it("同じ会期に同じ番号が 2 つあれば、どちらにも当てない", () => {
+    const s = session("r07-2", [
+      bill({ billNumber: "令和6年度請願第24号", submittedOn: "2025-02-01" }),
+      bill({ billNumber: "請願第24号", submittedOn: "2025-05-01" }),
+    ]);
+    const { votes, unmatched } = buildBillVotes(
+      [s],
+      [voteFile("r07-2", [vote("請願第24号", "2025-05-30", "不採択")])]
+    );
+    expect(votes).toEqual({});
+    expect(unmatched).toHaveLength(1);
   });
 });
 

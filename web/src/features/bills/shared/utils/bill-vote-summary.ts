@@ -11,15 +11,32 @@ export type FactionStanceSummary = {
   label: string;
 };
 
-/** 会派ひとつの態度。採決に加わった人（賛成＋反対）がいなければ「欠席」 */
-export function summarizeFaction(faction: FactionVote): FactionStanceSummary {
+/**
+ * 会派ひとつの態度。採決に加わった人（賛成＋反対）がいなければ「欠席」。
+ * report を渡すと（委員会の報告が「不採択」「否決」のとき）、何への賛成・反対かを書く
+ */
+export function summarizeFaction(
+  faction: FactionVote,
+  report: string | null = null
+): FactionStanceSummary {
   const { name, for: yes, against: no } = faction;
+  const to = report ? `「${report}」に` : "";
   if (yes > 0 && no > 0) {
-    return { name, kind: "split", label: `分かれた（賛成${yes}・反対${no}）` };
+    return {
+      name,
+      kind: "split",
+      label: `分かれた（${to}賛成${yes}・反対${no}）`,
+    };
   }
-  if (no > 0) return { name, kind: "against", label: "反対" };
-  if (yes > 0) return { name, kind: "for", label: "賛成" };
+  if (no > 0) return { name, kind: "against", label: `${to}反対` };
+  if (yes > 0) return { name, kind: "for", label: `${to}賛成` };
   return { name, kind: "absent", label: "欠席" };
+}
+
+/** その採決の会派ごとの態度（PDF の会派の順） */
+export function summarizeFactions(vote: BillVote): FactionStanceSummary[] {
+  const report = negativeReportOf(vote);
+  return vote.factions.map((f) => summarizeFaction(f, report));
 }
 
 export function countVotes(vote: BillVote): { yes: number; no: number } {
@@ -63,13 +80,15 @@ export function minorityFactions(vote: BillVote): {
 } {
   const { yes, no } = countVotes(vote);
   const majority: FactionStanceKind = yes >= no ? "for" : "against";
-  const all = vote.factions.map(summarizeFaction);
+  const report = negativeReportOf(vote);
+  const to = report ? `「${report}」に` : "";
+  const all = summarizeFactions(vote);
   return {
     listed: all.filter((f) => f.kind !== majority),
     othersNote:
       majority === "for"
-        ? "ほかの会派は賛成でした。"
-        : "ほかの会派は反対でした。",
+        ? `ほかの会派は${to}賛成でした。`
+        : `ほかの会派は${to}反対でした。`,
   };
 }
 
@@ -102,10 +121,14 @@ export function orderVotes(votes: BillVote[]): BillVote[] {
   return [...votes].sort((a, b) => rank(a) - rank(b));
 }
 
-/** 賛否が無い議案で、市の一覧がまだ無い時期のものか（submittedOn を JST 0時にした値で判定） */
-export function isBeforeVoteRecords(publishedAt: string | null): boolean {
-  if (!publishedAt) return false;
-  const t = Date.parse(publishedAt);
-  if (Number.isNaN(t)) return false;
-  return t < Date.parse(`${VOTES_AVAILABLE_FROM}T00:00:00+09:00`);
+/**
+ * 賛否が無い議案で、市の一覧がまだ無い時期（令和2年第3回定例会より前）の会期のものか。
+ * 報告（市報など）は本会議で採決しないので、時期にかかわらず false
+ */
+export function isBeforeVoteRecords(
+  sessionStartDate: string | null,
+  billNumber: string
+): boolean {
+  if (!sessionStartDate || billNumber.includes("報")) return false;
+  return sessionStartDate.slice(0, 10) < VOTES_AVAILABLE_FROM;
 }

@@ -71,6 +71,9 @@ describe("voteHeadline", () => {
     const v = vote({ result: "不採択", committeeReport: "不採択" });
     expect(voteHeadline(v)).toBe("不採択（賛成30・反対5）");
     expect(committeeReportNote(v)).toContain("「不採択」に賛成した");
+    const { listed, othersNote } = minorityFactions(v);
+    expect(listed.map((f) => f.label)).toEqual(["「不採択」に反対"]);
+    expect(othersNote).toBe("ほかの会派は「不採択」に賛成でした。");
   });
   it("報告が可決側なら説明は付けない", () => {
     expect(committeeReportNote(vote())).toBeNull();
@@ -113,14 +116,17 @@ describe("voteDateLabel", () => {
 });
 
 describe("isBeforeVoteRecords", () => {
-  it("2020年9月より前に出た議案は一覧が無い時期", () => {
-    expect(isBeforeVoteRecords("2020-05-31T15:00:00+00:00")).toBe(true);
+  it("2020年9月より前に始まった会期の議案は一覧が無い時期", () => {
+    expect(isBeforeVoteRecords("2020-06-05", "市第1号議案")).toBe(true);
   });
-  it("2020年9月1日（日本時間）からは対象", () => {
-    expect(isBeforeVoteRecords("2020-08-31T15:00:00+00:00")).toBe(false);
+  it("令和2年第3回定例会（2020年9月）からは対象", () => {
+    expect(isBeforeVoteRecords("2020-09-04", "市第1号議案")).toBe(false);
   });
-  it("日付が無ければ判定しない", () => {
-    expect(isBeforeVoteRecords(null)).toBe(false);
+  it("報告は採決しないので出さない", () => {
+    expect(isBeforeVoteRecords("2020-06-05", "市報第3号")).toBe(false);
+  });
+  it("会期が分からなければ判定しない", () => {
+    expect(isBeforeVoteRecords(null, "請願第1号")).toBe(false);
   });
 });
 

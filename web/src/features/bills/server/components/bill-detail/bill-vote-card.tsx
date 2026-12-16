@@ -8,7 +8,7 @@ import {
   isUnanimous,
   minorityFactions,
   motionLabel,
-  summarizeFaction,
+  summarizeFactions,
   voteDateLabel,
   voteHeadline,
 } from "../../../shared/utils/bill-vote-summary";
@@ -19,16 +19,22 @@ const VOTE_INDEX_URL =
 
 interface BillVoteCardProps {
   votes: BillVote[];
-  publishedAt: string | null;
+  billNumber: string;
+  /** 議案が載っている会期の始まりの日（賛否の一覧が無い時期かを見る） */
+  sessionStartDate: string | null;
 }
 
 /**
  * 本会議で、会派ごとに賛成・反対のどちらだったか。
  * 市の賛否一覧の PDF から取り込んだ事実だけを、PDF の会派の順に出す
  */
-export function BillVoteCard({ votes, publishedAt }: BillVoteCardProps) {
+export function BillVoteCard({
+  votes,
+  billNumber,
+  sessionStartDate,
+}: BillVoteCardProps) {
   if (votes.length === 0) {
-    if (!isBeforeVoteRecords(publishedAt)) return null;
+    if (!isBeforeVoteRecords(sessionStartDate, billNumber)) return null;
     return (
       <section>
         <h2 className="mb-4 text-[1.375rem] font-bold">🗳️会派の賛否</h2>
@@ -49,11 +55,9 @@ export function BillVoteCard({ votes, publishedAt }: BillVoteCardProps) {
     <section>
       <h2 className="mb-4 text-[1.375rem] font-bold">🗳️会派の賛否</h2>
       <div className="flex flex-col gap-4">
-        {votes.map((vote) => (
-          <VoteBlock
-            key={`${vote.date}-${vote.motion}-${vote.proposers ?? ""}`}
-            vote={vote}
-          />
+        {votes.map((vote, i) => (
+          // 同じ日に提出者の無い動議が 2 つあることもあるので、順番も鍵に入れる
+          <VoteBlock key={`${vote.date}-${vote.motion}-${i}`} vote={vote} />
         ))}
       </div>
     </section>
@@ -64,7 +68,7 @@ function VoteBlock({ vote }: { vote: BillVote }) {
   const motion = motionLabel(vote);
   const note = committeeReportNote(vote);
   const unanimous = isUnanimous(vote);
-  const factions = vote.factions.map(summarizeFaction);
+  const factions = summarizeFactions(vote);
   // 多い側と違う態度の会派だけを先に出す（残りは畳む）
   const { listed, othersNote } = minorityFactions(vote);
 
