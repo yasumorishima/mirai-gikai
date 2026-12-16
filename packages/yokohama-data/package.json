@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "scrape": "tsx src/scrape.ts",
+    "scrape-votes": "tsx src/scrape-votes.ts",
     "build-sync": "tsx src/build-sync.ts",
     "test": "vitest run",
     "test:coverage": "vitest run",
@@ -13,7 +14,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
-    "jsdom": "^28.1.0"
+    "jsdom": "^28.1.0",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "@types/jsdom": "^21.1.7",

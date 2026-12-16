@@ -31,9 +31,9 @@ const PAST_SCHEDULE_URL =
   "https://www.city.yokohama.lg.jp/shikai/nittei/kako/kako.html";
 const UPCOMING_SCHEDULE_URL =
   "https://www.city.yokohama.lg.jp/shikai/nittei/yotei/nittei.html";
-const WAIT_MS = 2000;
+export const WAIT_MS = 2000;
 
-const repoRoot = path.resolve(
+export const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../.."
 );
@@ -41,7 +41,7 @@ const factsDir = path.join(repoRoot, "data/yokohama/sessions");
 const contentDir = path.join(repoRoot, ".cache/yokohama-content");
 const scheduleFile = path.join(repoRoot, "data/yokohama/schedule.json");
 
-async function fetchHtml(url: string): Promise<string> {
+async function fetchFromCity(url: string): Promise<Response> {
   const u = new URL(url);
   if (u.protocol !== "https:" || u.host !== ALLOWED_HOST) {
     throw new Error(`市のサイト以外の URL は取りに行きません: ${url}`);
@@ -52,13 +52,24 @@ async function fetchHtml(url: string): Promise<string> {
     redirect: "error",
   });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}: ${url}`);
-  return await res.text();
+  return res;
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+export async function fetchHtml(url: string): Promise<string> {
+  return await (await fetchFromCity(url)).text();
+}
+
+export async function fetchBytes(url: string): Promise<Uint8Array> {
+  return new Uint8Array(await (await fetchFromCity(url)).arrayBuffer());
+}
+
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** 前回の JSON と比べて中身が変わったときだけ書く（PR の差分を小さくする） */
-async function writeIfChanged(file: string, data: unknown): Promise<boolean> {
+export async function writeIfChanged(
+  file: string,
+  data: unknown
+): Promise<boolean> {
   const next = `${JSON.stringify(data, null, 2)}\n`;
   const prev = await readFile(file, "utf8").catch(() => null);
   if (prev === next) return false;

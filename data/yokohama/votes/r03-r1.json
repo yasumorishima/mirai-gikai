@@ -1,0 +1,343 @@
+{
+  "slug": "r03-r1",
+  "sources": [
+    {
+      "date": "2021-01-08",
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/sanpi-03-1r.pdf"
+    }
+  ],
+  "votes": [
+    {
+      "billNumber": "市第100号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "否決",
+      "committeeReport": "否決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 35,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "憲",
+          "name": "立憲・無所属フォーラム横浜市会議員団",
+          "for": 0,
+          "against": 20,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ヨ",
+          "name": "横浜から日本を変える会",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "豊",
+          "name": "豊田有希",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        }
+      ],
+      "date": "2021-01-08",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/sanpi-03-1r.pdf"
+    },
+    {
+      "billNumber": "請願第60号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 35,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "憲",
+          "name": "立憲・無所属フォーラム横浜市会議員団",
+          "for": 0,
+          "against": 20,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ヨ",
+          "name": "横浜から日本を変える会",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "豊",
+          "name": "豊田有希",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        }
+      ],
+      "date": "2021-01-08",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/sanpi-03-1r.pdf"
+    },
+    {
+      "billNumber": "請願第61号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 35,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "憲",
+          "name": "立憲・無所属フォーラム横浜市会議員団",
+          "for": 0,
+          "against": 20,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ヨ",
+          "name": "横浜から日本を変える会",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "豊",
+          "name": "豊田有希",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        }
+      ],
+      "date": "2021-01-08",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/sanpi-03-1r.pdf"
+    },
+    {
+      "billNumber": "請願第62号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 35,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "憲",
+          "name": "立憲・無所属フォーラム横浜市会議員団",
+          "for": 0,
+          "against": 20,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ヨ",
+          "name": "横浜から日本を変える会",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "豊",
+          "name": "豊田有希",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 0,
+          "against": 1,
+          "absent": 0,
+          "excluded": 0
+        }
+      ],
+      "date": "2021-01-08",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/sanpi-03-1r.pdf"
+    }
+  ]
+}
