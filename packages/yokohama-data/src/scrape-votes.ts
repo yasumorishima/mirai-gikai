@@ -10,6 +10,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeBillVotes } from "./bill-votes";
 import { parseVoteIndex } from "./parse-votes";
 import {
   fetchBytes,
@@ -101,9 +102,10 @@ async function main() {
     if (file.sources.length === 0) continue;
     await writeIfChanged(path.join(votesDir, `${slug}.json`), file);
   }
-  console.log(
-    summary.length > 0 ? summary.join("\n") : "新しい PDF はありません"
-  );
+  if (summary.length === 0) summary.push("新しい PDF はありません");
+  // 議案ごとの対応（サイトが読む bill-votes.json）も作り直す
+  summary.push(await writeBillVotes());
+  console.log(summary.join("\n"));
   if (errors.length > 0) {
     console.error(`読めなかった PDF:\n${errors.join("\n")}`);
     process.exitCode = 1;

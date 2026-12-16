@@ -15,6 +15,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeBillVotes } from "./bill-votes";
 import {
   mergePeriods,
   parsePastPeriods,
@@ -137,6 +138,12 @@ async function main() {
         `${target.name.slug}: ${e instanceof Error ? e.message : String(e)}`
       );
     }
+  }
+  try {
+    // 議案の会期が変わると賛否の対応も変わるので、サイトが読む bill-votes.json を作り直す
+    summary.push(await writeBillVotes());
+  } catch (e) {
+    errors.push(`賛否の対応: ${e instanceof Error ? e.message : String(e)}`);
   }
   try {
     summary.push(await scrapeSchedule());

@@ -1,6 +1,7 @@
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
+import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { BillInterviewOpinionsSection } from "@/features/interview-report/server/components/bill-interview-opinions-section";
@@ -8,12 +9,13 @@ import { getPublicReportsByBillId } from "@/features/interview-report/server/loa
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
-import { FactionStanceCard } from "../../../client/components/bill-detail/faction-stance-card";
 import type { BillWithContent } from "../../../shared/types";
 import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getBillVotes } from "../../loaders/get-bill-votes";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
+import { BillVoteCard } from "./bill-vote-card";
 
 interface BillDetailLayoutProps {
   bill: BillWithContent;
@@ -24,9 +26,14 @@ export async function BillDetailLayout({
   bill,
   currentDifficulty,
 }: BillDetailLayoutProps) {
-  const showStances =
-    bill.status === "preparing" ||
-    (bill.faction_stances && bill.faction_stances.length > 0);
+  const votes = getBillVotes(bill.id);
+  // 賛否が無い議案だけ、会期の始まりの日で「一覧がまだ無い時期か」を見る（ヘッダーと同じキャッシュ）
+  const sessionStartDate =
+    votes.length === 0 && bill.council_session_id
+      ? ((await getAllCouncilSessions()).find(
+          (s) => s.id === bill.council_session_id
+        )?.start_date ?? null)
+      : null;
 
   // インタビュー機能が無効なら読まない（無効のときはインタビューの表が無いデータベースもある）
   const [interviewConfig, publicReportsResult] = siteConfig.features.aiInterview
@@ -83,14 +90,14 @@ export async function BillDetailLayout({
             <InterviewLandingSection billId={bill.id} />
           </div>
         )}
-        {showStances && (
-          <div className="my-8">
-            <FactionStanceCard
-              stances={bill.faction_stances ?? []}
-              billStatus={bill.status}
-            />
-          </div>
-        )}
+        {/* 会派の賛否（市の賛否一覧から。無い議案は出さない） */}
+        <div className="my-8 empty:hidden">
+          <BillVoteCard
+            votes={votes}
+            billNumber={bill.bill_number}
+            sessionStartDate={sessionStartDate}
+          />
+        </div>
         {/* シェアボタン */}
         <div className="my-8">
           <BillShareButtons bill={bill} />
