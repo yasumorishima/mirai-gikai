@@ -7,10 +7,6 @@ const nextConfig: NextConfig = {
     serverSourceMaps: true,
   },
   typedRoutes: true,
-  // metadata（title など）を後から流し込まず、いつも <head> に入れて返す。
-  // 流し込みの入れ物（body の頭の <div hidden>）があると、本番でたまに React の
-  // hydration エラー #418 が出て、body を作り直していた（JS が早く届いたときだけ）
-  htmlLimitedBots: /.*/,
   turbopack: {
     root: "../",
   },
