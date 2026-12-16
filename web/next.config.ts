@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -8,7 +9,8 @@ const nextConfig: NextConfig = {
   },
   typedRoutes: true,
   turbopack: {
-    root: "../",
+    // Next 16 は絶対パスを求める（モノレポの根）
+    root: path.join(__dirname, ".."),
   },
   images: {
     remotePatterns: [

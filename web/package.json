@@ -50,7 +50,7 @@
     "langfuse-vercel": "^3.39.2",
     "lucide-react": "^0.542.0",
     "nanoid": "^5.1.16",
-    "next": "15.5.29",
+    "next": "16.5.2",
     "nextjs-toploader": "^3.9.17",
     "react": "19.1.10",
     "react-dom": "19.1.10",
@@ -71,7 +71,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@next/third-parties": "^15.5.28",
+    "@next/third-parties": "^16.5.2",
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/typography": "^0.5.20",
     "@testing-library/jest-dom": "^6.9.1",

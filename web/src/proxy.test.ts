@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isHtmlAcceptHeader, isValidDifficultyLevel } from "./middleware";
+import { isHtmlAcceptHeader, isValidDifficultyLevel } from "./proxy";
 
 describe("isValidDifficultyLevel", () => {
   it("should return true for 'normal'", () => {
