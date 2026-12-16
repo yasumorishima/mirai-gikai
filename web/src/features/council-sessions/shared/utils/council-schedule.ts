@@ -43,9 +43,32 @@ export function formatDayLabel(date: string): string {
   return `${m}月${d}日（${weekday}）`;
 }
 
+/** 定例会の slug の形（r08-4・臨時会は r02-r1） */
+const SESSION_SLUG_PATTERN = /^r\d{2}-(r?\d)$/;
+
+/**
+ * 日程のページに ?session= で来た回のうち、市の予定に無いので DB から会期だけを読む回。
+ * URL から来る値なので、slug の形をしたものだけを返す（それ以外は問い合わせない）。
+ */
+export function slugToLookUp(
+  focusSlug: string | undefined,
+  shown: { slug: string }[]
+): string | null {
+  if (!focusSlug || !SESSION_SLUG_PATTERN.test(focusSlug)) return null;
+  return shown.some((s) => s.slug === focusSlug) ? null : focusSlug;
+}
+
+/** 並び：開会中 → これから → 終わった回（日程を見に来た人が知りたいのは、今と次の回） */
+const STATUS_ORDER: Record<SessionStatus, number> = {
+  open: 0,
+  upcoming: 1,
+  closed: 2,
+};
+
 /**
  * 本会議の予定を、会期ごと・日ごとにまとめる。
- * 終わった会期（最後の本会議の日を過ぎた回）は出さない。
+ * 終わった会期（最後の本会議の日を過ぎた回）も、市のページに載っている間は「終わりました」として最後に出す
+ * （トップの「◯◯定例会の議案」から日程を見に来た人が、その回の日付を確かめられるように）。
  */
 export function buildScheduleView(
   sessions: UpcomingSession[],
@@ -75,7 +98,6 @@ export function buildScheduleView(
     const start = days[0].date;
     const end = days[days.length - 1].date;
     const status = sessionStatus(start, end, today);
-    if (status === "closed") continue;
     out.push({
       slug: s.slug,
       name: s.name,
@@ -86,5 +108,6 @@ export function buildScheduleView(
       days,
     });
   }
-  return out;
+  // 同じ状態の中では市のページの順のまま（sort は安定）
+  return out.sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
 }

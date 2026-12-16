@@ -6,6 +6,11 @@
  * 新しいページを追加したらここにもルートを追加し、テストを通すこと。
  */
 
+/** 日程のページで、定例会ごとの欄に付ける id（例：session-r08-4） */
+export function scheduleSessionAnchor(slug: string) {
+  return `session-${slug}`;
+}
+
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,
@@ -42,6 +47,9 @@ export const routes = {
   // ── 定例会セッション ────────────────────────────────
   sessionBills: (slug: string) => `/sessions/${slug}/bills` as const,
   schedule: () => "/schedule" as const,
+  /** 日程のページの、その定例会の欄（終わった回は畳んでいるので、session で開いて出す） */
+  scheduleOfSession: (slug: string) =>
+    `/schedule?session=${encodeURIComponent(slug)}#${scheduleSessionAnchor(slug)}` as const,
 
   // ── 言葉・テーマで探す ────────────────────────────────
   search: () => "/search" as const,

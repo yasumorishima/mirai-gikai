@@ -5,14 +5,21 @@ import { CouncilSchedule } from "@/features/council-sessions/server/components/c
 
 export const metadata: Metadata = {
   title: `定例会の日程 | ${siteConfig.siteName}`,
-  description: `${siteConfig.councilName}の今の定例会と次の定例会の、本会議の日付です。`,
+  description: `${siteConfig.councilName}の定例会の、本会議の日付です。`,
 };
 
-export default function SchedulePage() {
+type Props = {
+  searchParams: Promise<{ session?: string | string[] }>;
+};
+
+export default async function SchedulePage({ searchParams }: Props) {
+  const { session } = await searchParams;
   return (
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
     <Container className="pt-40 pb-8 md:pt-12">
-      <CouncilSchedule />
+      <CouncilSchedule
+        focusSlug={Array.isArray(session) ? session[0] : session}
+      />
     </Container>
   );
 }

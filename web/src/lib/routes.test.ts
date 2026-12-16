@@ -44,8 +44,8 @@ function collectDefinedRoutes(): string[] {
       (_, i) => `__PARAM_${i}__`
     );
     const result = routeFn(...args);
-    // クエリパラメータ除去
-    const withoutQuery = result.split("?")[0];
+    // クエリ（?）とページ内の場所（#）は、ページの対応に関係しない
+    const withoutQuery = result.split(/[?#]/)[0];
     // ダミー引数 → [param] に変換
     const normalized = withoutQuery.replace(/__PARAM_\d+__/g, "[param]");
     if (!patterns.includes(normalized)) {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildScheduleView,
   formatDayLabel,
+  slugToLookUp,
   type UpcomingSession,
 } from "./council-schedule";
 
@@ -67,10 +68,34 @@ describe("buildScheduleView", () => {
     expect(view[1].days.every((d) => d.state === "future")).toBe(true);
   });
 
-  it("最後の本会議の日を過ぎた回は出さない", () => {
+  it("最後の本会議の日を過ぎた回も、終わった回として最後に出す", () => {
+    const view = buildScheduleView([r084, r091], "2026-12-16");
+    expect(view.map((v) => [v.slug, v.status])).toEqual([
+      ["r09-1", "upcoming"],
+      ["r08-4", "closed"],
+    ]);
+    expect(view[1].days.every((d) => d.state === "past")).toBe(true);
+  });
+
+  it("並びは 開会中 → これから → 終わった回（市のページの順によらない）", () => {
+    const r083: UpcomingSession = {
+      slug: "r08-3",
+      name: "令和8年第3回定例会",
+      plenaries: [
+        { date: "2026-09-07", time: "午前10時", label: "本会議（第1日）" },
+        { date: "2026-09-25", time: "午前10時", label: "本会議（第5日）" },
+      ],
+    };
     expect(
-      buildScheduleView([r084, r091], "2026-12-16").map((v) => v.slug)
-    ).toEqual(["r09-1"]);
+      buildScheduleView([r083, r091, r084], "2026-12-01").map((v) => [
+        v.slug,
+        v.status,
+      ])
+    ).toEqual([
+      ["r08-4", "open"],
+      ["r09-1", "upcoming"],
+      ["r08-3", "closed"],
+    ]);
   });
 
   it("本会議が無い回は出さない", () => {
@@ -103,5 +128,25 @@ describe("buildScheduleView", () => {
 
   it("入力が空なら空", () => {
     expect(buildScheduleView([], "2026-12-15")).toEqual([]);
+  });
+});
+
+describe("slugToLookUp", () => {
+  const shown = [{ slug: "r08-4" }, { slug: "r09-1" }];
+
+  it("市の予定に無い回の slug を返す", () => {
+    expect(slugToLookUp("r08-3", shown)).toBe("r08-3");
+    expect(slugToLookUp("r02-r1", shown)).toBe("r02-r1");
+  });
+
+  it("市の予定に出ている回は読まない", () => {
+    expect(slugToLookUp("r08-4", shown)).toBeNull();
+  });
+
+  it("slug の形でないもの・無いものは読まない", () => {
+    expect(slugToLookUp(undefined, shown)).toBeNull();
+    expect(slugToLookUp("", shown)).toBeNull();
+    expect(slugToLookUp("xx", shown)).toBeNull();
+    expect(slugToLookUp("r08-4; drop", shown)).toBeNull();
   });
 });
