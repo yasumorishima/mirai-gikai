@@ -1,12 +1,3 @@
-export function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return new Intl.DateTimeFormat("ja-JP", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
-}
-
 /**
  * 日付を日本時間でドット区切り形式でフォーマット (例: 2025.10.1)
  * タイムゾーンを Asia/Tokyo に固定してゼロ埋めなし。
@@ -33,13 +24,4 @@ export function formatDateJST(dateString: string): string {
   const month = parts.find((p) => p.type === "month")?.value ?? "";
   const day = parts.find((p) => p.type === "day")?.value ?? "";
   return `${year}/${month}/${day}`;
-}
-
-/**
- * 日本時間の現在時刻を返す
- */
-export function getJapanTime(): Date {
-  return new Date(
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" })
-  );
 }
