@@ -1,6 +1,7 @@
 name: Scrape Yokohama Bills
 
 # 横浜市会「議案及び審議結果」から事実データ（議案名・番号・提出日・結果・PDF のリンク）を取り込み、
+# 「会派別態度一覧」から会派ごとの賛否（まだ読んでいない PDF だけ）を取り込み、
 # 変わっていれば PR を作る（または同じ PR を更新する）。merge するかは人が決める。
 # 市のサイトの文（内容・要旨）は取り込まない（横浜市の著作物のため）。
 on:
@@ -67,6 +68,20 @@ jobs:
           pnpm --silent --filter @mirai-gikai/yokohama-data scrape -- --sessions "$SESSIONS" 2>&1 | tee "$RUNNER_TEMP/summary.txt"
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
+      - name: Scrape votes
+        id: votes
+        shell: bash
+        run: |
+          # 会派ごとの賛否。読んだ PDF は data/yokohama/votes に記録してあるので、新しい PDF だけ読む
+          # （ふだんは一覧のページを 1 回読むだけ）。議案と賛否の対応（bill-votes.json）も作り直す
+          set +e
+          {
+            echo
+            echo "会派の賛否:"
+            pnpm --silent --filter @mirai-gikai/yokohama-data scrape-votes 2>&1
+            echo "status=$?" >> "$GITHUB_OUTPUT"
+          } | tee -a "$RUNNER_TEMP/summary.txt"
+
       - name: Open or update PR
         shell: bash
         env:
@@ -97,7 +112,7 @@ jobs:
             cat "$RUNNER_TEMP/summary.txt"
             echo '```'
             echo
-            echo "確認すること：議案名・番号・結果が市のページと合っているか。merge すると Neon へ反映されます。"
+            echo "確認すること：議案名・番号・結果・会派の賛否が市のページと合っているか。merge すると Neon とサイトへ反映されます。"
             echo
             echo "※ GITHUB_TOKEN で作った PR なので、Code Check などのほかの workflow は自動では走りません（データだけの変更）。"
           } > "$RUNNER_TEMP/body.md"
@@ -109,8 +124,8 @@ jobs:
               --title "data: 横浜市会の議案データを更新" --body-file "$RUNNER_TEMP/body.md"
           fi
 
-      - name: Fail if some sessions could not be read
-        if: steps.scrape.outputs.status != '0'
+      - name: Fail if some sessions or vote PDFs could not be read
+        if: steps.scrape.outputs.status != '0' || steps.votes.outputs.status != '0'
         run: |
-          echo "読めなかった会期があります（上の Scrape の出力を見てください）" >&2
+          echo "読めなかった会期か賛否の PDF があります（上の Scrape・Scrape votes の出力を見てください）" >&2
           exit 1
