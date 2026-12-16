@@ -1,8 +1,8 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
 import {
-  createTestDietSession,
   cleanupTestDietSession,
+  createTestDietSession,
 } from "@test-utils/utils";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 // unstable_cache はモジュール初期化時に評価されるため、
 // setup の共通モック（vitest.integration.setup.ts）だけでは不十分。
@@ -34,7 +34,7 @@ describe("getCurrentCouncilSession 統合テスト", () => {
     sessionIds.push(session.id);
 
     // Date オブジェクトを渡す（loader固有の変換ロジック）
-    const result = await getCurrentCouncilSession(new Date("2025-07-15"));
+    const result = await getCurrentCouncilSession("2025-07-15");
 
     expect(result).not.toBeNull();
     expect(result?.id).toBe(session.id);
@@ -48,7 +48,7 @@ describe("getCurrentCouncilSession 統合テスト", () => {
     });
     sessionIds.push(session.id);
 
-    const result = await getCurrentCouncilSession(new Date("2031-07-01"));
+    const result = await getCurrentCouncilSession("2031-07-01");
 
     if (result) {
       expect(result.id).not.toBe(session.id);

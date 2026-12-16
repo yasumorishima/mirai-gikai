@@ -19,7 +19,7 @@ import { CurrentCouncilSession } from "@/features/council-sessions/client/compon
 import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
-import { getJapanTime } from "@/lib/utils/date";
+import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 
 export default async function Home() {
   const {
@@ -34,7 +34,7 @@ export default async function Home() {
   // ゆくゆくタグ機能がマージされたらBFFに統合する
   const [currentSession, currentDifficulty, summaryProgress, allSessions] =
     await Promise.all([
-      getCurrentCouncilSession(getJapanTime()),
+      getCurrentCouncilSession(todayInJapan()),
       getDifficultyLevel(),
       getSummaryProgress(),
       getAllCouncilSessions(),
