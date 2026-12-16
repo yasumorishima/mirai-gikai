@@ -143,6 +143,53 @@ const toJstMidnight = (date: string | null) =>
   date ? `${date}T00:00:00+09:00` : null;
 
 /**
+ * 会期を時間の順に並べ、各会期の各議案が Neon のどの行（最初に出た会期の鍵 slug:番号）に当たるかを決める。
+ * 継続審査の議案・請願は、前の会期の「継続審査」の行に当たる（番号は年度ごとに振り直すので「年度＋番号」で探す）。
+ * 前の会期に元の行が無いもの（閉会中に受け付けた請願など）は、その会期の鍵のまま。
+ */
+export function resolveBillRows(sessions: ScrapedSession[]): {
+  ordered: ScrapedSession[];
+  rowKeyOf: Map<ScrapedBill, string>;
+} {
+  // 臨時会（r03-r1 など）も時間の順に並ぶよう、slug でなく最初の提出日で並べる
+  const ordered = [...sessions].sort(
+    (a, b) =>
+      firstDate(a).localeCompare(firstDate(b)) || a.slug.localeCompare(b.slug)
+  );
+  if (ordered.length === 0) {
+    // 空の payload を流すと Neon の議案が全部消えるので止める
+    throw new Error("会期のファイルが 1 つもありません");
+  }
+  const rowKeyOf = new Map<ScrapedBill, string>();
+  // 継続審査で結果待ちの行（鍵は「年度:番号」→ 行の鍵）
+  const pending = new Map<string, string>();
+  for (const session of ordered) {
+    const sessionFy = fiscalYear(firstDate(session));
+    for (const bill of session.bills) {
+      const carried = bill.submitter === CARRIED_OVER;
+      // 前の年度から来たものは番号に「令和N年度」が付く
+      const pendingKey = `${carried ? (fiscalYearOfNumber(bill.billNumber) ?? sessionFy) : sessionFy}:${stripFiscalYear(bill.billNumber)}`;
+      const original = carried ? pending.get(pendingKey) : undefined;
+      if (original) {
+        rowKeyOf.set(bill, original);
+        if (
+          bill.result !== null &&
+          mapResultToStatus(bill.result) !== "in_committee"
+        ) {
+          pending.delete(pendingKey);
+        }
+        continue;
+      }
+      rowKeyOf.set(bill, bill.key);
+      if (mapResultToStatus(bill.result) === "in_committee") {
+        pending.set(pendingKey, bill.key);
+      }
+    }
+  }
+  return { ordered, rowKeyOf };
+}
+
+/**
  * 継続した議案・請願は、前の会期の「継続審査」の行に最終の結果を書き、重複の行は作らない。
  * 前の会期に元の行が無いもの（閉会中に受け付けた請願など）は、その会期の行として残す。
  */
@@ -153,22 +200,11 @@ export function buildSyncPayload(
   /** 会期の初日・最終日（schedule.json）。無い会期は議案の提出日から目安を作る */
   periods: Record<string, SessionPeriod> = {}
 ): SyncPayload {
-  // 臨時会（r03-r1 など）も時間の順に並ぶよう、slug でなく最初の提出日で並べる
-  const ordered = [...sessions].sort(
-    (a, b) =>
-      firstDate(a).localeCompare(firstDate(b)) || a.slug.localeCompare(b.slug)
-  );
+  const { ordered, rowKeyOf } = resolveBillRows(sessions);
   const latestSlug = ordered.at(-1)?.slug;
-
-  if (ordered.length === 0) {
-    // 空の payload を流すと Neon の議案が全部消えるので止める
-    throw new Error("会期のファイルが 1 つもありません");
-  }
 
   const sessionRows: SessionRow[] = [];
   const billRows = new Map<string, BillRow>();
-  // 継続審査で結果待ちの行（鍵は「年度:番号」）
-  const pending = new Map<string, BillRow>();
 
   ordered.forEach((session) => {
     const sessionId = uuidV5(`session:${session.slug}`);
@@ -190,22 +226,15 @@ export function buildSyncPayload(
       is_active: isActive,
     });
 
-    const sessionFy = fiscalYear(dates[0]);
     for (const bill of session.bills) {
-      const carried = bill.submitter === CARRIED_OVER;
-      // 番号は年度ごとに振り直すので「年度＋番号」で元の行を探す。
-      // 前の年度から来たものは番号に「令和N年度」が付く
-      const pendingKey = `${carried ? (fiscalYearOfNumber(bill.billNumber) ?? sessionFy) : sessionFy}:${stripFiscalYear(bill.billNumber)}`;
-      const original = carried ? pending.get(pendingKey) : undefined;
+      const key = rowKeyOf.get(bill) as string;
+      const original = key === bill.key ? undefined : billRows.get(key);
       if (original) {
         // 臨時会をはさんでも、何度継続しても、最初の行に最新の結果を書く
         applyResult(original, bill);
-        if (original.status !== "in_committee") pending.delete(pendingKey);
         continue;
       }
-      const row = toBillRow(bill, sessionId);
-      billRows.set(bill.key, row);
-      if (row.status === "in_committee") pending.set(pendingKey, row);
+      billRows.set(bill.key, toBillRow(bill, sessionId));
     }
   });
 
@@ -328,7 +357,7 @@ export function fiscalYearOfNumber(number: string): number | null {
   return 2018 + (m[1] === "元" ? 1 : Number(m[1]));
 }
 
-function stripFiscalYear(number: string): string {
+export function stripFiscalYear(number: string): string {
   return number.replace(/^令和(\d+|元)年度/, "");
 }
 

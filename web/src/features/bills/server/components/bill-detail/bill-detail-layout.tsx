@@ -8,12 +8,13 @@ import { getPublicReportsByBillId } from "@/features/interview-report/server/loa
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
-import { FactionStanceCard } from "../../../client/components/bill-detail/faction-stance-card";
 import type { BillWithContent } from "../../../shared/types";
 import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getBillVotes } from "../../loaders/get-bill-votes";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
+import { BillVoteCard } from "./bill-vote-card";
 
 interface BillDetailLayoutProps {
   bill: BillWithContent;
@@ -24,9 +25,7 @@ export async function BillDetailLayout({
   bill,
   currentDifficulty,
 }: BillDetailLayoutProps) {
-  const showStances =
-    bill.status === "preparing" ||
-    (bill.faction_stances && bill.faction_stances.length > 0);
+  const votes = getBillVotes(bill.id);
 
   // インタビュー機能が無効なら読まない（無効のときはインタビューの表が無いデータベースもある）
   const [interviewConfig, publicReportsResult] = siteConfig.features.aiInterview
@@ -83,14 +82,10 @@ export async function BillDetailLayout({
             <InterviewLandingSection billId={bill.id} />
           </div>
         )}
-        {showStances && (
-          <div className="my-8">
-            <FactionStanceCard
-              stances={bill.faction_stances ?? []}
-              billStatus={bill.status}
-            />
-          </div>
-        )}
+        {/* 会派の賛否（市の賛否一覧から。無い議案は出さない） */}
+        <div className="my-8 empty:hidden">
+          <BillVoteCard votes={votes} publishedAt={bill.published_at} />
+        </div>
         {/* シェアボタン */}
         <div className="my-8">
           <BillShareButtons bill={bill} />

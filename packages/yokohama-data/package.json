@@ -6,6 +6,7 @@
   "scripts": {
     "scrape": "tsx src/scrape.ts",
     "scrape-votes": "tsx src/scrape-votes.ts",
+    "build-bill-votes": "tsx src/bill-votes.ts",
     "build-sync": "tsx src/build-sync.ts",
     "test": "vitest run",
     "test:coverage": "vitest run",
