@@ -6,6 +6,7 @@ import { AuthGate } from "@/components/layouts/auth-gate";
 import { Footer } from "@/components/layouts/footer/footer";
 import { FooterDisclaimer } from "@/components/layouts/footer/footer-disclaimer";
 import { MainLayout } from "@/components/layouts/main-layout";
+import { RouteSlot } from "@/components/layouts/route-slot";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 import { RubyfulInitializer } from "@/lib/rubyful";
@@ -30,7 +31,7 @@ export default function MainGroupLayout({
       <MainLayout>
         <Header />
         <main className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface">
-          {children}
+          <RouteSlot>{children}</RouteSlot>
         </main>
         <Footer disclaimer={<FooterDisclaimer />} />
       </MainLayout>
