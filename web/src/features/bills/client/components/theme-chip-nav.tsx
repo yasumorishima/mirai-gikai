@@ -71,7 +71,9 @@ function ThemeChipList({
   activeTagId,
 }: Pick<ThemeChipNavProps, "chips" | "activeTagId">) {
   return (
-    <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
+    // 列の数は決めず、ボタンが 8.5rem より狭くならない数だけ並べる
+    // （本文の幅は広い画面でも 600px ほどなので、5 列にすると字が枠からはみ出す）
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
       {chips.map((chip) => {
         const active = chip.id === activeTagId;
         return (
