@@ -25,7 +25,7 @@ describe("getCurrentCouncilSession 統合テスト", () => {
     sessionIds = [];
   });
 
-  it("Date オブジェクトを渡して該当期間の会期を返す", async () => {
+  it("日付（YYYY-MM-DD）を渡して該当期間の会期を返す", async () => {
     const session = await createTestDietSession({
       start_date: "2025-05-01",
       end_date: "2025-10-31",
@@ -33,14 +33,13 @@ describe("getCurrentCouncilSession 統合テスト", () => {
     });
     sessionIds.push(session.id);
 
-    // Date オブジェクトを渡す（loader固有の変換ロジック）
     const result = await getCurrentCouncilSession("2025-07-15");
 
     expect(result).not.toBeNull();
     expect(result?.id).toBe(session.id);
   });
 
-  it("範囲外の Date では該当会期を返さない", async () => {
+  it("範囲外の日付では該当会期を返さない", async () => {
     const session = await createTestDietSession({
       start_date: "2031-01-01",
       end_date: "2031-06-30",
