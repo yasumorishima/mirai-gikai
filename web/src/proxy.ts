@@ -18,7 +18,7 @@ import { updateSupabaseSession } from "./lib/supabase/middleware";
 const INTERVIEW_ONLY_PATH =
   /^\/(?:preview\/)?bills\/([^/]+)\/(?:interview|opinions)(?:\/|$)|^\/report(?:\/|$)/;
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   // /dev routes: 本番では404、開発ではauthスキップ
   if (request.nextUrl.pathname.startsWith("/dev")) {
     if (process.env.NODE_ENV !== "development") {

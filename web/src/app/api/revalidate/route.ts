@@ -27,7 +27,8 @@ export async function POST(request: NextRequest) {
     const revalidatedTags: string[] = [];
     for (const tag of requestedTags) {
       if ((ALL_CACHE_TAGS as readonly string[]).includes(tag)) {
-        revalidateTag(tag);
+        // 同期のあとすぐ新しいデータを出したいので、古いものを残さずに切る（Next 16）
+        revalidateTag(tag, { expire: 0 });
         revalidatedTags.push(tag);
       }
     }
