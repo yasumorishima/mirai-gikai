@@ -3,8 +3,11 @@ import {
   cluster,
   findColumnHeadings,
   markOf,
+  motionOf,
+  type PageLayout,
   type PdfTextItem,
   parseLegend,
+  parseVoteDate,
   parseVoteIndex,
   parseVoteLinkLabel,
   parseVotePage,
@@ -18,7 +21,7 @@ const FACTIONS = [
   { abbr: "井", name: "井上さくら", members: ["井上"] },
 ];
 const COLUMN_Y = (i: number) => 275 + i * 10;
-const ROW_X = (i: number) => 133 + i * 13;
+const ROW_X = (i: number, gap = 13) => 133 + i * gap;
 
 type RowSpec = {
   /** 番号の欄（分かれた字も書ける） */
@@ -38,13 +41,24 @@ function legendItems(): PdfTextItem[] {
   }));
 }
 
-function page(rows: RowSpec[], opts: { headings?: boolean } = {}) {
+type PageOptions = {
+  /** 「結果」「委員会報告」の見出しを置くか */
+  headings?: boolean;
+  /** 会派の略称と議員の名前を置くか（続きのページには無いことがある） */
+  names?: boolean;
+  /** 行の間隔 */
+  rowGap?: number;
+  /** 表全体の大きさ（2.4 倍の PDF がある） */
+  scale?: number;
+};
+
+function page(rows: RowSpec[], opts: PageOptions = {}): PdfTextItem[] {
   const items: PdfTextItem[] = [];
   if (opts.headings !== false) {
     items.push({ s: "結", x: 99, y: 209 }, { s: "委員会報告", x: 99, y: 236 });
   }
   let col = 0;
-  for (const f of FACTIONS) {
+  for (const f of opts.names === false ? [] : FACTIONS) {
     const first = col;
     for (const name of f.members) {
       // 名前は 1 字ずつ（「白井」の「井」は会派の略称と同じ字）
@@ -60,7 +74,7 @@ function page(rows: RowSpec[], opts: { headings?: boolean } = {}) {
     });
   }
   rows.forEach((r, i) => {
-    const x = ROW_X(i);
+    const x = ROW_X(i, opts.rowGap);
     for (const n of r.number) items.push({ s: n.s, x, y: n.y });
     for (const t of r.title) items.push({ s: t.s, x: x + (t.dx ?? 0), y: 75 });
     for (const t of r.result)
@@ -71,7 +85,8 @@ function page(rows: RowSpec[], opts: { headings?: boolean } = {}) {
       if (m) items.push({ s: m, x, y: COLUMN_Y(c) });
     });
   });
-  return items;
+  const k = opts.scale ?? 1;
+  return items.map((it) => ({ ...it, x: it.x * k, y: it.y * k }));
 }
 
 const row = (overrides: Partial<RowSpec>): RowSpec => ({
@@ -84,28 +99,47 @@ const row = (overrides: Partial<RowSpec>): RowSpec => ({
 });
 
 const legend = parseLegend(legendItems());
+const rowsOf = (items: PdfTextItem[], previous: PageLayout | null = null) =>
+  parseVotePage(items, legend, previous).rows;
 
 describe("parseVotePage", () => {
   it("会派ごとに賛成・反対・欠席を数える（名前の字が略称と同じでも見出しと取り違えない）", () => {
-    const [r] = parseVotePage(
-      page([row({ marks: ["○", "○", "／", "×", "×", "○"] })]),
-      legend
-    );
+    const [r] = rowsOf(page([row({ marks: ["○", "○", "／", "×", "×", "○"] })]));
     expect(r.billNumber).toBe("市第47号議案");
     expect(r.motion).toBe("main");
     expect(r.result).toBe("原案可決");
     expect(r.committeeReport).toBe("原案可決");
     expect(r.factions).toEqual([
-      { abbr: "自", name: "自由民主党", for: 2, against: 0, absent: 1 },
-      { abbr: "共", name: "日本共産党", for: 0, against: 2, absent: 0 },
-      { abbr: "井", name: "井上さくら", for: 1, against: 0, absent: 0 },
+      {
+        abbr: "自",
+        name: "自由民主党",
+        for: 2,
+        against: 0,
+        absent: 1,
+        excluded: 0,
+      },
+      {
+        abbr: "共",
+        name: "日本共産党",
+        for: 0,
+        against: 2,
+        absent: 0,
+        excluded: 0,
+      },
+      {
+        abbr: "井",
+        name: "井上さくら",
+        for: 1,
+        against: 0,
+        absent: 0,
+        excluded: 0,
+      },
     ]);
   });
 
   it("「〇」（漢数字のゼロ）も賛成として数える", () => {
-    const [r] = parseVotePage(
-      page([row({ marks: ["〇", "〇", "〇", "〇", "〇", "×"] })]),
-      legend
+    const [r] = rowsOf(
+      page([row({ marks: ["〇", "〇", "〇", "〇", "〇", "×"] })])
     );
     expect(r.factions.map((f) => [f.for, f.against])).toEqual([
       [3, 0],
@@ -115,7 +149,7 @@ describe("parseVotePage", () => {
   });
 
   it("空白入りの番号・分かれた番号・「号」の抜けた番号を読む", () => {
-    const rows = parseVotePage(
+    const rows = rowsOf(
       page([
         row({ number: [{ s: "市第 128 号議案", y: 38 }] }),
         row({
@@ -128,8 +162,7 @@ describe("parseVotePage", () => {
           report: [{ s: "不採択" }],
         }),
         row({ number: [{ s: "交第１議案", y: 52 }] }),
-      ]),
-      legend
+      ])
     );
     expect(rows.map((r) => r.billNumber)).toEqual([
       "市第128号議案",
@@ -139,12 +172,12 @@ describe("parseVotePage", () => {
   });
 
   it.each(["―", "－"])("委員会報告の欄の「%s」は報告なしにする", (dash) => {
-    const [r] = parseVotePage(page([row({ report: [{ s: dash }] })]), legend);
+    const [r] = rowsOf(page([row({ report: [{ s: dash }] })]));
     expect(r.committeeReport).toBeNull();
   });
 
   it("修正の動議は提出者とともに読み、委員会報告の「―」は無しにする", () => {
-    const [r] = parseVotePage(
+    const [r] = rowsOf(
       page([
         row({
           number: [{ s: "市第46号議案", y: 38 }],
@@ -155,8 +188,7 @@ describe("parseVotePage", () => {
           result: [{ s: "否決", dx: 3 }],
           report: [{ s: "―", dx: 3 }],
         }),
-      ]),
-      legend
+      ])
     );
     expect(r.motion).toBe("amendment");
     expect(r.proposers).toBe("いそべ尚哉君ほか7名");
@@ -165,7 +197,7 @@ describe("parseVotePage", () => {
   });
 
   it("2 行に折り返した結果をつなげて読み、隣の行の件名を混ぜない", () => {
-    const rows = parseVotePage(
+    const rows = rowsOf(
       page([
         row({
           result: [
@@ -181,8 +213,7 @@ describe("parseVotePage", () => {
           number: [{ s: "市第48号議案", y: 38 }],
           title: [{ s: "条例の制定" }],
         }),
-      ]),
-      legend
+      ])
     );
     expect(rows[0].result).toBe("附帯意見を付し原案可決");
     expect(rows[0].committeeReport).toBe("附帯意見を付し原案可決");
@@ -191,7 +222,7 @@ describe("parseVotePage", () => {
 
   it("番号が読めない行は、黙って捨てずに止める", () => {
     expect(() =>
-      parseVotePage(
+      rowsOf(
         page([
           row({
             number: [
@@ -199,14 +230,28 @@ describe("parseVotePage", () => {
               { s: "47号", y: 80 },
             ],
           }),
-        ]),
-        legend
+        ])
       )
     ).toThrow("議案番号が見つからない");
   });
 
+  it("番号の欄が空の「議員派遣」の行は読まない", () => {
+    const rows = rowsOf(
+      page([
+        row({
+          number: [],
+          title: [{ s: "議員派遣" }],
+          result: [{ s: "実施決定" }],
+          report: [{ s: "―" }],
+        }),
+        row({}),
+      ])
+    );
+    expect(rows.map((r) => r.billNumber)).toEqual(["市第47号議案"]);
+  });
+
   it("番号の欄が「―」の行（議長の辞職の許可など）は読まない", () => {
-    const rows = parseVotePage(
+    const rows = rowsOf(
       page([
         row({
           number: [{ s: "―", y: 53 }],
@@ -215,21 +260,113 @@ describe("parseVotePage", () => {
           report: [{ s: "―" }],
         }),
         row({}),
-      ]),
-      legend
+      ])
     );
     expect(rows.map((r) => r.billNumber)).toEqual(["市第47号議案"]);
   });
 
-  it("見出しの無いページは、前のページの見出しの位置で読む", () => {
-    const first = page([row({})]);
-    const headings = findColumnHeadings(first);
-    expect(headings).toEqual({ resultY: 209, reportY: 236 });
-    const second = page([row({ result: [{ s: "可決" }] })], {
-      headings: false,
+  it("見出しも会派の略称も議員の名前も無い続きのページは、前のページの表の形で読む", () => {
+    expect(findColumnHeadings(page([row({})]))).toEqual({
+      resultY: 209,
+      reportY: 236,
     });
-    expect(() => parseVotePage(second, legend)).toThrow("見出し");
-    expect(parseVotePage(second, legend, headings)[0].result).toBe("可決");
+    const { layout } = parseVotePage(page([row({})]), legend);
+    const second = page(
+      [
+        row({
+          number: [{ s: "請願第53号", y: 38 }],
+          result: [{ s: "不採択" }],
+          marks: ["○", "○", "○", "×", "×", "×"],
+        }),
+      ],
+      { headings: false, names: false }
+    );
+    expect(() => rowsOf(second)).toThrow("見出し");
+    const [r] = rowsOf(second, layout);
+    expect(r.billNumber).toBe("請願第53号");
+    expect(r.result).toBe("不採択");
+    expect(r.factions.map((f) => [f.abbr, f.for, f.against])).toEqual([
+      ["自", 3, 0],
+      ["共", 0, 2],
+      ["井", 0, 1],
+    ]);
+  });
+
+  it("見出しはあるのに会派の略称が無く、前のページも無いときは止める", () => {
+    expect(() => rowsOf(page([row({})], { names: false }))).toThrow(
+      "会派の略称"
+    );
+  });
+
+  it("2.4 倍の大きさの表でも、折り返した結果を読む", () => {
+    const [r] = rowsOf(
+      page(
+        [
+          row({
+            result: [
+              { s: "附帯意見を付", dx: -2.6 },
+              { s: "し原案可決", dx: 2.5 },
+            ],
+          }),
+        ],
+        { scale: 2.4 }
+      )
+    );
+    expect(r.result).toBe("附帯意見を付し原案可決");
+  });
+
+  it("行の間隔が狭い表で、番号の欄が「―」の行は隣の行の番号を取らない", () => {
+    const rows = rowsOf(
+      page(
+        [
+          row({}),
+          row({
+            number: [{ s: "―", y: 53 }],
+            title: [{ s: "議長の辞職" }],
+            result: [{ s: "許可" }],
+            report: [{ s: "―" }],
+          }),
+          row({ number: [{ s: "市第48号議案", y: 38 }] }),
+        ],
+        { rowGap: 10.5 }
+      )
+    );
+    expect(rows.map((r) => r.billNumber)).toEqual([
+      "市第47号議案",
+      "市第48号議案",
+    ]);
+  });
+
+  it("除斥（除）を数える", () => {
+    const [r] = rowsOf(
+      page([row({ marks: ["除", "除", "○", "○", "○", "○"] })])
+    );
+    expect(r.factions[0]).toMatchObject({ for: 1, excluded: 2 });
+  });
+
+  it("組み替えを求める動議は、議案そのものと分けて読む", () => {
+    const [r] = rowsOf(
+      page([
+        row({
+          number: [{ s: "市第101号議案", y: 38 }],
+          title: [
+            { s: "令和３年度横浜市一般会計予算等の組み替えを求める" },
+            { s: "動議（提出者：古谷靖彦君ほか８名）", dx: 5 },
+          ],
+          result: [{ s: "否決" }],
+          report: [{ s: "―" }],
+        }),
+      ])
+    );
+    expect(r.motion).toBe("rearrangement");
+    expect(r.proposers).toBe("古谷靖彦君ほか8名");
+  });
+
+  it("凡例に無い略称があって列がずれるときは止める", () => {
+    const partial = new Map([...legend].filter(([abbr]) => abbr !== "井"));
+    expect(() => parseVotePage(page([row({})]), partial)).toThrow(
+      "会派の見出しと議員の列が合わない"
+    );
   });
 
   it("会派ごとに 1 列の古い形の表は読まない", () => {
@@ -243,7 +380,42 @@ describe("parseVotePage", () => {
       items.push({ s: "人", x: 87, y: COLUMN_Y(i) });
       items.push({ s: "○", x: 133, y: COLUMN_Y(i) });
     });
-    expect(parseVotePage(items, legend)).toEqual([]);
+    expect(rowsOf(items)).toEqual([]);
+  });
+});
+
+describe("motionOf", () => {
+  it.each([
+    ["横浜市の条例の一部改正", "main"],
+    ["条例の一部改正に対する修正の動議（提出者：A君ほか1名）", "amendment"],
+    ["予算等の組み替えを求める動議（提出者：A君ほか1名）", "rearrangement"],
+    ["予算等の組替えを求める動議", "rearrangement"],
+  ])("%s → %s", (title, want) => {
+    expect(motionOf(title)).toBe(want);
+  });
+
+  it("知らない種類の動議は止める", () => {
+    expect(() => motionOf("議事の進め方に関する動議")).toThrow("動議");
+  });
+});
+
+describe("parseLegend", () => {
+  it("略称が重なった凡例「憲･･･憲･･･…」は重なりを除く", () => {
+    const l = parseLegend([
+      { s: "憲･･･憲･･･立憲・無所属フォーラム", x: 800, y: 36 },
+      { s: "維・・・日本維新の会", x: 800, y: 80 },
+    ]);
+    expect(l.get("憲")).toBe("立憲・無所属フォーラム");
+    expect(l.get("維")).toBe("日本維新の会");
+  });
+});
+
+describe("parseVoteDate", () => {
+  it("PDF の 1 行目の日付を読む", () => {
+    expect(
+      parseVoteDate([{ s: "令和４年６月21日 本会議 議決結果", x: 37, y: 825 }])
+    ).toBe("2022-06-21");
+    expect(parseVoteDate([{ s: "議決結果", x: 37, y: 825 }])).toBeNull();
   });
 });
 
@@ -278,8 +450,17 @@ describe("parseVoteLinkLabel", () => {
     ).toEqual({ slug: "r05-r1", month: 6, day: 27 });
   });
 
-  it("議決の日の無い古い形のリンクは読まない", () => {
+  it("議決の日の無い定例会のリンク（会期ごとの古い形）と令和2年の臨時会は読まない", () => {
     expect(parseVoteLinkLabel("令和２年第２回定例会（PDF：200KB）")).toBeNull();
+    expect(parseVoteLinkLabel("令和２年第１回臨時会（PDF：134KB）")).toBeNull();
+  });
+
+  it("令和3年からの、日付の無い臨時会のリンクは日付なしで読む", () => {
+    expect(parseVoteLinkLabel("令和４年第１回臨時会（PDF：204KB）")).toEqual({
+      slug: "r04-r1",
+      month: null,
+      day: null,
+    });
   });
 });
 

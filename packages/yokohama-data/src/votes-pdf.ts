@@ -1,9 +1,9 @@
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import {
-  type ColumnHeadings,
-  findColumnHeadings,
+  type PageLayout,
   type PdfTextItem,
   parseLegend,
+  parseVoteDate,
   parseVotePage,
   type VoteRow,
 } from "./parse-votes";
@@ -39,13 +39,18 @@ export async function readPdfItems(data: Uint8Array): Promise<PdfTextItem[][]> {
   return pages;
 }
 
-/** 賛否一覧の PDF 1 本を読む（凡例は全ページから集める） */
-export async function parseVotePdf(data: Uint8Array): Promise<VoteRow[]> {
+/** 賛否一覧の PDF 1 本を読む（凡例は全ページから集める。表の形は前のページから引き継ぐ） */
+export async function parseVotePdf(
+  data: Uint8Array
+): Promise<{ rows: VoteRow[]; date: string | null }> {
   const pages = await readPdfItems(data);
   const legend = parseLegend(pages.flat());
-  let headings: ColumnHeadings | null = null;
-  return pages.flatMap((items) => {
-    headings = findColumnHeadings(items) ?? headings;
-    return parseVotePage(items, legend, headings);
-  });
+  let layout: PageLayout | null = null;
+  const rows: VoteRow[] = [];
+  for (const items of pages) {
+    const page = parseVotePage(items, legend, layout);
+    rows.push(...page.rows);
+    layout = page.layout;
+  }
+  return { rows, date: parseVoteDate(pages[0] ?? []) };
 }

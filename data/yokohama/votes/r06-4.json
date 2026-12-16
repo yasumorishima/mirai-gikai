@@ -23,91 +23,104 @@
           "name": "自由民主党",
           "for": 33,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 11,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 0,
           "against": 8,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 3,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-11-29",
@@ -125,91 +138,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -227,91 +253,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -329,91 +368,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -431,91 +483,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -533,91 +598,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -635,91 +713,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -737,91 +828,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -839,91 +943,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -941,91 +1058,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1043,91 +1173,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1145,91 +1288,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1247,91 +1403,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1349,91 +1518,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1451,91 +1633,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1553,91 +1748,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1655,91 +1863,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1757,91 +1978,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1859,91 +2093,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -1961,91 +2208,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2063,91 +2323,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2165,91 +2438,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2267,91 +2553,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2369,91 +2668,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2471,91 +2783,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2573,91 +2898,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2675,91 +3013,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2777,91 +3128,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2879,91 +3243,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -2981,91 +3358,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3083,91 +3473,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3185,91 +3588,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3287,91 +3703,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3389,91 +3818,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3491,91 +3933,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3593,91 +4048,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3695,91 +4163,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3797,91 +4278,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -3899,91 +4393,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -4001,91 +4508,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -4103,91 +4623,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",
@@ -4205,91 +4738,104 @@
           "name": "自由民主党",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 8,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田正孝",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属（輿石かつ子）",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ラ",
           "name": "横浜ラーメン構想",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-12-19",

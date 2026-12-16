@@ -10,7 +10,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseVoteIndex, type VotePdfLink } from "./parse-votes";
+import { parseVoteIndex } from "./parse-votes";
 import {
   fetchBytes,
   fetchHtml,
@@ -27,21 +27,28 @@ export const VOTE_INDEX_URL =
 const votesDir = path.join(repoRoot, "data/yokohama/votes");
 
 async function readVoteFile(slug: string): Promise<VoteFile> {
-  return await readFile(path.join(votesDir, `${slug}.json`), "utf8")
-    .then((s) => JSON.parse(s) as VoteFile)
-    .catch(() => ({ slug, sources: [], votes: [] }));
+  try {
+    const text = await readFile(path.join(votesDir, `${slug}.json`), "utf8");
+    return JSON.parse(text) as VoteFile;
+  } catch (e) {
+    // まだ無いときだけ空から始める（壊れた JSON を空で上書きしない）
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") {
+      return { slug, sources: [], votes: [] };
+    }
+    throw e;
+  }
 }
 
 /** 会期ごとに、読んだ PDF の結果を足して議決の日の順に並べ直す */
 export function mergeVoteFile(
   prev: VoteFile,
-  link: VotePdfLink,
+  link: { date: string; url: string },
   rows: VoteFile["votes"]
 ): VoteFile {
   const sources = [
     ...prev.sources.filter((s) => s.url !== link.url),
     { date: link.date, url: link.url },
-  ].sort((a, b) => a.date.localeCompare(b.date));
+  ].sort((a, b) => a.date.localeCompare(b.date) || a.url.localeCompare(b.url));
   const order = new Map(sources.map((s, i) => [s.url, i]));
   const votes = [
     ...prev.votes.filter((v) => v.sourceUrl !== link.url),
@@ -69,21 +76,24 @@ async function main() {
     if (!all && file.sources.some((s) => s.url === link.url)) continue;
     await sleep(WAIT_MS);
     try {
-      const rows = await parseVotePdf(await fetchBytes(link.url));
+      const pdf = await parseVotePdf(await fetchBytes(link.url));
+      const date = link.date ?? pdf.date;
+      if (!date) throw new Error("議決の日が分かりません");
+      const rows = pdf.rows;
       // 議長の辞職の許可だけの日など、議案の行が無い PDF もある（読んだことは sources に残す）
       files.set(
         link.slug,
         mergeVoteFile(
           file,
-          link,
-          rows.map((r) => ({ ...r, date: link.date, sourceUrl: link.url }))
+          { date, url: link.url },
+          rows.map((r) => ({ ...r, date, sourceUrl: link.url }))
         )
       );
-      summary.push(`${link.slug} ${link.date}: ${rows.length} 行`);
+      summary.push(`${link.slug} ${date}: ${rows.length} 行`);
     } catch (e) {
       // 1 本読めなくても、ほかの PDF は取り込む（前回の JSON はそのまま残る）
       errors.push(
-        `${link.slug} ${link.date} ${link.url}: ${e instanceof Error ? e.message : String(e)}`
+        `${link.slug} ${link.date ?? "日付なし"} ${link.url}: ${e instanceof Error ? e.message : String(e)}`
       );
     }
   }

@@ -22,14 +22,16 @@ export type FactionVote = {
   against: number;
   /** 欠席（退席） */
   absent: number;
+  /** 除斥（その議案に関わるため採決に加わらない） */
+  excluded: number;
 };
 
 export type VoteRow = {
   /** 議案番号（NFKC で揃えたもの・例「市第47号議案」） */
   billNumber: string;
-  /** main＝議案そのもの、amendment＝修正の動議 */
-  motion: "main" | "amendment";
-  /** 修正の動議の提出者（例「いそべ尚哉君ほか７名」） */
+  /** main＝議案そのもの、amendment＝修正の動議、rearrangement＝予算の組み替えを求める動議 */
+  motion: "main" | "amendment" | "rearrangement";
+  /** 動議の提出者（例「いそべ尚哉君ほか７名」） */
   proposers: string | null;
   /** 本会議の結果（例「原案可決」） */
   result: string | null;
@@ -81,7 +83,12 @@ export function parseLegend(items: PdfTextItem[]): Map<string, string> {
   const legend = new Map<string, string>();
   for (const it of items) {
     const m = it.s.match(/^(\S)\s*(?:･{2,}|・{2,}|…+)\s*(.+)$/);
-    if (m) legend.set(m[1], m[2].trim());
+    if (!m) continue;
+    // 市の PDF に「憲･･･憲･･･立憲…」と略称が重なったものがあるので、重なった分を除く
+    let name = m[2].trim();
+    const again = new RegExp(`^${m[1]}\\s*(?:･{2,}|・{2,}|…+)\\s*`);
+    while (again.test(name)) name = name.replace(again, "");
+    legend.set(m[1], name);
   }
   return legend;
 }
@@ -118,17 +125,23 @@ export function assignColumnsToFactions(
       }
     }
   }
-  if (best[k][n] / k > 3) {
-    throw new Error(
-      `会派の見出しと議員の列が合わない（1 会派あたりのずれ ${(best[k][n] / k).toFixed(1)}）`
-    );
-  }
   const out = Array(n).fill(-1);
   let i = n;
+  let worst = 0;
   for (let j = k; j >= 1; j--) {
     const s = from[j][i];
     for (let c = s; c < i; c++) out[c] = j - 1;
+    worst = Math.max(
+      worst,
+      Math.abs((columns[s] + columns[i - 1]) / 2 - headers[j - 1])
+    );
     i = s;
+  }
+  // 1 会派でも大きくずれていたら、略称の取りこぼしなどで列の割り当てが違っている
+  if (worst > 3) {
+    throw new Error(
+      `会派の見出しと議員の列が合わない（いちばん大きいずれ ${worst.toFixed(1)}）`
+    );
   }
   return out;
 }
@@ -152,53 +165,46 @@ export type ColumnHeadings = { resultY: number; reportY: number };
 export function findColumnHeadings(
   items: PdfTextItem[]
 ): ColumnHeadings | null {
-  // 議員の名前に同じ字があることもあるので、いちばん上の行（x が最も小さい）のものを使う
+  // 見出しは議員の列より左にある（議員の名前の「結城」などの字と取り違えない）
+  const marks = items.filter((it) => markOf(it.s) !== null);
+  const firstColumn = marks.length
+    ? Math.min(...marks.map((m) => m.y))
+    : Number.POSITIVE_INFINITY;
   const find = (re: RegExp) =>
     items
-      .filter((it) => re.test(normalizeText(it.s)))
+      .filter((it) => it.y < firstColumn - 5 && re.test(normalizeText(it.s)))
       .sort((a, b) => a.x - b.x)[0];
   const result = find(/^結(果)?$/);
   const report = find(/^委員会報告$/);
   return result && report ? { resultY: result.y, reportY: report.y } : null;
 }
 
+/** 表の形（見出しの位置・会派の略称・議員の列）。続きのページで使い回す */
+export type PageLayout = {
+  headings: ColumnHeadings;
+  headers: { abbr: string; y: number }[];
+  columns: number[];
+  factionOf: number[];
+};
+
 /**
- * 1 ページを読む。legend は PDF 全体の凡例（凡例は最後のページにだけあることがある）。
+ * 会派の略称と議員の列を読む。略称が無いページ（続きのページ）は null、
+ * 会派ごとに 1 列の古い形（令和2年第3回より前・議員の数が分からない）は "old-format"。
  */
-export function parseVotePage(
+function readLayout(
   items: PdfTextItem[],
   legend: Map<string, string>,
-  previousHeadings: ColumnHeadings | null = null
-): VoteRow[] {
-  const marks = items.filter((it) => markOf(it.s) !== null);
-  if (marks.length === 0) return [];
-  const firstColumn = Math.min(...marks.map((m) => m.y));
-  const firstRow = Math.min(...marks.map((m) => m.x));
-
-  // 「結果」「委員会報告」の見出しの位置で、件名・結果・委員会報告の列を分ける
-  // （結果が「附帯意見を付／し原案可決」と 2 行に折り返すこともあるので、字ではなく位置で読む）。
-  // 2 ページ目に見出しが無い PDF もあるので、そのときは前のページの位置を使う
-  const headings = findColumnHeadings(items) ?? previousHeadings;
-  if (!headings) {
-    throw new Error("「結果」「委員会報告」の見出しが見つからない");
-  }
-  const { resultY, reportY } = headings;
-  const gap = reportY - resultY;
-  const resultStart = resultY - gap * 0.6;
-  const reportStart = reportY - gap * 0.5;
-  // 表の大きさは PDF ごとに違う（2 倍以上のものもある）。見出しの間隔（ふつう約 27）で幅をそろえる
-  const scale = Math.max(1, gap / 27);
-  const rowReach = 12 * scale;
-  const wrapReach = 6 * scale;
-  const tableEnd = firstColumn - 5;
-
+  firstColumn: number,
+  firstRow: number,
+  headings: ColumnHeadings
+): PageLayout | null | "old-format" {
   // 会派の略称：凡例にある 1 字で、議員の列の範囲にあり、議案の行より上。
   // 議員の名前にも同じ字（「白井」の「井」など）があるので、いちばん上の行（x が最も小さい）だけを取る
   const candidates = items.filter(
     (it) =>
       legend.has(it.s.trim()) && it.y >= firstColumn - 5 && it.x < firstRow - 30
   );
-  if (candidates.length === 0) return [];
+  if (candidates.length === 0) return null;
   const topX = Math.min(...candidates.map((h) => h.x));
   const headers = candidates
     .filter((h) => h.x <= topX + 1.5)
@@ -218,12 +224,57 @@ export function parseVotePage(
     nameItems.map((it) => it.y),
     3
   );
-  // 令和2年第3回より前の、会派ごとに 1 列の古い形（議員の数が分からない）は読まない
-  if (columns.length <= headers.length) return [];
+  if (columns.length <= headers.length) return "old-format";
   const factionOf = assignColumnsToFactions(
     columns,
     headers.map((h) => h.y)
   );
+
+  return {
+    headings,
+    headers: headers.map((h) => ({ abbr: h.s.trim(), y: h.y })),
+    columns,
+    factionOf,
+  };
+}
+
+/**
+ * 1 ページを読む。legend は PDF 全体の凡例（凡例は最後のページにだけあることがある）。
+ * previous は前のページの表の形。続きのページには見出しも会派の略称も議員の名前も無いことがあるので、そのときに使う。
+ */
+export function parseVotePage(
+  items: PdfTextItem[],
+  legend: Map<string, string>,
+  previous: PageLayout | null = null
+): { rows: VoteRow[]; layout: PageLayout | null } {
+  const marks = items.filter((it) => markOf(it.s) !== null);
+  if (marks.length === 0) return { rows: [], layout: previous };
+  const firstColumn = Math.min(...marks.map((m) => m.y));
+  const firstRow = Math.min(...marks.map((m) => m.x));
+
+  // 「結果」「委員会報告」の見出しの位置で、件名・結果・委員会報告の列を分ける
+  // （結果が「附帯意見を付／し原案可決」と 2 行に折り返すこともあるので、字ではなく位置で読む）。
+  // 2 ページ目に見出しが無い PDF もあるので、そのときは前のページの位置を使う
+  const headings = findColumnHeadings(items) ?? previous?.headings;
+  if (!headings) {
+    throw new Error("「結果」「委員会報告」の見出しが見つからない");
+  }
+  const { resultY, reportY } = headings;
+  const gap = reportY - resultY;
+  const resultStart = resultY - gap * 0.6;
+  const reportStart = reportY - gap * 0.5;
+  // 表の大きさは PDF ごとに違う（2 倍以上のものもある）。見出しの間隔（ふつう約 27）で幅をそろえる
+  const scale = Math.max(1, gap / 27);
+  const rowReach = 12 * scale;
+  const wrapReach = 6 * scale;
+  const tableEnd = firstColumn - 5;
+
+  const layout = readLayout(items, legend, firstColumn, firstRow, headings);
+  if (layout === "old-format") return { rows: [], layout: previous };
+  const { headers, columns, factionOf } = layout ?? previous ?? {};
+  if (!headers || !columns || !factionOf) {
+    throw new Error("会派の略称と議員の列が見つからない（前のページにも無い）");
+  }
 
   const rows = cluster(
     marks.map((m) => m.x),
@@ -256,16 +307,29 @@ export function parseVotePage(
         ),
       }))
       .sort((a, b) => a.x - b.x);
+    // 番号は印の行と同じ高さ（ずれは 3 ほど）。行の間隔が狭い表で隣の行の番号を取らないよう、近くだけを見る
     const numberLine = lines
-      .filter((l) => LINE_STARTS_WITH_NUMBER.test(l.text))
+      .filter(
+        (l) =>
+          Math.abs(l.x - rowX) <= wrapReach &&
+          LINE_STARTS_WITH_NUMBER.test(l.text)
+      )
       .sort((a, b) => Math.abs(a.x - rowX) - Math.abs(b.x - rowX))[0];
     if (!numberLine) {
-      // 番号の欄が「―」の行（議長の辞職の許可・市長の退職の同意など）は議案ではないので読まない
-      // （番号らしい字がどこかにあるのに読めないときは、読み違いなので止める）
+      // 議長の辞職の許可・市長の退職の同意・議員派遣など、番号の欄が「―」か空の行は議案ではないので読まない。
+      // それ以外で番号が読めないときは、読み違いなので止める
       const nearby = lines.filter((l) => Math.abs(l.x - rowX) <= wrapReach);
+      const nearbyText = nearby.map((l) => l.text).join("");
+      const dashInNumberColumn = /^[-‐‑–—―－ー]/.test(
+        normalizeText(
+          left
+            .filter((it) => Math.abs(it.x - rowX) <= wrapReach)
+            .sort((a, b) => a.y - b.y)[0]?.s ?? ""
+        )
+      );
       if (
-        nearby.some((l) => l.text.length > 1) &&
-        !nearby.some((l) => /第|号/.test(l.text))
+        !/第|号/.test(nearbyText) &&
+        (dashInNumberColumn || /(辞職|退職|議員派遣)/.test(nearbyText))
       ) {
         continue;
       }
@@ -280,10 +344,11 @@ export function parseVotePage(
       .filter((l) => Math.abs(l.x - numberLine.x) <= wrapReach)
       .map((l) => l.text)
       .join("");
-    const isAmendment = /修正の動議/.test(text);
-    const proposers = isAmendment
-      ? (text.match(/提出者[:：](.+?)[)）]/)?.[1] ?? null)
-      : null;
+    const motion = motionOf(text);
+    const proposers =
+      motion === "main"
+        ? null
+        : (text.match(/提出者[:：](.+?)[)）]/)?.[1] ?? null);
     // 結果・委員会報告は、番号の行とその上下の折り返し
     const cell = (from: number, to: number) =>
       normalizeText(
@@ -303,11 +368,12 @@ export function parseVotePage(
     const report = cell(reportStart, tableEnd);
 
     const factions: FactionVote[] = headers.map((h) => ({
-      abbr: h.s.trim(),
-      name: legend.get(h.s.trim()) ?? h.s.trim(),
+      abbr: h.abbr,
+      name: legend.get(h.abbr) ?? h.abbr,
       for: 0,
       against: 0,
       absent: 0,
+      excluded: 0,
     }));
     for (const m of marks.filter((m) => Math.abs(m.x - rowX) <= 2)) {
       const c = nearestIndex(columns, m.y);
@@ -319,11 +385,12 @@ export function parseVotePage(
       if (mark === "○") f.for++;
       else if (mark === "×") f.against++;
       else if (mark === "／") f.absent++;
+      else if (mark === "除") f.excluded++;
     }
 
     out.push({
       billNumber,
-      motion: isAmendment ? "amendment" : "main",
+      motion,
       proposers,
       result,
       // 委員会報告の欄の「―」「－」などの線は、報告なし
@@ -332,31 +399,54 @@ export function parseVotePage(
       factions,
     });
   }
-  return out;
+  return { rows: out, layout: { headings, headers, columns, factionOf } };
 }
 
-/** 賛否一覧のページのリンクの文字「令和８年第４回定例会(12月15日議決)（PDF：133KB）」から会期の slug と日付 */
+/** 件名から、議案そのものか動議か。知らない種類の動議は、取り違えないよう止める */
+export function motionOf(title: string): VoteRow["motion"] {
+  if (/修正の動議/.test(title)) return "amendment";
+  if (/組み?替えを求める動議/.test(title)) return "rearrangement";
+  if (/動議/.test(title)) throw new Error(`知らない種類の動議: ${title}`);
+  return "main";
+}
+
+/** PDF の 1 行目の「令和２年12月17日 本会議 議決結果」から議決の日（YYYY-MM-DD） */
+export function parseVoteDate(items: PdfTextItem[]): string | null {
+  for (const it of items) {
+    const m = normalizeText(it.s).match(/^令和(\d+|元)年(\d+)月(\d+)日/);
+    if (m) {
+      const year = 2018 + (m[1] === "元" ? 1 : Number(m[1]));
+      return `${year}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    }
+  }
+  return null;
+}
+
+/**
+ * 賛否一覧のページのリンクの文字「令和８年第４回定例会(12月15日議決)（PDF：133KB）」から会期の slug と日付。
+ * 1 日だけの臨時会は「令和４年第１回臨時会（PDF：204KB）」と日付が無い（month・day は null）
+ */
 export function parseVoteLinkLabel(
   label: string
-): { slug: string; month: number; day: number } | null {
+): { slug: string; month: number | null; day: number | null } | null {
   const t = label.normalize("NFKC");
   const m = t.match(
-    /令和(\d+|元)年第(\d+)回(定例会|臨時会)\((\d+)月(\d+)日議決\)/
+    /令和(\d+|元)年第(\d+)回(定例会|臨時会)(?:\((\d+)月(\d+)日議決\))?/
   );
   if (!m) return null;
   const year = m[1] === "元" ? 1 : Number(m[1]);
-  const kind = m[3] === "臨時会" ? "r" : "";
-  return {
-    slug: `r${String(year).padStart(2, "0")}-${kind}${m[2]}`,
-    month: Number(m[4]),
-    day: Number(m[5]),
-  };
+  const slug = `r${String(year).padStart(2, "0")}-${m[3] === "臨時会" ? "r" : ""}${m[2]}`;
+  if (m[4]) return { slug, month: Number(m[4]), day: Number(m[5]) };
+  // 日付の無いリンクは、会期ごとの古い形の PDF（令和2年第3回より前）か、1 日だけの臨時会。
+  // 令和3年からの臨時会だけを読む（令和2年の臨時会は古い形）
+  if (m[3] === "臨時会" && year >= 3) return { slug, month: null, day: null };
+  return null;
 }
 
 export type VotePdfLink = {
   slug: string;
-  /** 議決の日（YYYY-MM-DD） */
-  date: string;
+  /** 議決の日（YYYY-MM-DD）。リンクに日付が無いときは null（PDF の 1 行目から読む） */
+  date: string | null;
   url: string;
 };
 
@@ -370,7 +460,10 @@ export function parseVoteIndex(html: string, baseUrl: string): VotePdfLink[] {
     const label = parseVoteLinkLabel(a.textContent ?? "");
     if (!label) continue;
     const reiwa = Number(label.slug.slice(1, 3));
-    const date = `${2018 + reiwa}-${String(label.month).padStart(2, "0")}-${String(label.day).padStart(2, "0")}`;
+    const date =
+      label.month === null || label.day === null
+        ? null
+        : `${2018 + reiwa}-${String(label.month).padStart(2, "0")}-${String(label.day).padStart(2, "0")}`;
     out.push({ slug: label.slug, date, url: new URL(href, baseUrl).href });
   }
   return out;

@@ -23,49 +23,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 33,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 0,
           "against": 2,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-11-29",
@@ -83,49 +90,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 33,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 0,
           "against": 2,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-11-29",
@@ -143,49 +157,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 33,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 0,
           "against": 2,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-11-29",
@@ -203,49 +224,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -263,49 +291,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 0,
           "against": 34,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 0,
           "against": 19,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 0,
           "against": 15,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 0,
           "against": 3,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 0,
           "against": 2,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -323,49 +358,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 0,
           "against": 2,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -383,49 +425,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -443,49 +492,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -503,49 +559,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -563,49 +626,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -623,49 +693,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -683,49 +760,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -743,49 +827,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -803,49 +894,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -863,49 +961,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -923,49 +1028,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -983,49 +1095,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1043,49 +1162,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1103,49 +1229,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1163,49 +1296,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1223,49 +1363,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1283,49 +1430,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1343,49 +1497,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1403,49 +1564,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1463,49 +1631,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1523,49 +1698,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1583,49 +1765,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1643,49 +1832,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1703,49 +1899,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1763,49 +1966,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1823,49 +2033,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1883,49 +2100,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -1943,49 +2167,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2003,49 +2234,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2063,49 +2301,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2123,49 +2368,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2183,49 +2435,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2243,49 +2502,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2303,49 +2569,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2363,49 +2636,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2423,49 +2703,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2483,49 +2770,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2543,49 +2837,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2603,49 +2904,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2663,49 +2971,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2723,49 +3038,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 0,
           "against": 2,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2783,49 +3105,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 1,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2843,49 +3172,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",
@@ -2903,49 +3239,56 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 19,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 3,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属クラブ",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2022-12-23",

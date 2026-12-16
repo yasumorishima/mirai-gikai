@@ -23,98 +23,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 0,
           "against": 7,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 0,
           "against": 2,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-11-26",
@@ -132,98 +146,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -241,98 +269,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -350,98 +392,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -459,98 +515,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -568,98 +638,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -677,98 +761,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -786,98 +884,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -895,98 +1007,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1004,98 +1130,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1113,98 +1253,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1222,98 +1376,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1331,98 +1499,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1440,98 +1622,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1549,98 +1745,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1658,98 +1868,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1767,98 +1991,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1876,98 +2114,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -1985,98 +2237,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2094,98 +2360,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2203,98 +2483,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2312,98 +2606,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2421,98 +2729,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2530,98 +2852,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2639,98 +2975,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2748,98 +3098,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2857,98 +3221,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -2966,98 +3344,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3075,98 +3467,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3184,98 +3590,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3293,98 +3713,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3402,98 +3836,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3511,98 +3959,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3620,98 +4082,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3729,98 +4205,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3838,98 +4328,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -3947,98 +4451,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4056,98 +4574,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4165,98 +4697,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4274,98 +4820,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4383,98 +4943,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4492,98 +5066,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4601,98 +5189,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4710,98 +5312,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4819,98 +5435,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -4928,98 +5558,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5037,98 +5681,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5146,98 +5804,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5255,98 +5927,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5364,98 +6050,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5473,98 +6173,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5582,98 +6296,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5691,98 +6419,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5800,98 +6542,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -5909,98 +6665,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -6018,98 +6788,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -6127,98 +6911,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",
@@ -6236,98 +7034,112 @@
           "name": "自由民主党",
           "for": 30,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 12,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会・無所属の会",
           "for": 7,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "国",
           "name": "国民民主党・無所属の会",
           "for": 6,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "よ",
           "name": "地域政党よこはま",
           "for": 2,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "自民太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "市",
           "name": "市民の党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "無所属",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "風",
           "name": "横浜の風",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "え",
           "name": "長谷川えつこ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野トモイ",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2025-12-18",

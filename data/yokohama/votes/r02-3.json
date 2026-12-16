@@ -3,11 +3,11 @@
   "sources": [
     {
       "date": "2020-09-16",
-      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0135_20201015.pdf"
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0134_20201015.pdf"
     },
     {
       "date": "2020-09-16",
-      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0134_20201015.pdf"
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0135_20201015.pdf"
     },
     {
       "date": "2020-10-14",
@@ -27,63 +27,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -101,63 +110,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -175,63 +193,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -249,63 +276,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -323,63 +359,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -397,63 +442,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -471,63 +525,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -545,63 +608,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -619,63 +691,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -693,63 +774,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -767,63 +857,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -841,63 +940,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -915,63 +1023,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 1
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -989,63 +1106,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1063,63 +1189,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1137,63 +1272,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1211,63 +1355,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1285,63 +1438,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1359,63 +1521,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1433,63 +1604,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1507,63 +1687,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1581,63 +1770,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1655,63 +1853,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1729,63 +1936,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1803,63 +2019,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1877,63 +2102,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -1951,63 +2185,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2025,63 +2268,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2099,63 +2351,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2173,63 +2434,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2247,63 +2517,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2321,63 +2600,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2395,63 +2683,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2469,63 +2766,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2543,63 +2849,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2617,63 +2932,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2691,63 +3015,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 0,
           "against": 20,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2765,63 +3098,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2839,63 +3181,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2913,63 +3264,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -2987,63 +3347,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -3061,63 +3430,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -3135,63 +3513,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -3209,63 +3596,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-09-16",
@@ -3283,63 +3679,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 16,
           "against": 4,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3357,63 +3762,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3431,63 +3845,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3505,63 +3928,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3579,63 +4011,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3653,63 +4094,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3727,63 +4177,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3801,63 +4260,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3875,63 +4343,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -3949,63 +4426,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4023,63 +4509,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4097,63 +4592,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4171,63 +4675,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4245,63 +4758,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4319,63 +4841,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4393,63 +4924,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4467,63 +5007,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4541,63 +5090,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4615,63 +5173,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4689,63 +5256,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4763,63 +5339,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4837,63 +5422,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4911,63 +5505,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -4985,63 +5588,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 9,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -5059,63 +5671,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -5133,63 +5754,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -5207,63 +5837,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",
@@ -5281,63 +5920,72 @@
           "name": "自由民主党横浜市会議員団・無所属の会",
           "for": 35,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "憲",
           "name": "立憲・国民フォーラム横浜市会議員団",
           "for": 20,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 16,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ヨ",
           "name": "横浜から日本を変える会",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上さくら",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "豊",
           "name": "豊田有希",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ネ",
           "name": "神奈川ネットワーク運動",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2020-10-14",

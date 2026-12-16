@@ -10,7 +10,7 @@
 | もの | 場所 |
 |---|---|
 | サイト | https://mirai-gikai-yokohama.vercel.app （Vercel・Root `web`・`yokohama/develop` への push だけ自動デプロイ。ほかのブランチはプレビューを作らない） |
-| データの正 | このリポジトリの `data/yokohama/sessions/*.json`（会期と議案）と `data/yokohama/contents/<会期>/<議案>.{normal,hard}.md`（要約）。取り込みと整形は `packages/yokohama-data` |
+| データの正 | このリポジトリの `data/yokohama/sessions/*.json`（会期と議案）と `data/yokohama/contents/<会期>/<議案>.{normal,hard}.md`（要約）と `data/yokohama/votes/<会期>.json`（会派ごとの賛否・令和2年第3回から・市の賛否一覧の PDF から `scrape-votes` で取り込む）。取り込みと整形は `packages/yokohama-data` |
 | DB | Neon（Data API＝PostgREST）。`sync_neon.yml` が `data/yokohama` の変更を push のたびに反映する。DB を手で書き換えない |
 | 取り込み | `scrape_yokohama.yml`（毎日）が市のサイトから会期・議案を読み、bot の PR を出す |
 | 要約 | `summarize_yokohama.yml`（毎日と `data/yokohama/sessions` への push・件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |

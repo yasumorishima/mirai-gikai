@@ -27,70 +27,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-05-20",
@@ -108,70 +118,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-05-20",
@@ -189,70 +209,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 33,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 1
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 13,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 1
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-05-20",
@@ -270,70 +300,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-05-20",
@@ -351,70 +391,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-05-20",
@@ -432,70 +482,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 33,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-05-23",
@@ -513,70 +573,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -594,70 +664,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -675,70 +755,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -756,70 +846,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -837,70 +937,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -918,70 +1028,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -999,70 +1119,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1080,70 +1210,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1161,70 +1301,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1242,70 +1392,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1323,70 +1483,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1404,70 +1574,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1485,70 +1665,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1566,70 +1756,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1647,70 +1847,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1728,70 +1938,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1809,70 +2029,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1890,70 +2120,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -1971,70 +2211,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -2052,70 +2302,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -2133,70 +2393,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 13,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -2214,70 +2484,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -2295,70 +2575,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -2376,70 +2666,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 13,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 0,
           "against": 5,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 0,
           "against": 1,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
@@ -2457,70 +2757,80 @@
           "name": "自由民主党横浜市会議員団",
           "for": 34,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "公",
           "name": "公明党横浜市会議員団",
           "for": 15,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "立",
           "name": "立憲民主党横浜市会議員団",
           "for": 14,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "維",
           "name": "日本維新の会横浜市会議員団・無所属の会",
           "for": 9,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "共",
           "name": "日本共産党横浜市会議員団",
           "for": 5,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "民",
           "name": "民主フォーラム横浜市会議員団",
           "for": 4,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "太",
           "name": "太田",
           "for": 0,
           "against": 0,
-          "absent": 1
+          "absent": 1,
+          "excluded": 0
         },
         {
           "abbr": "井",
           "name": "井上",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "無",
           "name": "輿石",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         },
         {
           "abbr": "ト",
           "name": "大野",
           "for": 1,
           "against": 0,
-          "absent": 0
+          "absent": 0,
+          "excluded": 0
         }
       ],
       "date": "2024-06-05",
