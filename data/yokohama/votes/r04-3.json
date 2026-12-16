@@ -1,0 +1,3735 @@
+{
+  "slug": "r04-3",
+  "sources": [
+    {
+      "date": "2022-09-16",
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "date": "2022-10-14",
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    }
+  ],
+  "votes": [
+    {
+      "billNumber": "市報第13号",
+      "motion": "main",
+      "proposers": null,
+      "result": "承認",
+      "committeeReport": "承認",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 0,
+          "against": 2,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第27号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第28号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 0,
+          "against": 2,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第29号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 0,
+          "against": 2,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第30号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第31号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第32号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第33号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第34号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 0,
+          "against": 2,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "病第1号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第35号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第36号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第37号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第38号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第39号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第40号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第41号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第42号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第43号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第44号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第45号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第46号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第47号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第48号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第49号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第50号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第51号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第52号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "市第53号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 0,
+          "against": 2,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "請願第2号",
+      "motion": "main",
+      "proposers": null,
+      "result": "採択",
+      "committeeReport": "採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "請願第3号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 9,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "請願第4号",
+      "motion": "main",
+      "proposers": null,
+      "result": "採択",
+      "committeeReport": "採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "議第1号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": null,
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "議第2号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": null,
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 14,
+          "against": 0,
+          "absent": 2
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 9,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 2,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-09-16",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0141_20220916.pdf"
+    },
+    {
+      "billNumber": "決算市第1号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 0,
+          "against": 2,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第2号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 8,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第3号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第4号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第5号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 8,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第6号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第7号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第8号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第9号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第10号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第11号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 8,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第12号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第13号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第14号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第15号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 8,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第16号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第17号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第18号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算市第19号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算水第1号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 0,
+          "against": 8,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算水第2号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算交第1号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算交第2号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "決算病第1号",
+      "motion": "main",
+      "proposers": null,
+      "result": "認定",
+      "committeeReport": "認定",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 1,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "市第54号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "水第1号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "水第2号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    },
+    {
+      "billNumber": "市第55号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党横浜市会議員団・無所属の会",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党横浜市会議員団",
+          "for": 19,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党横浜市会議員団",
+          "for": 16,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党横浜市会議員団",
+          "for": 8,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム横浜市会議員団",
+          "for": 3,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属クラブ",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ネ",
+          "name": "神奈川ネットワーク運動",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2022-10-14",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/0142_20221014.pdf"
+    }
+  ]
+}

@@ -1,0 +1,6337 @@
+{
+  "slug": "r07-4",
+  "sources": [
+    {
+      "date": "2025-11-26",
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251126_sanpi.pdf"
+    },
+    {
+      "date": "2025-12-18",
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    }
+  ],
+  "votes": [
+    {
+      "billNumber": "市第42号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 0,
+          "against": 7,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 0,
+          "against": 2,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-11-26",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251126_sanpi.pdf"
+    },
+    {
+      "billNumber": "諮問市第2号",
+      "motion": "main",
+      "proposers": null,
+      "result": "異議のない旨答申",
+      "committeeReport": "異議のない旨答申",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "諮問市第3号",
+      "motion": "main",
+      "proposers": null,
+      "result": "異議のない旨答申",
+      "committeeReport": "異議のない旨答申",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "諮問市第4号",
+      "motion": "main",
+      "proposers": null,
+      "result": "異議のない旨答申",
+      "committeeReport": "異議のない旨答申",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第43号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第44号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第45号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第46号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第47号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第48号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第49号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第50号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第51号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第52号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第53号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "水第4号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第54号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第55号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第56号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第57号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第58号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第59号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第60号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第61号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第62号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第63号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第64号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第65号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第66号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第67号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第68号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第69号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第70号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第71号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第72号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第73号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第74号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第26号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第27号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第28号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第29号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第30号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第31号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第32号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第33号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第34号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第35号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第36号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第37号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第38号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第39号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第40号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第41号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第42号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第43号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第44号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "議第11号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": null,
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    },
+    {
+      "billNumber": "議第12号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": null,
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 30,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 7,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "国",
+          "name": "国民民主党・無所属の会",
+          "for": 6,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "よ",
+          "name": "地域政党よこはま",
+          "for": 2,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "自民太田",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "市",
+          "name": "市民の党",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2025-12-18",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20251218_sanpi.pdf"
+    }
+  ]
+}

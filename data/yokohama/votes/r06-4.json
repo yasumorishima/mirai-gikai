@@ -1,0 +1,4299 @@
+{
+  "slug": "r06-4",
+  "sources": [
+    {
+      "date": "2024-11-29",
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241129_sanpi.pdf"
+    },
+    {
+      "date": "2024-12-19",
+      "url": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    }
+  ],
+  "votes": [
+    {
+      "billNumber": "市第54号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 33,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 11,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 0,
+          "against": 8,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 3,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 0,
+          "against": 0,
+          "absent": 1
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-11-29",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241129_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第55号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第56号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第57号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第58号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第59号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第60号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第61号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "水第3号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第62号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第63号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第64号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第65号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第66号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第67号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第68号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第69号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第70号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第71号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第72号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第73号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第74号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第75号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第76号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第77号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第78号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第79号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第80号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第81号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第82号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第83号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第84号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第85号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第12号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第13号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第14号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第15号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第16号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "請願第17号",
+      "motion": "main",
+      "proposers": null,
+      "result": "不採択",
+      "committeeReport": "不採択",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 0,
+          "against": 5,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 0,
+          "against": 1,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "議第8号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": null,
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第86号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "原案可決",
+      "committeeReport": "原案可決",
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    },
+    {
+      "billNumber": "市第87号議案",
+      "motion": "main",
+      "proposers": null,
+      "result": "同意",
+      "committeeReport": null,
+      "factions": [
+        {
+          "abbr": "自",
+          "name": "自由民主党",
+          "for": 34,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "公",
+          "name": "公明党",
+          "for": 15,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "立",
+          "name": "立憲民主党",
+          "for": 12,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "維",
+          "name": "日本維新の会・無所属の会",
+          "for": 8,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "共",
+          "name": "日本共産党",
+          "for": 5,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "民",
+          "name": "民主フォーラム",
+          "for": 4,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "太",
+          "name": "太田正孝",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "井",
+          "name": "井上さくら",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "無",
+          "name": "無所属（輿石かつ子）",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "風",
+          "name": "横浜の風",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "え",
+          "name": "長谷川えつこ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ト",
+          "name": "大野トモイ",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        },
+        {
+          "abbr": "ラ",
+          "name": "横浜ラーメン構想",
+          "for": 1,
+          "against": 0,
+          "absent": 0
+        }
+      ],
+      "date": "2024-12-19",
+      "sourceUrl": "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.files/20241219_sanpi.pdf"
+    }
+  ]
+}

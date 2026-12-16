@@ -1,4 +1,5 @@
 import type { SessionPeriod, UpcomingSession } from "./parse-schedule";
+import type { VoteRow } from "./parse-votes";
 
 /**
  * 横浜市会「議案及び審議結果」から取り込む事実のデータ。
@@ -71,4 +72,13 @@ export type ContentCache = Record<string, string>;
 export type ParsedSessionPage = {
   session: ScrapedSession;
   content: ContentCache;
+};
+
+/** data/yokohama/votes/<slug>.json（賛否一覧の PDF から。会派ごとの数だけ・事実だけ） */
+export type VoteFile = {
+  slug: string;
+  /** 読んだ PDF（議決の日の順） */
+  sources: { date: string; url: string }[];
+  /** 議決の日の順・PDF の行の順 */
+  votes: (VoteRow & { date: string; sourceUrl: string })[];
 };
