@@ -13,11 +13,10 @@ import "@fontsource/lexend-giga/900.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import NextTopLoader from "nextjs-toploader";
-import type { ReactNode } from "react";
-import { RouteSlot } from "@/components/layouts/route-slot";
 import { siteConfig } from "@/config/site.config";
-import { COLOR_SCHEME_INIT_SCRIPT } from "@/lib/color-scheme/color-scheme";
+import type { ReactNode } from "react";
 import { env } from "@/lib/env";
+import { COLOR_SCHEME_INIT_SCRIPT } from "@/lib/color-scheme/color-scheme";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -96,8 +95,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-mirai-surface-light">
         {/* 色は globals.css の --mirai-loader（ダークで明るい青に変わる） */}
         <NextTopLoader showSpinner={false} color="var(--mirai-loader)" />
-        {/* 後から届くレイアウトを待つときの React の不具合を避ける（route-slot.tsx） */}
-        <RouteSlot>{children}</RouteSlot>
+        {children}
       </body>
     </html>
   );
