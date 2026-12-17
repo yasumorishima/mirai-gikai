@@ -37,7 +37,9 @@ export function BillVoteCard({
     if (!isBeforeVoteRecords(sessionStartDate, billNumber)) return null;
     return (
       <section>
-        <h2 className="mb-4 text-[1.375rem] font-bold">🗳️会派の賛否</h2>
+        <h2 className="mb-4 text-[1.375rem] font-bold">
+          <span aria-hidden="true">🗳️</span>会派の賛否
+        </h2>
         <div className="rounded-2xl border bg-white px-6 py-5 text-sm leading-relaxed text-mirai-text">
           <p>
             <Phrased text="このころの会派ごとの賛否は、ここには載せていません。" />
@@ -53,7 +55,9 @@ export function BillVoteCard({
 
   return (
     <section>
-      <h2 className="mb-4 text-[1.375rem] font-bold">🗳️会派の賛否</h2>
+      <h2 className="mb-4 text-[1.375rem] font-bold">
+        <span aria-hidden="true">🗳️</span>会派の賛否
+      </h2>
       <div className="flex flex-col gap-4">
         {votes.map((vote, i) => (
           // 同じ日に提出者の無い動議が 2 つあることもあるので、順番も鍵に入れる

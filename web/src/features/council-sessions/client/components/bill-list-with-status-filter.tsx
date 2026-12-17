@@ -115,6 +115,7 @@ export function BillListWithStatusFilter({
           <Button
             key={filter.key}
             variant="ghost"
+            aria-pressed={activeStatusFilter === filter.key}
             onClick={() => setActiveStatusFilter(filter.key)}
             className={`h-[29px] px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${
               activeStatusFilter === filter.key
@@ -132,6 +133,7 @@ export function BillListWithStatusFilter({
         <div className="flex flex-wrap gap-2">
           <Button
             variant="ghost"
+            aria-pressed={activeTagId === null}
             onClick={() => setActiveTagId(null)}
             className={`h-[29px] px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
               activeTagId === null
@@ -145,6 +147,7 @@ export function BillListWithStatusFilter({
             <Button
               key={tag.id}
               variant="ghost"
+              aria-pressed={activeTagId === tag.id}
               onClick={() => setActiveTagId(tag.id)}
               className={`h-[29px] px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
                 activeTagId === tag.id
