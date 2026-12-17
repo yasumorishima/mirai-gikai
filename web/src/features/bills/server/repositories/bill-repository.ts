@@ -679,6 +679,37 @@ export async function findPublishedBillTagLinks(): Promise<
 }
 
 /**
+ * id で選んだ議案のうち、公開している（その難易度の要約がある）もの。区で探すときに使う。
+ * id が多くても URL が長くなりすぎないよう、100 件ずつ読む。
+ */
+export async function findPublishedBillCandidatesByIds(
+  ids: readonly string[],
+  difficultyLevel: DifficultyLevelEnum
+): Promise<CandidateRow[]> {
+  const supabase = createAdminClient();
+  const found: CandidateRow[] = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data, error } = await supabase
+      .from("bills")
+      .select("id, name, council_session_id, bill_contents!inner(id)")
+      .in("id", ids.slice(i, i + 100))
+      .eq("publish_status", "published")
+      .eq("bill_contents.difficulty_level", difficultyLevel);
+    if (error) {
+      throw new Error(`Failed to fetch bills by ids: ${error.message}`);
+    }
+    for (const row of data) {
+      found.push({
+        id: row.id,
+        name: row.name,
+        council_session_id: row.council_session_id,
+      });
+    }
+  }
+  return found;
+}
+
+/**
  * テーマが付いた公開議案の候補（並べ替えと件数のため。説明は後で取る）。
  * 言葉で探すときと同じく、いま選ばれている説明（やさしい／詳しい）がある議案だけ。
  */

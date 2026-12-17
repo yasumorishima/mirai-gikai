@@ -4,6 +4,7 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
+import { billIdsInWard } from "../../shared/utils/bill-wards";
 import {
   rankSearchCandidates,
   splitSearchTerms,
@@ -11,12 +12,14 @@ import {
 } from "../../shared/utils/search-query";
 import {
   findBillIdsWithPublicInterview,
+  findPublishedBillCandidatesByIds,
   findPublishedBillCandidatesByTag,
   findPublishedBillCandidatesByTerm,
   findPublishedBillsByIds,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
 import { withOppositionNotes } from "./get-bill-votes";
+import { getAllBillWards } from "./get-bill-wards";
 
 /** 一度に出す件数。多いときは言葉を足して絞ってもらう。 */
 export const SEARCH_RESULTS_LIMIT = 50;
@@ -98,6 +101,39 @@ const _getCachedTagList = unstable_cache(
     return toSearchResult(candidates, difficultyLevel);
   },
   ["published-bills-by-tag"],
+  {
+    revalidate: 600, // 10分
+    tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
+  }
+);
+
+/**
+ * 場所がその区にある公開議案（要約の wards: から・新しい定例会から）。
+ *
+ * @param ward 区の一覧にあることを確かめた名前
+ */
+export async function listPublishedBillsByWard(
+  ward: string
+): Promise<BillSearchResult> {
+  const ids = billIdsInWard(getAllBillWards(), ward);
+  if (ids.length === 0) return { bills: [], total: 0 };
+  const difficultyLevel = await getDifficultyLevel();
+  // id の並びもキャッシュの鍵に入れる（区の JSON を merge したら、古い結果を使わない）
+  return withNotes(await _getCachedWardList(ids, difficultyLevel));
+}
+
+const _getCachedWardList = unstable_cache(
+  async (
+    ids: string[],
+    difficultyLevel: DifficultyLevelEnum
+  ): Promise<BillSearchResult> => {
+    const candidates = await findPublishedBillCandidatesByIds(
+      ids,
+      difficultyLevel
+    );
+    return toSearchResult(candidates, difficultyLevel);
+  },
+  ["published-bills-by-ward"],
   {
     revalidate: 600, // 10分
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],

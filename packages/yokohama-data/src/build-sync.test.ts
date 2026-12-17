@@ -5,11 +5,13 @@ import {
   formatStarts,
   parseContentFile,
   parseStarts,
+  parseWardsLine,
   type Start,
   uuidV5,
 } from "./build-sync";
 import type { Tag } from "./tags";
 import type { ScrapedBill, ScrapedSession } from "./types";
+import { WARDS } from "./wards";
 
 const bill = (over: Partial<ScrapedBill>): ScrapedBill => ({
   key: "",
@@ -263,6 +265,7 @@ describe("要約（bill_contents）", () => {
     content: `# 題 ${level}\n\n本文`,
     tags,
     starts,
+    wards: [],
   });
 
   it("normal と hard の 2 行を、議案の id に結んで作る", () => {
@@ -294,6 +297,18 @@ describe("要約（bill_contents）", () => {
         ]
       )
     ).toThrow(/normal の要約にだけ/);
+  });
+
+  it("区（wards:）を hard に書いたら止める", () => {
+    expect(() =>
+      buildSyncPayload(
+        [s],
+        [
+          file("市第58号議案", "normal"),
+          { ...file("市第58号議案", "hard"), wards: ["中区"] },
+        ]
+      )
+    ).toThrow(/区（wards:）は normal の要約にだけ/);
   });
 
   it("要約が無い議案は行を作らない（要約ファイルが無くても動く）", () => {
@@ -330,6 +345,7 @@ describe("要約（bill_contents）", () => {
       content: "# 題\n\n本文",
       tags: [],
       starts: [],
+      wards: [],
     });
     expect(
       parseContentFile(
@@ -372,6 +388,24 @@ describe("要約（bill_contents）", () => {
       )
     ).toThrow(/先頭の形/);
   });
+
+  it("wards: を starts: のあとに読み、区の一覧に合わなければ止める", () => {
+    const read = (line: string) =>
+      parseContentFile(
+        `---\ntitle: 題\nsummary: 要約\ntags: 交通\nstarts: 2027-04-01\n${line}\n---\n本文`,
+        "x"
+      ).wards;
+    expect(read("wards: 西区、 中区")).toEqual(["西区", "中区"]);
+    expect(() => read("wards: ")).toThrow(/区が空/);
+    expect(() => read("wards: 川崎区")).toThrow(/横浜市の区でない/);
+    expect(() => read("wards: 中区, 中区")).toThrow(/2 回/);
+    expect(() => read("wards: 中区, 西区")).toThrow(/市の並びの順/);
+  });
+
+  it("wards: にすべての区は書けない（市の全体の議案）", () => {
+    expect(() => parseWardsLine(WARDS.join(", "), "x")).toThrow(/すべての区/);
+    expect(parseWardsLine("鶴見区", "x")).toEqual(["鶴見区"]);
+  });
 });
 
 describe("テーマ（tags・bills_tags）", () => {
@@ -401,6 +435,7 @@ describe("テーマ（tags・bills_tags）", () => {
     content: "本文",
     tags: t,
     starts: [],
+    wards: [],
   });
 
   it("一覧の行と、normal に書いたテーマのつながりを作る", () => {

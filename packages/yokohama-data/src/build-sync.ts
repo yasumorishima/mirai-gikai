@@ -14,6 +14,7 @@ import type { SessionPeriod } from "./parse-schedule";
 import { mapResultToStatus } from "./parse-session";
 import { MAX_TAGS_PER_BILL, readTags, type Tag, tagLabel } from "./tags";
 import type { ScheduleFile, ScrapedBill, ScrapedSession } from "./types";
+import { WARDS } from "./wards";
 
 // 名前空間（この値を変えると全行の id が変わるので変えない）
 const NAMESPACE = "2f7d4b5e-6c1a-4e8b-9d3f-1a2b3c4d5e6f";
@@ -77,6 +78,8 @@ export type ContentFile = {
   tags: string[];
   /** 始まる日（normal にだけ書く。無ければ空） */
   starts: Start[];
+  /** 議案の場所のある区（normal にだけ書く。市の並びの順。無ければ空） */
+  wards: string[];
 };
 
 /**
@@ -140,6 +143,41 @@ export function formatStarts(starts: readonly Start[]): string {
     .join(START_SEPARATOR);
 }
 
+/**
+ * 先頭の wards: の行を読む。形は「中区, 西区」（「,」か「、」で区切る）。
+ * 区の一覧（wards.json）に無い名前・重複・市の並びと違う順は止める（サイトはこの順で出す）。
+ */
+export function parseWardsLine(line: string, where: string): string[] {
+  const wards = line
+    .split(/[,、]/)
+    .map((w) => w.trim().normalize("NFC"))
+    .filter(Boolean);
+  if (wards.length === 0) {
+    throw new Error(`wards: の行がありますが、区が空です: ${where}`);
+  }
+  const unknown = wards.filter((w) => !WARDS.includes(w));
+  if (unknown.length > 0) {
+    throw new Error(
+      `wards: に横浜市の区でない名前があります: ${unknown.join("、")}（${where}）`
+    );
+  }
+  const ordered = WARDS.filter((w) => wards.includes(w));
+  if (ordered.length !== wards.length) {
+    throw new Error(`wards: に同じ区が 2 回あります: ${line}（${where}）`);
+  }
+  if (ordered.join() !== wards.join()) {
+    throw new Error(
+      `wards: は市の並びの順に書きます（${ordered.join(", ")}）: ${where}`
+    );
+  }
+  if (ordered.length === WARDS.length) {
+    throw new Error(
+      `wards: にすべての区があります（市の全体の議案には書かない）: ${where}`
+    );
+  }
+  return ordered;
+}
+
 export type TagRow = {
   id: string;
   label: string;
@@ -165,20 +203,24 @@ export type SyncPayload = {
  *   summary: …
  *   tags: 子育て・教育, 福祉・医療   ← 無くてよい（テーマ。「,」か「、」で区切る）
  *   starts: 2027-04-01 占用料 / 2027-01-01   ← 無くてよい（始まる日。parseStarts）
+ *   wards: 中区, 西区   ← 無くてよい（場所のある区。parseWardsLine）
  *   ---
  */
 export function parseContentFile(
   text: string,
   where: string
-): Pick<ContentFile, "title" | "summary" | "content" | "tags" | "starts"> {
+): Pick<
+  ContentFile,
+  "title" | "summary" | "content" | "tags" | "starts" | "wards"
+> {
   const m = text
     .replace(/^\uFEFF/, "")
     .replace(/\r\n/g, "\n")
     .match(
-      /^---\ntitle: (.+)\nsummary: (.+)\n(?:tags:(.*)\n)?(?:starts:(.*)\n)?---\n([\s\S]*)$/
+      /^---\ntitle: (.+)\nsummary: (.+)\n(?:tags:(.*)\n)?(?:starts:(.*)\n)?(?:wards:(.*)\n)?---\n([\s\S]*)$/
     );
   if (!m) throw new Error(`要約の先頭の形が違います: ${where}`);
-  const [title, summary, content] = [m[1].trim(), m[2].trim(), m[5].trim()];
+  const [title, summary, content] = [m[1].trim(), m[2].trim(), m[6].trim()];
   if (!title || !summary || !content) {
     throw new Error(`要約の title・summary・本文のどれかが空です: ${where}`);
   }
@@ -193,7 +235,8 @@ export function parseContentFile(
     throw new Error(`tags: の行がありますが、テーマが空です: ${where}`);
   }
   const starts = m[4] === undefined ? [] : parseStarts(m[4], where);
-  return { title, summary, content, tags, starts };
+  const wards = m[5] === undefined ? [] : parseWardsLine(m[5], where);
+  return { title, summary, content, tags, starts, wards };
 }
 
 /** 会期の最初の提出日（並べ替えと start_date に使う） */
@@ -384,6 +427,11 @@ function buildContentRows(
     if (f.level !== "normal" && f.starts.length > 0) {
       throw new Error(
         `始まる日（starts:）は normal の要約にだけ書きます: ${key}.${f.level}.md`
+      );
+    }
+    if (f.level !== "normal" && f.wards.length > 0) {
+      throw new Error(
+        `区（wards:）は normal の要約にだけ書きます: ${key}.${f.level}.md`
       );
     }
     const levels = byBill.get(key) ?? new Map<DifficultyLevel, ContentFile>();

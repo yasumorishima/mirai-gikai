@@ -35,6 +35,7 @@ import {
 } from "./build-sync";
 import { MAX_TAGS_PER_BILL, pickTags, readTags, type Tag } from "./tags";
 import type { ContentCache, ScrapedBill, ScrapedSession } from "./types";
+import { pickWards, WARDS } from "./wards";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -118,6 +119,8 @@ export type Report = {
     tags: string[];
     /** 始まる日（無ければ空） */
     starts: Start[];
+    /** 場所のある区（無ければ空） */
+    wards: string[];
     warnings: string[];
     usage: Usage;
   }[];
@@ -368,6 +371,8 @@ export type Draft = {
   tags: string[];
   /** 始まる日（施行日など）。日付の決まっているものだけ。what は一部だけがその日からのときだけ（全部なら空文字） */
   starts: { date: string; what: string }[];
+  /** 議案の場所のある区（一覧の名前から。市の全体なら空） */
+  wards: string[];
   note: string;
 };
 
@@ -407,9 +412,13 @@ export function draftSchema(tags: readonly Tag[]) {
           additionalProperties: false,
         },
       },
+      wards: {
+        type: "array",
+        items: { type: "string", enum: [...WARDS] },
+      },
       note: { type: "string" },
     },
-    required: ["normal", "hard", "tags", "starts", "note"],
+    required: ["normal", "hard", "tags", "starts", "wards", "note"],
     additionalProperties: false,
   };
 }
@@ -421,18 +430,20 @@ export function tagGuide(tags: readonly Tag[]): string {
 
 /**
  * サイトの形（先頭の行＋本文）にする。title・summary は 1 行にそろえる。
- * テーマと始まる日は normal にだけ書く（渡したときだけ tags:・starts: の行を足す）。
+ * テーマ・始まる日・区は normal にだけ書く（渡したときだけ tags:・starts:・wards: の行を足す）。
  */
 export function toContentFile(
   level: Level,
   tags: readonly string[] = [],
-  starts: readonly Start[] = []
+  starts: readonly Start[] = [],
+  wards: readonly string[] = []
 ): string {
   const one = (s: string) => s.replace(/\s*\n\s*/g, " ").trim();
   const tagLine = tags.length > 0 ? `tags: ${tags.join(", ")}\n` : "";
   const startLine =
     starts.length > 0 ? `starts: ${one(formatStarts(starts))}\n` : "";
-  return `---\ntitle: ${one(level.title)}\nsummary: ${one(level.summary)}\n${tagLine}${startLine}---\n${level.content.trim()}\n`;
+  const wardLine = wards.length > 0 ? `wards: ${wards.join(", ")}\n` : "";
+  return `---\ntitle: ${one(level.title)}\nsummary: ${one(level.summary)}\n${tagLine}${startLine}${wardLine}---\n${level.content.trim()}\n`;
 }
 
 /**
@@ -802,6 +813,7 @@ async function writeOne(
   check: string;
   tags: string[];
   starts: Start[];
+  wards: string[];
   warnings: string[];
 }> {
   const schema = draftSchema(tags);
@@ -827,6 +839,7 @@ async function writeOne(
           hard: first.hard,
           tags: first.tags,
           starts: first.starts,
+          wards: first.wards,
         },
         null,
         2
@@ -854,6 +867,15 @@ async function writeOne(
       `始まる日の形が違うので外した：${safeLine(badDates.join("、"), 80)}`
     );
   }
+  // 区も止める理由にしない（一覧に無い名前は外して知らせる）
+  const { picked: wards, dropped: badWards } = pickWards(
+    Array.isArray(checked.wards) ? checked.wards : []
+  );
+  if (badWards.length > 0) {
+    warnings.push(
+      `区の一覧に無い名前を外した：${safeLine(badWards.join("、"), 80)}`
+    );
+  }
   const bodies: [string, string][] = [];
   for (const [level, value] of [
     ["normal", checked.normal],
@@ -862,7 +884,7 @@ async function writeOne(
     const rel = `data/yokohama/contents/${t.slug}/${t.billNumber}.${level}.md`;
     const body =
       level === "normal"
-        ? toContentFile(value, picked, starts)
+        ? toContentFile(value, picked, starts, wards)
         : toContentFile(value);
     let parsed: ReturnType<typeof parseContentFile>;
     try {
@@ -891,6 +913,7 @@ async function writeOne(
     check: safeLine(checked.note.trim().split("\n").at(-1) ?? "", 160),
     tags: picked,
     starts,
+    wards,
     warnings,
   };
 }
@@ -995,7 +1018,7 @@ export async function run(
     const tags = await readTags(tagsFile);
     const system = fill(
       await readFile(path.join(promptDir, "system.md"), "utf8"),
-      { TAGS: tagGuide(tags) }
+      { TAGS: tagGuide(tags), WARDS: WARDS.join("、") }
     );
     const prompts = {
       write: await readFile(path.join(promptDir, "write.md"), "utf8"),

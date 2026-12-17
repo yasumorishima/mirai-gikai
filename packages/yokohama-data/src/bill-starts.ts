@@ -23,33 +23,53 @@ import type { ScrapedSession } from "./types";
 /** 議案の id → 始まる日（日付の順） */
 export type BillStartsFile = Record<string, Start[]>;
 
-export function buildBillStarts(
+/**
+ * normal の要約から pick で取り出したものを、Neon の議案の行（id）ごとにまとめる。
+ * pick が null を返した要約（書いていない議案）は入れない。bill-wards.ts でも使う。
+ */
+export function collectByBill<T>(
   sessions: ScrapedSession[],
-  contentFiles: ContentFile[]
-): BillStartsFile {
+  contentFiles: ContentFile[],
+  pick: (f: ContentFile) => T | null
+): Record<string, T> {
   // 要約がどの議案の行に当たるかは、Neon に書くときと同じ道筋で決める（当たらなければ止まる）
   const { contents } = buildSyncPayload(sessions, contentFiles);
   const billIdOfContent = new Map(contents.map((c) => [c.id, c.bill_id]));
-  const out: BillStartsFile = {};
+  const out: Record<string, T> = {};
   for (const f of contentFiles) {
-    if (f.level !== "normal" || f.starts.length === 0) continue;
+    if (f.level !== "normal") continue;
+    const value = pick(f);
+    if (value === null) continue;
     const billId = billIdOfContent.get(
       uuidV5(`content:${f.slug}:${f.billNumber}:normal`)
     );
     if (!billId) {
       throw new Error(`議案が見つかりません: ${f.slug}/${f.billNumber}`);
     }
-    out[billId] = f.starts;
+    out[billId] = value;
   }
   return out;
 }
 
-/** 1 つの議案を 1 行に書く（ファイルを小さくしつつ、差分は議案ごとに見える） */
-export function stringifyBillStarts(starts: BillStartsFile): string {
-  const lines = Object.keys(starts)
+export function buildBillStarts(
+  sessions: ScrapedSession[],
+  contentFiles: ContentFile[]
+): BillStartsFile {
+  return collectByBill(sessions, contentFiles, (f) =>
+    f.starts.length > 0 ? f.starts : null
+  );
+}
+
+/** 議案の id ごとの値を、1 つの議案を 1 行に書く（ファイルを小さくしつつ、差分は議案ごとに見える） */
+export function stringifyByBill(values: Record<string, unknown>): string {
+  const lines = Object.keys(values)
     .sort()
-    .map((id) => `${JSON.stringify(id)}:${JSON.stringify(starts[id])}`);
+    .map((id) => `${JSON.stringify(id)}:${JSON.stringify(values[id])}`);
   return lines.length === 0 ? "{}\n" : `{\n${lines.join(",\n")}\n}\n`;
+}
+
+export function stringifyBillStarts(starts: BillStartsFile): string {
+  return stringifyByBill(starts);
 }
 
 export const repoRoot = path.resolve(

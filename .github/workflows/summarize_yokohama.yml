@@ -373,10 +373,16 @@ jobs:
             git fetch origin "$BOT_BRANCH"
             git switch -C "$BOT_BRANCH" "origin/$BOT_BRANCH"
             if ! git merge --no-edit "origin/$BASE_BRANCH"; then
-              # 始まる日の一覧（bill-starts.json）だけがぶつかったときは、base のものを取って続ける（下で要約から作り直す）
-              if [ "$(git diff --name-only --diff-filter=U)" = "data/yokohama/bill-starts.json" ]; then
-                git checkout --theirs -- data/yokohama/bill-starts.json
-                git add data/yokohama/bill-starts.json
+              # 始まる日・区の一覧（bill-starts.json・bill-wards.json）だけがぶつかったときは、base のものを取って続ける（下で要約から作り直す）
+              conflicted=$(git diff --name-only --diff-filter=U)
+              if [ -n "$conflicted" ] && ! grep -qvxE 'data/yokohama/bill-(starts|wards)\.json' <<< "$conflicted"; then
+                while read -r f; do
+                  if ! { git checkout --theirs -- "$f" && git add "$f"; }; then
+                    git merge --abort || true
+                    echo "要約の PR #$open を base に合わせるとき、$f のぶつかりを直せませんでした。PR を直すか閉じてください" > "$RUNNER_TEMP/reason.txt"
+                    exit 1
+                  fi
+                done <<< "$conflicted"
                 git commit --no-edit -q
               else
                 git merge --abort || true
@@ -402,7 +408,9 @@ jobs:
           pnpm --silent --filter @mirai-gikai/yokohama-data build-sync "$RUNNER_TEMP/payload.json"
           # サイトが読む始まる日の一覧を、要約の先頭の starts: から作り直す（repo のスクリプトで作る。渡ってきたファイルは使わない）
           pnpm --silent --filter @mirai-gikai/yokohama-data build-bill-starts
-          git add data/yokohama/contents data/yokohama/bill-starts.json
+          # 区の一覧も、要約の先頭の wards: から作り直す
+          pnpm --silent --filter @mirai-gikai/yokohama-data build-bill-wards
+          git add data/yokohama/contents data/yokohama/bill-starts.json data/yokohama/bill-wards.json
           if git diff --cached --quiet; then
             echo "書けた要約なし"
             exit 0
@@ -428,7 +436,7 @@ jobs:
             echo "## 今回の実行（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})）"
             jq -r '"費用：今回 $\(.total.usd*100|round/100)・期間（26 日〜）の合計 $\(.periodUsd*100|round/100)"' "$R"
             echo
-            jq -r '.done[] | "- \(.key)：\(.check)（$\(.usage.usd*1000|round/1000)）" + (if ((.tags // []) | length) > 0 then "\n  - テーマ：" + (.tags | join("、")) else "" end) + (if ((.starts // []) | length) > 0 then "\n  - 始まる日：" + ([.starts[] | .date + (if .what then "（" + .what + "）" else "" end)] | join("、")) else "" end) + (if (.warnings|length) > 0 then "\n  - ⚠️ " + (.warnings|join("\n  - ⚠️ ")) else "" end)' "$R"
+            jq -r '.done[] | "- \(.key)：\(.check)（$\(.usage.usd*1000|round/1000)）" + (if ((.tags // []) | length) > 0 then "\n  - テーマ：" + (.tags | join("、")) else "" end) + (if ((.starts // []) | length) > 0 then "\n  - 始まる日：" + ([.starts[] | .date + (if .what then "（" + .what + "）" else "" end)] | join("、")) else "" end) + (if ((.wards // []) | length) > 0 then "\n  - 区：" + (.wards | join("、")) else "" end) + (if (.warnings|length) > 0 then "\n  - ⚠️ " + (.warnings|join("\n  - ⚠️ ")) else "" end)' "$R"
             jq -r 'if (.failed|length) > 0 then "\n### 書けなかった議案（2 回で選ばなくなる。手動実行の reset_failures で戻せる）\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$R"
             jq -r 'if .budget then "\n※ \(.budget)" else "" end' "$R"
             echo
@@ -437,6 +445,7 @@ jobs:
             echo "- 評価（よい・わるい・期待・懸念）を書いていないか、請願は請願者の主張として書いているか"
             echo "- テーマ（normal の先頭の tags:）が議案に合っているか（直すときは data/yokohama/tags.json の名前で書く）"
             echo "- 始まる日（normal の先頭の starts:）が議案の施行日と合っているか（直したら \`pnpm --filter @mirai-gikai/yokohama-data build-bill-starts\` で data/yokohama/bill-starts.json も作り直す）"
+            echo "- 区（normal の先頭の wards:）が議案の場所と合っているか（団体の所在地を入れていないか。直したら \`pnpm --filter @mirai-gikai/yokohama-data build-bill-wards\` で data/yokohama/bill-wards.json も作り直す）"
             echo
             echo "※ GITHUB_TOKEN で作った PR なので、ほかの workflow は自動では走りません（データだけの変更）。"
           } > "$RUNNER_TEMP/body.md"

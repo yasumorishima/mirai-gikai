@@ -8,6 +8,7 @@
     "scrape-votes": "tsx src/scrape-votes.ts",
     "build-bill-votes": "tsx src/bill-votes.ts",
     "build-bill-starts": "tsx src/bill-starts.ts",
+    "build-bill-wards": "tsx src/bill-wards.ts",
     "build-sync": "tsx src/build-sync.ts",
     "test": "vitest run",
     "test:coverage": "vitest run",
