@@ -4,8 +4,8 @@ import {
   getCurrentStep,
   getOrderedSteps,
   isStepDone,
-  isWithdrawnResult,
   lastStepLabel,
+  skipsDeliberation,
 } from "../../../shared/utils/bill-progress";
 
 interface BillStatusProgressProps {
@@ -115,21 +115,19 @@ export function BillStatusProgress({
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
-  const withdrawn = isWithdrawnResult(resultLabel);
+  const skipped = skipsDeliberation(status, resultLabel);
   const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
   // 差し替えた言葉と同じ原文（「撤回」など）は、下に重ねて出さない
   const note = statusNote === resultLabel ? null : statusNote;
 
   const getStepState = (stepNumber: number): "active" | "inactive" => {
     if (isPreparing) return "inactive";
-    return isStepDone(stepNumber, currentStep, withdrawn)
-      ? "active"
-      : "inactive";
+    return isStepDone(stepNumber, currentStep, skipped) ? "active" : "inactive";
   };
 
   const orderedSteps = getOrderedSteps(BASE_STEPS);
-  // 撤回・取り下げは、線を上程の段までにする（審査・採決を通っていない）
-  const progressWidth = calculateProgressWidth(withdrawn ? 1 : currentStep);
+  // 撤回・取り下げ・報告の了承は、線を上程の段までにする（審査・採決を通っていない）
+  const progressWidth = calculateProgressWidth(skipped ? 1 : currentStep);
 
   return (
     <>

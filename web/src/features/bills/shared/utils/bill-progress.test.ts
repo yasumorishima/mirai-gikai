@@ -8,6 +8,7 @@ import {
   isStepDone,
   isWithdrawnResult,
   lastStepLabel,
+  skipsDeliberation,
 } from "./bill-progress";
 
 const BASE_STEPS = [
@@ -140,6 +141,20 @@ describe("isWithdrawnResult", () => {
   });
 });
 
+describe("skipsDeliberation", () => {
+  test("報告の了承と撤回・取り下げは、審査も採決もしていない", () => {
+    expect(skipsDeliberation("reported", null)).toBe(true);
+    expect(skipsDeliberation("rejected", "撤回")).toBe(true);
+    expect(skipsDeliberation("rejected", "取り下げ")).toBe(true);
+  });
+
+  test("可決・否決・不採択・179 条の報告の承認（approved）は、審査と採決をしている", () => {
+    expect(skipsDeliberation("approved", null)).toBe(false);
+    expect(skipsDeliberation("rejected", null)).toBe(false);
+    expect(skipsDeliberation("rejected", "不採択")).toBe(false);
+  });
+});
+
 describe("isStepDone", () => {
   test("ふつうは今の段までが済み", () => {
     expect([1, 2, 3, 4].map((s) => isStepDone(s, 3, false))).toEqual([
@@ -150,7 +165,7 @@ describe("isStepDone", () => {
     ]);
   });
 
-  test("撤回・取り下げは上程と結果の段だけ済み（委員会・本会議は通っていない）", () => {
+  test("撤回・取り下げ・報告の了承は上程と結果の段だけ済み（委員会・本会議は通っていない）", () => {
     expect([1, 2, 3, 4].map((s) => isStepDone(s, 4, true))).toEqual([
       true,
       false,
