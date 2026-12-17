@@ -32,6 +32,8 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   // 一度「送信する」を押したか（押した後だけ、足りない欄を赤で知らせる）
   const [triedSubmit, setTriedSubmit] = useState(false);
+  // 足りない欄にもうフォーカスがあって移れないとき、読み上げで知らせ直すための番号
+  const [repeatNotice, setRepeatNotice] = useState(0);
   const sentRef = useRef<HTMLDivElement>(null);
 
   const needsConsent = replyEmail.trim() !== "";
@@ -62,7 +64,14 @@ export function ContactForm() {
     // 足りなければ送らずに最初の足りない欄へ移る
     if (missing.length > 0) {
       setTriedSubmit(true);
-      document.getElementById(missing[0].id)?.focus();
+      // 前に送れなかった知らせは消す（足りない欄の案内だけにする）
+      if (status.kind === "error") setStatus({ kind: "idle" });
+      const target = document.getElementById(missing[0].id);
+      if (target && target === document.activeElement) {
+        setRepeatNotice((n) => n + 1);
+      } else {
+        target?.focus();
+      }
       return;
     }
     setStatus({ kind: "sending" });
@@ -116,9 +125,14 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      // 足りない欄へ移ったとき、上に固定したヘッダーの裏に隠れないよう余白を取ってスクロールする
+      className="space-y-6 [&_:is(input,select,textarea)]:scroll-mt-28"
+      noValidate
+    >
       <div className="space-y-2">
-        <label htmlFor="contact-category" className={labelClass}>
+        <label htmlFor={CONTACT_FIELD_IDS.category} className={labelClass}>
           お問い合わせの種類（必須）
         </label>
         <select
@@ -141,7 +155,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-subject" className={labelClass}>
+        <label htmlFor={CONTACT_FIELD_IDS.subject} className={labelClass}>
           件名（必須）
         </label>
         <Input
@@ -156,7 +170,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-detail" className={labelClass}>
+        <label htmlFor={CONTACT_FIELD_IDS.detail} className={labelClass}>
           内容（必須）
         </label>
         <Textarea
@@ -225,6 +239,13 @@ export function ContactForm() {
       {status.kind === "error" && (
         <p role="alert" className="text-sm text-mirai-error">
           {status.message}
+        </p>
+      )}
+
+      {repeatNotice > 0 && showMissing && (
+        // 同じ欄にいたまま押したときは、フォーカスが動かず読まれないので、ここで読み上げる
+        <p key={repeatNotice} role="alert" className="sr-only">
+          {missing.map((f) => f.label).join("・")}を入力してください。
         </p>
       )}
 
