@@ -5,5 +5,10 @@ import billStarts from "../../../../../../data/yokohama/bill-starts.json";
 import type { BillStart } from "../../shared/types/bill-start";
 
 export function getBillStarts(billId: string): BillStart[] {
-  return (billStarts as Record<string, BillStart[]>)[billId] ?? [];
+  return getAllBillStarts()[billId] ?? [];
+}
+
+/** すべての議案の始まる日（議案の id ごと） */
+export function getAllBillStarts(): Record<string, BillStart[]> {
+  return billStarts as Record<string, BillStart[]>;
 }
