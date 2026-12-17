@@ -1,11 +1,14 @@
 import Image from "next/image";
-import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
+import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 
 export async function DifficultyInfoCard() {
   const level = await getDifficultyLevel();
   return (
-    <div className="relative overflow-hidden rounded-xl bg-white p-6 my-10 h-38 flex flex-col justify-center">
+    <div
+      data-read-aloud-skip
+      className="relative overflow-hidden rounded-xl bg-white p-6 my-10 h-38 flex flex-col justify-center"
+    >
       <div className="relative z-1 flex flex-col gap-0">
         <p className="text-base font-medium leading-[1.875em] text-gray-800">
           説明の詳しさを

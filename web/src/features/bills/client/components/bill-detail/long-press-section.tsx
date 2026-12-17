@@ -8,7 +8,10 @@ export function LongPressSection() {
     return null;
   }
   return (
-    <section className="relative bg-white rounded-2xl !px-3 !py-10 overflow-hidden">
+    <section
+      data-read-aloud-skip
+      className="relative bg-white rounded-2xl !px-3 !py-10 overflow-hidden"
+    >
       {/* コンテンツエリア */}
       <div className="relative h-full flex items-center justify-between px-3 gap-6">
         {/* 左側：テキストコンテンツ */}
