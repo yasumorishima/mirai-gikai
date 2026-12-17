@@ -2,14 +2,20 @@ import { describe, expect, it } from "vitest";
 import type { BillVote } from "./bill-votes";
 import {
   buildSessionResult,
+  buildSessionResults,
   buildSessionResultsFromRepo,
   normalizeResultLabel,
   readSessionResultsFile,
 } from "./session-results";
 import type { ScrapedBill, ScrapedSession } from "./types";
 
-const bill = (billNumber: string, result: string | null): ScrapedBill => ({
-  key: `r08-4:${billNumber}`,
+const bill = (
+  billNumber: string,
+  result: string | null,
+  slug = "r08-4",
+  extra: Partial<ScrapedBill> = {}
+): ScrapedBill => ({
+  key: `${slug}:${billNumber}`,
   billNumber,
   name: billNumber,
   kind: "bill",
@@ -21,13 +27,14 @@ const bill = (billNumber: string, result: string | null): ScrapedBill => ({
   result,
   resultDocUrl: null,
   amendments: [],
+  ...extra,
 });
 
-const session = (bills: ScrapedBill[]): ScrapedSession => ({
-  slug: "r08-4",
-  name: "令和8年第4回定例会",
-  year: 2026,
-  sourceUrl: "https://example.com/r08-4",
+const session = (slug: string, bills: ScrapedBill[]): ScrapedSession => ({
+  slug,
+  name: slug,
+  year: 2021,
+  sourceUrl: `https://example.com/${slug}`,
   bills,
 });
 
@@ -42,14 +49,15 @@ const faction = (name: string, f: number, a: number) => ({
 
 const vote = (
   against: number,
-  motion: BillVote["motion"] = "main"
+  motion: BillVote["motion"] = "main",
+  date = "2026-12-10"
 ): BillVote => ({
   motion,
   proposers: null,
   result: "原案可決",
   committeeReport: null,
   factions: [faction("甲", 30, 0), faction("乙", 0, against)],
-  date: "2026-12-10",
+  date,
   sourceUrl: "https://example.com/v.pdf",
 });
 
@@ -67,13 +75,13 @@ describe("normalizeResultLabel", () => {
 describe("buildSessionResult", () => {
   it("結果の言葉ごとに数え、多い順（同じ数なら先に出た順）に並べる", () => {
     const r = buildSessionResult(
-      session([
+      [
         bill("市第1号議案", "可決"),
         bill("請願第1号", "不採択"),
         bill("市第2号議案", "可決"),
         bill("決算市第1号", "認定"),
         bill("市第3号議案", null),
-      ]),
+      ],
       () => []
     );
     expect(r.total).toBe(5);
@@ -91,22 +99,52 @@ describe("buildSessionResult", () => {
       市第1号議案: [vote(0), vote(9, "amendment")],
       市第2号議案: [vote(5)],
       // 継続して 2 度採決：前は反対あり、あとは全会一致
-      請願第3号: [vote(4), vote(0)],
+      請願第3号: [vote(4, "main", "2026-12-01"), vote(0, "main", "2026-12-10")],
       // 次の回で採決した（この回は継続審査）
       請願第4号: [vote(3)],
     };
     const r = buildSessionResult(
-      session([
+      [
         bill("市第1号議案", "可決"),
         bill("市第2号議案", "可決"),
         bill("請願第3号", "不採択"),
         bill("請願第4号", "継続審査"),
         bill("市報第1号", "了承"),
-      ]),
+      ],
       (b) => votes[b.billNumber] ?? []
     );
     expect(r.voted).toBe(3);
     expect(r.split).toBe(1);
+  });
+});
+
+describe("buildSessionResults", () => {
+  it("前の回から継続した議案は、元の回の議案として最後の結果で数える（サイトの行と同じ）", () => {
+    const r = buildSessionResults(
+      [
+        session("r03-3", [
+          bill("請願第8号", "継続審査", "r03-3", {
+            submittedOn: "2021-09-01",
+          }),
+        ]),
+        session("r03-4", [
+          bill("請願第8号", "不採択", "r03-4", {
+            submitter: "前の会期からの継続",
+            submittedOn: "2021-11-30",
+          }),
+          bill("市第1号議案", "可決", "r03-4", { submittedOn: "2021-11-30" }),
+        ]),
+      ],
+      []
+    );
+    expect(r["r03-3"]).toMatchObject({
+      total: 1,
+      results: [{ label: "不採択", count: 1 }],
+    });
+    expect(r["r03-4"]).toMatchObject({
+      total: 1,
+      results: [{ label: "可決", count: 1 }],
+    });
   });
 });
 

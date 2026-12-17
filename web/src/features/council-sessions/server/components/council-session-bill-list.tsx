@@ -81,7 +81,10 @@ export function CouncilSessionBillList({
 
       {/* 終わった回は、結果ごとの議案の数（評価は書かない） */}
       {results && results.total > 0 && (
-        <SessionResultsSummary results={results} />
+        <SessionResultsSummary
+          results={results}
+          hasUnsummarized={unsummarized > 0}
+        />
       )}
 
       <AboutCouncilSessions />
