@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { routes } from "@/lib/routes";
 import type { ThemeChip } from "../../shared/utils/theme-chips";
+import { splitThemeLabel } from "../../shared/utils/theme-label";
 
 interface ThemeChipNavProps {
   chips: ThemeChip[];
@@ -14,9 +15,13 @@ interface ThemeChipNavProps {
   collapsed?: boolean;
 }
 
-/** 「・」のあとでだけ折り返す（「道／路」や、絵文字だけが次の行に行くのを防ぐ） */
+/**
+ * 「・」のあとでだけ折り返す（「道／路」や、絵文字だけが次の行に行くのを防ぐ）。
+ * 絵文字は画面読み上げで読まない（「赤ちゃん」などと読まれるため）
+ */
 function ThemeLabel({ label }: { label: string }) {
-  const parts = label.split("・");
+  const { text, emoji } = splitThemeLabel(label);
+  const parts = text.split("・");
   return parts.map((part, i) => (
     // 並びは変わらないので、位置を key にしてよい
     // biome-ignore lint/suspicious/noArrayIndexKey: 並びが変わらない
@@ -24,6 +29,9 @@ function ThemeLabel({ label }: { label: string }) {
       <span className="whitespace-nowrap">
         {part}
         {i < parts.length - 1 && "・"}
+        {i === parts.length - 1 && emoji && (
+          <span aria-hidden="true">{emoji}</span>
+        )}
       </span>
       {i < parts.length - 1 && <wbr />}
     </Fragment>

@@ -3,6 +3,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { routes } from "@/lib/routes";
 import type { BillTag as BillTagType } from "../../../shared/types";
+import { splitThemeLabel } from "../../../shared/utils/theme-label";
+import { ThemeLabelText } from "../theme-label-text";
 
 interface BillTagProps {
   tag: BillTagType;
@@ -21,13 +23,17 @@ export function BillTag({ tag, linked = false }: BillTagProps) {
     return (
       <Link
         href={routes.searchByTag(tag.id) as Route}
-        aria-label={`テーマ「${tag.label}」の議案の一覧`}
+        aria-label={`テーマ「${splitThemeLabel(tag.label).text}」の議案の一覧`}
         className={`${TAG_CLASS} min-h-9 px-4 py-1 text-sm underline-offset-2 hover:underline`}
       >
-        {tag.label}
+        <ThemeLabelText label={tag.label} />
         <ChevronRight className="ml-0.5 h-4 w-4" aria-hidden />
       </Link>
     );
   }
-  return <span className={`${TAG_CLASS} px-3 py-1 text-xs`}>{tag.label}</span>;
+  return (
+    <span className={`${TAG_CLASS} px-3 py-1 text-xs`}>
+      <ThemeLabelText label={tag.label} />
+    </span>
+  );
 }

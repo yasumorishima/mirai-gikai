@@ -12,6 +12,7 @@ import {
 } from "@/features/bills/server/loaders/search-published-bills";
 import { groupConsecutiveBySession } from "@/features/bills/shared/utils/group-by-session";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
+import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { routes } from "@/lib/routes";
 
@@ -51,7 +52,7 @@ export async function generateMetadata({
   }
   return {
     title: theme
-      ? `テーマ「${theme.label}」の議案 | ${siteConfig.siteName}`
+      ? `テーマ「${splitThemeLabel(theme.label).text}」の議案 | ${siteConfig.siteName}`
       : `議案を探す | ${siteConfig.siteName}`,
   };
 }
@@ -70,7 +71,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const heading = q
     ? `「${q}」の議案`
     : theme
-      ? `「${theme.label}」の議案`
+      ? `「${splitThemeLabel(theme.label).text}」の議案`
       : "";
 
   return (
