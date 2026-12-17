@@ -13,6 +13,7 @@ import type { BillWithContent } from "../../../shared/types";
 import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
+import { getBillWards } from "../../loaders/get-bill-wards";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
@@ -62,6 +63,7 @@ export async function BillDetailLayout({
           hasInterviewConfig={interviewConfig != null}
           opinionCount={publicReportsResult.totalCount}
           starts={getBillStarts(bill.id)}
+          wards={getBillWards(bill.id)}
         />
         <Container>
           {/* 議案ステータス進捗 */}

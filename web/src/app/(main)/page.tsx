@@ -9,10 +9,12 @@ import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/ge
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
+import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { CurrentSessionBillsSection } from "@/features/bills/server/components/current-session-bills-section";
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
 import { SummaryProgressSection } from "@/features/bills/server/components/summary-progress-section";
+import { getWardChips } from "@/features/bills/server/loaders/get-bill-wards";
 import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
@@ -72,6 +74,7 @@ export default async function Home() {
               <BillSearchForm />
             </div>
             <ThemeChipNav chips={themeChips} />
+            <WardChipNav chips={getWardChips()} />
             <SessionYearNav sessions={allSessions} />
             {/* 決まったことがいつから始まるかの一覧へ */}
             <Link

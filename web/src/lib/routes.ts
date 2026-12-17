@@ -51,10 +51,12 @@ export const routes = {
   scheduleOfSession: (slug: string) =>
     `/schedule?session=${encodeURIComponent(slug)}#${scheduleSessionAnchor(slug)}` as const,
 
-  // ── 言葉・テーマで探す ────────────────────────────────
+  // ── 言葉・テーマ・区で探す ────────────────────────────────
   search: () => "/search" as const,
   searchByTag: (tagId: string) =>
     `/search?tag=${encodeURIComponent(tagId)}` as const,
+  searchByWard: (ward: string) =>
+    `/search?ward=${encodeURIComponent(ward)}` as const,
 
   // ── その他 ────────────────────────────────────────
   /** これから変わること（議案の始まる日の一覧） */

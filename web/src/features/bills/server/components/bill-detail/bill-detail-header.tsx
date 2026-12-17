@@ -17,12 +17,15 @@ import type { BillStart } from "../../../shared/types/bill-start";
 import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStartDates } from "./bill-start-dates";
+import { BillWards } from "./bill-wards";
 
 interface BillDetailHeaderProps {
   bill: BillWithContent;
   hasInterviewConfig?: boolean;
   opinionCount?: number;
   starts?: BillStart[];
+  /** 場所のある区（要約に書かれたものだけ） */
+  wards?: readonly string[];
 }
 
 export async function BillDetailHeader({
@@ -30,6 +33,7 @@ export async function BillDetailHeader({
   hasInterviewConfig,
   opinionCount,
   starts = [],
+  wards = [],
 }: BillDetailHeaderProps) {
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
@@ -90,9 +94,10 @@ export async function BillDetailHeader({
         </div>
       </div>
 
-      {/* 始まる日は難易度で変わらないので、切り替えの対象（data-difficulty-content）の外に置く */}
-      <div className="px-4 mb-3 empty:hidden">
+      {/* 始まる日と区は難易度で変わらないので、切り替えの対象（data-difficulty-content）の外に置く */}
+      <div className="px-4 mb-3 flex flex-col gap-3 empty:hidden">
         <BillStartDates starts={starts} status={bill.status} />
+        <BillWards wards={wards} />
       </div>
 
       <div data-difficulty-content className="px-4 pb-8">

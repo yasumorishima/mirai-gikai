@@ -216,6 +216,30 @@ describe("toContentFile", () => {
   });
 });
 
+describe("toContentFile の区", () => {
+  it("区を渡したときだけ starts: の後ろに wards: の行を足し、読み直せる", () => {
+    const level = { title: "題", summary: "要約", content: "本文" };
+    expect(toContentFile(level)).not.toContain("wards:");
+    const body = toContentFile(
+      level,
+      ["交通"],
+      [{ date: "2027-04-01" }],
+      ["西区", "中区"]
+    );
+    expect(body).toBe(
+      "---\ntitle: 題\nsummary: 要約\ntags: 交通\nstarts: 2027-04-01\nwards: 西区, 中区\n---\n本文\n"
+    );
+    expect(parseContentFile(body, "x.normal.md").wards).toEqual([
+      "西区",
+      "中区",
+    ]);
+    // 始まる日が無くても書ける
+    expect(
+      parseContentFile(toContentFile(level, [], [], ["緑区"]), "x").wards
+    ).toEqual(["緑区"]);
+  });
+});
+
 describe("pickStarts", () => {
   it("形の違う日付を外し、同じ日付はまとめ、日付の順に並べる", () => {
     expect(
@@ -260,6 +284,7 @@ describe("draftSchema・tagGuide", () => {
       "hard",
       "tags",
       "starts",
+      "wards",
       "note",
     ]);
     expect(schema.properties.tags).toEqual({

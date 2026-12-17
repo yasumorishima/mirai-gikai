@@ -4,12 +4,19 @@ import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
+import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
+import {
+  getWardChips,
+  getWards,
+} from "@/features/bills/server/loaders/get-bill-wards";
 import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import {
   listPublishedBillsByTag,
+  listPublishedBillsByWard,
   searchPublishedBills,
 } from "@/features/bills/server/loaders/search-published-bills";
+import { findWard } from "@/features/bills/shared/utils/bill-wards";
 import { groupConsecutiveBySession } from "@/features/bills/shared/utils/group-by-session";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
@@ -20,6 +27,7 @@ type Props = {
   searchParams: Promise<{
     q?: string | string[];
     tag?: string | string[];
+    ward?: string | string[];
   }>;
 };
 
@@ -27,8 +35,8 @@ const first = (v: string | string[] | undefined) =>
   Array.isArray(v) ? v[0] : v;
 
 /**
- * 言葉（q）があれば言葉で、無ければテーマ（tag）で探す。
- * テーマはボタンに出ているものだけを受け付ける（知らない id は DB に問い合わせない）。
+ * 言葉（q）があれば言葉で、無ければテーマ（tag）で、それも無ければ区（ward）で探す。
+ * テーマ・区はボタンに出ているものだけを受け付ける（知らないものは DB に問い合わせない）。
  */
 async function readParams(searchParams: Props["searchParams"]) {
   const params = await searchParams;
@@ -36,13 +44,15 @@ async function readParams(searchParams: Props["searchParams"]) {
   const chips = await getThemeChips();
   const tagId = first(params.tag);
   const theme = q ? undefined : chips.find((c) => c.id === tagId);
-  return { q, theme, chips };
+  const ward =
+    q || theme ? undefined : findWard(getWards(), first(params.ward));
+  return { q, theme, ward, chips };
 }
 
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
-  const { q, theme } = await readParams(searchParams);
+  const { q, theme, ward } = await readParams(searchParams);
   if (q) {
     return {
       title: `「${q}」の議案 | ${siteConfig.siteName}`,
@@ -53,18 +63,22 @@ export async function generateMetadata({
   return {
     title: theme
       ? `テーマ「${splitThemeLabel(theme.label).text}」の議案 | ${siteConfig.siteName}`
-      : `議案を探す | ${siteConfig.siteName}`,
+      : ward
+        ? `${ward}の議案 | ${siteConfig.siteName}`
+        : `議案を探す | ${siteConfig.siteName}`,
   };
 }
 
 export default async function SearchPage({ searchParams }: Props) {
-  const { q, theme, chips } = await readParams(searchParams);
+  const { q, theme, ward, chips } = await readParams(searchParams);
   const [result, sessions] = await Promise.all([
     q
       ? searchPublishedBills(q)
       : theme
         ? listPublishedBillsByTag(theme.id)
-        : null,
+        : ward
+          ? listPublishedBillsByWard(ward)
+          : null,
     getAllCouncilSessions(),
   ]);
   const sessionNameById = new Map(sessions.map((s) => [s.id, s.name]));
@@ -72,7 +86,9 @@ export default async function SearchPage({ searchParams }: Props) {
     ? `「${q}」の議案`
     : theme
       ? `「${splitThemeLabel(theme.label).text}」の議案`
-      : "";
+      : ward
+        ? `${ward}の議案`
+        : "";
 
   return (
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
@@ -94,13 +110,20 @@ export default async function SearchPage({ searchParams }: Props) {
             collapsed={Boolean(result)}
             heading={result ? "ほかのテーマで探す" : "テーマで探す"}
           />
+          <WardChipNav
+            chips={getWardChips()}
+            activeWard={ward}
+            heading={ward ? "ほかの区で探す" : "住んでいる区で探す"}
+          />
         </div>
 
         {result && result.total === 0 && (
           <p className="py-6 text-base">
             {q
               ? `「${q}」が入った議案はありませんでした。ほかの言葉でも探してみてください。`
-              : "このテーマの議案は、まだありません。"}
+              : ward
+                ? `${ward}の議案は、まだありません。`
+                : "このテーマの議案は、まだありません。"}
           </p>
         )}
 
@@ -114,11 +137,19 @@ export default async function SearchPage({ searchParams }: Props) {
                 要約ができた議案だけを、新しい定例会から出しています。
               </p>
             )}
+            {ward && (
+              <p className="text-sm text-mirai-text">
+                要約に{ward}
+                の場所（施設・工事・道路など）が書かれた議案だけを、新しい定例会から出しています。市の全体にかかる議案は入っていません。
+              </p>
+            )}
             {result.total > result.bills.length && (
               <p className="text-sm text-mirai-text">
                 {q
                   ? `新しい順に ${result.bills.length}件を出しています。言葉を足すと絞れます（例：保育 料金）`
-                  : `新しい順に ${result.bills.length}件を出しています。それより前の議案は、定例会ごとの議案の一覧でテーマを選ぶと見られます。`}
+                  : ward
+                    ? `新しい順に ${result.bills.length}件を出しています。`
+                    : `新しい順に ${result.bills.length}件を出しています。それより前の議案は、定例会ごとの議案の一覧でテーマを選ぶと見られます。`}
               </p>
             )}
             {groupConsecutiveBySession(result.bills).map((group) => (

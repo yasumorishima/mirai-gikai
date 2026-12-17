@@ -44,6 +44,7 @@ const file = (
   content: "本文",
   tags: [],
   starts,
+  wards: [],
 });
 
 describe("buildBillStarts", () => {
