@@ -19,6 +19,7 @@ import {
   hasOpposedBills,
   type StatusFilterType,
 } from "../../shared/utils/bill-status-filter";
+import { filterResultMessage } from "../../shared/utils/filter-result-message";
 
 type Props = {
   bills: BillWithContent[];
@@ -162,12 +163,20 @@ export function BillListWithStatusFilter({
         </div>
       )}
 
+      {/* 絞り込んだ結果の件数。変わったら画面読み上げでも伝える */}
+      <p
+        role="status"
+        className={
+          noResults
+            ? "text-center py-12 text-muted-foreground"
+            : "text-sm text-mirai-text-muted"
+        }
+      >
+        {filterResultMessage(filteredBills.length, filteredComingSoon.length)}
+      </p>
+
       {/* 議案リスト */}
-      {noResults ? (
-        <p className="text-center py-12 text-muted-foreground">
-          該当する議案がありません
-        </p>
-      ) : (
+      {!noResults && (
         <>
           {filteredBills.length > 0 && (
             <div className="flex flex-col gap-3">
