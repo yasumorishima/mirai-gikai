@@ -9,6 +9,7 @@ import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
+import { OppositionNote } from "./opposition-note";
 import { ThemePhotoLabel } from "./theme-photo-label";
 
 interface CompactBillCardProps {
@@ -62,6 +63,7 @@ export function CompactBillCard({
               resultLabel={getRejectedResultLabel(bill)}
             />
           )}
+          <OppositionNote note={bill.opposition_note} />
           {/* テーマ（カード全体がリンクなので、ここは文字だけ） */}
           {bill.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">

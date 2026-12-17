@@ -13,7 +13,7 @@ import type {
 } from "@/features/bills/shared/types";
 import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
 
-type StatusFilterType = "all" | "approved" | "rejected" | "other";
+type StatusFilterType = "all" | "approved" | "rejected" | "opposed" | "other";
 
 type Props = {
   bills: BillWithContent[];
@@ -33,6 +33,8 @@ function filterBillsByStatus(
       return bills.filter((b) => b.status === "approved");
     case "rejected":
       return bills.filter((b) => b.status === "rejected");
+    case "opposed":
+      return bills.filter((b) => b.opposition_note);
     case "other":
       return bills.filter(
         (b) => b.status !== "approved" && b.status !== "rejected"
@@ -51,6 +53,9 @@ function filterComingSoonByStatus(
       return bills.filter((b) => b.status === "approved");
     case "rejected":
       return bills.filter((b) => b.status === "rejected");
+    // 要約がまだの議案は、カードに賛否を出していないので絞り込みにも入れない
+    case "opposed":
+      return [];
     case "other":
       return bills.filter(
         (b) => b.status !== "approved" && b.status !== "rejected"
@@ -121,6 +126,8 @@ export function BillListWithStatusFilter({
     return filterByTag(byStatus, activeTagId);
   }, [comingSoonBills, activeStatusFilter, activeTagId]);
 
+  // 反対があった議案が 1 件も無い回（賛否の一覧がまだ無い回など）はボタンを出さない
+  const hasOpposed = bills.some((b) => b.opposition_note);
   const statusFilters: {
     key: StatusFilterType;
     label: string;
@@ -128,6 +135,9 @@ export function BillListWithStatusFilter({
     { key: "all", label: "すべて" },
     { key: "approved", label: "可決" },
     { key: "rejected", label: "否決・不採択など" },
+    ...(hasOpposed
+      ? [{ key: "opposed" as const, label: "反対があった議案" }]
+      : []),
     { key: "other", label: "その他" },
   ];
 

@@ -4,10 +4,11 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
 import {
+  findBillIdsWithPublicInterview,
   findPublishedBillsByDietSession,
   findTagsByBillIds,
-  findBillIdsWithPublicInterview,
 } from "../repositories/bill-repository";
+import { withOppositionNotes } from "./get-bill-votes";
 
 /**
  * 定例会IDに紐づく議案一覧を取得
@@ -16,7 +17,9 @@ export async function getBillsByCouncilSession(
   councilSessionId: string
 ): Promise<BillWithContent[]> {
   const difficultyLevel = await getDifficultyLevel();
-  return _getCachedBillsByCouncilSession(councilSessionId, difficultyLevel);
+  return withOppositionNotes(
+    await _getCachedBillsByCouncilSession(councilSessionId, difficultyLevel)
+  );
 }
 
 const _getCachedBillsByCouncilSession = unstable_cache(

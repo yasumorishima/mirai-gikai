@@ -5,10 +5,11 @@ import { getActiveCouncilSession } from "@/features/council-sessions/server/load
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
 import {
+  findBillIdsWithPublicInterview,
   findFeaturedBillsWithContents,
   findTagsByBillIds,
-  findBillIdsWithPublicInterview,
 } from "../repositories/bill-repository";
+import { withOppositionNotes } from "./get-bill-votes";
 
 /**
  * 注目の議案を取得する
@@ -20,7 +21,9 @@ export async function getFeaturedBills(): Promise<BillWithContent[]> {
   const difficultyLevel = await getDifficultyLevel();
   const activeSession = await getActiveCouncilSession();
 
-  return _getCachedFeaturedBills(difficultyLevel, activeSession?.id ?? null);
+  return withOppositionNotes(
+    await _getCachedFeaturedBills(difficultyLevel, activeSession?.id ?? null)
+  );
 }
 
 const _getCachedFeaturedBills = unstable_cache(

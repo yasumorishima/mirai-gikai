@@ -16,6 +16,7 @@ import {
   findPublishedBillsByIds,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
+import { withOppositionNotes } from "./get-bill-votes";
 
 /** 一度に出す件数。多いときは言葉を足して絞ってもらう。 */
 export const SEARCH_RESULTS_LIMIT = 50;
@@ -138,5 +139,5 @@ async function toSearchResult(
     .map((id) => byId.get(id))
     .filter((b): b is BillWithContent => b !== undefined);
 
-  return { bills, total: candidates.length };
+  return { bills: withOppositionNotes(bills), total: candidates.length };
 }
