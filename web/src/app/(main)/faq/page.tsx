@@ -8,8 +8,9 @@ import {
 } from "@/components/layouts/legal-page-layout";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
+import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
-import { routes } from "@/lib/routes";
+import { feedPath, routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: `よくあるご質問 | ${siteConfig.siteName}`,
@@ -155,6 +156,18 @@ const faqs: FaqItem[] = [
           <li>・パーソナライズされた体験（おすすめ議案の提示など）</li>
         </ul>
         保存されたデータは、厳重なセキュリティのもと管理され、第三者に提供されることはありません。
+      </>
+    ),
+  },
+  {
+    question: "新しく載せた議案を知らせてもらえますか？",
+    answer: (
+      <>
+        <Phrased text="RSSリーダー（新しい記事を集めて知らせるアプリ）に、次のアドレスを登録すると、新しく要約を載せた議案が届きます。議案が出された日の新しいものから50件を載せています。" />
+        <br />
+        <span className="break-all font-mono select-all">
+          {`${env.webUrl.replace(/\/+$/, "")}${feedPath()}`}
+        </span>
       </>
     ),
   },
