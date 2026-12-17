@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   buildSyncPayload,
   type ContentFile,
+  formatStarts,
   parseContentFile,
+  parseStarts,
+  type Start,
   uuidV5,
 } from "./build-sync";
 import type { Tag } from "./tags";
@@ -249,7 +252,8 @@ describe("要約（bill_contents）", () => {
   const file = (
     billNumber: string,
     level: "normal" | "hard",
-    tags: string[] = []
+    tags: string[] = [],
+    starts: Start[] = []
   ): ContentFile => ({
     slug: "r08-4",
     billNumber,
@@ -258,6 +262,7 @@ describe("要約（bill_contents）", () => {
     summary: `要約 ${level}`,
     content: `# 題 ${level}\n\n本文`,
     tags,
+    starts,
   });
 
   it("normal と hard の 2 行を、議案の id に結んで作る", () => {
@@ -277,6 +282,18 @@ describe("要約（bill_contents）", () => {
       },
       expect.objectContaining({ bill_id: billId, difficulty_level: "hard" }),
     ]);
+  });
+
+  it("始まる日（starts:）を hard に書いたら止める", () => {
+    expect(() =>
+      buildSyncPayload(
+        [s],
+        [
+          file("市第58号議案", "normal"),
+          file("市第58号議案", "hard", [], [{ date: "2027-04-01" }]),
+        ]
+      )
+    ).toThrow(/normal の要約にだけ/);
   });
 
   it("要約が無い議案は行を作らない（要約ファイルが無くても動く）", () => {
@@ -312,6 +329,7 @@ describe("要約（bill_contents）", () => {
       summary: "要約",
       content: "# 題\n\n本文",
       tags: [],
+      starts: [],
     });
     expect(
       parseContentFile(
@@ -382,6 +400,7 @@ describe("テーマ（tags・bills_tags）", () => {
     summary: "要約",
     content: "本文",
     tags: t,
+    starts: [],
   });
 
   it("一覧の行と、normal に書いたテーマのつながりを作る", () => {
@@ -425,5 +444,54 @@ describe("テーマ（tags・bills_tags）", () => {
     expect(run(["交通"], ["交通"])).toThrow(/normal の要約にだけ/);
     expect(run(["交通", "交通"])).toThrow(/重複/);
     expect(run(["交通", "予算・税・料金", "福祉・医療"])).toThrow(/2 つまで/);
+  });
+});
+
+describe("始まる日（starts:）", () => {
+  it("日付と何がを読み、日付の順に並べる", () => {
+    expect(parseStarts("2027-04-01 占用料 / 2027-01-01", "x")).toEqual([
+      { date: "2027-01-01" },
+      { date: "2027-04-01", what: "占用料" },
+    ]);
+  });
+
+  it("日付の形が違う・無い日付・空は止める", () => {
+    expect(() => parseStarts("令和9年4月1日", "x")).toThrow(/形が違います/);
+    expect(() => parseStarts("2027-02-30", "x")).toThrow(/形が違います/);
+    expect(() => parseStarts(" ", "x")).toThrow(/日付が空/);
+    expect(() => parseStarts("2027-04-01 /  / 2027-05-01", "x")).toThrow(
+      /空の区切り/
+    );
+    expect(() => parseStarts("2027-04-01 a / 2027-04-01 b", "x")).toThrow(
+      /同じ日付が 2 回/
+    );
+  });
+
+  it("書き出しと読み込みで同じに戻る（区切りの文字は何がの中では使わない）", () => {
+    const starts: Start[] = [
+      { date: "2026-04-01", what: "給料表（さかのぼって）" },
+      { date: "2027-01-01", what: "A / B" },
+    ];
+    const line = formatStarts(starts);
+    expect(line).toBe("2026-04-01 給料表（さかのぼって） / 2027-01-01 A・B");
+    expect(parseStarts(line, "x")).toEqual([
+      starts[0],
+      { date: "2027-01-01", what: "A・B" },
+    ]);
+  });
+
+  it("要約の先頭で、tags: の後ろに書ける", () => {
+    expect(
+      parseContentFile(
+        "---\ntitle: 題\nsummary: 要約\ntags: 交通\nstarts: 2027-04-01\n---\n本文",
+        "x"
+      ).starts
+    ).toEqual([{ date: "2027-04-01" }]);
+    expect(
+      parseContentFile(
+        "---\ntitle: 題\nsummary: 要約\nstarts: 2027-04-01\n---\n本文",
+        "x"
+      ).starts
+    ).toEqual([{ date: "2027-04-01" }]);
   });
 });
