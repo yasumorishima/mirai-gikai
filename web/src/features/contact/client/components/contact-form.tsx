@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +9,10 @@ import {
   CONTACT_LIMITS,
   HONEYPOT_FIELD,
 } from "../../shared/contact-categories";
+import {
+  CONTACT_FIELD_IDS,
+  missingContactFields,
+} from "../../shared/utils/missing-fields";
 
 type Status =
   | { kind: "idle" }
@@ -26,17 +30,50 @@ export function ContactForm() {
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  // 一度「送信する」を押したか（押した後だけ、足りない欄を赤で知らせる）
+  const [triedSubmit, setTriedSubmit] = useState(false);
+  // 足りない欄にもうフォーカスがあって移れないとき、読み上げで知らせ直すための番号
+  const [repeatNotice, setRepeatNotice] = useState(0);
+  const sentRef = useRef<HTMLDivElement>(null);
 
   const needsConsent = replyEmail.trim() !== "";
-  const missing = [
-    category === "" && "お問い合わせの種類",
-    subject.trim() === "" && "件名",
-    detail.trim() === "" && "内容",
-    needsConsent && !consent && "メールアドレスの利用への同意",
-  ].filter((x): x is string => typeof x === "string");
+  const missing = missingContactFields({
+    category,
+    subject,
+    detail,
+    replyEmail,
+    consent,
+  });
+  const missingIds = new Set(missing.map((f) => f.id));
+  const showMissing = triedSubmit && missing.length > 0;
+  /** 押した後に足りない欄へ、足りないことと案内の文を結び付ける */
+  const invalidProps = (id: string) =>
+    showMissing && missingIds.has(id)
+      ? { "aria-invalid": true, "aria-describedby": "contact-missing" }
+      : {};
+
+  // 受け付けたら、その知らせにフォーカスを移す（画面読み上げで読まれ、どこにいるか分かるように）
+  useEffect(() => {
+    if (status.kind === "sent") sentRef.current?.focus();
+  }, [status.kind]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status.kind === "sending") return;
+    // ボタンは押せるままにして（押せないとキーボードで止まれず、案内も読まれない）、
+    // 足りなければ送らずに最初の足りない欄へ移る
+    if (missing.length > 0) {
+      setTriedSubmit(true);
+      // 前に送れなかった知らせは消す（足りない欄の案内だけにする）
+      if (status.kind === "error") setStatus({ kind: "idle" });
+      const target = document.getElementById(missing[0].id);
+      if (target && target === document.activeElement) {
+        setRepeatNotice((n) => n + 1);
+      } else {
+        target?.focus();
+      }
+      return;
+    }
     setStatus({ kind: "sending" });
     try {
       const res = await fetch("/api/contact", {
@@ -75,8 +112,10 @@ export function ContactForm() {
   if (status.kind === "sent") {
     return (
       <div
+        ref={sentRef}
         role="status"
-        className="rounded-lg border border-mirai-border bg-white p-6 text-sm leading-relaxed"
+        tabIndex={-1}
+        className="outline-none rounded-lg border border-mirai-border bg-white p-6 text-sm leading-relaxed"
       >
         お問い合わせを受け付けました。内容は運営者だけが読みます。
         {replyEmail.trim() !== "" &&
@@ -86,14 +125,20 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      // 足りない欄へ移ったとき、上に固定したヘッダーの裏に隠れないよう余白を取ってスクロールする
+      className="space-y-6 [&_:is(input,select,textarea)]:scroll-mt-28"
+      noValidate
+    >
       <div className="space-y-2">
-        <label htmlFor="contact-category" className={labelClass}>
+        <label htmlFor={CONTACT_FIELD_IDS.category} className={labelClass}>
           お問い合わせの種類（必須）
         </label>
         <select
-          id="contact-category"
+          id={CONTACT_FIELD_IDS.category}
           required
+          {...invalidProps(CONTACT_FIELD_IDS.category)}
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           className="h-10 w-full rounded-md border border-mirai-border bg-white px-3 text-base"
@@ -110,13 +155,14 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-subject" className={labelClass}>
+        <label htmlFor={CONTACT_FIELD_IDS.subject} className={labelClass}>
           件名（必須）
         </label>
         <Input
-          id="contact-subject"
+          id={CONTACT_FIELD_IDS.subject}
           className="bg-white"
           required
+          {...invalidProps(CONTACT_FIELD_IDS.subject)}
           maxLength={CONTACT_LIMITS.subject}
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
@@ -124,14 +170,15 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-detail" className={labelClass}>
+        <label htmlFor={CONTACT_FIELD_IDS.detail} className={labelClass}>
           内容（必須）
         </label>
         <Textarea
-          id="contact-detail"
+          id={CONTACT_FIELD_IDS.detail}
           // 文に合わせて伸びる欄なので、書き始めから数行ぶんの高さを取っておく
           className="min-h-40 bg-white"
           required
+          {...invalidProps(CONTACT_FIELD_IDS.detail)}
           rows={8}
           maxLength={CONTACT_LIMITS.detail}
           value={detail}
@@ -158,7 +205,9 @@ export function ContactForm() {
         {needsConsent && (
           <label className="flex items-start gap-2 text-sm">
             <input
+              id={CONTACT_FIELD_IDS.consent}
               type="checkbox"
+              {...invalidProps(CONTACT_FIELD_IDS.consent)}
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
               className="mt-1"
@@ -188,21 +237,34 @@ export function ContactForm() {
       </div>
 
       {status.kind === "error" && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-mirai-error">
           {status.message}
         </p>
       )}
 
+      {repeatNotice > 0 && showMissing && (
+        // 同じ欄にいたまま押したときは、フォーカスが動かず読まれないので、ここで読み上げる
+        <p key={repeatNotice} role="alert" className="sr-only">
+          {missing.map((f) => f.label).join("・")}を入力してください。
+        </p>
+      )}
+
       {missing.length > 0 && (
-        <p id="contact-missing" className="text-sm text-mirai-text-subtle">
-          送信するには、{missing.join("・")}を入力してください。
+        <p
+          id="contact-missing"
+          // 押した後は赤く太く。読み上げでは、移った先の欄の説明としてこの文が読まれる
+          className={`text-sm ${showMissing ? "font-bold text-mirai-error" : "text-mirai-text-subtle"}`}
+        >
+          送信するには、{missing.map((f) => f.label).join("・")}
+          を入力してください。
         </p>
       )}
 
       <Button
         type="submit"
         aria-describedby={missing.length > 0 ? "contact-missing" : undefined}
-        disabled={status.kind === "sending" || missing.length > 0}
+        // 送っている間だけ押せなくする（足りないときは押して案内を出す）
+        aria-disabled={status.kind === "sending"}
       >
         {status.kind === "sending" ? "送信しています…" : "送信する"}
       </Button>

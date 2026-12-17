@@ -86,6 +86,7 @@
   --color-stance-for-badge-start: var(--stance-for-badge-start);
   --color-stance-for-badge-end: var(--stance-for-badge-end);
   --color-stance-against: var(--stance-against);
+  --color-mirai-error: var(--mirai-error);
   --color-stance-against-light: var(--stance-against-light);
   --color-stance-against-bg: var(--stance-against-bg);
   --color-stance-against-badge-bg: var(--stance-against-badge-bg);
@@ -188,6 +189,8 @@
   --stance-for-badge-start: #e2f6f3;
   --stance-for-badge-end: #eef6e2;
   --stance-against: #c9272a;
+  /* 入力の誤り・送れなかった知らせの文字。明るい地でも暗い地でも色の差 4.5 以上 */
+  --mirai-error: #b91c1c;
   --stance-against-light: #d23c3f;
   --stance-against-bg: #fff1f1;
   --stance-against-badge-bg: #ffeaea;
@@ -319,6 +322,7 @@
   --stance-for-badge-start: #1d3a35;
   --stance-for-badge-end: #2a3a1d;
   --stance-against: #f07173;
+  --mirai-error: #f07173;
   --stance-against-light: #f08a8c;
   --stance-against-bg: #331a1b;
   --stance-against-badge-bg: #3d1e1f;
