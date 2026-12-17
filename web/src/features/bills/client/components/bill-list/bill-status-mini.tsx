@@ -11,7 +11,7 @@ const RESULT_LABELS: Partial<Record<BillStatusEnum, string>> = {
   rejected: "否決",
   adopted: "採択",
   partially_adopted: "趣旨採択",
-  reported: "報告",
+  reported: "了承",
 };
 
 /**

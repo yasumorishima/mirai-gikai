@@ -86,3 +86,17 @@ export function isStepDone(
 export function getCurrentStep(status: BillStatusEnum): number {
   return STATUS_TO_STEP[status] ?? 0;
 }
+
+/**
+ * 議案ページの進み具合の、最後の段の文字。結果の言葉を差し替えたとき（撤回・不採択など）は
+ * その言葉。報告の「了承」は可決・否決のどちらでもないので「了承」と出す
+ */
+export function lastStepLabel(
+  status: BillStatusEnum,
+  resultLabel: string | null | undefined,
+  base: string
+): string {
+  if (resultLabel) return resultLabel;
+  if (status === "reported") return "了承";
+  return base;
+}

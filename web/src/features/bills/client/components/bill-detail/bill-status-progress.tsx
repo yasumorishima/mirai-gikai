@@ -5,6 +5,7 @@ import {
   getOrderedSteps,
   isStepDone,
   isWithdrawnResult,
+  lastStepLabel,
 } from "../../../shared/utils/bill-progress";
 
 interface BillStatusProgressProps {
@@ -165,9 +166,8 @@ export function BillStatusProgress({
                   <ProgressStep
                     key={stepNumber}
                     label={
-                      // 結果の言葉を差し替えたとき（撤回・不採択など）は、最後の段もその言葉に
-                      resultLabel && stepNumber === orderedSteps.length
-                        ? resultLabel
+                      stepNumber === orderedSteps.length
+                        ? lastStepLabel(status, resultLabel, step.label)
                         : step.label
                     }
                     stepNumber={stepNumber}
