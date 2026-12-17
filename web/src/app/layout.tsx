@@ -17,7 +17,7 @@ import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site.config";
 import {
   COLOR_SCHEME_INIT_SCRIPT,
-  PRINT_LIGHT_SCRIPT,
+  PRINT_SCRIPT,
 } from "@/lib/color-scheme/color-scheme";
 import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
@@ -109,7 +109,7 @@ export default function RootLayout({
         {/* 印刷するときはライトにする（刷り終わったら戻す） */}
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
-          dangerouslySetInnerHTML={{ __html: PRINT_LIGHT_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: PRINT_SCRIPT }}
         />
       </head>
       <body className="font-sans antialiased bg-mirai-surface-light">

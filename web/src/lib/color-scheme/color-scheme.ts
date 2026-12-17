@@ -26,7 +26,9 @@ export const COLOR_SCHEME_INIT_SCRIPT = `try{if(localStorage.getItem(${JSON.stri
 )})==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}`;
 
 /**
- * 印刷するときはライトにする（ダークのまま刷ると、背景は刷られず明るい字だけが残って読めない）。
- * 刷り終わったら元に戻す。開いた直後に、beforeprint / afterprint に付けておく。
+ * 印刷の前後にすること。開いた直後に、beforeprint / afterprint に付けておく。
+ * - ライトにする（ダークのまま刷ると、背景は刷られず明るい字だけが残って読めない）
+ * - 閉じている欄（会派の賛否の一覧など）を開く（閉じたままだと中身が紙に出ない）
+ * 刷り終わったら、どちらも元に戻す。
  */
-export const PRINT_LIGHT_SCRIPT = `try{window.addEventListener("beforeprint",function(){var h=document.documentElement;if(h.classList.contains("dark")){h.classList.remove("dark");h.style.colorScheme="light";h.dataset.printDark="1"}});window.addEventListener("afterprint",function(){var h=document.documentElement;if(h.dataset.printDark){h.classList.add("dark");h.style.colorScheme="dark";delete h.dataset.printDark}})}catch(e){}`;
+export const PRINT_SCRIPT = `try{window.addEventListener("beforeprint",function(){var h=document.documentElement;if(h.classList.contains("dark")){h.classList.remove("dark");h.style.colorScheme="light";h.dataset.printDark="1"}try{document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.dataset.printOpened="1"})}catch(e){}});window.addEventListener("afterprint",function(){var h=document.documentElement;if(h.dataset.printDark){h.classList.add("dark");h.style.colorScheme="dark";delete h.dataset.printDark}try{document.querySelectorAll("details[data-print-opened]").forEach(function(d){d.open=false;delete d.dataset.printOpened})}catch(e){}})}catch(e){}`;

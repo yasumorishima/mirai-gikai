@@ -40,7 +40,7 @@ export default function MainGroupLayout({
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface outline-none focus-visible:outline-solid focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-mirai-focus"
+          className="min-h-dvh md:min-h-[calc(100dvh-96px)] print:min-h-0 bg-mirai-surface outline-none focus-visible:outline-solid focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-mirai-focus"
         >
           {children}
         </main>

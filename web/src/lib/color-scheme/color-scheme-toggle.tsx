@@ -12,6 +12,8 @@ function apply(scheme: ColorScheme) {
   const root = document.documentElement;
   root.classList.toggle("dark", scheme === "dark");
   root.style.colorScheme = scheme === "dark" ? "dark" : "";
+  // 刷り終わりの知らせが来ないまま切り替えたとき、次の印刷の後に古い明るさへ戻さない
+  delete root.dataset.printDark;
 }
 
 /**

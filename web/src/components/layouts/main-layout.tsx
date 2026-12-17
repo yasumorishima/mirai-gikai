@@ -10,6 +10,13 @@ import {
 } from "@/lib/page-layout-utils";
 import { cn } from "@/lib/utils";
 
+/**
+ * 紙に書くアドレスの元。env.ts を読むと、ほかの環境変数の名前までブラウザに載るので、
+ * 公開してよいこの値だけを直接読む（無いときは env.ts の webUrl と同じ既定）。
+ */
+const PRINT_BASE_URL =
+  process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:3000";
+
 interface MainLayoutProps {
   children: ReactNode;
 }
@@ -22,7 +29,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   return (
     <div
       className={cn(
-        "relative max-w-[700px] mx-auto md:mt-24",
+        "relative max-w-[700px] mx-auto md:mt-24 print:mt-0",
         // インタビューページ以外ではshadowを表示
         !isInterview && "sm:shadow-lg print:shadow-none",
         // TOPページと議案詳細ページのみ、チャットサイドバー用のオフセット
@@ -32,7 +39,9 @@ export function MainLayout({ children }: MainLayoutProps) {
       {/* 紙に刷ったときだけ、どのサイトのどのページかを上に書く（紙からページに戻れるように） */}
       <p className="hidden print:block px-4 pb-4 text-sm text-mirai-text">
         {siteConfig.siteName}
-        <span className="ml-3 break-all">{printPageUrl(pathname)}</span>
+        <span className="ml-3 break-all">
+          {printPageUrl(pathname, PRINT_BASE_URL)}
+        </span>
       </p>
       {children}
     </div>
