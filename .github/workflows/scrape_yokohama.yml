@@ -73,7 +73,8 @@ jobs:
         shell: bash
         run: |
           # 会派ごとの賛否。読んだ PDF は data/yokohama/votes に記録してあるので、新しい PDF だけ読む
-          # （ふだんは一覧のページを 1 回読むだけ）。議案と賛否の対応（bill-votes.json）も作り直す
+          # （ふだんは一覧のページを 1 回読むだけ）。議案と賛否の対応（bill-votes.json）と
+          # 定例会ごとの結果のまとめ（session-results.json）も作り直す
           set +e
           {
             echo

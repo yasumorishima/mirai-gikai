@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run",
     "typecheck": "tsc --noEmit",
-    "summarize": "tsx src/summarize.ts"
+    "summarize": "tsx src/summarize.ts",
+    "build-session-results": "tsx src/session-results.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

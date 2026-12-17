@@ -20,6 +20,7 @@ import {
   WAIT_MS,
   writeIfChanged,
 } from "./scrape";
+import { writeSessionResults } from "./session-results";
 import type { VoteFile } from "./types";
 import { parseVotePdf } from "./votes-pdf";
 
@@ -105,6 +106,8 @@ async function main() {
   if (summary.length === 0) summary.push("新しい PDF はありません");
   // 議案ごとの対応（サイトが読む bill-votes.json）も作り直す
   summary.push(await writeBillVotes());
+  // 定例会ごとの結果のまとめ（会期のページと賛否から。サイトが読む session-results.json）
+  summary.push(await writeSessionResults());
   console.log(summary.join("\n"));
   if (errors.length > 0) {
     console.error(`読めなかった PDF:\n${errors.join("\n")}`);
