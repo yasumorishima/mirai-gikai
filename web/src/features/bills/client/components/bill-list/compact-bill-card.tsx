@@ -5,12 +5,14 @@ import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { getCompactBillTitle } from "../../../shared/utils/compact-bill-title";
-import { getBillImage } from "../../../shared/utils/theme-photo";
+import {
+  getBillImage,
+  getBillImageLabel,
+} from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
 import { OppositionNote } from "./opposition-note";
-import { ThemePhotoLabel } from "./theme-photo-label";
 
 interface CompactBillCardProps {
   bill: BillWithContent;
@@ -29,8 +31,9 @@ export function CompactBillCard({
   title,
 }: CompactBillCardProps) {
   const displayTitle = title ?? getCompactBillTitle(bill);
-  // 議案の写真が無ければテーマのイメージ写真
+  // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
+  const imageLabel = image ? getBillImageLabel(image) : null;
   const statusLabel = "提出";
 
   return (
@@ -74,19 +77,22 @@ export function CompactBillCard({
           )}
         </div>
 
-        {/* サムネイル画像 */}
+        {/* サムネイル画像（小さい絵を隠さないよう、種別の名前・「イメージ」の字は絵の下に出す） */}
         {image && (
-          <div className="relative w-24 h-16 flex-shrink-0 self-center mr-4 rounded-lg overflow-hidden">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              className="object-cover"
-              sizes="96px"
-            />
-            {/* 小さい絵を隠しすぎないよう、字と余白を小さくする */}
-            {image.themePhoto && (
-              <ThemePhotoLabel className="right-1 bottom-1 px-1 text-[0.625rem]" />
+          <div className="flex flex-shrink-0 flex-col items-center gap-1 self-center mr-4">
+            <div className="relative w-24 h-16 rounded-lg overflow-hidden">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className="object-cover"
+                sizes="96px"
+              />
+            </div>
+            {imageLabel && (
+              <span className="text-[0.625rem] leading-none text-muted-foreground">
+                {imageLabel}
+              </span>
             )}
           </div>
         )}

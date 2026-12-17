@@ -33,7 +33,7 @@ export async function BillDetailHeader({
 }: BillDetailHeaderProps) {
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
-  // 議案の写真が無ければテーマのイメージ写真
+  // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
 
   const { shareUrl, shareMessage, thumbnailUrl } = await getBillShareData(bill);
@@ -52,16 +52,16 @@ export async function BillDetailHeader({
               priority
             />
           </div>
-          {image.themePhoto && (
+          {(image.kindImage || image.themePhoto) && (
             <figcaption className="px-4 pt-2 text-xs text-muted-foreground">
-              議案の内容とは関係のない、テーマ「{image.themePhoto.theme}
-              」のイメージ{image.themePhoto.kind === "photo" ? "写真" : "の絵"}
-              です。
+              {image.kindImage
+                ? `「${image.kindImage.label}」の議案を表す絵です。`
+                : `議案の内容とは関係のない、テーマ「${image.themePhoto?.theme}」のイメージの絵です。`}
               <Link
                 href={routes.photoCredits() as Route}
                 className="underline underline-offset-2"
               >
-                写真と絵の出典
+                議案の絵について
               </Link>
             </figcaption>
           )}

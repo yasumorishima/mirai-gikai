@@ -1,10 +1,16 @@
 import { cn } from "@/lib/utils";
 
 /**
- * テーマのイメージ写真の隅に出す小さな「イメージ」の文字。
- * 一覧だけを見た人が、議案に関わる写真だと思わないように。
+ * 議案の種別の絵・テーマの絵の隅に出す小さな字（種別の名前か「イメージ」）。
+ * 一覧だけを見た人が、議案そのものの写真だと思わないように。
  */
-export function ThemePhotoLabel({ className }: { className?: string }) {
+export function ThemePhotoLabel({
+  label,
+  className,
+}: {
+  label: string;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
@@ -12,7 +18,7 @@ export function ThemePhotoLabel({ className }: { className?: string }) {
         className
       )}
     >
-      イメージ
+      {label}
     </span>
   );
 }

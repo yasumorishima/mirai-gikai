@@ -59,7 +59,7 @@ export const policyLinks: FooterPolicyLink[] = [
     href: routes.privacy(),
   },
   {
-    label: "写真と絵の出典",
+    label: "議案の絵について",
     href: routes.photoCredits(),
   },
   /**
