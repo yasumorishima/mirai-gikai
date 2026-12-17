@@ -22,3 +22,18 @@ export function parseFontSize(value: string | null | undefined): FontSize {
 export const FONT_SIZE_INIT_SCRIPT = `try{if(localStorage.getItem(${JSON.stringify(
   FONT_SIZE_STORAGE_KEY
 )})==="large")document.documentElement.dataset.fontSize="large"}catch(e){}`;
+
+/**
+ * ボタンの文字。見せる言葉（visible）の前後に、読み上げだけで読む言葉を足し、
+ * 「文字を大きくする」「文字を標準に戻す」と読ませる。名前に見えている言葉を
+ * そのまま含めることで、声で操作する人が「大きく」「標準」で押せる。
+ */
+export function fontSizeButtonLabel(size: FontSize): {
+  before: string;
+  visible: string;
+  after: string;
+} {
+  return size === "large"
+    ? { before: "文字を", visible: "標準", after: "に戻す" }
+    : { before: "文字を", visible: "大きく", after: "する" };
+}
