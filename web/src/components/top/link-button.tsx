@@ -1,14 +1,17 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 interface LinkButtonProps {
   href: string;
+  /** 飾りのアイコン（文字があるので読み上げない） */
   icon: {
     src: string;
-    alt: string;
     width: number;
     height: number;
+    /** 一色の絵。ダークでは白く見せる（黒や紺のままだと暗い背景に沈む） */
+    monochrome?: boolean;
   };
   children: ReactNode;
   target?: string;
@@ -31,19 +34,13 @@ export function LinkButton({
       <a href={href} target={target} rel={rel}>
         <Image
           src={icon.src}
-          alt={icon.alt}
+          alt=""
           width={icon.width}
           height={icon.height}
-          className="flex-shrink-0"
+          className={`flex-shrink-0${icon.monochrome ? " dark:brightness-0 dark:invert" : ""}`}
         />
         <span className="text-[0.9375rem] font-bold">{children}</span>
-        <Image
-          src="/icons/arrow-right.svg"
-          alt=""
-          width={16}
-          height={15}
-          className="flex-shrink-0"
-        />
+        <ArrowRight aria-hidden className="size-4 flex-shrink-0" />
       </a>
     </Button>
   );

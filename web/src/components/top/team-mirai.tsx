@@ -51,7 +51,7 @@ export function TeamMirai() {
               href="https://team-mir.ai/"
               icon={{
                 src: "/icons/info-icon.svg",
-                alt: "",
+                monochrome: true,
                 width: 23,
                 height: 22,
               }}
@@ -63,7 +63,7 @@ export function TeamMirai() {
               href="https://team-mir.ai/#donation"
               icon={{
                 src: "/icons/heart-icon.svg",
-                alt: "",
+                monochrome: true,
                 width: 18,
                 height: 17,
               }}
