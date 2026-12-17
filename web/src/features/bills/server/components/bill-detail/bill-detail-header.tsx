@@ -46,7 +46,7 @@ export async function BillDetailHeader({
     <div className="mb-8 bg-white rounded-b-4xl">
       {image ? (
         <figure>
-          <div className="relative w-full h-72 md:h-80">
+          <div className="relative w-full h-72 md:h-80 print:h-40">
             <Image
               src={image.src}
               alt={image.alt}
@@ -71,7 +71,7 @@ export async function BillDetailHeader({
           )}
         </figure>
       ) : (
-        <div className="w-full h-32 md:h-20 bg-white-100" />
+        <div className="w-full h-32 md:h-20 bg-white-100 print:h-0" />
       )}
 
       <div data-difficulty-content className="px-4 pt-8 mb-3">

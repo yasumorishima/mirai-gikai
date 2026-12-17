@@ -5,6 +5,7 @@ import {
   isInterviewPage,
   isInterviewSection,
   isMainPage,
+  printPageUrl,
 } from "./page-layout-utils";
 
 describe("isMainPage", () => {
@@ -87,5 +88,16 @@ describe("extractBillIdFromPath", () => {
 
   it("returns null for the top page", () => {
     expect(extractBillIdFromPath("/")).toBeNull();
+  });
+});
+
+describe("printPageUrl", () => {
+  it("本番のアドレスにパスをつなぐ（末尾の / は重ねない）", () => {
+    expect(printPageUrl("/bills/abc", "https://example.com/")).toBe(
+      "https://example.com/bills/abc"
+    );
+    expect(printPageUrl("/", "https://example.com")).toBe(
+      "https://example.com/"
+    );
   });
 });

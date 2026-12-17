@@ -15,7 +15,10 @@ import type { Metadata, Viewport } from "next";
 import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site.config";
-import { COLOR_SCHEME_INIT_SCRIPT } from "@/lib/color-scheme/color-scheme";
+import {
+  COLOR_SCHEME_INIT_SCRIPT,
+  PRINT_LIGHT_SCRIPT,
+} from "@/lib/color-scheme/color-scheme";
 import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
 import { feedPath } from "@/lib/routes";
@@ -102,6 +105,11 @@ export default function RootLayout({
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
           dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_INIT_SCRIPT }}
+        />
+        {/* 印刷するときはライトにする（刷り終わったら戻す） */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
+          dangerouslySetInnerHTML={{ __html: PRINT_LIGHT_SCRIPT }}
         />
       </head>
       <body className="font-sans antialiased bg-mirai-surface-light">

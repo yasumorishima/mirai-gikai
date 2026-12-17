@@ -25,7 +25,7 @@ export function Footer({ disclaimer }: FooterProps) {
 
   return (
     <footer className="bg-mirai-gradient text-slate-900">
-      <div className="mx-auto flex w-full max-w-[500px] flex-col items-center px-6 py-14 pb-20 text-center">
+      <div className="mx-auto flex w-full max-w-[500px] flex-col items-center px-6 py-14 pb-20 text-center print:py-4">
         {siteConfig.features.showTeamMiraiSection && <FooterLogoSection />}
         <FooterPrimaryLinks />
         <FooterPolicies />
@@ -60,7 +60,7 @@ function FooterLogoSection() {
 
 function FooterPrimaryLinks() {
   return (
-    <nav aria-label="主要リンク" className="w-full mb-5">
+    <nav aria-label="主要リンク" className="w-full mb-5 print:hidden">
       <ul
         className="
       flex flex-col items-center gap-3 text-[0.875rem] font-semibold text-slate-800
@@ -87,7 +87,7 @@ function FooterPrimaryLinks() {
 
 function FooterPolicies() {
   return (
-    <div className="flex flex-col items-center text-[0.75rem] font-semibold text-slate-800 mb-5">
+    <div className="flex flex-col items-center text-[0.75rem] font-semibold text-slate-800 mb-5 print:hidden">
       <ul className="flex flex-wrap justify-center gap-x-2 gap-y-1">
         {policyLinks.map((policy, index) => (
           <li key={policy.label} className="flex items-center gap-2">

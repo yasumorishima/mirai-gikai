@@ -24,3 +24,9 @@ export function parseColorScheme(
 export const COLOR_SCHEME_INIT_SCRIPT = `try{if(localStorage.getItem(${JSON.stringify(
   COLOR_SCHEME_STORAGE_KEY
 )})==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}`;
+
+/**
+ * 印刷するときはライトにする（ダークのまま刷ると、背景は刷られず明るい字だけが残って読めない）。
+ * 刷り終わったら元に戻す。開いた直後に、beforeprint / afterprint に付けておく。
+ */
+export const PRINT_LIGHT_SCRIPT = `try{window.addEventListener("beforeprint",function(){var h=document.documentElement;if(h.classList.contains("dark")){h.classList.remove("dark");h.style.colorScheme="light";h.dataset.printDark="1"}});window.addEventListener("afterprint",function(){var h=document.documentElement;if(h.dataset.printDark){h.classList.add("dark");h.style.colorScheme="dark";delete h.dataset.printDark}})}catch(e){}`;

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   COLOR_SCHEME_INIT_SCRIPT,
   COLOR_SCHEME_STORAGE_KEY,
+  PRINT_LIGHT_SCRIPT,
   parseColorScheme,
 } from "./color-scheme";
 
@@ -59,5 +60,47 @@ describe("COLOR_SCHEME_INIT_SCRIPT", () => {
         localStorage
       )
     ).not.toThrow();
+  });
+});
+
+describe("PRINT_LIGHT_SCRIPT", () => {
+  const setup = (dark: boolean) => {
+    const classes = new Set<string>(dark ? ["dark"] : []);
+    const html = {
+      classList: {
+        add: (c: string) => classes.add(c),
+        remove: (c: string) => classes.delete(c),
+        contains: (c: string) => classes.has(c),
+      },
+      style: { colorScheme: dark ? "dark" : "" },
+      dataset: {} as Record<string, string>,
+    };
+    const handlers: Record<string, () => void> = {};
+    const window = {
+      addEventListener: (name: string, fn: () => void) => {
+        handlers[name] = fn;
+      },
+    };
+    new Function("window", "document", PRINT_LIGHT_SCRIPT)(window, {
+      documentElement: html,
+    });
+    return { classes, html, handlers };
+  };
+
+  it("刷るあいだだけダークを外し、刷り終わったら戻す", () => {
+    const { classes, html, handlers } = setup(true);
+    handlers.beforeprint();
+    expect(classes.has("dark")).toBe(false);
+    expect(html.style.colorScheme).toBe("light");
+    handlers.afterprint();
+    expect(classes.has("dark")).toBe(true);
+    expect(html.style.colorScheme).toBe("dark");
+  });
+
+  it("ライトのときは何も変えない", () => {
+    const { classes, handlers } = setup(false);
+    handlers.beforeprint();
+    handlers.afterprint();
+    expect(classes.has("dark")).toBe(false);
   });
 });

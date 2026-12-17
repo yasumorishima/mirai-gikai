@@ -1,3 +1,4 @@
+import { env } from "@/lib/env";
 /**
  * ページレイアウトに関するユーティリティ
  *
@@ -31,4 +32,12 @@ export function isInterviewSection(pathname: string): boolean {
 export function extractBillIdFromPath(pathname: string): string | null {
   const match = pathname.match(/\/bills\/([^/]+)/);
   return match ? match[1] : null;
+}
+
+/** 紙に刷ったときに書く、そのページのアドレス（本番のアドレス + パス） */
+export function printPageUrl(
+  pathname: string,
+  baseUrl: string = env.webUrl
+): string {
+  return `${baseUrl.replace(/\/+$/, "")}${pathname}`;
 }
