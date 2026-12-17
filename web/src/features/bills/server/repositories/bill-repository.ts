@@ -11,6 +11,28 @@ import { isRowNotFound } from "../../shared/utils/is-row-not-found";
 /**
  * 公開済み議案を難易度コンテンツ付きで取得
  */
+/**
+ * RSS に載せる議案（公開中で、出された日のあるもの。出された日の新しい順に limit 件。やさしい要約の題と要旨だけ）。
+ * 出された日の無い議案（古い請願など）は並びの先頭に来てしまうので入れない。
+ */
+export async function findLatestPublishedBillsForFeed(limit: number) {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("bills")
+    .select("id, name, published_at, bill_contents!inner (title, summary)")
+    .eq("publish_status", "published")
+    .eq("bill_contents.difficulty_level", "normal")
+    .not("published_at", "is", null)
+    .order("published_at", { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`Failed to fetch feed bills: ${error.message}`);
+  }
+
+  return data;
+}
+
 export async function findPublishedBillsWithContents(
   difficultyLevel: DifficultyLevelEnum
 ) {

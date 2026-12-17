@@ -17,6 +17,10 @@ export async function GET() {
     now: new Date(),
   });
   return new Response(xml, {
-    headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
+    headers: {
+      "Content-Type": "application/rss+xml; charset=utf-8",
+      // RSS リーダーが何度読みに来ても、10 分は CDN にためたものを返す
+      "Cache-Control": "public, s-maxage=600, stale-while-revalidate=600",
+    },
   });
 }
