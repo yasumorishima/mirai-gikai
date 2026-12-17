@@ -519,3 +519,14 @@ html[data-difficulty-changed] [data-difficulty-content] {
     box-shadow: 0 0 0 4px #f5b301;
   }
 }
+
+/*
+ * 印刷（紙・PDF）。押すためのボタンは紙では使えないので出さない。
+ * 上の帯は print:hidden、紙の上のサイト名とアドレスは main-layout.tsx で出す
+ */
+@media print {
+  button,
+  [data-slot="button"] {
+    display: none !important;
+  }
+}
