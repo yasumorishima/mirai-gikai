@@ -26,7 +26,7 @@ export function BillSearchForm({
         maxLength={SEARCH_QUERY_MAX_LENGTH}
         placeholder="例：保育、道路、予算"
         // 16px 未満だと iPhone が入力時に拡大する
-        className="h-12 min-w-0 flex-1 rounded-full border border-black/30 bg-white px-5 text-base outline-none focus:border-black"
+        className="h-12 min-w-0 flex-1 rounded-full border border-black/30 bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
       />
       <button
         type="submit"
