@@ -32,22 +32,29 @@ export function BillStartDates({ starts, status }: BillStartDatesProps) {
   const { shown, folded } = splitShownStartLines(view.lines);
 
   return (
-    <div className="mt-4 flex gap-2 text-sm">
-      <CalendarDays className="size-5 shrink-0 text-primary-accent" />
+    <div className="flex gap-2 text-sm">
+      <CalendarDays
+        className="size-5 shrink-0 text-primary-accent"
+        aria-hidden
+      />
       <div>
         <p className="font-bold">いつから</p>
+        {/* 採決前の一言は、読み上げでも日付より先に聞こえるよう前に置く */}
+        {view.note && (
+          <p className="mt-1 text-xs text-muted-foreground">{view.note}</p>
+        )}
         <StartLines lines={shown} />
         {folded.length > 0 && (
           <details className="group mt-1">
             <summary className="flex cursor-pointer list-none items-center gap-1 py-1 font-bold text-primary-accent [&::-webkit-details-marker]:hidden">
-              あと{folded.length}つの日を見る
-              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+              あと{folded.length}件の日を見る
+              <ChevronDown
+                className="h-4 w-4 transition-transform group-open:rotate-180"
+                aria-hidden
+              />
             </summary>
             <StartLines lines={folded} />
           </details>
-        )}
-        {view.note && (
-          <p className="mt-1 text-xs text-muted-foreground">{view.note}</p>
         )}
       </div>
     </div>

@@ -44,6 +44,15 @@ describe("buildStartDatesView", () => {
     { date: "2027-01-01", what: "教員に足す額" },
   ];
 
+  it.each([
+    "approved",
+    "reported",
+    "adopted",
+    "partially_adopted",
+  ] as const)("結果が出た議案（%s）は一言を添えない", (status) => {
+    expect(buildStartDatesView(starts, status)?.note).toBeNull();
+  });
+
   it("可決した議案は日付を並べ、一言は添えない", () => {
     expect(buildStartDatesView(starts, "approved")).toEqual({
       lines: [

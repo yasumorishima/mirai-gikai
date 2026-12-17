@@ -88,6 +88,10 @@ export async function BillDetailHeader({
             )}
           </div>
         </div>
+      </div>
+
+      {/* 始まる日は難易度で変わらないので、切り替えの対象（data-difficulty-content）の外に置く */}
+      <div className="px-4 mb-3 empty:hidden">
         <BillStartDates starts={starts} status={bill.status} />
       </div>
 
