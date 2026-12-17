@@ -11,6 +11,9 @@ export function scheduleSessionAnchor(slug: string) {
   return `session-${slug}`;
 }
 
+/** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
+export const feedPath = () => "/feed.xml" as const;
+
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,

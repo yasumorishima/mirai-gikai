@@ -13,11 +13,12 @@ import "@fontsource/lexend-giga/900.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import NextTopLoader from "nextjs-toploader";
-import { siteConfig } from "@/config/site.config";
 import type { ReactNode } from "react";
-import { env } from "@/lib/env";
+import { siteConfig } from "@/config/site.config";
 import { COLOR_SCHEME_INIT_SCRIPT } from "@/lib/color-scheme/color-scheme";
+import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
+import { feedPath } from "@/lib/routes";
 
 const isDev = process.env.NODE_ENV === "development";
 const ogImage = {
@@ -39,6 +40,17 @@ export const metadata: Metadata = {
     apple: "/icons/pwa/icon_ios.png",
   },
   manifest: "/manifest.json",
+  // RSS リーダーがページから見つけられるように
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        {
+          url: feedPath(),
+          title: `${siteConfig.siteName}（新しく要約を載せた議案）`,
+        },
+      ],
+    },
+  },
   openGraph: {
     title: siteConfig.siteName,
     description: siteConfig.siteDescription,
