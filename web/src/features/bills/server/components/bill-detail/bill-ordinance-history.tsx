@@ -8,7 +8,7 @@ import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label"
 import type { OrdinanceHistoryItem } from "../../../shared/utils/ordinance-history";
 
 interface BillOrdinanceHistoryProps {
-  ordinance: string;
+  ordinances: string[];
   items: OrdinanceHistoryItem[];
 }
 
@@ -58,7 +58,7 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
  * 要約のまだ無い議案はページが無いので、名前と結果だけを出す。
  */
 export function BillOrdinanceHistory({
-  ordinance,
+  ordinances,
   items,
 }: BillOrdinanceHistoryProps) {
   const shown = items.slice(0, SHOWN);
@@ -73,7 +73,7 @@ export function BillOrdinanceHistory({
       </h2>
       <p className="mb-4 text-sm text-mirai-text">
         <Phrased
-          text={`「${ordinance}」を変えたり作ったりした、ほかの議案です（新しい定例会から）。`}
+          text={`${ordinances.map((o) => `「${o}」`).join("と")}を変えたり作ったりした、ほかの議案です（新しい定例会から）。`}
         />
       </p>
       <ul className="flex flex-col gap-3">

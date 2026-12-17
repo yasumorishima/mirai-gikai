@@ -5,17 +5,16 @@ import { CACHE_TAGS } from "@/lib/cache-tags";
 import {
   buildOrdinanceHistory,
   type OrdinanceBill,
-  ordinanceNameOf,
-  rawOrdinanceNameOf,
+  ordinanceNamesOf,
+  rawOrdinanceNamesOf,
 } from "../../shared/utils/ordinance-history";
 import { toIlikePattern } from "../../shared/utils/search-query";
 import { findBillsByNamePattern } from "../repositories/bill-repository";
 
-/** 同じ条例の議案（その条例の名前が入る議案を読み、名前の形で絞る前のもの） */
+/** 条例の名前が入る議案（名前の形で絞る前のもの） */
 const _getCachedBillsOfOrdinance = unstable_cache(
-  async (ordinance: string, rawName: string): Promise<OrdinanceBill[]> => {
-    // 全角・半角の違う書き方の議案も拾うため、2 つの形で探す
-    const patterns = [...new Set([rawName, ordinance])].map(toIlikePattern);
+  async (names: string[]): Promise<OrdinanceBill[]> => {
+    const patterns = names.map(toIlikePattern);
     const rows = (
       await Promise.all(patterns.map((p) => findBillsByNamePattern(p)))
     ).flat();
@@ -35,12 +34,19 @@ const _getCachedBillsOfOrdinance = unstable_cache(
 );
 
 /** 議案ページの「同じ条例のほかの議案」（条例の議案でない・ほかに無いときは null） */
-export async function getOrdinanceHistory(bill: { id: string; name: string }) {
-  const ordinance = ordinanceNameOf(bill.name);
-  const rawName = rawOrdinanceNameOf(bill.name);
-  if (!ordinance || !rawName) return null;
+export async function getOrdinanceHistory(bill: {
+  id: string;
+  name: string;
+  bill_number: string | null;
+}) {
+  const ordinances = ordinanceNamesOf(bill);
+  if (ordinances.length === 0) return null;
+  // 全角・半角の違う書き方の議案も拾うため、書かれたままの形とそろえた形の両方で探す
+  const names = [
+    ...new Set([...rawOrdinanceNamesOf(bill.name), ...ordinances]),
+  ].sort();
   const [bills, sessions] = await Promise.all([
-    _getCachedBillsOfOrdinance(ordinance, rawName),
+    _getCachedBillsOfOrdinance(names),
     getAllCouncilSessions(),
   ]);
   return buildOrdinanceHistory(bill, bills, sessions);
