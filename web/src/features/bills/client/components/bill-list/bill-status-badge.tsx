@@ -25,7 +25,7 @@ function getCardStatusLabel(status: BillStatusEnum): string {
     case "partially_adopted":
       return "趣旨採択";
     case "reported":
-      return "専決処分報告";
+      return "了承";
     default:
       return "議案上程前";
   }

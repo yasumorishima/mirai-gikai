@@ -5,6 +5,7 @@ import {
   getOrderedSteps,
   isStepDone,
   isWithdrawnResult,
+  lastStepLabel,
 } from "../../../shared/utils/bill-progress";
 
 interface BillStatusProgressProps {
@@ -44,7 +45,7 @@ const STATUS_LABELS: Record<BillStatusEnum, string> = {
   rejected: "否決",
   adopted: "採択",
   partially_adopted: "趣旨採択",
-  reported: "専決処分報告",
+  reported: "了承",
 };
 
 // ステータスバッジコンポーネント
@@ -165,9 +166,8 @@ export function BillStatusProgress({
                   <ProgressStep
                     key={stepNumber}
                     label={
-                      // 結果の言葉を差し替えたとき（撤回・不採択など）は、最後の段もその言葉に
-                      resultLabel && stepNumber === orderedSteps.length
-                        ? resultLabel
+                      stepNumber === orderedSteps.length
+                        ? lastStepLabel(status, resultLabel, step.label)
                         : step.label
                     }
                     stepNumber={stepNumber}

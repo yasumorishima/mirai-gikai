@@ -7,6 +7,7 @@ import {
   getStepState,
   isStepDone,
   isWithdrawnResult,
+  lastStepLabel,
 } from "./bill-progress";
 
 const BASE_STEPS = [
@@ -156,5 +157,19 @@ describe("isStepDone", () => {
       false,
       true,
     ]);
+  });
+});
+
+describe("lastStepLabel", () => {
+  test("ふつうは段の文字のまま", () => {
+    expect(lastStepLabel("approved", null, "可決\n/否決")).toBe("可決\n/否決");
+  });
+
+  test("結果の言葉を差し替えたときはその言葉", () => {
+    expect(lastStepLabel("rejected", "撤回", "可決\n/否決")).toBe("撤回");
+  });
+
+  test("報告の了承は「了承」（可決・否決のどちらでもない）", () => {
+    expect(lastStepLabel("reported", null, "可決\n/否決")).toBe("了承");
   });
 });

@@ -25,6 +25,10 @@ describe("getCardStatusLabel", () => {
     expect(getCardStatusLabel(status)).toBe(expected);
   });
 
+  it("reported → 了承（専決処分報告に限らず、繰越計算書等報告・予算執行実績報告も含むため）", () => {
+    expect(getCardStatusLabel("reported")).toBe("了承");
+  });
+
   it("preparing → 議案上程前", () => {
     expect(getCardStatusLabel("preparing")).toBe("議案上程前");
   });
