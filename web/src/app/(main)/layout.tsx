@@ -36,10 +36,11 @@ export default function MainGroupLayout({
           本文へ移動
         </a>
         <Header />
+        {/* 「本文へ移動」で移ったとき、本文のまわりに枠を出して、移ったことを目でも分かるように（マウスで押したときは出ない） */}
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface outline-none"
+          className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface outline-none focus-visible:outline-solid focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-mirai-focus"
         >
           {children}
         </main>
