@@ -1,6 +1,7 @@
-import type { Route } from "next";
 import { ExternalLink } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import type { ComingSoonBill } from "@/features/bills/shared/types";
 import { Card, CardContent } from "../ui/card";
@@ -48,6 +49,7 @@ export function ComingSoonSection({ bills }: ComingSoonSectionProps) {
           {siteConfig.councilName}のすべての議案は{" "}
           <span className="underline">{siteConfig.councilName}情報へ</span>
           <ExternalLink className="h-3 w-3" />
+          <NewTabNote />
         </Link>
       </div>
     </section>
@@ -94,6 +96,7 @@ function ComingSoonBillCard({ bill }: { bill: ComingSoonBill }) {
         className="block"
       >
         {content}
+        <NewTabNote />
       </Link>
     );
   }

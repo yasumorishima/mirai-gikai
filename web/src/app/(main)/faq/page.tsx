@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
-import { routes } from "@/lib/routes";
 import {
   LegalPageLayout,
   LegalParagraph,
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
+import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: `よくあるご質問 | ${siteConfig.siteName}`,
@@ -48,6 +49,7 @@ function ContactLink() {
       className={className}
     >
       連絡先
+      <NewTabNote />
     </a>
   );
 }
@@ -88,6 +90,7 @@ const faqs: FaqItem[] = [
           className="underline underline-offset-2"
         >
           {siteConfig.councilName}公式サイト
+          <NewTabNote />
         </a>
         <Phrased text="に公開されている情報をもとに掲載しています。最新情報や正確な内容については公式サイトをご確認ください。" />
       </>

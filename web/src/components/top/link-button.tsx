@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 
 interface LinkButtonProps {
   href: string;
@@ -41,6 +42,7 @@ export function LinkButton({
         />
         <span className="text-[0.9375rem] font-bold">{children}</span>
         <ArrowRight aria-hidden className="size-4 flex-shrink-0" />
+        {target === "_blank" && <NewTabNote />}
       </a>
     </Button>
   );

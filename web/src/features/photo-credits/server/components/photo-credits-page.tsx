@@ -5,6 +5,7 @@ import {
   LegalParagraph,
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import {
   PHOTO_LICENSE,
@@ -44,6 +45,7 @@ function ExternalLinkText({
       className={linkClass}
     >
       {children}
+      <NewTabNote />
     </a>
   );
 }

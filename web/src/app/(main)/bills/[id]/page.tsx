@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
-import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { BillDetailLayout } from "@/features/bills/server/components/bill-detail/bill-detail-layout";
+import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
 
@@ -20,7 +21,7 @@ export async function generateMetadata({
 
   if (!bill) {
     return {
-      title: "議案が見つかりません",
+      title: `議案が見つかりません | ${siteConfig.siteName}`,
     };
   }
 
@@ -34,7 +35,7 @@ export async function generateMetadata({
     bill.share_thumbnail_url || bill.thumbnail_url || defaultOgpUrl;
 
   return {
-    title: bill.name,
+    title: `${bill.name} | ${siteConfig.siteName}`,
     description: description,
     alternates: {
       canonical: routes.billDetail(bill.id),
