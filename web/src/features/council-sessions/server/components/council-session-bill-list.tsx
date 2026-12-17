@@ -12,9 +12,12 @@ import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
 import {
   describeSession,
+  sessionStatus,
   todayInJapan,
 } from "../../shared/utils/session-period";
+import { getSessionResult } from "../loaders/get-session-results";
 import { AboutCouncilSessions } from "./about-council-sessions";
+import { SessionResultsSummary } from "./session-results-summary";
 
 type Props = {
   session: CouncilSession;
@@ -38,11 +41,17 @@ export function CouncilSessionBillList({
   // 要約は新しい定例会から順に足しているので、まだ載せていない議案がある回がある
   const unsummarized =
     totalBillCount != null ? Math.max(0, totalBillCount - bills.length) : 0;
+  const today = todayInJapan();
   const sessionDescription = describeSession(
     session.start_date,
     session.end_date,
-    todayInJapan()
+    today
   );
+  // 終わった回だけ、結果ごとの議案の数を出す
+  const results =
+    sessionStatus(session.start_date, session.end_date, today) === "closed"
+      ? getSessionResult(session.slug)
+      : null;
 
   return (
     <div className="flex flex-col gap-8">
@@ -69,6 +78,14 @@ export function CouncilSessionBillList({
           </p>
         )}
       </div>
+
+      {/* 終わった回は、結果ごとの議案の数（評価は書かない） */}
+      {results && results.total > 0 && (
+        <SessionResultsSummary
+          results={results}
+          hasUnsummarized={unsummarized > 0}
+        />
+      )}
 
       <AboutCouncilSessions />
 

@@ -22,6 +22,7 @@ import {
   parseUpcomingSchedule,
 } from "./parse-schedule";
 import { parseSessionIndex, parseSessionPage } from "./parse-session";
+import { writeSessionResults } from "./session-results";
 import type { ScheduleFile, ScrapedSession } from "./types";
 
 export const INDEX_URL = "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/";
@@ -144,6 +145,12 @@ async function main() {
     summary.push(await writeBillVotes());
   } catch (e) {
     errors.push(`賛否の対応: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  try {
+    // 会期の結果が変わると、定例会ごとの結果のまとめ（session-results.json）も変わる
+    summary.push(await writeSessionResults());
+  } catch (e) {
+    errors.push(`結果のまとめ: ${e instanceof Error ? e.message : String(e)}`);
   }
   try {
     summary.push(await scrapeSchedule());
