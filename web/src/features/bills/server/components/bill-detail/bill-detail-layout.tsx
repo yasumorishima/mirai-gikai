@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
@@ -14,9 +15,11 @@ import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label"
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
+import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
+import { BillOrdinanceHistory } from "./bill-ordinance-history";
 import { BillVoteCard } from "./bill-vote-card";
 
 interface BillDetailLayoutProps {
@@ -36,6 +39,13 @@ export async function BillDetailLayout({
           (s) => s.id === bill.council_session_id
         )?.start_date ?? null)
       : null;
+
+  // 同じ条例のほかの議案（読めなくてもページは出す。欄を出さないだけ）
+  const ordinanceHistory = await getOrdinanceHistory(bill).catch((e) => {
+    unstable_rethrow(e);
+    console.error("同じ条例の議案を読めませんでした", e);
+    return null;
+  });
 
   // インタビュー機能が無効なら読まない（無効のときはインタビューの表が無いデータベースもある）
   const [interviewConfig, publicReportsResult] = siteConfig.features.aiInterview
@@ -102,6 +112,14 @@ export async function BillDetailLayout({
             sessionStartDate={sessionStartDate}
           />
         </div>
+        {ordinanceHistory && (
+          <div className="my-8">
+            <BillOrdinanceHistory
+              ordinance={ordinanceHistory.ordinance}
+              items={ordinanceHistory.items}
+            />
+          </div>
+        )}
         {/* シェアボタン */}
         <div className="my-8">
           <BillShareButtons bill={bill} />
