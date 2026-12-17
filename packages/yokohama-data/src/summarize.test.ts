@@ -2,13 +2,16 @@ import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import { parseContentFile } from "./build-sync";
 import {
+  buildRequest,
   checkRules,
   classifyApiError,
   costOf,
   draftSchema,
   finalText,
   longestCommonRun,
+  looksGarbled,
   periodStart,
+  readableRatio,
   StopError,
   safeLine,
   selectTargets,
@@ -316,5 +319,57 @@ describe("periodStart / spentSince", () => {
 describe("safeLine", () => {
   it("メンションと改行を無害にする", () => {
     expect(safeLine("直した\n@someone へ")).toBe("直した ＠someone へ");
+  });
+});
+
+describe("looksGarbled", () => {
+  it("ふつうの議案の文字は化けていない", () => {
+    const text =
+      "令和７年度横浜市一般会計歳入歳出決算\n歳入 330,409,292,998円（△1,234円）\n第１条　この条例は、公布の日から施行する。";
+    expect(readableRatio(text)).toBeGreaterThan(0.97);
+    expect(looksGarbled(text)).toBe(false);
+  });
+
+  it("対応表の無いフォントの PDF の文字（字母・カンナダ文字など）は化けている", () => {
+    // 令和8年第3回 決算市第2号の pdftotext の出だし
+    const text =
+      "ᅜẸ೺ᗣಖ㝤 ௧ ࿴ 㸵 ᖺ ᗘ ᶓ ὾ ᕷ ᅜ Ẹ ೺ ᗣ ಖ 㝤 ஦ ᴗ ㈝ ఍ ィ ṓ ධ ṓ ฟ Ỵ ⟬ 㸦෇㸧 㻝 ᅜẸ೺ᗣಖ㝤ᩱ";
+    expect(readableRatio(text)).toBeLessThan(0.2);
+    expect(looksGarbled(text)).toBe(true);
+  });
+
+  it("空の文字は化けている扱い", () => {
+    expect(looksGarbled("   \n")).toBe(true);
+  });
+});
+
+describe("buildRequest", () => {
+  it("PDF が無ければ資料の文字と指示だけを送る", () => {
+    const req = buildRequest("決まり", { text: "資料" }, "書いて");
+    expect(req.messages[0].content).toEqual([
+      { type: "text", text: "資料", cache_control: { type: "ephemeral" } },
+      { type: "text", text: "書いて" },
+    ]);
+  });
+
+  it("化けた PDF は資料の前に添付し、PDF ごとキャッシュする", () => {
+    const req = buildRequest(
+      "決まり",
+      { text: "資料", pdf: "JVBERi0=" },
+      "書いて"
+    );
+    expect(req.messages[0].content).toEqual([
+      {
+        type: "document",
+        source: {
+          type: "base64",
+          media_type: "application/pdf",
+          data: "JVBERi0=",
+        },
+        title: "議案 PDF",
+      },
+      { type: "text", text: "資料", cache_control: { type: "ephemeral" } },
+      { type: "text", text: "書いて" },
+    ]);
   });
 });
