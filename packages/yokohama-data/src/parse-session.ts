@@ -555,7 +555,7 @@ export function mapResultToStatus(
   if (result.includes("趣旨採択") || result.includes("一部採択")) {
     return "partially_adopted";
   }
-  // 専決処分報告などの「了承」（サイトでは「専決処分報告」と表示される）
+  // 専決処分報告・繰越計算書等報告などの「了承」（サイトでは「了承」と表示される）
   if (result.includes("了承")) return "reported";
   // 撤回・取り下げは列挙型に無いので rejected にする（status_note に原文を残す）
   if (/不採択|否決|不認定|不承認|不同意|撤回|取り下げ|取下げ/.test(result)) {
