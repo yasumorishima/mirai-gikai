@@ -227,12 +227,61 @@ function pdfToText(pdf: string, txt: string): void {
   if (r.status !== 0) throw new Error(`pdftotext が失敗: ${r.stderr}`);
 }
 
-/** 資料のテキスト（PDF。取れない・壊れている・画像だけなら「内容：」の文） */
+/** 文字のうち、ふつうの日本語の文書に出る文字の割合（空白は数えない） */
+export function readableRatio(text: string): number {
+  // 康熙部首（⽇）・互換漢字（塚 U+FA10）などは、ふつうの字にそろえてから数える
+  const chars = Array.from(text.normalize("NFKC").replace(/\s+/g, ""));
+  if (chars.length === 0) return 0;
+  const ok = chars.filter((c) => {
+    const o = c.codePointAt(0) ?? 0;
+    return (
+      (o >= 0x20 && o < 0x7f) || // 英数字・記号
+      (o >= 0xa0 && o <= 0xff) || // ° ± × ÷ など
+      (o >= 0x2000 && o <= 0x27bf) || // 記号・℃・ローマ数字・矢印・①・罫線・△・★
+      (o >= 0x2e80 && o <= 0x2fdf) || // 部首
+      (o >= 0x3000 && o <= 0x30ff) || // 句読点・かな
+      (o >= 0x31f0 && o <= 0x4dbf) || // 小さいカタカナ・㈱・㎡・漢字（拡張 A）
+      (o >= 0x4e00 && o <= 0x9fff) || // 漢字
+      (o >= 0xf900 && o <= 0xfaff) || // 互換漢字
+      (o >= 0xff00 && o <= 0xffef) || // 全角の英数字・記号・半角カナ
+      (o >= 0x20000 && o <= 0x2ffff) // 漢字（拡張 B〜）
+    );
+  });
+  return ok.length / chars.length;
+}
+
+/** 割合を見るページの最小の字数（表紙などの短いページは数えない） */
+const MIN_PAGE_CHARS = 30;
+
+/**
+ * pdftotext の文字が化けているか。フォントの対応表が無い PDF は、ハングルの字母や
+ * カンナダ文字などの別の字になり、数字も消える。添付の表のページだけ化けることもあるので、
+ * ページ（\f 区切り）ごとに見て、どれか 1 ページでも割合が 0.8 を切れば化けとする。
+ * 実測（令和元年第2回・第3回、令和8年第3回の 110 件）：化けた PDF のページは 0.24 以下、
+ * 読める PDF のページは 0.98 以上
+ */
+export function looksGarbled(text: string): boolean {
+  const pages = text
+    .split("\f")
+    .filter((p) => p.replace(/\s+/g, "").length >= MIN_PAGE_CHARS);
+  if (pages.length === 0) return readableRatio(text) < 0.8;
+  return pages.some((p) => readableRatio(p) < 0.8);
+}
+
+export type Source = {
+  /** 資料の文字。PDF をそのまま読ませるときは市の「内容」の文（写しの確認だけに使う） */
+  text: string;
+  kind: string;
+  /** 文字が化けた PDF（base64）。モデルにそのまま読ませる */
+  pdf?: string;
+};
+
+/** 資料（PDF の文字。化けていれば PDF そのもの。PDF が無い・取れないなら「内容：」の文） */
 async function loadSource(
   t: Target,
   bill: ScrapedBill,
   cache: ContentCache
-): Promise<{ text: string; kind: string }> {
+): Promise<Source> {
   const work = path.join(cacheDir, "summarize", t.slug, t.billNumber);
   await mkdir(work, { recursive: true });
   let pdfError = "";
@@ -247,7 +296,14 @@ async function loadSource(
       pdfToText(pdf, txt);
       const text = (await readFile(txt, "utf8")).trim();
       if (text.replace(/\s+/g, "").length >= 50) {
-        return { text, kind: "議案 PDF のテキスト" };
+        if (!looksGarbled(text)) {
+          return { text, kind: "議案 PDF のテキスト" };
+        }
+        return {
+          text: (cache[t.key] ?? "").trim(),
+          kind: "議案 PDF（文字を取り出すと化けるので、PDF をそのまま添付）",
+          pdf: (await readFile(pdf)).toString("base64"),
+        };
       }
       pdfError = "PDF から文字が取れない";
     } catch (e) {
@@ -496,18 +552,39 @@ type Request = {
   messages: Anthropic.Beta.Messages.BetaMessageParam[];
 };
 
+/** 資料：議案の情報と本文の文字。本文が化けた PDF なら、その PDF も付ける */
+export type Material = { text: string; pdf?: string };
+
 /** 1 議案の「決まり（system）＋資料」を先頭に固定し、そのあとに書く／直す指示を足した依頼 */
-function buildRequest(system: string, material: string, task: string): Request {
+export function buildRequest(
+  system: string,
+  material: Material,
+  task: string
+): Request {
+  const pdf: Anthropic.Beta.Messages.BetaContentBlockParam[] = material.pdf
+    ? [
+        {
+          type: "document",
+          source: {
+            type: "base64",
+            media_type: "application/pdf",
+            data: material.pdf,
+          },
+          title: "議案 PDF",
+        },
+      ]
+    : [];
   return {
     system: [{ type: "text", text: system }],
     messages: [
       {
         role: "user",
         content: [
+          ...pdf,
           // ここまで（system＋資料）をキャッシュ。直す回は資料をキャッシュから読む
           {
             type: "text",
-            text: material,
+            text: material.text,
             cache_control: { type: "ephemeral" },
           },
           { type: "text", text: task },
@@ -629,11 +706,11 @@ function fill(template: string, vars: Record<string, string>): string {
   return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? "");
 }
 
-function materialOf(
+export function materialOf(
   bill: ScrapedBill,
   sessionName: string,
-  source: { text: string; kind: string }
-): string {
+  source: Source
+): Material {
   const meta = {
     会期: sessionName,
     議案番号: bill.billNumber,
@@ -646,14 +723,24 @@ function materialOf(
     修正の動議: bill.amendments.map((a) => ({ 結果: a.result })),
     資料の種類: source.kind,
   };
-  return `<資料>\n<議案の情報>\n${JSON.stringify(meta, null, 2)}\n</議案の情報>\n<議案の本文>\n${source.text}\n</議案の本文>\n</資料>`;
+  const info = `<議案の情報>\n${JSON.stringify(meta, null, 2)}\n</議案の情報>`;
+  if (source.pdf) {
+    // 本文は添付の PDF。「内容」の文は本文の代わりにしない（写しの確認にだけ使う）
+    return {
+      text: `<資料>\n${info}\n<議案の本文>\nこのメッセージの先頭に添付した PDF（議案 PDF）が本文です。この PDF から取り出せる文字は化けている（ハングルなどの別の字になり、数字も消えている）ので使わず、ページの見た目から読んでください。数・金額・日付は、表の見た目から一字一句確かめてください。\n</議案の本文>\n</資料>`,
+      pdf: source.pdf,
+    };
+  }
+  return {
+    text: `<資料>\n${info}\n<議案の本文>\n${source.text}\n</議案の本文>\n</資料>`,
+  };
 }
 
 /** 書く → 直す → 確かめる → 2 ファイルに書く。費用はどの段で失敗しても数える */
 async function writeOne(
   client: Anthropic,
   system: string,
-  material: string,
+  material: Material,
   t: Target,
   bill: ScrapedBill,
   sourceText: string,
@@ -890,6 +977,12 @@ export async function run(
           tags,
           spent
         );
+        if (source.pdf) {
+          // 人が PR で見分けられるように。写しの確認も「内容」の文とだけ比べている
+          r.warnings.unshift(
+            "PDF の文字が化けるので PDF をそのまま読ませた（金額はページの見た目から読んだ・写しの機械の確認は市の「内容」の文とだけ比べた）"
+          );
+        }
         report.done.push({ key: t.key, ...r, usage });
         delete state.failures[t.key];
         console.log(
