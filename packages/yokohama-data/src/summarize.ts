@@ -227,36 +227,45 @@ function pdfToText(pdf: string, txt: string): void {
   if (r.status !== 0) throw new Error(`pdftotext が失敗: ${r.stderr}`);
 }
 
-/** PDF から取り出した文字のうち、ふつうの日本語の文書に出る文字の割合 */
+/** 文字のうち、ふつうの日本語の文書に出る文字の割合（空白は数えない） */
 export function readableRatio(text: string): number {
-  const chars = Array.from(text.replace(/\s+/g, ""));
+  // 康熙部首（⽇）・互換漢字（塚 U+FA10）などは、ふつうの字にそろえてから数える
+  const chars = Array.from(text.normalize("NFKC").replace(/\s+/g, ""));
   if (chars.length === 0) return 0;
   const ok = chars.filter((c) => {
     const o = c.codePointAt(0) ?? 0;
     return (
       (o >= 0x20 && o < 0x7f) || // 英数字・記号
+      (o >= 0xa0 && o <= 0xff) || // ° ± × ÷ など
+      (o >= 0x2000 && o <= 0x27bf) || // 記号・℃・ローマ数字・矢印・①・罫線・△・★
+      (o >= 0x2e80 && o <= 0x2fdf) || // 部首
       (o >= 0x3000 && o <= 0x30ff) || // 句読点・かな
-      (o >= 0x31f0 && o <= 0x31ff) || // 小さいカタカナ
+      (o >= 0x31f0 && o <= 0x4dbf) || // 小さいカタカナ・㈱・㎡・漢字（拡張 A）
       (o >= 0x4e00 && o <= 0x9fff) || // 漢字
-      (o >= 0xff00 && o <= 0xffef) || // 全角の英数字・記号
-      (o >= 0x2000 && o <= 0x206f) || // 記号
-      (o >= 0x2190 && o <= 0x25ff) || // 矢印・丸数字・罫線・△
-      (o >= 0x3200 && o <= 0x33ff) || // ㈱・㎡ など
-      o === 0xa7 ||
-      o === 0xd7 ||
-      o === 0xf7
+      (o >= 0xf900 && o <= 0xfaff) || // 互換漢字
+      (o >= 0xff00 && o <= 0xffef) || // 全角の英数字・記号・半角カナ
+      (o >= 0x20000 && o <= 0x2ffff) // 漢字（拡張 B〜）
     );
   });
   return ok.length / chars.length;
 }
 
+/** 割合を見るページの最小の字数（表紙などの短いページは数えない） */
+const MIN_PAGE_CHARS = 30;
+
 /**
- * pdftotext の文字が化けているか（フォントの対応表が無い PDF は、
- * ハングルの字母やカンナダ文字などの別の字になって数字も消える）。
- * 化けた PDF は割合が 0.11 以下、読める PDF は 0.97 以上（令和元年第3回・令和8年第3回で測った）
+ * pdftotext の文字が化けているか。フォントの対応表が無い PDF は、ハングルの字母や
+ * カンナダ文字などの別の字になり、数字も消える。添付の表のページだけ化けることもあるので、
+ * ページ（\f 区切り）ごとに見て、どれか 1 ページでも割合が 0.8 を切れば化けとする。
+ * 実測（令和元年第2回・第3回、令和8年第3回の 110 件）：化けた PDF のページは 0.24 以下、
+ * 読める PDF のページは 0.98 以上
  */
 export function looksGarbled(text: string): boolean {
-  return readableRatio(text) < 0.8;
+  const pages = text
+    .split("\f")
+    .filter((p) => p.replace(/\s+/g, "").length >= MIN_PAGE_CHARS);
+  if (pages.length === 0) return readableRatio(text) < 0.8;
+  return pages.some((p) => readableRatio(p) < 0.8);
 }
 
 export type Source = {
@@ -697,7 +706,7 @@ function fill(template: string, vars: Record<string, string>): string {
   return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => vars[k] ?? "");
 }
 
-function materialOf(
+export function materialOf(
   bill: ScrapedBill,
   sessionName: string,
   source: Source
@@ -718,7 +727,7 @@ function materialOf(
   if (source.pdf) {
     // 本文は添付の PDF。「内容」の文は本文の代わりにしない（写しの確認にだけ使う）
     return {
-      text: `<資料>\n${info}\n<議案の本文>\nこのメッセージの先頭に添付した PDF（議案 PDF）が本文です。\n</議案の本文>\n</資料>`,
+      text: `<資料>\n${info}\n<議案の本文>\nこのメッセージの先頭に添付した PDF（議案 PDF）が本文です。この PDF から取り出せる文字は化けている（ハングルなどの別の字になり、数字も消えている）ので使わず、ページの見た目から読んでください。数・金額・日付は、表の見た目から一字一句確かめてください。\n</議案の本文>\n</資料>`,
       pdf: source.pdf,
     };
   }
@@ -968,6 +977,12 @@ export async function run(
           tags,
           spent
         );
+        if (source.pdf) {
+          // 人が PR で見分けられるように。写しの確認も「内容」の文とだけ比べている
+          r.warnings.unshift(
+            "PDF の文字が化けるので PDF をそのまま読ませた（金額はページの見た目から読んだ・写しの機械の確認は市の「内容」の文とだけ比べた）"
+          );
+        }
         report.done.push({ key: t.key, ...r, usage });
         delete state.failures[t.key];
         console.log(

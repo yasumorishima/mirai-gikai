@@ -10,6 +10,7 @@ import {
   finalText,
   longestCommonRun,
   looksGarbled,
+  materialOf,
   periodStart,
   readableRatio,
   StopError,
@@ -334,12 +335,57 @@ describe("looksGarbled", () => {
     // 令和8年第3回 決算市第2号の pdftotext の出だし
     const text =
       "ᅜẸ೺ᗣಖ㝤 ௧ ࿴ 㸵 ᖺ ᗘ ᶓ ὾ ᕷ ᅜ Ẹ ೺ ᗣ ಖ 㝤 ஦ ᴗ ㈝ ఍ ィ ṓ ධ ṓ ฟ Ỵ ⟬ 㸦෇㸧 㻝 ᅜẸ೺ᗣಖ㝤ᩱ";
-    expect(readableRatio(text)).toBeLessThan(0.2);
+    expect(readableRatio(text)).toBeLessThan(0.5);
     expect(looksGarbled(text)).toBe(true);
   });
 
   it("空の文字は化けている扱い", () => {
     expect(looksGarbled("   \n")).toBe(true);
+  });
+
+  it("ローマ数字・℃・互換漢字・部首・° などは、ふつうの文字として数える", () => {
+    // 塚 U+FA10（互換漢字）・⽇ U+2F47（康熙部首）・Ⅲ・℃・°・★・𠮷
+    const text = "戸\uFA10区 第Ⅲ期 ⽇程 25℃ 30° ★ 𠮷野家 ±5";
+    expect(readableRatio(text)).toBe(1);
+  });
+
+  it("本文が読めても、化けたページが 1 枚あれば化けている扱い", () => {
+    const good =
+      "第１条　この条例は、公布の日から施行する。歳入 330,409,292,998円。歳出 304,907,181,565円。";
+    const bad =
+      "ᅜẸ೺ᗣಖ㝤 ௧ ࿴ 㸵 ᖺ ᗘ ᶓ ὾ ᕷ ᅜ Ẹ ೺ ᗣ ಖ 㝤 ஦ ᴗ ㈝ ఍ ィ ṓ ධ ṓ ฟ Ỵ ⟬ 㸦෇㸧";
+    expect(looksGarbled(`${good}\f${good}\f${good}`)).toBe(false);
+    expect(looksGarbled(`${good}\f${good}\f${bad}`)).toBe(true);
+  });
+
+  it("短いページ（表紙など）は割合を見ない", () => {
+    const good =
+      "第１条　この条例は、公布の日から施行する。歳入 330,409,292,998円。歳出 304,907,181,565円。";
+    expect(looksGarbled(`ᅜẸ೺\f${good}`)).toBe(false);
+  });
+});
+
+describe("materialOf", () => {
+  const b = bill("r08-3", "決算市第2号");
+
+  it("読める PDF は本文に文字を入れ、PDF は付けない", () => {
+    const m = materialOf(b, "令和8年第3回定例会", {
+      text: "歳入 330,409,292,998円",
+      kind: "議案 PDF のテキスト",
+    });
+    expect(m.pdf).toBeUndefined();
+    expect(m.text).toContain("歳入 330,409,292,998円");
+  });
+
+  it("化けた PDF は PDF を付け、「内容」の文は本文に入れない", () => {
+    const m = materialOf(b, "令和8年第3回定例会", {
+      text: "市の内容の文",
+      kind: "議案 PDF（文字を取り出すと化けるので、PDF をそのまま添付）",
+      pdf: "JVBERi0=",
+    });
+    expect(m.pdf).toBe("JVBERi0=");
+    expect(m.text).not.toContain("市の内容の文");
+    expect(m.text).toContain("ページの見た目から読んで");
   });
 });
 
