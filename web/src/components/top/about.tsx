@@ -1,3 +1,4 @@
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
 import { LinkButton } from "./link-button";
@@ -93,6 +94,9 @@ export function About() {
                     className="underline underline-offset-2 hover:opacity-70 transition-opacity"
                   >
                     {siteConfig.operator.name}
+                    {!siteConfig.operator.contactUrl.startsWith("/") && (
+                      <NewTabNote />
+                    )}
                   </a>
                   <Phrased text="にご連絡お願いします。" />
                 </p>

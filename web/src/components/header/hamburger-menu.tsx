@@ -2,8 +2,6 @@
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
-import { ColorSchemeToggle } from "@/lib/color-scheme/color-scheme-toggle";
-import { routes } from "@/lib/routes";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -15,6 +13,8 @@ import {
   groupSessionsByYear,
   withWesternYear,
 } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { ColorSchemeToggle } from "@/lib/color-scheme/color-scheme-toggle";
+import { routes } from "@/lib/routes";
 
 interface HamburgerMenuProps {
   sessions: CouncilSession[];
@@ -37,7 +37,7 @@ export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
           <Menu className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-56" align="end">
+      <PopoverContent className="w-56" align="end" aria-label="メニュー">
         <div className="flex flex-col gap-3">
           {/* 狭い画面ではヘッダーの 2 行目に入らないので、ここに出す（header-client と同じ条件） */}
           <div

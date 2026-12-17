@@ -1,5 +1,6 @@
 import "server-only";
 import { ChevronDown, ExternalLink } from "lucide-react";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillVote } from "../../../shared/types/bill-vote";
 import {
@@ -153,6 +154,7 @@ function SourceLink({ href, label }: { href: string; label: string }) {
       >
         <Phrased text={label} />
         <ExternalLink className="h-3 w-3 shrink-0" aria-hidden />
+        <NewTabNote />
       </a>
     </p>
   );

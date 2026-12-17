@@ -1,5 +1,6 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
 import { scheduleSessionAnchor } from "@/lib/routes";
 import { CITY_SCHEDULE_URL } from "../../shared/constants";
@@ -297,6 +298,7 @@ export async function CouncilSchedule({
         >
           横浜市会の「定例会・委員会の予定」のページ（市のサイト）
           <ExternalLink className="ml-0.5 inline h-3 w-3 align-baseline" />
+          <NewTabNote />
         </a>
         で見られます。
       </p>

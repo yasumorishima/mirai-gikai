@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
@@ -75,6 +76,7 @@ function FooterPrimaryLinks() {
               className="transition-colors hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
             >
               {link.label}
+              {link.external && <NewTabNote />}
             </Link>
           </li>
         ))}
@@ -96,6 +98,7 @@ function FooterPolicies() {
               className="transition-colors hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
             >
               {policy.label}
+              {policy.external && <NewTabNote />}
             </Link>
             {index < policyLinks.length - 1 ? <span>｜</span> : null}
           </li>

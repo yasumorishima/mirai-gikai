@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { buildPhrasedBillTitles } from "@/features/bills/server/utils/phrased-bill-titles";
 import type {
@@ -112,6 +113,7 @@ export function CouncilSessionBillList({
           >
             {siteConfig.councilName}情報へ
             <ExternalLink className="h-3 w-3" />
+            <NewTabNote />
           </a>
         </div>
       )}
