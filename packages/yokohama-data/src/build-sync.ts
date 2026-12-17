@@ -429,6 +429,11 @@ function buildContentRows(
         `始まる日（starts:）は normal の要約にだけ書きます: ${key}.${f.level}.md`
       );
     }
+    if (f.level !== "normal" && f.wards.length > 0) {
+      throw new Error(
+        `区（wards:）は normal の要約にだけ書きます: ${key}.${f.level}.md`
+      );
+    }
     const levels = byBill.get(key) ?? new Map<DifficultyLevel, ContentFile>();
     if (levels.has(f.level))
       throw new Error(`要約が重複しています: ${key}.${f.level}`);

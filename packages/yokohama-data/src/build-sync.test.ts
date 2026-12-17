@@ -299,6 +299,18 @@ describe("要約（bill_contents）", () => {
     ).toThrow(/normal の要約にだけ/);
   });
 
+  it("区（wards:）を hard に書いたら止める", () => {
+    expect(() =>
+      buildSyncPayload(
+        [s],
+        [
+          file("市第58号議案", "normal"),
+          { ...file("市第58号議案", "hard"), wards: ["中区"] },
+        ]
+      )
+    ).toThrow(/区（wards:）は normal の要約にだけ/);
+  });
+
   it("要約が無い議案は行を作らない（要約ファイルが無くても動く）", () => {
     expect(buildSyncPayload([s]).contents).toEqual([]);
   });

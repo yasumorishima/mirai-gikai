@@ -108,4 +108,10 @@ describe("routes", () => {
       );
     }
   });
+
+  it("区で探すの URL は区の名前をそのまま符号にする", () => {
+    expect(routes.searchByWard("保土ケ谷区")).toBe(
+      `/search?ward=${encodeURIComponent("保土ケ谷区")}`
+    );
+  });
 });

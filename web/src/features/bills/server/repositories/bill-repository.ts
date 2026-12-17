@@ -679,10 +679,6 @@ export async function findPublishedBillTagLinks(): Promise<
 }
 
 /**
- * テーマが付いた公開議案の候補（並べ替えと件数のため。説明は後で取る）。
- * 言葉で探すときと同じく、いま選ばれている説明（やさしい／詳しい）がある議案だけ。
- */
-/**
  * id で選んだ議案のうち、公開している（その難易度の要約がある）もの。区で探すときに使う。
  * id が多くても URL が長くなりすぎないよう、100 件ずつ読む。
  */
@@ -713,6 +709,10 @@ export async function findPublishedBillCandidatesByIds(
   return found;
 }
 
+/**
+ * テーマが付いた公開議案の候補（並べ替えと件数のため。説明は後で取る）。
+ * 言葉で探すときと同じく、いま選ばれている説明（やさしい／詳しい）がある議案だけ。
+ */
 export async function findPublishedBillCandidatesByTag(
   tagId: string,
   difficultyLevel: DifficultyLevelEnum

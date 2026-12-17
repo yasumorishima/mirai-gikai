@@ -377,8 +377,11 @@ jobs:
               conflicted=$(git diff --name-only --diff-filter=U)
               if [ -n "$conflicted" ] && ! grep -qvxE 'data/yokohama/bill-(starts|wards)\.json' <<< "$conflicted"; then
                 while read -r f; do
-                  git checkout --theirs -- "$f"
-                  git add "$f"
+                  if ! { git checkout --theirs -- "$f" && git add "$f"; }; then
+                    git merge --abort || true
+                    echo "要約の PR #$open を base に合わせるとき、$f のぶつかりを直せませんでした。PR を直すか閉じてください" > "$RUNNER_TEMP/reason.txt"
+                    exit 1
+                  fi
                 done <<< "$conflicted"
                 git commit --no-edit -q
               else
