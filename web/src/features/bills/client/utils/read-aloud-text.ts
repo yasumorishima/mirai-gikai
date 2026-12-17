@@ -3,10 +3,9 @@ export const READ_ALOUD_ATTR = "data-read-aloud";
 
 /**
  * 読まない所：ふりがな（同じ語を二度読まないため）、画面の読み上げから外した飾り、
- * 本文の中の大見出し（本文の先頭に題名と同じ h1 があり、題名はヘッダーで読む）、
  * 本文に差し込んだ案内（説明の詳しさの切り替えなど。data-read-aloud-skip を付ける）
  */
-const SKIP_SELECTOR = `rt, rp, script, style, [aria-hidden='true'], [${READ_ALOUD_ATTR}] h1, [data-read-aloud-skip]`;
+const SKIP_SELECTOR = `rt, rp, script, style, [aria-hidden='true'], [data-read-aloud-skip]`;
 
 /** この中の文字は 1 行として読む（終わりで間を空ける） */
 const BLOCK_SELECTOR =

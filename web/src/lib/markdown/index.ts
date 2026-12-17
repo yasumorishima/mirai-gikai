@@ -10,6 +10,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { LongPressSection } from "@/features/bills/client/components/bill-detail/long-press-section";
 import { DifficultyInfoCard } from "@/features/bills/server/components/bill-detail/difficulty-info-card";
+import { rehypeDropLeadingH1 } from "./rehype-drop-leading-h1";
 import { rehypeEmbedYouTube } from "./rehype-embed-youtube";
 import { rehypeExternalLinks } from "./rehype-external-links";
 import { rehypeInjectElement } from "./rehype-inject-element";
@@ -58,6 +59,8 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
   // mdast → hast（rehypeプラグイン適用）
   const hast = await unified()
     .use(remarkRehype)
+    // 題名はページの上の h1 で出すので、本文の先頭の同じ見出しは外す
+    .use(rehypeDropLeadingH1)
     .use(rehypeWrapSections)
     .use(rehypeInjectElement, {
       injections: [

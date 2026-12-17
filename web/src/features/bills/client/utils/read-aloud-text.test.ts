@@ -49,18 +49,6 @@ describe("collectReadAloudText", () => {
     ]);
   });
 
-  it("本文の中の大見出し（題名と同じ）は読まず、題名の印の h1 は読む", () => {
-    const roots = rootsOf(`
-      <h1 data-read-aloud>題名</h1>
-      <p data-read-aloud>あらまし。</p>
-      <div data-read-aloud><h1>題名</h1><h2>何の報告か</h2></div>`);
-    expect(splitForSpeech(collectReadAloudText(roots))).toEqual([
-      "題名",
-      "あらまし。",
-      "何の報告か",
-    ]);
-  });
-
   it("本文に差し込んだ案内は読まない", () => {
     const roots = rootsOf(`
       <div data-read-aloud>
