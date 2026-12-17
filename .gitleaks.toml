@@ -1,0 +1,14 @@
+# gitleaks の設定（鍵・パスワードなどの混入を調べる）
+# https://github.com/gitleaks/gitleaks
+#
+# 標準のルールをそのまま使い、誤検知になる「公開されている試験用の値」だけを除く。
+# 除くものは値の形で限る（ファイルごと除くと、そこに本物が入ったときに気づけない）。
+[extend]
+useDefault = true
+
+[allowlist]
+description = "公開されている試験用の値"
+regexes = [
+  # ローカルの Supabase（supabase start）が出す試験用の鍵。発行者が supabase-demo の JWT で、誰でも知っている値
+  '''eyJ[\w-]+\.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIi[\w-]*\.[\w-]+''',
+]

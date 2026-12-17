@@ -1,0 +1,78 @@
+name: Secret Scan (gitleaks)
+
+# 鍵・パスワードなどがリポジトリに入るのを止める。
+# PR と yokohama/develop への push で、新しく入るコミットだけを調べる。
+# （2026-12-17 に全履歴を調べ、本物の鍵が無いことを確かめた。
+#   見つかったのは本家から来た試験用の鍵と、保存した市のページだけ）
+# 公式の gitleaks-action は使わず、配布物を SHA256 で確かめて直接使う。
+
+on:
+  pull_request:
+  push:
+    branches:
+      - yokohama/develop
+
+permissions:
+  contents: read
+
+env:
+  # 上げるときは https://github.com/gitleaks/gitleaks/releases の
+  # gitleaks_X.Y.Z_checksums.txt から linux_x64 の行を写す
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks
+        run: |
+          TARBALL="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --max-time 60 -o "$TARBALL" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${TARBALL}"
+          echo "${GITLEAKS_SHA256}  ${TARBALL}" | sha256sum -c -
+          tar -xzf "$TARBALL" gitleaks
+          ./gitleaks version
+
+      - name: Run gitleaks
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          # コミットが手元に無いと git log が失敗し、gitleaks は何も調べずに通ってしまう。
+          # そのため、範囲の両端があることを先に確かめる
+          has_commit() { [ -n "$1" ] && git cat-file -e "$1^{commit}" 2>/dev/null; }
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            has_commit "$PR_BASE" && has_commit "$PR_HEAD" || { echo "PR のコミットが見つからない"; exit 1; }
+            RANGE="${PR_BASE}..${PR_HEAD}"
+          elif has_commit "$PUSH_BEFORE"; then
+            RANGE="${PUSH_BEFORE}..${PUSH_AFTER}"
+          else
+            # 枝の最初の push や force push で前の先頭が無いときは、直近 50 件を調べる
+            RANGE="-50 ${PUSH_AFTER}"
+          fi
+          # -m：マージコミットで足された中身も調べる
+          echo "調べる範囲: -m $RANGE"
+          ./gitleaks git . \
+            --log-opts="-m $RANGE" \
+            --config .gitleaks.toml \
+            --no-banner \
+            --redact \
+            --exit-code 1 \
+            --verbose 2>&1 | tee gitleaks.log
+          status=${PIPESTATUS[0]}
+          if grep -q "fatal:" gitleaks.log; then
+            echo "git log が失敗したため、調べられていない"
+            exit 1
+          fi
+          exit "$status"

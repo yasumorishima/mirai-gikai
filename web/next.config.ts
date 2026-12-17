@@ -4,6 +4,27 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  // 画面を守るための応答ヘッダー（南高 OB 会・ファニーズのサイトと同じ 4 つ）
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          // ほかのサイトの枠（iframe）の中に表示させない
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // ファイルの種類をブラウザに推測させない
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // ほかのサイトへ移るときは、どのページから来たかを渡さずサイト名だけ渡す
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // カメラ・マイク・位置情報は使わない
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
   experimental: {
     serverSourceMaps: true,
   },
