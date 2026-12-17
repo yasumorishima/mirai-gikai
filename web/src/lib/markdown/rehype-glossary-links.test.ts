@@ -48,14 +48,15 @@ describe("linkGlossaryTerms", () => {
   it("本文で最初に出てくる語だけを説明へのリンクにする", async () => {
     const html = await render(SAMPLE);
     expect(html).toContain(
-      '市長が<a href="#term-1" id="term-ref-1" class="glossary-term-link">専決処分</a>をしました。専決処分は'
+      '<a href="#term-1" id="term-ref-1" class="glossary-term-link">専決処分<span class="sr-only" data-read-aloud-skip="">（ことばの説明へ）</span></a>'
     );
+    expect(html).toContain("をしました。専決処分は");
     expect(html.match(/href="#term-1"/g)).toHaveLength(1);
   });
 
   it("長い語を先に当て、短い語が長い語の一部にリンクされない", async () => {
     const html = await render(SAMPLE);
-    expect(html).toContain('class="glossary-term-link">補正予算</a>');
+    expect(html).toContain('class="glossary-term-link">補正予算<span');
     // 「予算」は単独では本文に出ないのでリンクしない
     expect(html).not.toContain('href="#term-3"');
   });
@@ -65,7 +66,7 @@ describe("linkGlossaryTerms", () => {
     expect(html).toContain('<li id="term-1">');
     expect(html).toContain('<li id="term-3">');
     expect(html).toContain(
-      '<a href="#term-ref-1" class="glossary-back-link" data-read-aloud-skip="">本文へ戻る<span class="sr-only">（専決処分）</span></a>'
+      '<a href="#term-ref-1" class="glossary-back-link" data-read-aloud-skip="">本文へ戻る<span class="sr-only" data-read-aloud-skip="">（専決処分）</span></a>'
     );
     expect(html).not.toContain('href="#term-ref-3"');
   });
@@ -122,9 +123,43 @@ describe("linkGlossaryTerms", () => {
 - 議案のPDF（全4ページ）を読んで書いています。
 `);
     expect(html).toContain(
-      '<a href="#term-1" id="term-ref-1" class="glossary-term-link">指定管理者</a>'
+      '<a href="#term-1" id="term-ref-1" class="glossary-term-link">指定管理者<span'
     );
     expect(html).toContain('<li id="term-1">指定管理者：');
     expect(html).not.toContain('href="#term-2"');
+  });
+
+  it("太字の無い見出し語は、かっこを外してから長さを見る", async () => {
+    const html = await render(`## 内容
+PFIで建てます。
+
+## ことばの説明
+- PFI（Private Finance Initiative）：民間のお金と知恵で施設を建てるやり方。
+`);
+    expect(html).toContain('<li id="term-1">');
+    expect(html).toContain('class="glossary-term-link">PFI<span');
+  });
+
+  it("まとめた見出し語（諮問・答申）は分けずに、そのままの形でだけ探す", async () => {
+    const html = await render(`## 内容
+町区域の変更をします。
+
+## ことばの説明
+- **町区域の設定・変更・廃止**：町の名前と範囲を決めること。
+`);
+    expect(html).toContain('<li id="term-1">');
+    expect(html).not.toContain("glossary-term-link");
+  });
+
+  it("元の文の文節の切れ目にあたるリンクの前後には、折り返せるよう wbr を入れる", async () => {
+    const html = await render(`## 内容
+市営住宅等の使用料を滞納している人がいます。
+
+## ことばの説明
+- **滞納**：期限までにお金を納めていないこと。
+`);
+    expect(html).toContain("使用料を<wbr><a");
+    // 「滞納｜している」は一つの文節なので、後ろには入れない
+    expect(html).toContain("</a>している");
   });
 });

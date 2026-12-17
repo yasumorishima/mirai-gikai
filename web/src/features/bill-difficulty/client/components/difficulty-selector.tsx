@@ -133,6 +133,11 @@ export function DifficultySelector({
 
       // ページを読み直さず、文章だけ入れ替える（画面が上に飛ばない）
       const url = new URL(window.location.href);
+      // 「ことばの説明」の番号は詳しさごとに違うので、切り替えたら外す
+      if (url.hash.startsWith("#term-")) {
+        url.hash = "";
+        window.history.replaceState(window.history.state, "", url);
+      }
       if (url.searchParams.get("difficulty") !== null) {
         url.searchParams.delete("difficulty");
         startTransition(() => {

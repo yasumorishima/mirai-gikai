@@ -1,4 +1,5 @@
 import type { Element, ElementContent, Root, RootContent, Text } from "hast";
+import { splitPhrases } from "@/lib/phrase/split-phrases";
 
 /** 要約の最後に置く、ことばの説明の見出し */
 export const GLOSSARY_HEADING = "ことばの説明";
@@ -47,12 +48,12 @@ function isElement(node: RootContent, tagName: string): node is Element {
   return node.type === "element" && node.tagName === tagName;
 }
 
-/** 太字にしていない項目で、語と説明を分ける「：」の前に置ける長さ */
+/**
+ * 太字にしていない項目で、語と説明を分ける「：」の前に置ける長さ。
+ * 読みや言い換えのかっこ（「PFI（Private Finance Initiative）」）を外してから数える
+ */
 const MAX_PLAIN_TERM_LENGTH = 20;
-const PLAIN_TERM = new RegExp(
-  `^([^：:。、]{1,${MAX_PLAIN_TERM_LENGTH}})[：:]`,
-  "u"
-);
+const PLAIN_TERM = /^([^：:。、]{1,80})[：:]/u;
 
 /**
  * 項目の見出し語を返す。「**語**：説明」の太字か、太字の無い「語：説明」の「：」の前
@@ -64,7 +65,9 @@ export function leadingTermLabel(li: Element): string | null {
   );
   if (!first) return null;
   if (first.type === "text") {
-    return PLAIN_TERM.exec(first.value.trimStart())?.[1] ?? null;
+    const label = PLAIN_TERM.exec(first.value.trimStart())?.[1];
+    if (!label) return null;
+    return glossaryTermOf(label).length <= MAX_PLAIN_TERM_LENGTH ? label : null;
   }
   if (first.type !== "element") return null;
   if (first.tagName === "strong") return textOf(first);
@@ -85,7 +88,8 @@ interface GlossaryItem {
 /**
  * 要約の「ことばの説明」に並ぶ語を、本文で最初に出てくるところからリンクする
  * rehype プラグイン。押すとその語の説明へ移り、説明の側には本文へ戻るリンクを付ける。
- * 見出し・既存のリンク・コードの中は変えない。id が消されないよう rehype-sanitize より後に使う。
+ * 見出し・既存のリンク・コードの中は変えない。id が消されないよう rehype-sanitize より後、
+ * 文節の切れ目（rehype-phrase-breaks）より前に使う。
  */
 export function rehypeGlossaryLinks() {
   return (tree: Root) => {
@@ -119,8 +123,10 @@ export function linkGlossaryTerms(tree: Root): void {
   }
   if (items.length === 0) return;
 
-  // 長い語から当てる（「補正予算」が「予算」より先）
+  // 「諮問・答申」のようにまとめた見出し語は分けない（「変更」「教育」のような
+  // ふつうの語まで、別の項目の説明へのリンクになってしまう）
   const byTerm = new Map(items.map((item) => [item.term, item]));
+  // 長い語から当てる（「補正予算」が「予算」より先）
   const pattern = new RegExp(
     [...byTerm.keys()]
       .sort((a, b) => b.length - a.length)
@@ -128,7 +134,7 @@ export function linkGlossaryTerms(tree: Root): void {
       .join("|"),
     "gu"
   );
-  const linked = new Set<string>();
+  const linked = new Set<GlossaryItem>();
 
   const body = tree.children.slice(0, headingIndex);
   for (const node of body) {
@@ -139,7 +145,7 @@ export function linkGlossaryTerms(tree: Root): void {
 
   for (const item of items) {
     item.li.properties = { ...item.li.properties, id: termId(item.n) };
-    if (!linked.has(item.term)) continue;
+    if (!linked.has(item)) continue;
     item.li.children.push(
       { type: "text", value: " " },
       {
@@ -154,23 +160,35 @@ export function linkGlossaryTerms(tree: Root): void {
         children: [
           { type: "text", value: "本文へ戻る" },
           // 「本文へ戻る」が並ぶので、画面を読み上げる道具にはどの語かも伝える
-          {
-            type: "element",
-            tagName: "span",
-            properties: { className: ["sr-only"] },
-            children: [{ type: "text", value: `（${item.term}）` }],
-          },
+          srOnly(`（${item.term}）`),
         ],
       }
     );
   }
 }
 
+/** 画面には出さず、画面を読み上げる道具にだけ伝える文（サイトの読み上げでは読まない） */
+function srOnly(value: string): Element {
+  return {
+    type: "element",
+    tagName: "span",
+    properties: { className: ["sr-only"], dataReadAloudSkip: "" },
+    children: [{ type: "text", value }],
+  };
+}
+
+const WBR: Element = {
+  type: "element",
+  tagName: "wbr",
+  properties: {},
+  children: [],
+};
+
 function visit(
   node: Element,
   pattern: RegExp,
   byTerm: Map<string, GlossaryItem>,
-  linked: Set<string>
+  linked: Set<GlossaryItem>
 ): void {
   const next: ElementContent[] = [];
   for (const child of node.children) {
@@ -186,23 +204,40 @@ function visit(
   node.children = next;
 }
 
+/** 文を文節に分けたときの切れ目の位置（先頭と末尾は含めない） */
+function phraseBoundaries(value: string): Set<number> {
+  const boundaries = new Set<number>();
+  let offset = 0;
+  for (const phrase of splitPhrases(value).slice(0, -1)) {
+    offset += phrase.length;
+    boundaries.add(offset);
+  }
+  return boundaries;
+}
+
 function splitText(
   text: Text,
   pattern: RegExp,
   byTerm: Map<string, GlossaryItem>,
-  linked: Set<string>
+  linked: Set<GlossaryItem>
 ): ElementContent[] {
   const out: ElementContent[] = [];
   let last = 0;
+  let boundaries: Set<number> | null = null;
   for (const match of text.value.matchAll(pattern)) {
     const term = match[0];
     const item = byTerm.get(term);
-    if (!item || linked.has(term)) continue;
-    linked.add(term);
+    if (!item || linked.has(item)) continue;
+    linked.add(item);
+    // リンクで文が分かれると、後で文節に分けるときにリンクの前後の切れ目が
+    // 消える（keep-all でそこで折り返せなくなる）ので、元の文の切れ目ならここで入れる
+    boundaries ??= phraseBoundaries(text.value);
     const start = match.index ?? 0;
+    const end = start + term.length;
     if (start > last) {
       out.push({ type: "text", value: text.value.slice(last, start) });
     }
+    if (boundaries.has(start)) out.push({ ...WBR });
     out.push({
       type: "element",
       tagName: "a",
@@ -211,9 +246,10 @@ function splitText(
         id: termRefId(item.n),
         className: ["glossary-term-link"],
       },
-      children: [{ type: "text", value: term }],
+      children: [{ type: "text", value: term }, srOnly("（ことばの説明へ）")],
     });
-    last = start + term.length;
+    if (boundaries.has(end)) out.push({ ...WBR });
+    last = end;
   }
   if (last === 0) return [text];
   if (last < text.value.length) {
