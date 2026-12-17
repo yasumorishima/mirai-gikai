@@ -1,0 +1,102 @@
+import { ChevronDown } from "lucide-react";
+import type { Route } from "next";
+import Link from "next/link";
+import { Phrased } from "@/lib/phrase/phrased";
+import { routes } from "@/lib/routes";
+import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
+import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import type { OrdinanceHistoryItem } from "../../../shared/utils/ordinance-history";
+
+interface BillOrdinanceHistoryProps {
+  ordinances: string[];
+  items: OrdinanceHistoryItem[];
+}
+
+/** 初めに出す件数（ほかは畳む） */
+const SHOWN = 5;
+
+function Item({ item }: { item: OrdinanceHistoryItem }) {
+  const where = [item.sessionName, item.bill_number].filter(Boolean).join("・");
+  const body = (
+    <>
+      <span className="text-xs text-mirai-text-secondary">{where}</span>
+      <span className="font-bold">
+        <Phrased text={item.name} />
+      </span>
+      <span className="flex flex-wrap items-center gap-2">
+        <BillStatusBadge
+          status={item.status}
+          resultLabel={getRejectedResultLabel(item)}
+        />
+        {!item.published && (
+          <span className="text-xs text-mirai-text-secondary">
+            要約はまだありません
+          </span>
+        )}
+      </span>
+    </>
+  );
+  const box = "flex flex-col gap-1 rounded-xl border bg-white px-4 py-3";
+  return (
+    <li>
+      {item.published ? (
+        <Link
+          href={routes.billDetail(item.id) as Route}
+          className={`${box} transition-colors hover:bg-mirai-surface-muted`}
+        >
+          {body}
+        </Link>
+      ) : (
+        <div className={box}>{body}</div>
+      )}
+    </li>
+  );
+}
+
+/**
+ * 同じ条例を変えたり作ったりした、ほかの議案（新しい定例会から）。
+ * 要約のまだ無い議案はページが無いので、名前と結果だけを出す。
+ */
+export function BillOrdinanceHistory({
+  ordinances,
+  items,
+}: BillOrdinanceHistoryProps) {
+  const shown = items.slice(0, SHOWN);
+  const folded = items.slice(SHOWN);
+  return (
+    <section aria-labelledby="ordinance-history-heading">
+      <h2
+        id="ordinance-history-heading"
+        className="mb-2 text-[1.375rem] font-bold"
+      >
+        同じ条例のほかの議案
+      </h2>
+      <p className="mb-4 text-sm text-mirai-text">
+        <Phrased
+          text={`${ordinances.map((o) => `「${o}」`).join("と")}を変えたり作ったりした、ほかの議案です（新しい定例会から）。`}
+        />
+      </p>
+      <ul className="flex flex-col gap-3">
+        {shown.map((item) => (
+          <Item key={item.id} item={item} />
+        ))}
+      </ul>
+      {folded.length > 0 && (
+        <details className="group mt-3">
+          <summary className="flex h-12 cursor-pointer list-none items-center gap-1 font-bold [&::-webkit-details-marker]:hidden">
+            あと{folded.length}件の議案を見る
+            <ChevronDown
+              className="h-4 w-4 transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <ul className="flex flex-col gap-3">
+            {folded.map((item) => (
+              <Item key={item.id} item={item} />
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+}

@@ -679,6 +679,24 @@ export async function findPublishedBillTagLinks(): Promise<
 }
 
 /**
+ * 名前にその文字が入る議案（公開していないものも）。同じ条例のほかの議案を探すのに使う。
+ * 名前の形の違い（全角・半角）は呼び出し側で別の pattern にして渡す。
+ */
+export async function findBillsByNamePattern(pattern: string) {
+  const supabase = createAdminClient();
+  return readAllPages((from, to) =>
+    supabase
+      .from("bills")
+      .select(
+        "id, name, bill_number, status, status_note, council_session_id, publish_status"
+      )
+      .ilike("name", pattern)
+      .order("id", { ascending: true })
+      .range(from, to)
+  );
+}
+
+/**
  * id で選んだ議案のうち、公開している（その難易度の要約がある）もの。区で探すときに使う。
  * id が多くても URL が長くなりすぎないよう、100 件ずつ読む。
  */

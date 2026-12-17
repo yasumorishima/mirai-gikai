@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
@@ -5,7 +6,10 @@ import { getAllCouncilSessions } from "@/features/council-sessions/server/loader
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { BillInterviewOpinionsSection } from "@/features/interview-report/server/components/bill-interview-opinions-section";
-import { getPublicReportsByBillId } from "@/features/interview-report/server/loaders/get-public-reports-by-bill-id";
+import {
+  getPublicReportsByBillId,
+  type PublicInterviewReport,
+} from "@/features/interview-report/server/loaders/get-public-reports-by-bill-id";
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
@@ -14,9 +18,11 @@ import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label"
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
+import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
+import { BillOrdinanceHistory } from "./bill-ordinance-history";
 import { BillVoteCard } from "./bill-vote-card";
 
 interface BillDetailLayoutProps {
@@ -37,13 +43,27 @@ export async function BillDetailLayout({
         )?.start_date ?? null)
       : null;
 
+  // 同じ条例のほかの議案（読めなくてもページは出す。欄を出さないだけ）
+  const ordinanceHistoryPromise = getOrdinanceHistory(bill).catch((e) => {
+    unstable_rethrow(e);
+    console.error("同じ条例の議案を読めませんでした", e);
+    return null;
+  });
+
   // インタビュー機能が無効なら読まない（無効のときはインタビューの表が無いデータベースもある）
-  const [interviewConfig, publicReportsResult] = siteConfig.features.aiInterview
-    ? await Promise.all([
-        getInterviewConfig(bill.id),
-        getPublicReportsByBillId(bill.id),
-      ])
-    : [null, { reports: [], totalCount: 0 }];
+  const [[interviewConfig, publicReportsResult], ordinanceHistory] =
+    await Promise.all([
+      siteConfig.features.aiInterview
+        ? Promise.all([
+            getInterviewConfig(bill.id),
+            getPublicReportsByBillId(bill.id),
+          ])
+        : Promise.resolve([
+            null,
+            { reports: [] as PublicInterviewReport[], totalCount: 0 },
+          ] as const),
+      ordinanceHistoryPromise,
+    ]);
 
   return (
     <div className="container mx-auto pb-8 max-w-4xl">
@@ -102,6 +122,14 @@ export async function BillDetailLayout({
             sessionStartDate={sessionStartDate}
           />
         </div>
+        {ordinanceHistory && (
+          <div className="my-8">
+            <BillOrdinanceHistory
+              ordinances={ordinanceHistory.ordinances}
+              items={ordinanceHistory.items}
+            />
+          </div>
+        )}
         {/* シェアボタン */}
         <div className="my-8">
           <BillShareButtons bill={bill} />
