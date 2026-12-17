@@ -13,6 +13,7 @@ import { DifficultyInfoCard } from "@/features/bills/server/components/bill-deta
 import { rehypeDropLeadingH1 } from "./rehype-drop-leading-h1";
 import { rehypeEmbedYouTube } from "./rehype-embed-youtube";
 import { rehypeExternalLinks } from "./rehype-external-links";
+import { rehypeGlossaryLinks } from "./rehype-glossary-links";
 import { rehypeInjectElement } from "./rehype-inject-element";
 import { rehypePhraseBreaks } from "./rehype-phrase-breaks";
 import { rehypeWrapSections } from "./rehype-wrap-sections";
@@ -77,6 +78,8 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     .use(rehypeSanitize, sanitizeSchema)
     .use(rehypeExternalLinks)
     .use(rehypeEmbedYouTube)
+    // 「ことばの説明」の語を本文からリンクする（id を消されないよう sanitize の後）
+    .use(rehypeGlossaryLinks)
     // <wbr> を消さないよう sanitize の後で文節に分ける
     .use(rehypePhraseBreaks)
     .run(mdast);
