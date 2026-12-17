@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
 import { LinkButton } from "./link-button";
@@ -9,18 +8,10 @@ export function About() {
       <div className="flex flex-col gap-4">
         {/* ヘッダー */}
         <div className="flex flex-col gap-4">
-          <h2>
-            <Image
-              src="/icons/about-typography.svg"
-              alt="About"
-              width={143}
-              height={36}
-              priority
-            />
-          </h2>
-          <p className="text-sm font-bold text-primary-accent">
+          {/* 本家は英語の「About」の文字の絵。この版は英語の飾りを使わず、日本語を見出しにする */}
+          <h2 className="text-[1.75rem] font-bold leading-tight">
             {siteConfig.siteName}とは
-          </p>
+          </h2>
         </div>
 
         {/* コンテンツ */}
@@ -44,7 +35,7 @@ export function About() {
               href={siteConfig.externalLinks.aboutNote}
               icon={{
                 src: "/icons/note-icon.png",
-                alt: "note",
+                monochrome: true,
                 width: 25,
                 height: 25,
               }}
@@ -66,7 +57,6 @@ export function About() {
                     href="https://team-mir.ai/"
                     icon={{
                       src: "/img/logo.svg",
-                      alt: "",
                       width: 23,
                       height: 22,
                     }}
@@ -78,7 +68,7 @@ export function About() {
                     href="https://gikai.team-mir.ai/"
                     icon={{
                       src: "/icons/interview-icon-3.svg",
-                      alt: "",
+                      monochrome: true,
                       width: 18,
                       height: 17,
                     }}

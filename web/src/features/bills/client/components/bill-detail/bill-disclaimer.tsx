@@ -34,7 +34,7 @@ export function BillDisclaimer() {
         href={routes.faq()}
         icon={{
           src: "/icons/question-bubble.svg",
-          alt: "note",
+          monochrome: true,
           width: 22,
           height: 22,
         }}
