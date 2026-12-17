@@ -54,6 +54,21 @@ describe("splitForSpeech", () => {
     expect(chunks).toEqual(["𠮷𠮷", "𠮷"]);
   });
 
+  it("数の中のカンマとコロンでは分けない", () => {
+    expect(
+      splitForSpeech("総額は約1,332万円、時刻は10:30,あとは略", 12)
+    ).toEqual(["総額は約1,332万円、", "時刻は10:30,", "あとは略"]);
+  });
+
+  it("感嘆符・疑問符でも文を分ける", () => {
+    expect(splitForSpeech("本当？はい！")).toEqual(["本当？", "はい！"]);
+  });
+
+  it("既定の上限は 60 字", () => {
+    const chunks = splitForSpeech("あ".repeat(130));
+    expect(chunks.map((c) => c.length)).toEqual([60, 60, 10]);
+  });
+
   it("空の文なら何も返さない", () => {
     expect(splitForSpeech("")).toEqual([]);
     expect(splitForSpeech("\n\n")).toEqual([]);
