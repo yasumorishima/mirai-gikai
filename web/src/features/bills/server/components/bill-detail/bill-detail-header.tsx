@@ -13,19 +13,23 @@ import { BillStatusBadge } from "../../../client/components/bill-list/bill-statu
 import { BillTag } from "../../../client/components/bill-list/bill-tag";
 import { getBillShareData } from "../../../client/utils/share";
 import type { BillWithContent } from "../../../shared/types";
+import type { BillStart } from "../../../shared/types/bill-start";
 import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
 import { getBillImage } from "../../../shared/utils/theme-photo";
+import { BillStartDates } from "./bill-start-dates";
 
 interface BillDetailHeaderProps {
   bill: BillWithContent;
   hasInterviewConfig?: boolean;
   opinionCount?: number;
+  starts?: BillStart[];
 }
 
 export async function BillDetailHeader({
   bill,
   hasInterviewConfig,
   opinionCount,
+  starts = [],
 }: BillDetailHeaderProps) {
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
@@ -84,6 +88,7 @@ export async function BillDetailHeader({
             )}
           </div>
         </div>
+        <BillStartDates starts={starts} status={bill.status} />
       </div>
 
       <div data-difficulty-content className="px-4 pb-8">

@@ -11,6 +11,7 @@ import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disc
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import type { BillWithContent } from "../../../shared/types";
 import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
@@ -60,6 +61,7 @@ export async function BillDetailLayout({
           bill={bill}
           hasInterviewConfig={interviewConfig != null}
           opinionCount={publicReportsResult.totalCount}
+          starts={getBillStarts(bill.id)}
         />
         <Container>
           {/* 議案ステータス進捗 */}
