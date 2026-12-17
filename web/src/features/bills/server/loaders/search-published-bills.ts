@@ -16,6 +16,7 @@ import {
   findPublishedBillsByIds,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
+import { withOppositionNotes } from "./get-bill-votes";
 
 /** 一度に出す件数。多いときは言葉を足して絞ってもらう。 */
 export const SEARCH_RESULTS_LIMIT = 50;
@@ -34,11 +35,16 @@ export type BillSearchResult = {
  *
  * @param query normalizeSearchQuery を通した文字列
  */
+/** 反対した会派の一行はキャッシュの外で付ける（賛否の JSON を merge したらすぐ出るように） */
+function withNotes(result: BillSearchResult): BillSearchResult {
+  return { ...result, bills: withOppositionNotes(result.bills) };
+}
+
 export async function searchPublishedBills(
   query: string
 ): Promise<BillSearchResult> {
   const difficultyLevel = await getDifficultyLevel();
-  return _getCachedSearch(query, difficultyLevel);
+  return withNotes(await _getCachedSearch(query, difficultyLevel));
 }
 
 const _getCachedSearch = unstable_cache(
@@ -77,7 +83,7 @@ export async function listPublishedBillsByTag(
   tagId: string
 ): Promise<BillSearchResult> {
   const difficultyLevel = await getDifficultyLevel();
-  return _getCachedTagList(tagId, difficultyLevel);
+  return withNotes(await _getCachedTagList(tagId, difficultyLevel));
 }
 
 const _getCachedTagList = unstable_cache(

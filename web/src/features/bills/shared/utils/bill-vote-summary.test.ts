@@ -6,6 +6,7 @@ import {
   isUnanimous,
   minorityFactions,
   motionLabel,
+  oppositionNote,
   orderVotes,
   summarizeFaction,
   voteDateLabel,
@@ -156,5 +157,117 @@ describe("minorityFactions", () => {
     const { listed, othersNote } = minorityFactions(v);
     expect(listed.map((f) => f.kind)).toEqual(["for", "absent"]);
     expect(othersNote).toBe("ほかの会派は反対でした。");
+  });
+});
+
+describe("oppositionNote", () => {
+  it("賛否が無ければ null", () => {
+    expect(oppositionNote([])).toBeNull();
+  });
+
+  it("全会一致なら null", () => {
+    expect(
+      oppositionNote([vote({ factions: [faction("自", 30, 0)] })])
+    ).toBeNull();
+  });
+
+  it("反対した人がいた会派を並べる。会派の中で分かれたら「（一部）」", () => {
+    const v = vote({
+      factions: [
+        faction("自", 30, 0),
+        faction("立", 10, 2),
+        faction("共", 0, 5),
+      ],
+    });
+    expect(oppositionNote([v])).toBe("反対した会派：立会派（一部）、共会派");
+  });
+
+  it("ちょうど 3 会派なら「ほか」は付けない", () => {
+    const v = vote({
+      factions: [
+        faction("A", 0, 1),
+        faction("B", 0, 1),
+        faction("C", 0, 1),
+        faction("F", 30, 0),
+      ],
+    });
+    expect(oppositionNote([v])).toBe("反対した会派：A会派、B会派、C会派");
+  });
+
+  it("4 会派以上は 3 つまでにして「ほか◯」", () => {
+    const v = vote({
+      factions: [
+        faction("A", 0, 1),
+        faction("B", 0, 1),
+        faction("C", 0, 1),
+        faction("D", 0, 1),
+        faction("E", 0, 1),
+        faction("F", 30, 0),
+      ],
+    });
+    expect(oppositionNote([v])).toBe(
+      "反対した会派：A会派、B会派、C会派、ほか2"
+    );
+  });
+
+  it("同じ名前（無所属など）は 1 つにまとめ、「横浜市会議員団」は省く", () => {
+    const v = vote({
+      factions: [
+        { ...faction("共", 0, 9), name: "日本共産党横浜市会議員団" },
+        { ...faction("無", 0, 1), name: "無所属" },
+        { ...faction("無", 0, 1), name: "無所属" },
+        faction("自", 30, 0),
+      ],
+    });
+    expect(oppositionNote([v])).toBe("反対した会派：日本共産党、無所属");
+  });
+
+  it("反対が多くて否決なら、少ない側の「賛成した会派」", () => {
+    const v = vote({
+      result: "否決",
+      committeeReport: null,
+      factions: [
+        faction("自", 0, 30),
+        faction("共", 9, 0),
+        faction("風", 2, 1),
+      ],
+    });
+    expect(oppositionNote([v])).toBe("賛成した会派：共会派、風会派（一部）");
+  });
+
+  it("委員会の報告が「不採択」なら、報告に反対した側を「採択を求めた会派」と書く", () => {
+    const v = vote({
+      result: "不採択",
+      committeeReport: "不採択",
+      factions: [faction("自", 30, 0), faction("共", 0, 5)],
+    });
+    expect(oppositionNote([v])).toBe("採択を求めた会派：共会派");
+  });
+
+  it("委員会の報告が「否決」なら「可決を求めた会派」", () => {
+    const v = vote({
+      result: "否決",
+      committeeReport: "否決",
+      factions: [faction("自", 30, 0), faction("立", 0, 10)],
+    });
+    expect(oppositionNote([v])).toBe("可決を求めた会派：立会派");
+  });
+
+  it("動議の採決は見ない（議案そのものの採決だけ）", () => {
+    const main = vote({ factions: [faction("自", 30, 0)] });
+    const amendment = vote({
+      motion: "amendment",
+      factions: [faction("自", 0, 30), faction("共", 5, 0)],
+    });
+    expect(oppositionNote([main, amendment])).toBeNull();
+  });
+
+  it("議案そのものの採決が 2 回あれば新しい方", () => {
+    const older = vote({ date: "2024-09-20", factions: [faction("共", 0, 5)] });
+    const newer = vote({
+      date: "2024-12-20",
+      factions: [faction("自", 30, 0)],
+    });
+    expect(oppositionNote([newer, older])).toBeNull();
   });
 });

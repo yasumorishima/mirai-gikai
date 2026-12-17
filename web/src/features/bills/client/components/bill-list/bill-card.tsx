@@ -10,6 +10,7 @@ import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillStatusMini } from "./bill-status-mini";
 import { BillTag } from "./bill-tag";
+import { OppositionNote } from "./opposition-note";
 import { ThemePhotoLabel } from "./theme-photo-label";
 
 interface BillCardProps {
@@ -79,6 +80,7 @@ export function BillCard({ bill }: BillCardProps) {
                 status={bill.status}
                 resultLabel={getRejectedResultLabel(bill)}
               />
+              <OppositionNote note={bill.opposition_note} />
               <RubySafeLineClamp
                 text={summary}
                 maxLength={132}

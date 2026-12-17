@@ -67,6 +67,8 @@ export type BillWithContent = Bill & {
   committee_id: string | null;
   tags: BillTag[];
   hasPublicInterview?: boolean;
+  /** 一覧のカードに出す、反対した会派の一行（全会一致・賛否が無ければ null） */
+  opposition_note?: string | null;
 };
 
 // ステータスのソート順（DBのstatus_order generated columnと一致させる）

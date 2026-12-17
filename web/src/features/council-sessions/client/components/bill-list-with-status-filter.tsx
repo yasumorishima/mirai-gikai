@@ -12,8 +12,12 @@ import type {
   ComingSoonBill,
 } from "@/features/bills/shared/types";
 import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
-
-type StatusFilterType = "all" | "approved" | "rejected" | "other";
+import {
+  filterBillsByStatus,
+  filterComingSoonByStatus,
+  hasOpposedBills,
+  type StatusFilterType,
+} from "../../shared/utils/bill-status-filter";
 
 type Props = {
   bills: BillWithContent[];
@@ -23,42 +27,6 @@ type Props = {
   /** 議案 ID ごとの、文節に分けた題名（サーバーで作る） */
   cardTitles?: Record<string, ReactNode>;
 };
-
-function filterBillsByStatus(
-  bills: BillWithContent[],
-  filter: StatusFilterType
-): BillWithContent[] {
-  switch (filter) {
-    case "approved":
-      return bills.filter((b) => b.status === "approved");
-    case "rejected":
-      return bills.filter((b) => b.status === "rejected");
-    case "other":
-      return bills.filter(
-        (b) => b.status !== "approved" && b.status !== "rejected"
-      );
-    default:
-      return bills;
-  }
-}
-
-function filterComingSoonByStatus(
-  bills: ComingSoonBill[],
-  filter: StatusFilterType
-): ComingSoonBill[] {
-  switch (filter) {
-    case "approved":
-      return bills.filter((b) => b.status === "approved");
-    case "rejected":
-      return bills.filter((b) => b.status === "rejected");
-    case "other":
-      return bills.filter(
-        (b) => b.status !== "approved" && b.status !== "rejected"
-      );
-    default:
-      return bills;
-  }
-}
 
 function filterByTag<T extends { tags: BillTag[] }>(
   items: T[],
@@ -121,6 +89,8 @@ export function BillListWithStatusFilter({
     return filterByTag(byStatus, activeTagId);
   }, [comingSoonBills, activeStatusFilter, activeTagId]);
 
+  // 反対があった議案が 1 件も無い回（賛否の一覧がまだ無い回など）はボタンを出さない
+  const hasOpposed = hasOpposedBills(bills);
   const statusFilters: {
     key: StatusFilterType;
     label: string;
@@ -128,6 +98,9 @@ export function BillListWithStatusFilter({
     { key: "all", label: "すべて" },
     { key: "approved", label: "可決" },
     { key: "rejected", label: "否決・不採択など" },
+    ...(hasOpposed
+      ? [{ key: "opposed" as const, label: "賛否が分かれた議案" }]
+      : []),
     { key: "other", label: "その他" },
   ];
 

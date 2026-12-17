@@ -132,3 +132,56 @@ export function isBeforeVoteRecords(
   if (!sessionStartDate || billNumber.includes("報")) return false;
   return sessionStartDate.slice(0, 10) < VOTES_AVAILABLE_FROM;
 }
+
+/** カードに並べる会派の数の上限（残りは「ほか◯」） */
+const CARD_FACTION_LIMIT = 3;
+
+/** カードでは会派名の末尾の「横浜市会議員団」を省く（議案ページの賛否は省かない） */
+function shortFactionName(name: string): string {
+  return name.replace(/横浜市会議員団$/, "") || name;
+}
+
+/**
+ * 議案カードに出す一行。議案そのものの採決で少ない側に回った会派を並べる
+ * （ふつうは「反対した会派：日本共産党、井上さくら」）。全会一致・賛否が無いときは null。
+ * - 反対が多くて否決などになったときは、少ない側の「賛成した会派」
+ * - 委員会の報告が「不採択」「否決」のときの賛成・反対はその報告に対するものなので、
+ *   報告に反対した側は「採択を求めた会派」「可決を求めた会派」と書く
+ * - 会派の中で分かれたら「（一部）」。同じ名前（無所属など）は 1 つにまとめる
+ */
+export function oppositionNote(votes: BillVote[]): string | null {
+  const main = votes.filter((v) => v.motion === "main");
+  if (main.length === 0) return null;
+  // 継続した議案で採決が 2 回あれば新しい方
+  const vote = main.reduce((a, b) => (b.date > a.date ? b : a));
+  if (isUnanimous(vote)) return null;
+  const { yes, no } = countVotes(vote);
+  // 少ない側（同数なら反対の側）
+  const side: "for" | "against" = no <= yes ? "against" : "for";
+  const names = [
+    ...new Set(
+      vote.factions
+        .filter((f) => f[side] > 0)
+        .map((f) => {
+          const other = side === "for" ? f.against : f.for;
+          const name = shortFactionName(f.name);
+          return other > 0 ? `${name}（一部）` : name;
+        })
+    ),
+  ];
+  if (names.length === 0) return null;
+  const shown = names.slice(0, CARD_FACTION_LIMIT).join("、");
+  const rest = names.length - CARD_FACTION_LIMIT;
+  const report = negativeReportOf(vote);
+  let head: string;
+  if (report) {
+    const wanted = report.includes("不採択") ? "採択" : "可決";
+    head =
+      side === "against"
+        ? `${wanted}を求めた会派`
+        : `「${report}」に賛成した会派`;
+  } else {
+    head = side === "against" ? "反対した会派" : "賛成した会派";
+  }
+  return `${head}：${shown}${rest > 0 ? `、ほか${rest}` : ""}`;
+}
