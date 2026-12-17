@@ -68,15 +68,27 @@ export function isWithdrawnResult(
 }
 
 /**
- * その段が済んだか。撤回・取り下げは、上程と最後（結果）の段だけ済んだことにする
- * （委員会・本会議の段を通ったように見せない）。
+ * 委員会の審査も本会議の採決もせずに終わったか。撤回・取り下げと、報告の「了承」
+ * （横浜市会では、179 条の専決処分の報告は委員会にかけて「承認」を採決するが、
+ * 180 条の専決処分・繰越計算書・予算執行実績の報告は本会議に出すだけで、委員会にもかけず採決もしない）
+ */
+export function skipsDeliberation(
+  status: BillStatusEnum,
+  resultLabel: string | null | undefined
+): boolean {
+  return status === "reported" || isWithdrawnResult(resultLabel);
+}
+
+/**
+ * その段が済んだか。審査も採決もせずに終わったもの（skipsDeliberation）は、
+ * 上程と最後（結果）の段だけ済んだことにする（委員会・本会議の段を通ったように見せない）。
  */
 export function isStepDone(
   stepNumber: number,
   currentStep: number,
-  withdrawn: boolean
+  skipped: boolean
 ): boolean {
-  if (withdrawn) return stepNumber === 1 || stepNumber === currentStep;
+  if (skipped) return stepNumber === 1 || stepNumber === currentStep;
   return stepNumber <= currentStep;
 }
 

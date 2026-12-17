@@ -2,7 +2,7 @@ import type { BillStatusEnum } from "../../../shared/types";
 import {
   getCurrentStep,
   isStepDone,
-  isWithdrawnResult,
+  skipsDeliberation,
 } from "../../../shared/utils/bill-progress";
 
 // 結果の段は、決まったら結果そのものを出す
@@ -26,7 +26,7 @@ export function BillStatusMini({
   resultLabel?: string | null;
 }) {
   const current = getCurrentStep(status);
-  const withdrawn = isWithdrawnResult(resultLabel);
+  const skipped = skipsDeliberation(status, resultLabel);
   const labels = [
     "上程",
     "委員会",
@@ -39,7 +39,7 @@ export function BillStatusMini({
       className="w-full max-w-[340px] px-6 pb-1"
       role="img"
       aria-label={
-        withdrawn
+        skipped
           ? `審議の進み具合：上程のあと、${labels[3]}`
           : `審議の進み具合：${labels.slice(0, Math.max(current, 1)).join("、")}${current === 0 ? "の前" : "まで"}`
       }
@@ -47,7 +47,7 @@ export function BillStatusMini({
       <div className="relative flex justify-between">
         {/* 線（点の中心から中心まで） */}
         <div className="absolute top-[5px] left-0 right-0 h-0.5 bg-gray-300" />
-        {current > 1 && !withdrawn && (
+        {current > 1 && !skipped && (
           <div
             className="absolute top-[5px] left-0 h-0.5 bg-primary"
             style={{
@@ -57,7 +57,7 @@ export function BillStatusMini({
         )}
         {labels.map((label, i) => {
           const step = i + 1;
-          const done = isStepDone(step, current, withdrawn);
+          const done = isStepDone(step, current, skipped);
           const isCurrent = step === current;
           return (
             <div
