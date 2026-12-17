@@ -26,8 +26,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import {
   buildSyncPayload,
   formatStarts,
+  isRealDate,
   parseContentFile,
-  parseStarts,
   readContentFiles,
   readSessions,
   type Start,
@@ -447,9 +447,7 @@ export function pickStarts(raw: readonly { date: string; what: string }[]): {
   const byDate = new Map<string, string[]>();
   for (const { date, what } of raw) {
     const d = date.trim();
-    try {
-      parseStarts(d, "starts");
-    } catch {
+    if (!isRealDate(d)) {
       dropped.push(d);
       continue;
     }

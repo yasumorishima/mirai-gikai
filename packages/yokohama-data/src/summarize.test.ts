@@ -222,6 +222,7 @@ describe("pickStarts", () => {
       pickStarts([
         { date: "2027-04-01", what: "料金" },
         { date: "令和9年1月1日", what: "x" },
+        { date: "2027-04-01 予定", what: "x" },
         { date: "2027-01-01", what: "教員" },
         { date: "2027-04-01", what: "占用料" },
       ])
@@ -230,7 +231,7 @@ describe("pickStarts", () => {
         { date: "2027-01-01", what: "教員" },
         { date: "2027-04-01", what: "料金・占用料" },
       ],
-      dropped: ["令和9年1月1日"],
+      dropped: ["令和9年1月1日", "2027-04-01 予定"],
     });
   });
 

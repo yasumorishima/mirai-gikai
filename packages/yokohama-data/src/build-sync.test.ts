@@ -459,6 +459,12 @@ describe("始まる日（starts:）", () => {
     expect(() => parseStarts("令和9年4月1日", "x")).toThrow(/形が違います/);
     expect(() => parseStarts("2027-02-30", "x")).toThrow(/形が違います/);
     expect(() => parseStarts(" ", "x")).toThrow(/日付が空/);
+    expect(() => parseStarts("2027-04-01 /  / 2027-05-01", "x")).toThrow(
+      /空の区切り/
+    );
+    expect(() => parseStarts("2027-04-01 a / 2027-04-01 b", "x")).toThrow(
+      /同じ日付が 2 回/
+    );
   });
 
   it("書き出しと読み込みで同じに戻る（区切りの文字は何がの中では使わない）", () => {

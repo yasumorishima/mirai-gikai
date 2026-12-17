@@ -93,7 +93,7 @@ export type Start = {
 const START_SEPARATOR = " / ";
 
 /** 実在する日付か（2027-02-30 などを通さない） */
-function isRealDate(date: string): boolean {
+export function isRealDate(date: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const d = new Date(`${date}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === date;
@@ -104,23 +104,29 @@ function isRealDate(date: string): boolean {
  * （日付・空白・何が。何がは無くてよい。「 / 」で区切る）。日付の順に並べる。
  */
 export function parseStarts(line: string, where: string): Start[] {
-  const starts = line
-    .split(START_SEPARATOR)
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .map((part) => {
-      const m = part.match(/^(\S+)(?:\s+(.+))?$/);
-      const date = m?.[1] ?? "";
-      if (!isRealDate(date)) {
-        throw new Error(
-          `starts: の日付の形が違います（YYYY-MM-DD）: ${part}（${where}）`
-        );
-      }
-      const what = m?.[2]?.trim();
-      return what ? { date, what } : { date };
-    });
-  if (starts.length === 0) {
+  const parts = line.split(START_SEPARATOR).map((part) => part.trim());
+  if (parts.every((part) => part === "")) {
     throw new Error(`starts: の行がありますが、日付が空です: ${where}`);
+  }
+  if (parts.some((part) => part === "")) {
+    throw new Error(`starts: に空の区切りがあります: ${line}（${where}）`);
+  }
+  const starts = parts.map((part) => {
+    const m = part.match(/^(\S+)(?:\s+(.+))?$/);
+    const date = m?.[1] ?? "";
+    if (!isRealDate(date)) {
+      throw new Error(
+        `starts: の日付の形が違います（YYYY-MM-DD）: ${part}（${where}）`
+      );
+    }
+    const what = m?.[2]?.trim();
+    return what ? { date, what } : { date };
+  });
+  const dates = starts.map((s) => s.date);
+  if (new Set(dates).size !== dates.length) {
+    throw new Error(
+      `starts: に同じ日付が 2 回あります（何がは「・」でつなぐ）: ${line}（${where}）`
+    );
   }
   return [...starts].sort((a, b) => a.date.localeCompare(b.date));
 }
