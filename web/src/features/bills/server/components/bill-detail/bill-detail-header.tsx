@@ -8,6 +8,7 @@ import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { formatDateWithDots } from "@/lib/utils/date";
 import { BillDetailShareButton } from "../../../client/components/bill-detail/bill-detail-share-button";
+import { ReadAloudButton } from "../../../client/components/bill-detail/read-aloud-button";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
 import { BillTag } from "../../../client/components/bill-list/bill-tag";
 import { getBillShareData } from "../../../client/utils/share";
@@ -67,7 +68,7 @@ export async function BillDetailHeader({
 
       <div data-difficulty-content className="px-4 pt-8 mb-3">
         {displayTitle && (
-          <h1 className="text-2xl font-bold mb-3">
+          <h1 data-read-aloud className="text-2xl font-bold mb-3">
             <Phrased text={displayTitle} />
           </h1>
         )}
@@ -87,7 +88,7 @@ export async function BillDetailHeader({
 
       <div data-difficulty-content className="px-4 pb-8">
         {displaySummary && (
-          <p className="mb-4 leading-relaxed">
+          <p data-read-aloud className="mb-4 leading-relaxed">
             <Phrased text={displaySummary} />
           </p>
         )}
@@ -140,6 +141,7 @@ export async function BillDetailHeader({
             shareUrl={shareUrl}
             thumbnailUrl={thumbnailUrl}
           />
+          <ReadAloudButton />
         </div>
       </div>
     </div>

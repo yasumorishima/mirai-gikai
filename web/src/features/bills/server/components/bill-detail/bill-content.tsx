@@ -17,6 +17,7 @@ export async function BillContent({ bill }: BillContentProps) {
   return (
     <div
       data-difficulty-content
+      data-read-aloud
       className="
             markdown-content max-w-none text-base
             [word-break:keep-all] [overflow-wrap:anywhere]
