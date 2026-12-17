@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { splitThemeLabel } from "./theme-label";
 
@@ -11,6 +13,26 @@ describe("splitThemeLabel", () => {
     ["予算・税・料金💴", "予算・税・料金", "💴"],
   ])("%s を文字と絵文字に分ける", (label, text, emoji) => {
     expect(splitThemeLabel(label)).toEqual({ text, emoji });
+  });
+
+  it("横浜のテーマ全部（tags.json）で、名前と絵文字に分かれる", () => {
+    const tags = JSON.parse(
+      readFileSync(
+        path.resolve(__dirname, "../../../../../../data/yokohama/tags.json"),
+        "utf8"
+      )
+    ) as { name: string; emoji: string }[];
+    expect(tags.length).toBeGreaterThan(0);
+    for (const tag of tags) {
+      expect(splitThemeLabel(`${tag.name}${tag.emoji}`)).toEqual({
+        text: tag.name,
+        emoji: tag.emoji,
+      });
+    }
+  });
+
+  it("国旗は 2 つの記号をまとめて分ける", () => {
+    expect(splitThemeLabel("国際🇯🇵")).toEqual({ text: "国際", emoji: "🇯🇵" });
   });
 
   it("絵文字の前の空白は文字に含めない", () => {
