@@ -12,6 +12,7 @@ import {
   looksGarbled,
   materialOf,
   periodStart,
+  pickStarts,
   readableRatio,
   StopError,
   safeLine,
@@ -193,6 +194,57 @@ describe("toContentFile", () => {
       "予算・税・料金",
     ]);
   });
+
+  it("始まる日を渡したときだけ tags: の後ろに starts: の行を足し、読み直せる", () => {
+    const level = { title: "題", summary: "要約", content: "本文" };
+    expect(toContentFile(level)).not.toContain("starts:");
+    const body = toContentFile(
+      level,
+      ["交通"],
+      [
+        { date: "2027-01-01", what: "教員" },
+        { date: "2027-04-01", what: "料金" },
+      ]
+    );
+    expect(body).toBe(
+      "---\ntitle: 題\nsummary: 要約\ntags: 交通\nstarts: 2027-01-01 教員 / 2027-04-01 料金\n---\n本文\n"
+    );
+    expect(parseContentFile(body, "x.normal.md").starts).toEqual([
+      { date: "2027-01-01", what: "教員" },
+      { date: "2027-04-01", what: "料金" },
+    ]);
+  });
+});
+
+describe("pickStarts", () => {
+  it("形の違う日付を外し、同じ日付はまとめ、日付の順に並べる", () => {
+    expect(
+      pickStarts([
+        { date: "2027-04-01", what: "料金" },
+        { date: "令和9年1月1日", what: "x" },
+        { date: "2027-01-01", what: "教員" },
+        { date: "2027-04-01", what: "占用料" },
+      ])
+    ).toEqual({
+      starts: [
+        { date: "2027-01-01", what: "教員" },
+        { date: "2027-04-01", what: "料金・占用料" },
+      ],
+      dropped: ["令和9年1月1日"],
+    });
+  });
+
+  it("何がが空なら書かない（議案の全部がその日から）", () => {
+    expect(pickStarts([{ date: " 2027-04-01 ", what: " " }])).toEqual({
+      starts: [{ date: "2027-04-01" }],
+      dropped: [],
+    });
+    expect(pickStarts([{ date: "2027-04-01", what: "手数料" }])).toEqual({
+      starts: [{ date: "2027-04-01", what: "手数料" }],
+      dropped: [],
+    });
+    expect(pickStarts([])).toEqual({ starts: [], dropped: [] });
+  });
 });
 
 describe("draftSchema・tagGuide", () => {
@@ -202,7 +254,13 @@ describe("draftSchema・tagGuide", () => {
   ];
   it("テーマは一覧の名前だけを選べる形にする", () => {
     const schema = draftSchema(tags);
-    expect(schema.required).toEqual(["normal", "hard", "tags", "note"]);
+    expect(schema.required).toEqual([
+      "normal",
+      "hard",
+      "tags",
+      "starts",
+      "note",
+    ]);
     expect(schema.properties.tags).toEqual({
       type: "array",
       items: { type: "string", enum: ["交通", "福祉・医療"] },

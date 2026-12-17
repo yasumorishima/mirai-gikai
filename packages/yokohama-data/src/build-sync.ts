@@ -75,7 +75,64 @@ export type ContentFile = {
   content: string;
   /** テーマの名前（normal にだけ書く。無ければ空） */
   tags: string[];
+  /** 始まる日（normal にだけ書く。無ければ空） */
+  starts: Start[];
 };
+
+/**
+ * 議案の中身が始まる日（施行日・適用の日など）。日付の決まっているものだけ
+ * （「公布の日から」のように日付の決まっていないものは書かない）。
+ */
+export type Start = {
+  /** YYYY-MM-DD */
+  date: string;
+  /** 議案の一部だけがその日からのとき、何がか（短く）。議案の全部なら書かない */
+  what?: string;
+};
+
+const START_SEPARATOR = " / ";
+
+/** 実在する日付か（2027-02-30 などを通さない） */
+function isRealDate(date: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const d = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === date;
+}
+
+/**
+ * 先頭の starts: の行を読む。形は「2027-04-01 占用料 / 2027-01-01 教員の加算」
+ * （日付・空白・何が。何がは無くてよい。「 / 」で区切る）。日付の順に並べる。
+ */
+export function parseStarts(line: string, where: string): Start[] {
+  const starts = line
+    .split(START_SEPARATOR)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const m = part.match(/^(\S+)(?:\s+(.+))?$/);
+      const date = m?.[1] ?? "";
+      if (!isRealDate(date)) {
+        throw new Error(
+          `starts: の日付の形が違います（YYYY-MM-DD）: ${part}（${where}）`
+        );
+      }
+      const what = m?.[2]?.trim();
+      return what ? { date, what } : { date };
+    });
+  if (starts.length === 0) {
+    throw new Error(`starts: の行がありますが、日付が空です: ${where}`);
+  }
+  return [...starts].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** starts: の行の中身を書く（parseStarts の逆） */
+export function formatStarts(starts: readonly Start[]): string {
+  return starts
+    .map((s) =>
+      s.what ? `${s.date} ${s.what.replaceAll(START_SEPARATOR, "・")}` : s.date
+    )
+    .join(START_SEPARATOR);
+}
 
 export type TagRow = {
   id: string;
@@ -101,18 +158,21 @@ export type SyncPayload = {
  *   title: …
  *   summary: …
  *   tags: 子育て・教育, 福祉・医療   ← 無くてよい（テーマ。「,」か「、」で区切る）
+ *   starts: 2027-04-01 占用料 / 2027-01-01   ← 無くてよい（始まる日。parseStarts）
  *   ---
  */
 export function parseContentFile(
   text: string,
   where: string
-): Pick<ContentFile, "title" | "summary" | "content" | "tags"> {
+): Pick<ContentFile, "title" | "summary" | "content" | "tags" | "starts"> {
   const m = text
     .replace(/^\uFEFF/, "")
     .replace(/\r\n/g, "\n")
-    .match(/^---\ntitle: (.+)\nsummary: (.+)\n(?:tags:(.*)\n)?---\n([\s\S]*)$/);
+    .match(
+      /^---\ntitle: (.+)\nsummary: (.+)\n(?:tags:(.*)\n)?(?:starts:(.*)\n)?---\n([\s\S]*)$/
+    );
   if (!m) throw new Error(`要約の先頭の形が違います: ${where}`);
-  const [title, summary, content] = [m[1].trim(), m[2].trim(), m[4].trim()];
+  const [title, summary, content] = [m[1].trim(), m[2].trim(), m[5].trim()];
   if (!title || !summary || !content) {
     throw new Error(`要約の title・summary・本文のどれかが空です: ${where}`);
   }
@@ -126,7 +186,8 @@ export function parseContentFile(
   if (m[3] !== undefined && tags.length === 0) {
     throw new Error(`tags: の行がありますが、テーマが空です: ${where}`);
   }
-  return { title, summary, content, tags };
+  const starts = m[4] === undefined ? [] : parseStarts(m[4], where);
+  return { title, summary, content, tags, starts };
 }
 
 /** 会期の最初の提出日（並べ替えと start_date に使う） */
@@ -312,6 +373,11 @@ function buildContentRows(
       // 番号の打ち間違いや、前の会期の行にまとめた継続の議案に書いたもの
       throw new Error(
         `要約に対応する議案がありません: ${key}.${f.level}.md（番号の打ち間違いか、継続の議案なら最初に出た会期のフォルダに置く）`
+      );
+    }
+    if (f.level !== "normal" && f.starts.length > 0) {
+      throw new Error(
+        `始まる日（starts:）は normal の要約にだけ書きます: ${key}.${f.level}.md`
       );
     }
     const levels = byBill.get(key) ?? new Map<DifficultyLevel, ContentFile>();

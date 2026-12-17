@@ -25,9 +25,12 @@ import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import {
   buildSyncPayload,
+  formatStarts,
   parseContentFile,
+  parseStarts,
   readContentFiles,
   readSessions,
+  type Start,
   uuidV5,
 } from "./build-sync";
 import { MAX_TAGS_PER_BILL, pickTags, readTags, type Tag } from "./tags";
@@ -113,6 +116,8 @@ export type Report = {
     key: string;
     check: string;
     tags: string[];
+    /** 始まる日（無ければ空） */
+    starts: Start[];
     warnings: string[];
     usage: Usage;
   }[];
@@ -361,6 +366,8 @@ export type Draft = {
   hard: Level;
   /** テーマの名前（一覧から 1〜2 つ。数は形で縛れないので、書く前に pickTags でそろえる） */
   tags: string[];
+  /** 始まる日（施行日など）。日付の決まっているものだけ。what は一部だけがその日からのときだけ（全部なら空文字） */
+  starts: { date: string; what: string }[];
   note: string;
 };
 
@@ -388,9 +395,21 @@ export function draftSchema(tags: readonly Tag[]) {
         type: "array",
         items: { type: "string", enum: tags.map((t) => t.name) },
       },
+      starts: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            date: { type: "string" },
+            what: { type: "string" },
+          },
+          required: ["date", "what"],
+          additionalProperties: false,
+        },
+      },
       note: { type: "string" },
     },
-    required: ["normal", "hard", "tags", "note"],
+    required: ["normal", "hard", "tags", "starts", "note"],
     additionalProperties: false,
   };
 }
@@ -402,15 +421,49 @@ export function tagGuide(tags: readonly Tag[]): string {
 
 /**
  * サイトの形（先頭の行＋本文）にする。title・summary は 1 行にそろえる。
- * テーマは normal にだけ書く（tags を渡したときだけ tags: の行を足す）。
+ * テーマと始まる日は normal にだけ書く（渡したときだけ tags:・starts: の行を足す）。
  */
 export function toContentFile(
   level: Level,
-  tags: readonly string[] = []
+  tags: readonly string[] = [],
+  starts: readonly Start[] = []
 ): string {
   const one = (s: string) => s.replace(/\s*\n\s*/g, " ").trim();
   const tagLine = tags.length > 0 ? `tags: ${tags.join(", ")}\n` : "";
-  return `---\ntitle: ${one(level.title)}\nsummary: ${one(level.summary)}\n${tagLine}---\n${level.content.trim()}\n`;
+  const startLine =
+    starts.length > 0 ? `starts: ${one(formatStarts(starts))}\n` : "";
+  return `---\ntitle: ${one(level.title)}\nsummary: ${one(level.summary)}\n${tagLine}${startLine}---\n${level.content.trim()}\n`;
+}
+
+/**
+ * モデルが返した始まる日をそろえる。形の違う日付は外す（止める理由にはしない。人が PR で見る）。
+ * 同じ日付は 1 つにまとめる（「何が」は「・」でつなぐ）。
+ */
+export function pickStarts(raw: readonly { date: string; what: string }[]): {
+  starts: Start[];
+  dropped: string[];
+} {
+  const dropped: string[] = [];
+  const byDate = new Map<string, string[]>();
+  for (const { date, what } of raw) {
+    const d = date.trim();
+    try {
+      parseStarts(d, "starts");
+    } catch {
+      dropped.push(d);
+      continue;
+    }
+    const list = byDate.get(d) ?? [];
+    const w = what.replace(/\s+/g, " ").trim();
+    if (w && !list.includes(w)) list.push(w);
+    byDate.set(d, list);
+  }
+  const dates = [...byDate.keys()].sort();
+  const starts = dates.map((date) => {
+    const what = (byDate.get(date) ?? []).join("・");
+    return what ? { date, what } : { date };
+  });
+  return { starts, dropped };
 }
 
 // ── API ───────────────────────────────────────────────
@@ -747,7 +800,12 @@ async function writeOne(
   prompts: { write: string; check: string },
   tags: readonly Tag[],
   spent: (u: Usage) => void
-): Promise<{ check: string; tags: string[]; warnings: string[] }> {
+): Promise<{
+  check: string;
+  tags: string[];
+  starts: Start[];
+  warnings: string[];
+}> {
   const schema = draftSchema(tags);
   const call = async (task: string) => {
     await refreshIdentityToken();
@@ -766,7 +824,12 @@ async function writeOne(
   const checked = await call(
     fill(prompts.check, {
       DRAFT: JSON.stringify(
-        { normal: first.normal, hard: first.hard, tags: first.tags },
+        {
+          normal: first.normal,
+          hard: first.hard,
+          tags: first.tags,
+          starts: first.starts,
+        },
         null,
         2
       ),
@@ -785,13 +848,24 @@ async function writeOne(
       `テーマを ${MAX_TAGS_PER_BILL} つまでにそろえた（外した：${safeLine(dropped.join("、"), 80)}）`
     );
   }
+  const { starts, dropped: badDates } = pickStarts(
+    Array.isArray(checked.starts) ? checked.starts : []
+  );
+  if (badDates.length > 0) {
+    warnings.push(
+      `始まる日の形が違うので外した：${safeLine(badDates.join("、"), 80)}`
+    );
+  }
   const bodies: [string, string][] = [];
   for (const [level, value] of [
     ["normal", checked.normal],
     ["hard", checked.hard],
   ] as const) {
     const rel = `data/yokohama/contents/${t.slug}/${t.billNumber}.${level}.md`;
-    const body = toContentFile(value, level === "normal" ? picked : []);
+    const body =
+      level === "normal"
+        ? toContentFile(value, picked, starts)
+        : toContentFile(value);
     let parsed: ReturnType<typeof parseContentFile>;
     try {
       parsed = parseContentFile(body, rel);
@@ -818,6 +892,7 @@ async function writeOne(
   return {
     check: safeLine(checked.note.trim().split("\n").at(-1) ?? "", 160),
     tags: picked,
+    starts,
     warnings,
   };
 }
