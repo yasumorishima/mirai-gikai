@@ -28,8 +28,19 @@ export default function MainGroupLayout({
       )}
 
       <MainLayout>
+        {/* キーボードで操作する人が、ヘッダーのボタンを飛ばして本文へ行けるように。押すまで見えない */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-primary-accent focus:shadow-md"
+        >
+          本文へ移動
+        </a>
         <Header />
-        <main className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="min-h-dvh md:min-h-[calc(100dvh-96px)] bg-mirai-surface outline-none"
+        >
           {children}
         </main>
         <Footer disclaimer={<FooterDisclaimer />} />

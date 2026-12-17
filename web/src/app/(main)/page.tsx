@@ -53,6 +53,10 @@ export default async function Home() {
 
   return (
     <>
+      {/* 画面読み上げで、このページが何かを最初に伝える大見出し（見た目はヘッダーのサイト名で足りる） */}
+      <h1 className="sr-only">
+        {siteConfig.siteName}：横浜市会の議案をやさしい言葉で
+      </h1>
       {/* 本日の定例会（本家と同じく、背景画像は置かずこのカードから始める） */}
       <CurrentCouncilSession session={currentSession} />
 
@@ -73,7 +77,7 @@ export default async function Home() {
       {/* 議案一覧セクション */}
       <Container className="">
         <div className="py-10">
-          <main className="flex flex-col gap-16">
+          <div className="flex flex-col gap-16">
             {/* 要約の進み具合（新しい定例会から順に毎日足している） */}
             <SummaryProgressSection progress={summaryProgress} />
 
@@ -89,7 +93,7 @@ export default async function Home() {
                 featuredBillIds={featuredBillIds}
               />
             )}
-          </main>
+          </div>
         </div>
       </Container>
       {/* 前回の定例会セクション（Archive） */}

@@ -137,7 +137,7 @@ export function ContactForm() {
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
         />
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-mirai-text-subtle">
           {detail.length} / {CONTACT_LIMITS.detail} 文字
         </p>
       </div>
@@ -194,7 +194,7 @@ export function ContactForm() {
       )}
 
       {missing.length > 0 && (
-        <p id="contact-missing" className="text-sm text-gray-500">
+        <p id="contact-missing" className="text-sm text-mirai-text-subtle">
           送信するには、{missing.join("・")}を入力してください。
         </p>
       )}
