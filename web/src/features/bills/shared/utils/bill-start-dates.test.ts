@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   buildStartDatesView,
   formatStartDate,
+  formatStartDay,
   formatStartLine,
+  formatStartMonth,
   splitShownStartLines,
 } from "./bill-start-dates";
 
@@ -96,5 +98,12 @@ describe("splitShownStartLines", () => {
       shown: ["a", "b"],
       folded: ["c", "d"],
     });
+  });
+});
+
+describe("formatStartMonth・formatStartDay", () => {
+  it("月の見出しと、その下の日付", () => {
+    expect(formatStartMonth("2027-04-01")).toBe("令和9年（2027年）4月");
+    expect(formatStartDay("2027-04-01")).toBe("4月1日");
   });
 });

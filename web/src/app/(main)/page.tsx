@@ -1,3 +1,5 @@
+import { CalendarDays, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 
@@ -20,6 +22,7 @@ import { SessionYearNav } from "@/features/council-sessions/client/components/se
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
+import { routes } from "@/lib/routes";
 
 export default async function Home() {
   const {
@@ -70,6 +73,20 @@ export default async function Home() {
             </div>
             <ThemeChipNav chips={themeChips} />
             <SessionYearNav sessions={allSessions} />
+            {/* 決まったことがいつから始まるかの一覧へ */}
+            <Link
+              href={routes.upcomingChanges()}
+              className="flex h-12 items-center justify-between border-t border-mirai-border pt-3 text-base font-bold"
+            >
+              <span className="flex items-center gap-2">
+                <CalendarDays
+                  className="size-5 text-primary-accent"
+                  aria-hidden
+                />
+                これから変わること
+              </span>
+              <ChevronRight className="size-5" aria-hidden />
+            </Link>
           </div>
         </div>
       </Container>

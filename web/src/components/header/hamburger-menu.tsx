@@ -57,6 +57,12 @@ export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
           >
             定例会の日程
           </Link>
+          <Link
+            href={routes.upcomingChanges()}
+            className="block text-base font-semibold py-2 hover:underline"
+          >
+            これから変わること
+          </Link>
           {yearGroups.length > 0 && (
             <div>
               <p className="text-sm font-semibold text-gray-600 mb-1">

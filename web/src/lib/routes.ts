@@ -57,6 +57,8 @@ export const routes = {
     `/search?tag=${encodeURIComponent(tagId)}` as const,
 
   // ── その他 ────────────────────────────────────────
+  /** これから変わること（議案の始まる日の一覧） */
+  upcomingChanges: () => "/changes" as const,
   faq: () => "/faq" as const,
   photoCredits: () => "/photo-credits" as const,
 } as const;
