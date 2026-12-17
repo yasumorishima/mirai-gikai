@@ -6,6 +6,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
+import { ThemeLabelText } from "@/features/bills/client/components/theme-label-text";
 import type {
   BillTag,
   BillWithContent,
@@ -155,7 +156,7 @@ export function BillListWithStatusFilter({
                   : "bg-mirai-surface-grouped text-mirai-text-muted hover:bg-mirai-surface-muted"
               }`}
             >
-              {tag.label}
+              <ThemeLabelText label={tag.label} />
             </Button>
           ))}
         </div>
