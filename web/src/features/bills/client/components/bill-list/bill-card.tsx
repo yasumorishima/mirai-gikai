@@ -57,7 +57,12 @@ export function BillCard({ bill }: BillCardProps) {
               className="object-cover"
               sizes="100vw"
             />
-            {imageLabel && <ThemePhotoLabel label={imageLabel} />}
+            {imageLabel && (
+              <ThemePhotoLabel
+                label={imageLabel}
+                hidden={image.themePhoto != null}
+              />
+            )}
           </div>
         )}
 

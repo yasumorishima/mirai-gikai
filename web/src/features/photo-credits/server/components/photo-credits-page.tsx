@@ -30,7 +30,8 @@ function Gallery({ items }: { items: GalleryItem[] }) {
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
             <Image
               src={item.src}
-              alt={item.description}
+              // 下に同じ説明を書いているので、絵は読み上げで飛ばす
+              alt=""
               fill
               className="object-cover"
               sizes="(max-width: 640px) 50vw, 208px"

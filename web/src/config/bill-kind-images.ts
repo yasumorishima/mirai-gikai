@@ -1,4 +1,15 @@
-import type { BillKind } from "@/features/bills/shared/utils/bill-kind";
+/** 議案の種別（決め方は features/bills/shared/utils/bill-kind.ts の getBillKind） */
+export type BillKind =
+  | "settlement"
+  | "petition"
+  | "opinion"
+  | "budget"
+  | "contract"
+  | "manager"
+  | "dispute"
+  | "personnel"
+  | "road"
+  | "property";
 
 /**
  * 議案の種別の絵（議案に写真が無いとき、テーマの絵より先に出す）。
@@ -46,7 +57,7 @@ export const BILL_KIND_IMAGES: Record<BillKind, BillKindImage> = {
   },
   dispute: {
     kind: "dispute",
-    label: "訴え・和解",
+    label: "訴え・和解・賠償",
     src: "/images/kinds/dispute.webp",
     description: "天秤の絵",
   },
@@ -70,7 +81,7 @@ export const BILL_KIND_IMAGES: Record<BillKind, BillKindImage> = {
   },
   road: {
     kind: "road",
-    label: "市道",
+    label: "道路の認定",
     src: "/images/kinds/road.webp",
     description: "道と標識と街灯の絵",
   },

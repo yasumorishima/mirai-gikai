@@ -97,7 +97,7 @@ describe("getBillImageLabel", () => {
         kindImage: BILL_KIND_IMAGES.road,
         themePhoto: null,
       })
-    ).toBe("市道");
+    ).toBe("道路の認定");
     expect(
       getBillImageLabel({
         src: "",

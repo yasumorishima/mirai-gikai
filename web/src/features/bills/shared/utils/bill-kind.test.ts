@@ -53,6 +53,21 @@ describe("getBillKind", () => {
     expect(kind("中区における町区域の変更")).toBeNull();
   });
 
+  it("ほかの意味で同じ字が出る名前を、取り違えない", () => {
+    expect(kind("令和7年度 横浜市水道事業の利益の処分")).toBe("settlement");
+    expect(kind("横浜市道路占用料条例の一部改正")).toBeNull();
+    expect(
+      kind(
+        "首都高速道路株式会社が高速道路事業の許可事項を変更することについての同意"
+      )
+    ).toBeNull();
+    expect(kind("横浜市土地区画整理事業施行条例の一部改正")).toBeNull();
+  });
+
+  it("県道の路線の認定への意見も道路の認定", () => {
+    expect(kind("県道の路線の認定及び廃止に関する意見提出")).toBe("road");
+  });
+
   it("番号が無くても名前で分ける", () => {
     expect(kind("斎場の指定管理者の指定", null)).toBe("manager");
   });

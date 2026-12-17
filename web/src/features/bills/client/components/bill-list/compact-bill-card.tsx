@@ -90,7 +90,11 @@ export function CompactBillCard({
               />
             </div>
             {imageLabel && (
-              <span className="text-[0.625rem] leading-none text-muted-foreground">
+              <span
+                // 「イメージ」だけが単語で読まれても意味が分からないので、読み上げでは飛ばす
+                aria-hidden={image.themePhoto != null || undefined}
+                className="text-[0.625rem] leading-none text-muted-foreground"
+              >
                 {imageLabel}
               </span>
             )}
