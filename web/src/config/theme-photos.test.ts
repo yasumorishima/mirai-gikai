@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getThemePhoto } from "@/features/bills/shared/utils/theme-photo";
+import { BILL_KIND_IMAGES } from "./bill-kind-images";
 import { THEME_PHOTOS } from "./theme-photos";
 
 const webRoot = path.resolve(__dirname, "../..");
@@ -13,23 +14,21 @@ const tagNames = tags.map((t) => t.name);
 const tagLabels = tags.map((t) => `${t.name}${t.emoji}`);
 
 describe("THEME_PHOTOS", () => {
-  it("テーマの名前は tags.json にあるもの（名前が変わったら写真が出なくなるので気づけるように）", () => {
+  it("テーマの名前は tags.json にあるもの（名前が変わったら絵が出なくなるので気づけるように）", () => {
     for (const photo of THEME_PHOTOS) {
       expect(tagNames).toContain(photo.theme);
     }
   });
 
-  it("写真のファイルが public にある", () => {
+  it("絵のファイルが public にある", () => {
     for (const photo of THEME_PHOTOS) {
       expect(existsSync(path.join(webRoot, "public", photo.src))).toBe(true);
     }
   });
 
-  it("DB のテーマの名前（絵文字付き）で、そのテーマの写真か絵が選ばれる", () => {
+  it("DB のテーマの名前（絵文字付き）で、そのテーマの絵が選ばれる", () => {
     for (const [i, label] of tagLabels.entries()) {
-      for (const seed of [0, 1, 2, 3]) {
-        expect(getThemePhoto([{ label }], seed)?.theme).toBe(tagNames[i]);
-      }
+      expect(getThemePhoto([{ label }])?.theme).toBe(tagNames[i]);
     }
   });
 
@@ -41,19 +40,36 @@ describe("THEME_PHOTOS", () => {
     }
   });
 
-  it("どのテーマにも写真か絵がある", () => {
+  it("どのテーマにも絵がある", () => {
     const withImage = new Set(THEME_PHOTOS.map((p) => p.theme));
     expect(tagNames.filter((n) => !withImage.has(n))).toEqual([]);
   });
 
-  it("どのテーマにも 3 枚ずつ（同じ絵ばかり並ばないように）", () => {
+  it("どのテーマにも 1 枚だけ（テーマの中で絵を回すと、議案と合わない絵が出るので）", () => {
     for (const name of tagNames) {
-      expect(THEME_PHOTOS.filter((p) => p.theme === name)).toHaveLength(3);
+      expect(THEME_PHOTOS.filter((p) => p.theme === name)).toHaveLength(1);
     }
   });
 
   it("同じファイルを 2 回使っていない", () => {
     const srcs = THEME_PHOTOS.map((p) => p.src);
     expect(new Set(srcs).size).toBe(srcs.length);
+  });
+});
+
+describe("BILL_KIND_IMAGES", () => {
+  it("絵のファイルが public にあり、kind が鍵と同じ", () => {
+    for (const [kind, image] of Object.entries(BILL_KIND_IMAGES)) {
+      expect(image.kind).toBe(kind);
+      expect(existsSync(path.join(webRoot, "public", image.src))).toBe(true);
+    }
+  });
+
+  it("予算のほかは、テーマの絵と同じファイルを使わない（種類とテーマを見分けられるように）", () => {
+    const themeSrcs = new Set(THEME_PHOTOS.map((p) => p.src));
+    const shared = Object.values(BILL_KIND_IMAGES)
+      .filter((k) => themeSrcs.has(k.src))
+      .map((k) => k.kind);
+    expect(shared).toEqual(["budget"]);
   });
 });
