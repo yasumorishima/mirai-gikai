@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   FONT_SIZE_INIT_SCRIPT,
   FONT_SIZE_STORAGE_KEY,
+  fontSizeButtonLabel,
   parseFontSize,
 } from "./font-size";
 
@@ -44,5 +45,16 @@ describe("FONT_SIZE_INIT_SCRIPT", () => {
         { documentElement: { dataset: {} } }
       )
     ).not.toThrow();
+  });
+});
+
+describe("fontSizeButtonLabel", () => {
+  it.each([
+    ["normal", "大きく", "文字を大きくする"],
+    ["large", "標準", "文字を標準に戻す"],
+  ] as const)("%s のときは「%s」を見せ、「%s」と読む", (size, visible, name) => {
+    const label = fontSizeButtonLabel(size);
+    expect(label.visible).toBe(visible);
+    expect(label.before + label.visible + label.after).toBe(name);
   });
 });
