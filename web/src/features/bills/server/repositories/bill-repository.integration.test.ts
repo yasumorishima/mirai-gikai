@@ -11,6 +11,10 @@ import {
 } from "@test-utils/utils";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  normalizeSearchQuery,
+  toIlikePattern,
+} from "../../shared/utils/search-query";
+import {
   countPublishedBillsByDietSession,
   findBillById,
   findBillContentByDifficulty,
@@ -22,6 +26,7 @@ import {
   findPreviousSessionBills,
   findPublishedBillById,
   findPublishedBillCandidatesByTag,
+  findPublishedBillCandidatesByTerm,
   findPublishedBillsByDietSession,
   findPublishedBillsWithContents,
   findPublishedBillTagLinks,
@@ -516,6 +521,96 @@ describe("bill-repository 統合テスト", () => {
           council_session_id: session.id,
         },
       ]);
+    });
+  });
+
+  // ============================================================
+  // findPublishedBillCandidatesByTerm
+  // ============================================================
+
+  describe("findPublishedBillCandidatesByTerm", () => {
+    /** ほかのテストの議案に当たらないよう、毎回ちがう番号を全角で入れる */
+    const wideDigits = (n: string) =>
+      n.replace(/[0-9]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0xfee0));
+    const termPattern = (raw: string) =>
+      toIlikePattern(normalizeSearchQuery(raw) ?? "");
+
+    it("全角の英数字・括弧で書かれた議案名に、半角の検索語で当たる", async () => {
+      const n = String(Date.now());
+      const bill = await createTestBill({
+        name: `補正予算（第１号）ＴＩＣＡＤ${wideDigits(n)}`,
+        publish_status: "published",
+        published_at: new Date().toISOString(),
+      });
+      billIds.push(bill.id);
+      await createTestBillContent(bill.id, { difficulty_level: "normal" });
+
+      const result = await findPublishedBillCandidatesByTerm(
+        termPattern(`(第1号)TICAD${n}`),
+        "normal"
+      );
+
+      expect(result.map((r) => r.id)).toEqual([bill.id]);
+    });
+
+    it("全角の題・要約にも当たり、下書きと選んでいない説明だけの議案は数えない", async () => {
+      const n = String(Date.now());
+      const byTitle = await createTestBill({
+        publish_status: "published",
+        published_at: new Date().toISOString(),
+      });
+      billIds.push(byTitle.id);
+      await createTestBillContent(byTitle.id, {
+        difficulty_level: "normal",
+        title: `第３１４条の７ 番号${wideDigits(n)}`,
+      });
+
+      const bySummary = await createTestBill({
+        publish_status: "published",
+        published_at: new Date().toISOString(),
+      });
+      billIds.push(bySummary.id);
+      await createTestBillContent(bySummary.id, {
+        difficulty_level: "normal",
+        summary: `延べ面積は１２０㎡です。番号${wideDigits(n)}`,
+      });
+
+      const draft = await createTestBill({ publish_status: "draft" });
+      billIds.push(draft.id);
+      await createTestBillContent(draft.id, {
+        difficulty_level: "normal",
+        title: `番号${wideDigits(n)}`,
+      });
+
+      const hardOnly = await createTestBill({
+        publish_status: "published",
+        published_at: new Date().toISOString(),
+      });
+      billIds.push(hardOnly.id);
+      await createTestBillContent(hardOnly.id, {
+        difficulty_level: "hard",
+        title: `番号${wideDigits(n)}`,
+      });
+
+      const result = await findPublishedBillCandidatesByTerm(
+        termPattern(`番号${n}`),
+        "normal"
+      );
+      expect(result.map((r) => r.id).sort()).toEqual(
+        [byTitle.id, bySummary.id].sort()
+      );
+
+      // 全角・半角が混ざった書き方と、NFKC で形が変わる文字（㎡ → m2）にも当たる
+      const mixed = await findPublishedBillCandidatesByTerm(
+        termPattern("314条の7"),
+        "normal"
+      );
+      expect(mixed.map((r) => r.id)).toContain(byTitle.id);
+      const square = await findPublishedBillCandidatesByTerm(
+        termPattern("120㎡"),
+        "normal"
+      );
+      expect(square.map((r) => r.id)).toContain(bySummary.id);
     });
   });
 

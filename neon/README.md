@@ -10,6 +10,7 @@ merge されると GitHub Actions（`sync_neon.yml`）が Neon に反映しま�
 | `migrations/0002_sync_writer_grants.sql` | 同期専用ロール `sync_writer` を作り、会期と議案の表の読み書きだけを許す |
 | `migrations/0003_sync_writer_bill_contents.sql` | `sync_writer` に要約の表（`bill_contents`）の読み書きを足す |
 | `migrations/0004_sync_writer_tags.sql` | `sync_writer` にテーマの表（`tags`・`bills_tags`）の読み書きを足す。テーマを扱う `sync.sql` より先に流す |
+| `migrations/0005_search_columns.sql` | 検索用に、議案名・要約の題・要約を NFKC でそろえた写しの列（`name_search`・`title_search`・`summary_search`・生成列）を足す。サイトの検索はこの列を見るので、検索のコードを出す前に流す |
 | `sync.sql` | `build-sync` が作る payload を 1 つのトランザクションで反映する。payload に無い行は消す。公開状態もここで決める |
 | `jwks.json` | Data API が読み出し用の鍵（JWT）を確かめる公開鍵。Neon の Settings → Postgres → Data API に `yokohama/develop` の raw URL を登録してある |
 
