@@ -1,11 +1,19 @@
 name: Integration Tests
 
 # fork 時は自分のベースブランチ名に変更すること
+# この fork では、同じ commit で push と PR の両方に走らせない（PR だけ）。
+# 2026-12-18 に、短い時間に run が多すぎたためか GitHub に Actions を止められた。
+# yokohama/develop へは squash merge だけなので、PR で通ったものがそのまま入る。
+# 要約などのデータ（data/）だけの PR では走らせない（DB の結合テストはデータの中身を使わない）
 on:
-  push:
-    branches: [yokohama/develop]
   pull_request:
     branches: [yokohama/develop]
+    paths-ignore:
+      - "data/**"
+
+concurrency:
+  group: integration-test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   integration-test:
