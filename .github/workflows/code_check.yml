@@ -1,11 +1,17 @@
 name: Code Check
 
 # fork 時は自分のベースブランチ名に変更すること
+# この fork では、同じ commit で push と PR の両方に走らせない（PR だけ）。
+# 2026-12-18 に、短い時間に run が多すぎたためか GitHub に Actions を止められた。
+# yokohama/develop へは squash merge だけなので、PR で通ったものがそのまま入る。
 on:
-  push:
-    branches: [yokohama/develop]
   pull_request:
     branches: [yokohama/develop]
+
+# 同じ PR に新しい push が来たら、古い run は取り消す
+concurrency:
+  group: code-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   lint-and-typecheck:
