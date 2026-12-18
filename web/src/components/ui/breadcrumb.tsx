@@ -1,5 +1,5 @@
-import type { Route } from "next";
 import { ChevronRight } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 
 export interface BreadcrumbItem {
@@ -9,23 +9,43 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
+  className?: string;
 }
 
-export function Breadcrumb({ items }: BreadcrumbProps) {
+/**
+ * パンくず（今いる場所）。
+ * 読み上げでは「現在の位置」の並びとして読まれ、最後の項目が今のページになる。
+ */
+export function Breadcrumb({ items, className }: BreadcrumbProps) {
   return (
-    <nav className="flex flex-wrap items-center gap-2 text-sm text-gray-800">
-      {items.map((item, index) => (
-        <span key={item.label} className="flex items-center gap-2">
-          {index > 0 && <ChevronRight className="w-4 h-4" />}
-          {item.href ? (
-            <Link href={item.href as Route} className="hover:underline">
-              {item.label}
-            </Link>
-          ) : (
-            <span>{item.label}</span>
-          )}
-        </span>
-      ))}
+    <nav aria-label="現在の位置" className={className}>
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-mirai-text">
+        {items.map((item, index) => {
+          const isCurrent = index === items.length - 1;
+          return (
+            <li
+              key={`${index}-${item.label}`}
+              className="flex items-center gap-2"
+            >
+              {index > 0 && (
+                <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
+              )}
+              {item.href && !isCurrent ? (
+                <Link
+                  href={item.href as Route}
+                  className="underline underline-offset-2 hover:opacity-80"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span aria-current={isCurrent ? "page" : undefined}>
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </nav>
   );
 }
