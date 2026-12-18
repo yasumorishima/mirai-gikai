@@ -27,6 +27,7 @@
 ### 確かめ方（技術の注意）
 - 変更後は `pnpm --filter web exec tsc --noEmit -p .`・`pnpm --filter web exec vitest run <対象>`・`pnpm --filter web exec biome lint <対象>`
 - DB を読むコード（PostgREST）は実データに当てて件数を確かめる。Data API は `like`/`ilike` の値の `*` を「何でも」に置き換える・行数に上限がある（`range` で 1000 行ずつ読む）
+- CI の Code Check と結合テストは PR のときだけ走り、`data/` だけの PR では結合テストを飛ばす（push と PR の二重の run が多すぎて 2026-12-18 に GitHub に Actions を止められたため）。鍵の混入は `gitleaks.yml` が PR と `yokohama/develop` への push で調べる
 - 結合テストは CI（`integration_test.yml`・手元の Supabase を立てる）で走る。`web/vitest.integration.config.mts` は `maxWorkers: 1`（Vitest 4 では `poolOptions.forks.singleFork` が効かない）
 - このリポジトリには秘密の値（鍵・接続文字列・JWT）を書かない
 
