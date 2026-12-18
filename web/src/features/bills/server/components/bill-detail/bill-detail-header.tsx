@@ -2,7 +2,10 @@ import { MessageSquare } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import type { CouncilSession } from "@/features/council-sessions/shared/types";
+import { buildSessionBreadcrumb } from "@/features/council-sessions/shared/utils/session-breadcrumb";
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -21,6 +24,8 @@ import { BillWards } from "./bill-wards";
 
 interface BillDetailHeaderProps {
   bill: BillWithContent;
+  /** 議案が出た定例会（パンくずに出す）。分からなければ null */
+  session?: CouncilSession | null;
   hasInterviewConfig?: boolean;
   opinionCount?: number;
   starts?: BillStart[];
@@ -30,6 +35,7 @@ interface BillDetailHeaderProps {
 
 export async function BillDetailHeader({
   bill,
+  session = null,
   hasInterviewConfig,
   opinionCount,
   starts = [],
@@ -74,7 +80,12 @@ export async function BillDetailHeader({
         <div className="w-full h-32 md:h-20 bg-white-100 print:h-0" />
       )}
 
-      <div data-difficulty-content className="px-4 pt-8 mb-3">
+      <Breadcrumb
+        items={buildSessionBreadcrumb(session, "bill")}
+        className="px-4 pt-6 print:hidden"
+      />
+
+      <div data-difficulty-content className="px-4 pt-4 mb-3">
         {displayTitle && (
           <h1 data-read-aloud className="text-2xl font-bold mb-3">
             <Phrased text={displayTitle} />

@@ -35,13 +35,20 @@ export async function BillDetailLayout({
   currentDifficulty,
 }: BillDetailLayoutProps) {
   const votes = getBillVotes(bill.id);
-  // 賛否が無い議案だけ、会期の始まりの日で「一覧がまだ無い時期か」を見る（ヘッダーと同じキャッシュ）
+  // 議案が出た定例会（パンくずと、賛否の欄で使う。ヘッダーと同じキャッシュ）
+  // 読めなくてもページは出す（パンくずの定例会を省くだけ）
+  const session = bill.council_session_id
+    ? ((
+        await getAllCouncilSessions().catch((e) => {
+          unstable_rethrow(e);
+          console.error("定例会の一覧を読めませんでした", e);
+          return [];
+        })
+      ).find((s) => s.id === bill.council_session_id) ?? null)
+    : null;
+  // 賛否が無い議案だけ、会期の始まりの日で「一覧がまだ無い時期か」を見る
   const sessionStartDate =
-    votes.length === 0 && bill.council_session_id
-      ? ((await getAllCouncilSessions()).find(
-          (s) => s.id === bill.council_session_id
-        )?.start_date ?? null)
-      : null;
+    votes.length === 0 ? (session?.start_date ?? null) : null;
 
   // 同じ条例のほかの議案（読めなくてもページは出す。欄を出さないだけ）
   const ordinanceHistoryPromise = getOrdinanceHistory(bill).catch((e) => {
@@ -80,6 +87,7 @@ export async function BillDetailLayout({
       >
         <BillDetailHeader
           bill={bill}
+          session={session}
           hasInterviewConfig={interviewConfig != null}
           opinionCount={publicReportsResult.totalCount}
           starts={getBillStarts(bill.id)}

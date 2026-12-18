@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { buildPhrasedBillTitles } from "@/features/bills/server/utils/phrased-bill-titles";
@@ -10,6 +11,7 @@ import { Phrased } from "@/lib/phrase/phrased";
 import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
 import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
+import { buildSessionBreadcrumb } from "../../shared/utils/session-breadcrumb";
 import {
   describeSession,
   sessionStatus,
@@ -57,6 +59,10 @@ export function CouncilSessionBillList({
     <div className="flex flex-col gap-8">
       {/* 見出し（英語の飾り文字はやめ、日本語だけにする） */}
       <div className="flex flex-col gap-1">
+        <Breadcrumb
+          items={buildSessionBreadcrumb(session, "session")}
+          className="mb-3 print:hidden"
+        />
         <h1 className="text-[1.375rem] font-bold text-black leading-[1.48]">
           {session.name}の議案
           <span className="ml-3 whitespace-nowrap">
