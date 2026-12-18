@@ -6,7 +6,6 @@ import {
   buildOrdinanceHistory,
   type OrdinanceBill,
   ordinanceNamesOf,
-  rawOrdinanceNamesOf,
 } from "../../shared/utils/ordinance-history";
 import { toIlikePattern } from "../../shared/utils/search-query";
 import { findBillsByNamePattern } from "../repositories/bill-repository";
@@ -29,7 +28,7 @@ const _getCachedBillsOfOrdinance = unstable_cache(
       published: r.publish_status === "published",
     }));
   },
-  ["bills-of-ordinance"],
+  ["bills-of-ordinance-nfkc"],
   { revalidate: 600, tags: [CACHE_TAGS.BILLS] }
 );
 
@@ -41,10 +40,9 @@ export async function getOrdinanceHistory(bill: {
 }) {
   const ordinances = ordinanceNamesOf(bill);
   if (ordinances.length === 0) return null;
-  // 全角・半角の違う書き方の議案も拾うため、書かれたままの形とそろえた形の両方で探す
-  const names = [
-    ...new Set([...rawOrdinanceNamesOf(bill.name), ...ordinances]),
-  ].sort();
+  // 名前は NFKC でそろえてあり、DB 側も NFKC の写し（name_search）を探すので、
+  // 全角・半角が混ざった書き方の議案も 1 つの形で拾える
+  const names = [...ordinances].sort();
   const [bills, sessions] = await Promise.all([
     _getCachedBillsOfOrdinance(names),
     getAllCouncilSessions(),

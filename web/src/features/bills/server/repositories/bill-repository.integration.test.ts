@@ -18,6 +18,7 @@ import {
   countPublishedBillsByDietSession,
   findBillById,
   findBillContentByDifficulty,
+  findBillsByNamePattern,
   findComingSoonBills,
   findFeaturedBillsWithContents,
   findFeaturedTags,
@@ -611,6 +612,29 @@ describe("bill-repository 統合テスト", () => {
         "normal"
       );
       expect(square.map((r) => r.id)).toContain(bySummary.id);
+    });
+  });
+
+  // ============================================================
+  // findBillsByNamePattern
+  // ============================================================
+
+  describe("findBillsByNamePattern", () => {
+    it("全角・半角が混ざった議案名に、NFKC でそろえた条例名で当たる（公開していない議案も）", async () => {
+      const n = String(Date.now());
+      const wide = n.replace(/[0-9]/g, (c) =>
+        String.fromCharCode(c.charCodeAt(0) + 0xfee0)
+      );
+      const mixed = await createTestBill({
+        name: `第3${wide}条の７第１項に掲げる寄附金に関する条例の一部改正`,
+      });
+      billIds.push(mixed.id);
+
+      const result = await findBillsByNamePattern(
+        toIlikePattern(`第3${n}条の7第1項に掲げる寄附金に関する条例`)
+      );
+
+      expect(result.map((r) => r.id)).toEqual([mixed.id]);
     });
   });
 
