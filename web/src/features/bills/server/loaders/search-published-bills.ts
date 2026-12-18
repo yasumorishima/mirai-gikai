@@ -70,7 +70,8 @@ const _getCachedSearch = unstable_cache(
     }
     return toSearchResult(candidates, difficultyLevel);
   },
-  ["search-published-bills"],
+  // 名前を変えると、検索の写しの列に切り替える前のためた結果を使わない
+  ["search-published-bills-nfkc"],
   {
     revalidate: 600, // 10分
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],

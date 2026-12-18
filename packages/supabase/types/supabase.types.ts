@@ -61,7 +61,9 @@ export type Database = {
           difficulty_level: Database["public"]["Enums"]["difficulty_level_enum"];
           id: string;
           summary: string;
+          summary_search: string | null;
           title: string;
+          title_search: string | null;
           updated_at: string;
         };
         ComputedFields: never;
@@ -72,7 +74,9 @@ export type Database = {
           difficulty_level: Database["public"]["Enums"]["difficulty_level_enum"];
           id?: string;
           summary: string;
+          summary_search?: never;
           title: string;
+          title_search?: never;
           updated_at?: string;
         };
         Update: {
@@ -82,7 +86,9 @@ export type Database = {
           difficulty_level?: Database["public"]["Enums"]["difficulty_level_enum"];
           id?: string;
           summary?: string;
+          summary_search?: never;
           title?: string;
+          title_search?: never;
           updated_at?: string;
         };
         Relationships: [
@@ -104,6 +110,7 @@ export type Database = {
           id: string;
           is_featured: boolean;
           name: string;
+          name_search: string | null;
           pdf_url: string | null;
           publish_status: Database["public"]["Enums"]["bill_publish_status"];
           publish_status_order: number | null;
@@ -124,6 +131,7 @@ export type Database = {
           id?: string;
           is_featured?: boolean;
           name: string;
+          name_search?: never;
           pdf_url?: string | null;
           publish_status?: Database["public"]["Enums"]["bill_publish_status"];
           publish_status_order?: never;
@@ -143,6 +151,7 @@ export type Database = {
           id?: string;
           is_featured?: boolean;
           name?: string;
+          name_search?: never;
           pdf_url?: string | null;
           publish_status?: Database["public"]["Enums"]["bill_publish_status"];
           publish_status_order?: never;

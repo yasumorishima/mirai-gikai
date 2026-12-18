@@ -594,13 +594,19 @@ type CandidateRow = {
  * 題と要約は、いま選ばれている説明（やさしい／詳しい）のものを見る。
  * 画面に出ている文で当たるようにするため。名前で当たった議案も、その説明が
  * 無ければ一覧に出せないので数えない。
+ *
+ * 見るのは NFKC でそろえた写しの列（name_search・title_search・summary_search）。
+ * 議案名や要約には全角の英数字・括弧（「（第１号）」「ＴＩＣＡＤ９」）が入っているので、
+ * 同じく NFKC でそろえた検索語（normalizeSearchQuery）と形を合わせるため。
+ *
+ * @param pattern NFKC でそろえた語から作った ILIKE の形
  */
 export async function findPublishedBillCandidatesByTerm(
   pattern: string,
   difficultyLevel: DifficultyLevelEnum
 ): Promise<CandidateRow[]> {
   const supabase = createAdminClient();
-  const byContent = (column: "title" | "summary") =>
+  const byContent = (column: "title_search" | "summary_search") =>
     readAllPages((from, to) =>
       supabase
         .from("bill_contents")
@@ -619,12 +625,12 @@ export async function findPublishedBillCandidatesByTerm(
         .select("id, name, council_session_id, bill_contents!inner(id)")
         .eq("publish_status", "published")
         .eq("bill_contents.difficulty_level", difficultyLevel)
-        .ilike("name", pattern)
+        .ilike("name_search", pattern)
         .order("id", { ascending: true })
         .range(from, to)
     ),
-    byContent("title"),
-    byContent("summary"),
+    byContent("title_search"),
+    byContent("summary_search"),
   ]);
 
   const found = new Map<string, CandidateRow>();

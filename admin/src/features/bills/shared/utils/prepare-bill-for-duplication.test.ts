@@ -10,6 +10,7 @@ const baseBill: Bill = {
   id: "bill-001",
   bill_number: "",
   name: "テスト議案",
+  name_search: "テスト議案",
   created_at: "2025-01-01T00:00:00Z",
   updated_at: "2025-01-02T00:00:00Z",
   council_session_id: "session-001",
@@ -34,6 +35,11 @@ describe("prepareBillForDuplication", () => {
     expect(result).not.toHaveProperty("updated_at");
     expect(result).not.toHaveProperty("status_order");
     expect(result).not.toHaveProperty("publish_status_order");
+  });
+
+  it("検索用の写しの列（生成列）を除去する", () => {
+    const result = prepareBillForDuplication(baseBill);
+    expect(result).not.toHaveProperty("name_search");
   });
 
   it("名前に「(複製)」を付与する", () => {
@@ -98,6 +104,15 @@ describe("prepareBillContentsForDuplication", () => {
     expect(result[0].content).toBe("内容1");
     expect(result[1].title).toBe("詳細");
     expect(result[1].content).toBe("内容2");
+  });
+
+  it("検索用の写しの列（生成列）を除去する", () => {
+    const result = prepareBillContentsForDuplication(
+      [{ ...contents[0], title_search: "概要", summary_search: "要約1" }],
+      "new-bill-id"
+    );
+    expect(result[0]).not.toHaveProperty("title_search");
+    expect(result[0]).not.toHaveProperty("summary_search");
   });
 
   it("空配列を渡すと空配列を返す", () => {

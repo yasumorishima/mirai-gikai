@@ -1,11 +1,23 @@
 import type { Database } from "@mirai-gikai/supabase";
 
 // Database types
-export type Bill = Database["public"]["Tables"]["bills"]["Row"];
+/**
+ * 検索用の写しの列（*_search・NFKC でそろえた生成列）は画面で使わないので型から外す。
+ * 検索は bill-repository の findPublishedBillCandidatesByTerm だけが列名で見る。
+ */
+type SearchColumns = "name_search" | "title_search" | "summary_search";
+
+export type Bill = Omit<
+  Database["public"]["Tables"]["bills"]["Row"],
+  SearchColumns
+>;
 export type BillInsert = Database["public"]["Tables"]["bills"]["Insert"];
 export type BillUpdate = Database["public"]["Tables"]["bills"]["Update"];
 
-export type BillContent = Database["public"]["Tables"]["bill_contents"]["Row"];
+export type BillContent = Omit<
+  Database["public"]["Tables"]["bill_contents"]["Row"],
+  SearchColumns
+>;
 export type BillContentInsert =
   Database["public"]["Tables"]["bill_contents"]["Insert"];
 export type BillContentUpdate =
