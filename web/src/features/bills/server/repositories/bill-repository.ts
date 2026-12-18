@@ -708,7 +708,7 @@ export async function findPublishedBillTagLinks(): Promise<
 
 /**
  * 名前にその文字が入る議案（公開していないものも）。同じ条例のほかの議案を探すのに使う。
- * 名前の形の違い（全角・半角）は呼び出し側で別の pattern にして渡す。
+ * 見るのは NFKC でそろえた写しの列（name_search）なので、pattern も NFKC でそろえた語から作る。
  */
 export async function findBillsByNamePattern(pattern: string) {
   const supabase = createAdminClient();
@@ -718,7 +718,7 @@ export async function findBillsByNamePattern(pattern: string) {
       .select(
         "id, name, bill_number, status, status_note, council_session_id, publish_status"
       )
-      .ilike("name", pattern)
+      .ilike("name_search", pattern)
       .order("id", { ascending: true })
       .range(from, to)
   );
