@@ -1,5 +1,6 @@
 import { CalendarDays, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 
@@ -24,6 +25,10 @@ import { SessionYearNav } from "@/features/council-sessions/client/components/se
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
+import {
+  WeatherStrip,
+  WeatherStripSkeleton,
+} from "@/features/weather/server/components/weather-strip";
 import { routes } from "@/lib/routes";
 
 export default async function Home() {
@@ -63,7 +68,15 @@ export default async function Home() {
         {siteConfig.siteName}：横浜市会の議案をやさしい言葉で
       </h1>
       {/* 本日の定例会（本家と同じく、背景画像は置かずこのカードから始める） */}
-      <CurrentCouncilSession session={currentSession} />
+      {/* 横浜駅のあたりの天気の帯（ページを待たせないよう後から出す。読めないときは出さない） */}
+      <CurrentCouncilSession
+        session={currentSession}
+        above={
+          <Suspense fallback={<WeatherStripSkeleton />}>
+            <WeatherStrip />
+          </Suspense>
+        }
+      />
 
       {/* 言葉・テーマで探す・年ごとに各回の議案一覧へ（下まで読まなくても選べるよう上に置く） */}
       <Container>

@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Container } from "@/components/layouts/container";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
@@ -11,73 +12,82 @@ import {
 
 type CurrentCouncilSessionProps = {
   session: CouncilSession | null;
+  /** カードの上に出すもの（トップの天気の帯） */
+  above?: ReactNode;
 };
 
 /**
  * 今の市会の状況カード（本家の「本日は 国会会期中」のカードに合わせた形）。
  *
  * トップの大きな背景画像を外したので、このカードが最上部に来る。ヘッダーは
- * fixed で、スマホでは 2 行（ふりがな・詳しく）あるため、ここで上を空ける。
+ * fixed で、スマホでは 2 行（ふりがな・詳しく）あるため、ここで上を空ける（トップでは、その下に天気の帯が入る）。
  * 会期は市会の日程のページから取り込む。最終日が分かれば本家と同じく「閉会まで◯日」を出す。
  * 下には横浜の港の景色の線画を薄く敷く（横浜版だけの飾り。本家には無い）。
  * 「開会中／閉会中」は押すと市会の日程のページが開く（いつ開いて閉じるかが分かるように。横浜版だけ）。
  */
-export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
+export function CurrentCouncilSession({
+  session,
+  above,
+}: CurrentCouncilSessionProps) {
   const inSession = session !== null;
   const left = session ? daysUntilEnd(session.end_date, todayInJapan()) : null;
 
   return (
-    <Container className="pt-40 md:pt-5">
-      <div className="relative isolate flex min-h-28 flex-col gap-2 overflow-hidden rounded-2xl bg-mirai-light-gradient px-5 py-5 md:min-h-32">
-        {/* biome-ignore lint/performance/noImgElement: 飾りの線画の SVG で、最適化の必要が無い */}
-        <img
-          src="/images/yokohama-skyline.svg"
-          alt=""
-          aria-hidden
-          width={640}
-          height={160}
-          className="pointer-events-none absolute right-0 bottom-0 -z-10 w-72 opacity-20 dark:opacity-35 md:w-[30rem]"
-        />
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-          <span
-            className={`h-2 w-2 shrink-0 rounded-full ${
-              inSession ? "bg-primary-accent" : "bg-mirai-border-muted"
-            }`}
+    <div className="pt-40 md:pt-5">
+      {/* 天気の帯は、南高 OB 会のサイトと同じく画面の端から端まで出す */}
+      {above}
+      <Container>
+        <div className="relative isolate flex min-h-28 flex-col gap-2 overflow-hidden rounded-2xl bg-mirai-light-gradient px-5 py-5 md:min-h-32">
+          {/* biome-ignore lint/performance/noImgElement: 飾りの線画の SVG で、最適化の必要が無い */}
+          <img
+            src="/images/yokohama-skyline.svg"
+            alt=""
             aria-hidden
+            width={640}
+            height={160}
+            className="pointer-events-none absolute right-0 bottom-0 -z-10 w-72 opacity-20 dark:opacity-35 md:w-[30rem]"
           />
-          <span className="whitespace-nowrap text-xl font-bold">本日は</span>
-          <Link
-            href={routes.schedule()}
-            className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-3.5 text-base font-bold transition-opacity hover:opacity-80 ${
-              inSession
-                ? "bg-mirai-gradient text-black"
-                : "bg-mirai-surface-muted text-mirai-text-secondary"
-            }`}
-          >
-            {inSession ? "市会の開会中" : "市会の閉会中"}
-            <span className="whitespace-nowrap text-xs font-normal underline underline-offset-2">
-              日程を見る
-            </span>
-            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${
+                inSession ? "bg-primary-accent" : "bg-mirai-border-muted"
+              }`}
+              aria-hidden
+            />
+            <span className="whitespace-nowrap text-xl font-bold">本日は</span>
+            <Link
+              href={routes.schedule()}
+              className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-3.5 text-base font-bold transition-opacity hover:opacity-80 ${
+                inSession
+                  ? "bg-mirai-gradient text-black"
+                  : "bg-mirai-surface-muted text-mirai-text-secondary"
+              }`}
+            >
+              {inSession ? "市会の開会中" : "市会の閉会中"}
+              <span className="whitespace-nowrap text-xs font-normal underline underline-offset-2">
+                日程を見る
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+            </Link>
+          </div>
+          {inSession && (
+            <p className="text-base font-bold text-primary-accent">
+              {session.name}
+              <span className="ml-2 whitespace-nowrap text-sm text-mirai-text-secondary">
+                {formatSessionPeriodWithDots(
+                  session.start_date,
+                  session.end_date
+                )}
+              </span>
+            </p>
+          )}
+          {inSession && left !== null && left >= 0 && (
+            <p className="text-sm font-bold text-black">
+              {left === 0 ? "今日が最終日です" : `閉会まであと${left}日`}
+            </p>
+          )}
         </div>
-        {inSession && (
-          <p className="text-base font-bold text-primary-accent">
-            {session.name}
-            <span className="ml-2 whitespace-nowrap text-sm text-mirai-text-secondary">
-              {formatSessionPeriodWithDots(
-                session.start_date,
-                session.end_date
-              )}
-            </span>
-          </p>
-        )}
-        {inSession && left !== null && left >= 0 && (
-          <p className="text-sm font-bold text-black">
-            {left === 0 ? "今日が最終日です" : `閉会まであと${left}日`}
-          </p>
-        )}
-      </div>
-    </Container>
+      </Container>
+    </div>
   );
 }

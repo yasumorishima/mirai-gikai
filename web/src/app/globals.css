@@ -117,6 +117,11 @@
   /* 暗く（ダーク）でも入れ替えない黒と白：画面にかける膜と、写真の上の札 */
   --color-mirai-overlay: #000000;
   --color-mirai-on-overlay: #ffffff;
+  /* トップの天気の帯（濃い紺の地に白い字・黄色の絵） */
+  --color-mirai-ticker: var(--mirai-ticker);
+  --color-mirai-on-ticker: var(--mirai-on-ticker);
+  --color-mirai-ticker-icon: var(--mirai-ticker-icon);
+  --color-mirai-ticker-line: var(--mirai-ticker-line);
   --color-mirai-gradient-start: var(--mirai-gradient-start);
   --color-mirai-gradient-end: var(--mirai-gradient-end);
 }
@@ -170,6 +175,10 @@
   /* 色の値（.dark で入れ替える。@theme inline からは var で参照する） */
   --gray-300: #c7c7cc;
   --mirai-text: #1f2937;
+  --mirai-ticker: #143f69;
+  --mirai-on-ticker: #ffffff;
+  --mirai-ticker-icon: #ffd66b;
+  --mirai-ticker-line: #4a86c5;
   --mirai-text-secondary: #404040;
   /* 灰色の地（#f2f2f7）でも色の差 4.5 以上。元は #8e8e93 で 2.9 */
   --mirai-text-muted: #636366;
@@ -291,6 +300,8 @@
   --color-red-700: #fca5a5;
 
   --mirai-text: #e8eaed;
+  --mirai-ticker: #0d2a47;
+  --mirai-on-ticker: #e8eaed;
   --mirai-text-secondary: #c9ccd1;
   --mirai-text-muted: #9a9ea6;
   --mirai-text-placeholder: #7d828a;
@@ -517,6 +528,52 @@ html[data-difficulty-changed] [data-difficulty-content] {
   html[data-difficulty-changed] [data-difficulty-content] {
     animation: none;
     box-shadow: 0 0 0 4px #f5b301;
+  }
+}
+
+/*
+ * トップの天気の帯（weather-marquee.tsx）。同じ中身を 2 つ並べ、半分ずらすと
+ * 最初に戻るので切れ目なく回る。指やマウスを乗せている間は止まる。
+ * 「視差効果を減らす」を選んでいる人には流さず、1 行ずつ並べて 1 つだけ見せる
+ */
+@keyframes weather-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.weather-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: weather-marquee 40s linear infinite;
+}
+.weather-marquee-track[data-still],
+.weather-marquee-track:hover {
+  animation-play-state: paused;
+}
+.weather-marquee-copy {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 2.5rem;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .weather-marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .weather-marquee-copy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-right: 0;
+    white-space: normal;
+  }
+  .weather-marquee-copy + .weather-marquee-copy {
+    display: none;
   }
 }
 
