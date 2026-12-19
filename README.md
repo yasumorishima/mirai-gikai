@@ -5,6 +5,7 @@
 - サイト：https://mirai-gikai-yokohama.vercel.app
 - これは政党チームみらいが運営しているものではありません。運営は yasumorishima（個人）です
 - 議案は横浜市会のサイトから毎日取り込みます。要約は PDF をもとに AI（Claude）で作り、運営者が確かめてから載せます
+- トップの天気（横浜駅のあたり）は [Open-Meteo](https://open-meteo.com/) の予報を、サーバーから 30 分ごとに読んで出しています
 - 問い合わせはサイトの「お問い合わせ」から
 - ライセンスは AGPL-3.0。元は [team-mirai/mirai-gikai](https://github.com/team-mirai/mirai-gikai) と、その地方議会版テンプレート（下の説明）です
 
