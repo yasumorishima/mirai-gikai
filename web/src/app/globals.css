@@ -532,9 +532,9 @@ html[data-difficulty-changed] [data-difficulty-content] {
 }
 
 /*
- * トップの天気の帯（weather-marquee.tsx）。同じ中身を 2 つ並べ、半分ずらすと
+ * トップの天気の帯（weather-band.tsx）。同じ中身を 2 つ並べ、半分ずらすと
  * 最初に戻るので切れ目なく回る。指やマウスを乗せている間は止まる。
- * 「視差効果を減らす」を選んでいる人には流さず、1 行ずつ並べて 1 つだけ見せる
+ * 「視差効果を減らす」を選んでいる人には流さず、止めた形を出す（JS を待たない）
  */
 @keyframes weather-marquee {
   from {
@@ -560,19 +560,27 @@ html[data-difficulty-changed] [data-difficulty-content] {
   padding-right: 2.5rem;
   white-space: nowrap;
 }
+/* 止めたとき（data-paused）と動きを減らす設定の人には、流れる帯の代わりに見出しと詳しい並びを出す */
+.weather-band-title,
+.weather-band-detail {
+  display: none;
+}
+.weather-band[data-paused] .weather-band-title,
+.weather-band[data-paused] .weather-band-detail {
+  display: block;
+}
+.weather-band[data-paused] .weather-band-running {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .weather-marquee-track {
     animation: none;
-    width: auto;
   }
-  .weather-marquee-copy {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-    padding-right: 0;
-    white-space: normal;
+  .weather-band .weather-band-title,
+  .weather-band .weather-band-detail {
+    display: block;
   }
-  .weather-marquee-copy + .weather-marquee-copy {
+  .weather-band .weather-band-running {
     display: none;
   }
 }

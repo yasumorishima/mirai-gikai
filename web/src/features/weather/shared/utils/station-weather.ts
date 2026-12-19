@@ -1,4 +1,9 @@
-import type { DayWeather, StationWeather, WeatherKind } from "../types/weather";
+import type {
+  DayWeather,
+  HourWeather,
+  StationWeather,
+  WeatherKind,
+} from "../types/weather";
 
 /** 横浜駅（西口と東口の間あたり）の位置 */
 export const YOKOHAMA_STATION = { latitude: 35.4658, longitude: 139.6223 };
@@ -35,30 +40,77 @@ function readDay(
     const list = daily[key];
     return Array.isArray(list) ? num(list[index]) : null;
   };
+  const dates = Array.isArray(daily.time) ? daily.time : [];
+  const date = dates[index];
   const code = at("weather_code");
   const max = at("temperature_2m_max");
   const min = at("temperature_2m_min");
+  if (typeof date !== "string") return null;
   if (code === null || max === null || min === null) return null;
   const described = describeWeatherCode(code);
   if (!described) return null;
+  const rainMm = at("precipitation_sum");
   return {
+    date,
     ...described,
     max: Math.round(max),
     min: Math.round(min),
     rain: at("precipitation_probability_max"),
+    rainMm: rainMm === null ? null : Math.round(rainMm * 10) / 10,
   };
 }
 
+/** 時間ごとに出す数 */
+const HOUR_SLOTS = 6;
+
 /**
- * Open-Meteo の答え（timezone=Asia/Tokyo）から、いま・きょう・あすを取り出す。
- * 形が違う・きょうの日付が無いときは null（帯を出さない）
+ * いまの時刻から先の 3 時間ごと（0・3・6…21 時）を 6 つ取り出す（明日にまたがってよい）。
+ * いまの時刻を含む枠から始める（19:30 なら 18:00 から）。読めない時刻は飛ばす
+ */
+function readHours(
+  hourly: Record<string, unknown>,
+  today: string,
+  nowTime: string
+): HourWeather[] {
+  const times = Array.isArray(hourly.time) ? hourly.time : [];
+  const list = (key: string) =>
+    Array.isArray(hourly[key]) ? (hourly[key] as unknown[]) : [];
+  const temps = list("temperature_2m");
+  const codes = list("weather_code");
+  const rains = list("precipitation_probability");
+  const slotHour = Math.floor(Number(nowTime.slice(11, 13)) / 3) * 3;
+  const from = `${today}T${String(slotHour).padStart(2, "0")}:00`;
+  const hours: HourWeather[] = [];
+  for (let i = 0; i < times.length && hours.length < HOUR_SLOTS; i++) {
+    const t = times[i];
+    if (typeof t !== "string" || t < from) continue;
+    if (Number(t.slice(11, 13)) % 3 !== 0) continue;
+    const temperature = num(temps[i]);
+    const code = num(codes[i]);
+    if (temperature === null || code === null) continue;
+    const described = describeWeatherCode(code);
+    if (!described) continue;
+    hours.push({
+      time: t.slice(11, 16),
+      isTomorrow: !t.startsWith(`${today}T`),
+      ...described,
+      temperature: Math.round(temperature),
+      rain: num(rains[i]),
+    });
+  }
+  return hours;
+}
+
+/**
+ * Open-Meteo の答え（timezone=Asia/Tokyo）から、いま・3 日分・これからの時間ごとを取り出す。
+ * 形が違う・きょうの日付が無い・いまの値が前の日のものなら null（帯を出さない）
  */
 export function parseStationWeather(
   body: unknown,
   today: string
 ): StationWeather | null {
   if (!body || typeof body !== "object") return null;
-  const { current, daily } = body as Record<string, unknown>;
+  const { current, daily, hourly } = body as Record<string, unknown>;
   if (!current || typeof current !== "object") return null;
   if (!daily || typeof daily !== "object") return null;
   const cur = current as Record<string, unknown>;
@@ -77,16 +129,36 @@ export function parseStationWeather(
   const dates = Array.isArray(day.time) ? day.time : [];
   const index = dates.indexOf(today);
   if (index < 0) return null;
-  const todayWeather = readDay(day, index);
-  if (!todayWeather) return null;
+  const days: DayWeather[] = [];
+  for (let i = index; i < index + 3; i++) {
+    const d = readDay(day, i);
+    if (!d) break;
+    days.push(d);
+  }
+  if (days.length === 0) return null;
 
   return {
     observedAt,
     now: { ...nowDescribed, temperature: Math.round(temperature) },
-    today: todayWeather,
-    tomorrow: readDay(day, index + 1),
+    days,
+    hours:
+      hourly && typeof hourly === "object"
+        ? readHours(hourly as Record<string, unknown>, today, time)
+        : [],
   };
 }
+
+const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+
+/** "2026-12-19" → "土 12/19" */
+export function shortDayLabel(date: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const weekday = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${weekday} ${m}/${d}`;
+}
+
+/** 3 日分の呼び名（きょう・あす・あさって） */
+export const DAY_NAMES = ["今日", "明日", "明後日"] as const;
 
 function daySentence(name: string, d: DayWeather): string {
   const rain = d.rain === null ? "" : `、降水確率${d.rain}パーセント`;
@@ -97,7 +169,6 @@ function daySentence(name: string, d: DayWeather): string {
 export function weatherSentence(w: StationWeather): string {
   return [
     `横浜駅のあたりの天気。${w.observedAt}の時点で、${w.now.label}、${w.now.temperature}度。`,
-    daySentence("きょう", w.today),
-    w.tomorrow ? daySentence("あす", w.tomorrow) : "",
+    ...w.days.map((d, i) => daySentence(DAY_NAMES[i], d)),
   ].join("");
 }
