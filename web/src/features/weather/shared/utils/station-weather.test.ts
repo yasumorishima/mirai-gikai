@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  addDays,
   describeWeatherCode,
   parseStationWeather,
   shortDayLabel,
+  toSleetCode,
   weatherSentence,
 } from "./station-weather";
 
@@ -42,6 +44,11 @@ describe("describeWeatherCode", () => {
     expect(describeWeatherCode(53)?.label).toBe("小雨");
     expect(describeWeatherCode(81)?.label).toBe("雨");
     expect(describeWeatherCode(73)?.label).toBe("雪");
+    expect(describeWeatherCode(68)).toEqual({ label: "みぞれ", kind: "sleet" });
+    expect(describeWeatherCode(66)).toEqual({ label: "凍る雨", kind: "sleet" });
+    expect(describeWeatherCode(56)?.kind).toBe("sleet");
+    expect(describeWeatherCode(55)?.kind).toBe("drizzle");
+    expect(describeWeatherCode(65)?.kind).toBe("rain");
     expect(describeWeatherCode(95)?.label).toBe("雷雨");
   });
 
@@ -52,7 +59,7 @@ describe("describeWeatherCode", () => {
 });
 
 describe("parseStationWeather", () => {
-  it("いま・今日から 3 日・いまから先の 3 時間ごと 6 つを取り出し、丸める", () => {
+  it("いま・今日から 3 日・日ごとの 6〜21 時の 3 時間ごとを取り出し、丸める", () => {
     const w = parseStationWeather(body, "2026-12-19");
     expect(w?.observedAt).toBe("19:30");
     expect(w?.now).toEqual({ label: "晴れ", kind: "sunny", temperature: 10 });
@@ -65,33 +72,39 @@ describe("parseStationWeather", () => {
       min: 8,
       rain: 4,
       rainMm: 0,
+      // 3 時間ごとでない 19:00 は飛ばす
+      hours: [
+        {
+          time: "15:00",
+          label: "晴れ時々くもり",
+          kind: "partly-cloudy",
+          temperature: 12,
+          rain: 0,
+        },
+        {
+          time: "18:00",
+          label: "晴れ",
+          kind: "sunny",
+          temperature: 11,
+          rain: 0,
+        },
+        {
+          time: "21:00",
+          label: "くもり",
+          kind: "cloudy",
+          temperature: 9,
+          rain: 10,
+        },
+      ],
     });
     expect(w?.days[1].rainMm).toBe(23.8);
-    // 19:30 なら 18:00 の枠から。3 時間ごとでない 19:00 は飛ばし、明日にまたがる
-    expect(w?.hours.map((h) => h.time)).toEqual([
-      "18:00",
-      "21:00",
-      "00:00",
-      "03:00",
+    // 6 時より前（0・3 時）は出さない
+    expect(w?.days[1].hours.map((h) => h.time)).toEqual([
       "06:00",
       "09:00",
+      "12:00",
     ]);
-    expect(w?.hours.map((h) => h.isTomorrow)).toEqual([
-      false,
-      false,
-      true,
-      true,
-      true,
-      true,
-    ]);
-    expect(w?.hours[0]).toEqual({
-      time: "18:00",
-      isTomorrow: false,
-      label: "晴れ",
-      kind: "sunny",
-      temperature: 11,
-      rain: 0,
-    });
+    expect(w?.days[2].hours).toEqual([]);
   });
 
   it("きょうの日付から数える（足りなければある分だけ）", () => {
@@ -100,8 +113,6 @@ describe("parseStationWeather", () => {
       "2026-12-21"
     );
     expect(w?.days.map((d) => d.date)).toEqual(["2026-12-21", "2026-12-22"]);
-    // その日より先の時刻が無ければ、時間ごとは空
-    expect(w?.hours).toEqual([]);
   });
 
   it("いまの値が前の日のものなら null（日付をまたいだ古い答えを出さない）", () => {
@@ -125,9 +136,89 @@ describe("parseStationWeather", () => {
     ).toBeNull();
   });
 
-  it("時間ごとが無くても、帯は出す", () => {
+  it("時間ごとが無くても、帯は出す（日ごとの 3 時間ごとは空）", () => {
     const { hourly: _, ...noHourly } = body;
-    expect(parseStationWeather(noHourly, "2026-12-19")?.hours).toEqual([]);
+    const w = parseStationWeather(noHourly, "2026-12-19");
+    expect(w?.days.map((d) => d.hours)).toEqual([[], [], []]);
+  });
+});
+
+describe("toSleetCode", () => {
+  it("雨と雪が両方 0 より多ければ、みぞれ（68）にする", () => {
+    expect(toSleetCode(71, 0.1, 0, 0.07)).toBe(68);
+    expect(toSleetCode(61, 0, 0.4, 0.2)).toBe(68);
+  });
+
+  it("片方だけ・値が無い・雨と雪でない番号なら、そのまま", () => {
+    expect(toSleetCode(71, 0, 0, 0.5)).toBe(71);
+    expect(toSleetCode(63, 2, 0, 0)).toBe(63);
+    expect(toSleetCode(63, null, undefined, "x")).toBe(63);
+    expect(toSleetCode(95, 1, 0, 0.5)).toBe(95);
+    expect(toSleetCode(3, 1, 0, 0.5)).toBe(3);
+  });
+
+  it("答えの雨と雪から、いま・日ごと・3 時間ごとを、みぞれにする", () => {
+    const w = parseStationWeather(
+      {
+        ...body,
+        current: {
+          ...body.current,
+          weather_code: 71,
+          rain: 0.1,
+          snowfall: 0.1,
+        },
+        daily: {
+          ...body.daily,
+          rain_sum: [0, 5, 0, 0],
+          showers_sum: [0, 0, 0, 0],
+          snowfall_sum: [0, 1.2, 0, 0],
+        },
+        hourly: {
+          ...body.hourly,
+          rain: [0, 0, 0, 0, 0, 0, 0.3, 0, 0],
+          showers: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          snowfall: [0, 0, 0, 0, 0, 0, 0.1, 0, 0],
+        },
+      },
+      "2026-12-19"
+    );
+    if (!w) throw new Error("parse failed");
+    expect(w.now).toMatchObject({ label: "みぞれ", kind: "sleet" });
+    expect(w.days[1]).toMatchObject({ label: "みぞれ", kind: "sleet" });
+    expect(w.days[1].hours[0]).toMatchObject({ time: "06:00", kind: "sleet" });
+    expect(w.days[1].hours[1]).toMatchObject({ time: "09:00", kind: "rain" });
+    expect(weatherSentence(w)).toContain("明日はみぞれ、");
+  });
+
+  it("朝に雨・夜に雪（同じ時間に混じらない）日は、みぞれにしない", () => {
+    const w = parseStationWeather(
+      {
+        ...body,
+        daily: {
+          ...body.daily,
+          rain_sum: [0, 5, 0, 0],
+          showers_sum: [0, 0, 0, 0],
+          snowfall_sum: [0, 1.2, 0, 0],
+        },
+        hourly: {
+          ...body.hourly,
+          rain: [0, 0, 0, 0, 0, 0, 0.3, 0, 0],
+          showers: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          snowfall: [0, 0, 0, 0, 0, 0, 0, 0, 0.4],
+        },
+      },
+      "2026-12-19"
+    );
+    if (!w) throw new Error("parse failed");
+    expect(w.days[1]).toMatchObject({ label: "雨", kind: "rain" });
+  });
+});
+
+describe("addDays", () => {
+  it("日を足す（月・年をまたいでも）", () => {
+    expect(addDays("2026-12-20", 2)).toBe("2026-12-22");
+    expect(addDays("2026-12-31", 2)).toBe("2027-01-02");
+    expect(addDays("2028-02-28", 1)).toBe("2028-02-29");
   });
 });
 

@@ -15,7 +15,7 @@
 | 取り込み | `scrape_yokohama.yml`（毎日）が市のサイトから会期・議案を読み、bot の PR を出す |
 | 要約 | `summarize_yokohama.yml`（毎日と `data/yokohama/sessions` への push・件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |
 | 問い合わせ | サイトの `/contact` → GitHub App が非公開の受け取り用リポジトリに Issue を立てる |
-| 天気 | トップの帯（`web/src/features/weather`）。横浜駅の位置の予報を Open-Meteo（無料・鍵なし）からサーバーで読み、30 分キャッシュ。読めないときは帯を出さない。止めると日ごとのカードとこれからの 3 時間ごとを出す |
+| 天気 | トップの帯（`web/src/features/weather`）。横浜駅の位置の予報を Open-Meteo（無料・鍵なし）からサーバーで読み、30 分キャッシュ。読めないときは帯を出さない。止めると今日・明日・明後日のカードを出し、押した日の 6〜21 時の 3 時間ごとを出す。雪は雪だるま、みぞれ（同じ 1 時間に雨と雪＝`toSleetCode` で WMO 68）は雪だるま＋雨粒の自前 SVG |
 
 要約がそろった議案だけが公開（`publish_status = published`）。要約は新しい定例会から順に足しているので、古い回は「まだ要約を作っていないため載せていない」と表示する（議案が無いとは書かない）。
 
@@ -30,6 +30,7 @@
 - DB を読むコード（PostgREST）は実データに当てて件数を確かめる。Data API は `like`/`ilike` の値の `*` を「何でも」に置き換える・行数に上限がある（`range` で 1000 行ずつ読む）
 - CI の Code Check と結合テストは PR のときだけ走り、`data/` だけの PR では結合テストを飛ばす（push と PR の二重の run が多すぎて 2026-12-18 に GitHub に Actions を止められたため）。鍵の混入は `gitleaks.yml` が PR と `yokohama/develop` への push で調べる
 - 結合テストは CI（`integration_test.yml`・手元の Supabase を立てる）で走る。`web/vitest.integration.config.mts` は `maxWorkers: 1`（Vitest 4 では `poolOptions.forks.singleFork` が効かない）
+- ふりがな（Rubyful・`web/src/lib/rubyful`）は、本文（`main`）の文字を `<ruby>` に置き換えて付く。flex・grid の中に文字をじかに置くと、`<ruby>` が字ごとに別の並びになり、縦に積まれたり gap の分だけ間が空いたりするので、文字は `<span>` に入れる（`Badge` は中の文字を自動でまとめる）
 - このリポジトリには秘密の値（鍵・接続文字列・JWT）を書かない
 
 ## 必須ルール

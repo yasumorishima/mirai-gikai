@@ -1,51 +1,12 @@
 import "server-only";
-import {
-  Cloud,
-  CloudDrizzle,
-  CloudFog,
-  CloudLightning,
-  CloudRain,
-  CloudSnow,
-  CloudSun,
-  type LucideIcon,
-  MapPin,
-  Sun,
-} from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Container } from "@/components/layouts/container";
 import { WeatherBand } from "../../client/components/weather-band";
-import type {
-  DayWeather,
-  StationWeather,
-  WeatherKind,
-} from "../../shared/types/weather";
-import {
-  DAY_NAMES,
-  shortDayLabel,
-  weatherSentence,
-} from "../../shared/utils/station-weather";
+import { WeatherDays } from "../../client/components/weather-days";
+import { WeatherKindIcon as KindIcon } from "../../client/components/weather-kind-icon";
+import type { DayWeather, StationWeather } from "../../shared/types/weather";
+import { DAY_NAMES, weatherSentence } from "../../shared/utils/station-weather";
 import { getStationWeather } from "../loaders/get-station-weather";
-
-const ICONS: Record<WeatherKind, LucideIcon> = {
-  sunny: Sun,
-  "partly-cloudy": CloudSun,
-  cloudy: Cloud,
-  fog: CloudFog,
-  drizzle: CloudDrizzle,
-  rain: CloudRain,
-  snow: CloudSnow,
-  thunder: CloudLightning,
-};
-
-function KindIcon({
-  kind,
-  className,
-}: {
-  kind: WeatherKind;
-  className: string;
-}) {
-  const Icon = ICONS[kind];
-  return <Icon className={`shrink-0 ${className}`} aria-hidden />;
-}
 
 /** 流れる帯の 1 日分 */
 function TickerDay({ name, day }: { name: string; day: DayWeather }) {
@@ -69,7 +30,7 @@ function Ticker({ weather }: { weather: StationWeather }) {
     <>
       <span className="inline-flex items-center gap-1.5 font-bold">
         <MapPin className="size-5 shrink-0" aria-hidden />
-        横浜駅のあたり
+        <span>横浜駅のあたり</span>
       </span>
       <span className="inline-flex items-center gap-2">
         <KindIcon
@@ -88,57 +49,6 @@ function Ticker({ weather }: { weather: StationWeather }) {
         Open-Meteo の予報・{weather.observedAt}時点
       </span>
     </>
-  );
-}
-
-/** 止めたときに出す、日ごとのカード（ファニーズ・南高の天気のページと同じ並び） */
-function DayCard({ index, day }: { index: number; day: DayWeather }) {
-  const isToday = index === 0;
-  return (
-    <div
-      className={`flex min-w-0 flex-col items-center gap-1 rounded-xl border-2 p-2 text-center sm:p-4 ${
-        isToday
-          ? "border-primary bg-primary/10"
-          : "border-transparent bg-mirai-surface-muted"
-      }`}
-    >
-      <p
-        className={`text-base font-bold sm:text-lg ${isToday ? "text-primary-accent" : ""}`}
-      >
-        {DAY_NAMES[index]}
-      </p>
-      <p className="text-sm text-mirai-text-muted">{shortDayLabel(day.date)}</p>
-      <KindIcon
-        kind={day.kind}
-        className="my-1 size-10 text-primary-accent sm:size-12"
-      />
-      <p className="text-sm leading-tight">{day.label}</p>
-      <p className="text-lg font-bold tabular-nums sm:text-2xl">
-        <span className="sr-only">最高</span>
-        {day.max}°<span aria-hidden> / </span>
-        <span className="sr-only">、最低</span>
-        {day.min}°
-      </p>
-      {day.rain !== null && (
-        <div className="mt-1 w-full">
-          <div className="h-2 overflow-hidden rounded-full bg-mirai-progress-track">
-            <div
-              className="h-full rounded-full bg-primary"
-              style={{ width: `${day.rain}%` }}
-            />
-          </div>
-          <p className="mt-1 text-base font-bold tabular-nums">
-            降水 {day.rain}%
-          </p>
-        </div>
-      )}
-      {day.rainMm !== null && (
-        <p className="text-sm text-mirai-text-muted tabular-nums">
-          雨量 <span className="font-bold text-mirai-text">{day.rainMm}</span>
-          mm
-        </p>
-      )}
-    </div>
   );
 }
 
@@ -163,45 +73,7 @@ function Detail({ weather }: { weather: StationWeather }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          {weather.days.map((d, i) => (
-            <DayCard key={d.date} index={i} day={d} />
-          ))}
-        </div>
-
-        {weather.hours.length > 0 && (
-          <div>
-            <h3 className="mb-2 text-base font-bold">これからの3時間ごと</h3>
-            <div className="flex gap-3 overflow-x-auto pb-1 sm:justify-around">
-              {weather.hours.map((h) => (
-                <div
-                  key={h.time}
-                  className="flex min-w-13 flex-col items-center gap-1"
-                >
-                  <span className="text-sm text-mirai-text-muted tabular-nums">
-                    {/* 夜に開くと明日の分まで出すので、日付が変わったら分かるように */}
-                    {h.isTomorrow && <span className="font-bold">明日 </span>}
-                    {h.time}
-                  </span>
-                  <KindIcon
-                    kind={h.kind}
-                    className="size-8 text-primary-accent"
-                  />
-                  <span className="sr-only">{h.label}</span>
-                  <span className="text-lg font-bold tabular-nums">
-                    {h.temperature}°
-                  </span>
-                  {h.rain !== null && (
-                    <span className="text-sm tabular-nums">
-                      <span className="sr-only">降水確率</span>
-                      {h.rain}%
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <WeatherDays days={weather.days} />
 
         <p className="text-right text-xs text-mirai-text-muted">
           天気のデータ：
@@ -221,7 +93,7 @@ function Detail({ weather }: { weather: StationWeather }) {
 /**
  * トップの上に出す、横浜駅のあたりの天気の帯（南高 OB 会・ファニーズのサイトの天気の帯と同じ作り）。
  * 画面の端から端までの濃い紺の地に、いま・今日・明日を 1 行で横に流す。
- * 止めると、日ごとのカードとこれからの時間ごとを見やすく並べる。天気が読めないときは何も出さない
+ * 止めると、日ごとのカードと、押して選んだ日の 3 時間ごとを見やすく並べる。天気が読めないときは何も出さない
  */
 export async function WeatherStrip() {
   const weather = await getStationWeather();

@@ -42,7 +42,7 @@ export function BillCard({ bill }: BillCardProps) {
             className={`${image != null ? "absolute" : "relative"} top-3 left-3 z-1`}
           >
             <span className="inline-flex items-center justify-center px-3 py-0.5 text-xs font-medium text-mirai-text bg-mirai-highlight rounded-[20px]">
-              注目🔥
+              <span>注目🔥</span>
             </span>
           </div>
         )}

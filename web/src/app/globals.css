@@ -549,7 +549,6 @@ html[data-difficulty-changed] [data-difficulty-content] {
   width: max-content;
   animation: weather-marquee 40s linear infinite;
 }
-.weather-marquee-track[data-still],
 .weather-marquee-track:hover {
   animation-play-state: paused;
 }

@@ -4,8 +4,8 @@ import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
 import {
   groupSessionsByYear,
-  withWesternYear,
   type SessionYearGroup,
+  withWesternYear,
 } from "../../shared/utils/group-sessions-by-year";
 
 interface SessionYearNavProps {
@@ -51,7 +51,7 @@ function SessionButtons({
                   : "border-mirai-border bg-white text-black hover:bg-mirai-surface-muted"
               }`}
             >
-              {session.label}
+              <span>{session.label}</span>
             </Link>
           </li>
         );
@@ -91,7 +91,7 @@ export function SessionYearNav({
           open={currentPastYear !== undefined}
         >
           <summary className={SUMMARY_CLASS}>
-            過去の年
+            <span>過去の年</span>
             <Chevron openClass="group-open/past:rotate-180" />
           </summary>
           <ul className="flex flex-col pl-3">
@@ -102,7 +102,7 @@ export function SessionYearNav({
                   open={group.year === currentPastYear}
                 >
                   <summary className={SUMMARY_CLASS}>
-                    {withWesternYear(group.year)}
+                    <span>{withWesternYear(group.year)}</span>
                     <Chevron openClass="group-open/year:rotate-180" />
                   </summary>
                   <SessionButtons group={group} currentSlug={currentSlug} />

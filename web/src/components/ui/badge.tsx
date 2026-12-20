@@ -1,7 +1,8 @@
-import type { ComponentProps } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
 
+import { wrapTextRuns } from "@/lib/rubyful/wrap-text-runs";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
@@ -34,6 +35,7 @@ function Badge({
   className,
   variant,
   asChild = false,
+  children,
   ...props
 }: ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
@@ -44,7 +46,10 @@ function Badge({
       data-slot="badge"
       className={cn(badgeVariants({ variant }), className)}
       {...props}
-    />
+    >
+      {/* 中に置いた文字は span にまとめる（ふりがなが付いても崩れない） */}
+      {asChild ? children : wrapTextRuns(children)}
+    </Comp>
   );
 }
 

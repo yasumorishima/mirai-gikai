@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronRight } from "lucide-react";
+import { ArrowDown, CalendarDays, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/layouts/container";
@@ -11,7 +11,10 @@ import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/b
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
-import { CurrentSessionBillsSection } from "@/features/bills/server/components/current-session-bills-section";
+import {
+  CURRENT_SESSION_BILLS_ID,
+  CurrentSessionBillsSection,
+} from "@/features/bills/server/components/current-session-bills-section";
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
 import { SummaryProgressSection } from "@/features/bills/server/components/summary-progress-section";
@@ -19,6 +22,7 @@ import { getWardChips } from "@/features/bills/server/loaders/get-bill-wards";
 import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
+import { excludeFeaturedBills } from "@/features/bills/shared/utils/exclude-featured-bills";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
@@ -51,6 +55,10 @@ export default async function Home() {
     ]);
 
   const featuredBillIds = new Set(featuredBills.map((b) => b.id));
+  // 下の定例会の議案の欄が出るときだけ、上に飛ぶリンクを出す（注目の議案に出たものは下では出さない）
+  const showCurrentSessionBills =
+    activeSessionName !== null &&
+    excludeFeaturedBills(activeSessionBills, featuredBillIds).length > 0;
 
   const toBillChatContext = (bill: BillWithContent) => {
     return {
@@ -78,6 +86,29 @@ export default async function Home() {
         }
       />
 
+      {/* 新しい議案を見に来た人が、下まで送らずに着けるように（押すと下の見出しへ移る） */}
+      {showCurrentSessionBills && (
+        <Container>
+          <div className="pt-4">
+            <a
+              href={`#${CURRENT_SESSION_BILLS_ID}`}
+              className="flex min-h-12 items-center justify-between gap-2 rounded-2xl border border-primary-accent bg-white px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
+            >
+              <span className="flex flex-col">
+                <span>最新の議案を見る</span>
+                <span className="text-xs font-normal text-mirai-text-secondary">
+                  {activeSessionName}
+                </span>
+              </span>
+              <ArrowDown
+                className="size-5 shrink-0 text-primary-accent"
+                aria-hidden
+              />
+            </a>
+          </div>
+        </Container>
+      )}
+
       {/* 言葉・テーマで探す・年ごとに各回の議案一覧へ（下まで読まなくても選べるよう上に置く） */}
       <Container>
         <div className="pt-4">
@@ -99,7 +130,7 @@ export default async function Home() {
                   className="size-5 text-primary-accent"
                   aria-hidden
                 />
-                これから変わること
+                <span>これから変わること</span>
               </span>
               <ChevronRight className="size-5" aria-hidden />
             </Link>
@@ -118,7 +149,7 @@ export default async function Home() {
             <FeaturedBillSection bills={featuredBills} />
 
             {/* 開会中の定例会の議案 */}
-            {activeSessionName && (
+            {showCurrentSessionBills && activeSessionName && (
               <CurrentSessionBillsSection
                 sessionName={activeSessionName}
                 sessionSlug={activeSessionSlug}

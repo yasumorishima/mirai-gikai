@@ -127,14 +127,14 @@ export function CouncilSessionBillList({
       {/* 議会リンク */}
       {session.council_url && (
         <div className="flex items-center gap-1 text-[0.8125rem] font-medium text-mirai-text">
-          {session.name}のすべての議案は
+          <span>{session.name}のすべての議案は</span>
           <a
             href={session.council_url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1"
           >
-            {siteConfig.councilName}情報へ
+            <span>{siteConfig.councilName}情報へ</span>
             <ExternalLink className="h-3 w-3" />
             <NewTabNote />
           </a>

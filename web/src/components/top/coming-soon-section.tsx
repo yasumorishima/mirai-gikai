@@ -46,7 +46,7 @@ export function ComingSoonSection({ bills }: ComingSoonSectionProps) {
           rel="noopener noreferrer"
           className="hover:opacity-80 inline-flex items-center gap-1"
         >
-          {siteConfig.councilName}のすべての議案は{" "}
+          <span>{siteConfig.councilName}のすべての議案は </span>
           <span className="underline">{siteConfig.councilName}情報へ</span>
           <ExternalLink className="h-3 w-3" />
           <NewTabNote />
