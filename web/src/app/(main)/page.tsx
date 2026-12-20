@@ -95,7 +95,7 @@ export default async function Home() {
               className="flex min-h-12 items-center justify-between gap-2 rounded-2xl border border-primary-accent bg-white px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
             >
               <span className="flex flex-col">
-                最新の議案を見る
+                <span>最新の議案を見る</span>
                 <span className="text-xs font-normal text-mirai-text-secondary">
                   {activeSessionName}
                 </span>
@@ -130,7 +130,7 @@ export default async function Home() {
                   className="size-5 text-primary-accent"
                   aria-hidden
                 />
-                これから変わること
+                <span>これから変わること</span>
               </span>
               <ChevronRight className="size-5" aria-hidden />
             </Link>

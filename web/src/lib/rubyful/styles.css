@@ -11,3 +11,9 @@ rt {
   -webkit-user-select: none;
   -moz-user-select: none;
 }
+
+/* ふりがなが字より長いとき、字の間を空けて広げず、字を詰めたまま真ん中にそろえる
+   （「教 育」のように 1 語が割れて見えないように） */
+ruby {
+  ruby-align: center;
+}

@@ -79,7 +79,7 @@ function SessionTitle({
 }) {
   return (
     <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold text-black">
-      {name}
+      <span>{name}</span>
       <span
         className={`rounded-full px-2 py-0.5 text-xs font-bold ${
           status === "open"

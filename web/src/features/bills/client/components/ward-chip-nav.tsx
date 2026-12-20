@@ -27,7 +27,7 @@ export function WardChipNav({
         <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">
             <MapPin className="size-5 text-primary-accent" aria-hidden />
-            {heading}
+            <span>{heading}</span>
           </span>
           <ChevronDown
             className="h-5 w-5 transition-transform group-open/ward:rotate-180"

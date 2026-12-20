@@ -101,7 +101,7 @@ function ProgressStep({
             isActive && !isPreparing ? "text-black" : "text-gray-500"
           } font-normal`}
         >
-          {label}
+          <span>{label}</span>
         </span>
       </div>
     </div>

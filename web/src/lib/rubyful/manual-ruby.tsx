@@ -22,7 +22,7 @@ export function ManualRuby({ children, ruby }: RubyProps) {
       {children}
       {isRubyEnabled && (
         // biome-ignore lint/a11y/noAriaHiddenOnFocusable: rubyfulの仕様に乗っ取る
-        <rt className="rubyful-rt" aria-hidden="true">
+        <rt className="rubyful-rt" aria-hidden="true" data-manual-ruby="">
           {ruby}
         </rt>
       )}
