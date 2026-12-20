@@ -5,8 +5,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { routes } from "@/lib/routes";
 import { BillCard } from "../../client/components/bill-list/bill-card";
 import type { BillWithContent } from "../../shared/types";
+import { excludeFeaturedBills } from "../../shared/utils/exclude-featured-bills";
 
 const VISIBLE_BILLS = 5;
+
+/** トップの上の「最新の議案を見る」から飛んでくる先 */
+export const CURRENT_SESSION_BILLS_ID = "current-session-bills";
 
 interface CurrentSessionBillsSectionProps {
   sessionName: string;
@@ -21,6 +25,8 @@ interface CurrentSessionBillsSectionProps {
  *
  * 見出しは押すと市会の日程のページが開く（定例会がいつ開いて閉じるかが分かるように。
  * 上の「開会中／閉会中」と同じ。横浜版だけ）。
+ * 見出しはページの上のリンクの飛び先（tabIndex=-1 で、読み上げの位置もここへ移る。
+ * 上の帯は fixed なので、その分だけ下げて止める）。
  */
 export function CurrentSessionBillsSection({
   sessionName,
@@ -28,7 +34,7 @@ export function CurrentSessionBillsSection({
   bills: allBills,
   featuredBillIds,
 }: CurrentSessionBillsSectionProps) {
-  const bills = allBills.filter((bill) => !featuredBillIds.has(bill.id));
+  const bills = excludeFeaturedBills(allBills, featuredBillIds);
   if (bills.length === 0) {
     return null;
   }
@@ -38,7 +44,11 @@ export function CurrentSessionBillsSection({
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
-        <h2 className="text-[1.375rem] font-bold text-black leading-[1.48]">
+        <h2
+          id={CURRENT_SESSION_BILLS_ID}
+          tabIndex={-1}
+          className="scroll-mt-44 text-[1.375rem] font-bold text-black leading-[1.48] md:scroll-mt-24"
+        >
           <Link
             href={
               sessionSlug
