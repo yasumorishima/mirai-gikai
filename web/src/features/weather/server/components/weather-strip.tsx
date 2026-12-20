@@ -178,8 +178,8 @@ function Detail({ weather }: { weather: StationWeather }) {
                   key={h.time}
                   className="flex min-w-13 flex-col items-center gap-1"
                 >
-                  <span className="text-sm text-mirai-text-muted tabular-nums">
-                    {/* 夜に開くと明日の分まで出すので、日付が変わったら分かるように */}
+                  <span className="whitespace-nowrap text-sm text-mirai-text-muted tabular-nums">
+                    {/* 夜に開くと明日の分まで出すので、日付が変わったら分かるように（折り返すとその列だけ下がるので 1 行に） */}
                     {h.isTomorrow && <span className="font-bold">明日 </span>}
                     {h.time}
                   </span>
