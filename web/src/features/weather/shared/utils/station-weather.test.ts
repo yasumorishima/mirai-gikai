@@ -52,7 +52,7 @@ describe("describeWeatherCode", () => {
 });
 
 describe("parseStationWeather", () => {
-  it("いま・今日から 3 日・いまから先の 3 時間ごと 6 つを取り出し、丸める", () => {
+  it("いま・今日から 3 日・日ごとの 6〜21 時の 3 時間ごとを取り出し、丸める", () => {
     const w = parseStationWeather(body, "2026-12-19");
     expect(w?.observedAt).toBe("19:30");
     expect(w?.now).toEqual({ label: "晴れ", kind: "sunny", temperature: 10 });
@@ -65,33 +65,39 @@ describe("parseStationWeather", () => {
       min: 8,
       rain: 4,
       rainMm: 0,
+      // 3 時間ごとでない 19:00 は飛ばす
+      hours: [
+        {
+          time: "15:00",
+          label: "晴れ時々くもり",
+          kind: "partly-cloudy",
+          temperature: 12,
+          rain: 0,
+        },
+        {
+          time: "18:00",
+          label: "晴れ",
+          kind: "sunny",
+          temperature: 11,
+          rain: 0,
+        },
+        {
+          time: "21:00",
+          label: "くもり",
+          kind: "cloudy",
+          temperature: 9,
+          rain: 10,
+        },
+      ],
     });
     expect(w?.days[1].rainMm).toBe(23.8);
-    // 19:30 なら 18:00 の枠から。3 時間ごとでない 19:00 は飛ばし、明日にまたがる
-    expect(w?.hours.map((h) => h.time)).toEqual([
-      "18:00",
-      "21:00",
-      "00:00",
-      "03:00",
+    // 6 時より前（0・3 時）は出さない
+    expect(w?.days[1].hours.map((h) => h.time)).toEqual([
       "06:00",
       "09:00",
+      "12:00",
     ]);
-    expect(w?.hours.map((h) => h.isTomorrow)).toEqual([
-      false,
-      false,
-      true,
-      true,
-      true,
-      true,
-    ]);
-    expect(w?.hours[0]).toEqual({
-      time: "18:00",
-      isTomorrow: false,
-      label: "晴れ",
-      kind: "sunny",
-      temperature: 11,
-      rain: 0,
-    });
+    expect(w?.days[2].hours).toEqual([]);
   });
 
   it("きょうの日付から数える（足りなければある分だけ）", () => {
@@ -100,8 +106,6 @@ describe("parseStationWeather", () => {
       "2026-12-21"
     );
     expect(w?.days.map((d) => d.date)).toEqual(["2026-12-21", "2026-12-22"]);
-    // その日より先の時刻が無ければ、時間ごとは空
-    expect(w?.hours).toEqual([]);
   });
 
   it("いまの値が前の日のものなら null（日付をまたいだ古い答えを出さない）", () => {
@@ -125,9 +129,10 @@ describe("parseStationWeather", () => {
     ).toBeNull();
   });
 
-  it("時間ごとが無くても、帯は出す", () => {
+  it("時間ごとが無くても、帯は出す（日ごとの 3 時間ごとは空）", () => {
     const { hourly: _, ...noHourly } = body;
-    expect(parseStationWeather(noHourly, "2026-12-19")?.hours).toEqual([]);
+    const w = parseStationWeather(noHourly, "2026-12-19");
+    expect(w?.days.map((d) => d.hours)).toEqual([[], [], []]);
   });
 });
 
