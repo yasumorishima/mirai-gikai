@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  addDays,
   describeWeatherCode,
   parseStationWeather,
   shortDayLabel,
@@ -210,6 +211,14 @@ describe("toSleetCode", () => {
     );
     if (!w) throw new Error("parse failed");
     expect(w.days[1]).toMatchObject({ label: "雨", kind: "rain" });
+  });
+});
+
+describe("addDays", () => {
+  it("日を足す（月・年をまたいでも）", () => {
+    expect(addDays("2026-12-20", 2)).toBe("2026-12-22");
+    expect(addDays("2026-12-31", 2)).toBe("2027-01-02");
+    expect(addDays("2028-02-28", 1)).toBe("2028-02-29");
   });
 });
 
