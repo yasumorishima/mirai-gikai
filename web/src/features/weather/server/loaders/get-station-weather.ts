@@ -19,10 +19,11 @@ export async function getStationWeather(): Promise<StationWeather | null> {
   url.search = new URLSearchParams({
     latitude: String(YOKOHAMA_STATION.latitude),
     longitude: String(YOKOHAMA_STATION.longitude),
-    current: "temperature_2m,weather_code",
+    current: "temperature_2m,weather_code,rain,showers,snowfall",
     daily:
-      "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum",
-    hourly: "temperature_2m,weather_code,precipitation_probability",
+      "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,rain_sum,showers_sum,snowfall_sum",
+    hourly:
+      "temperature_2m,weather_code,precipitation_probability,rain,showers,snowfall",
     timezone: "Asia/Tokyo",
     // 今日・明日・明後日（時間ごとも、夜は明日の分まで使う）
     forecast_days: "3",

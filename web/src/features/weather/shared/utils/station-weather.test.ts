@@ -3,6 +3,7 @@ import {
   describeWeatherCode,
   parseStationWeather,
   shortDayLabel,
+  toSleetCode,
   weatherSentence,
 } from "./station-weather";
 
@@ -42,6 +43,11 @@ describe("describeWeatherCode", () => {
     expect(describeWeatherCode(53)?.label).toBe("小雨");
     expect(describeWeatherCode(81)?.label).toBe("雨");
     expect(describeWeatherCode(73)?.label).toBe("雪");
+    expect(describeWeatherCode(68)).toEqual({ label: "みぞれ", kind: "sleet" });
+    expect(describeWeatherCode(66)).toEqual({ label: "凍る雨", kind: "sleet" });
+    expect(describeWeatherCode(56)?.kind).toBe("sleet");
+    expect(describeWeatherCode(55)?.kind).toBe("drizzle");
+    expect(describeWeatherCode(65)?.kind).toBe("rain");
     expect(describeWeatherCode(95)?.label).toBe("雷雨");
   });
 
@@ -133,6 +139,77 @@ describe("parseStationWeather", () => {
     const { hourly: _, ...noHourly } = body;
     const w = parseStationWeather(noHourly, "2026-12-19");
     expect(w?.days.map((d) => d.hours)).toEqual([[], [], []]);
+  });
+});
+
+describe("toSleetCode", () => {
+  it("雨と雪が両方 0 より多ければ、みぞれ（68）にする", () => {
+    expect(toSleetCode(71, 0.1, 0, 0.07)).toBe(68);
+    expect(toSleetCode(61, 0, 0.4, 0.2)).toBe(68);
+  });
+
+  it("片方だけ・値が無い・雨と雪でない番号なら、そのまま", () => {
+    expect(toSleetCode(71, 0, 0, 0.5)).toBe(71);
+    expect(toSleetCode(63, 2, 0, 0)).toBe(63);
+    expect(toSleetCode(63, null, undefined, "x")).toBe(63);
+    expect(toSleetCode(95, 1, 0, 0.5)).toBe(95);
+    expect(toSleetCode(3, 1, 0, 0.5)).toBe(3);
+  });
+
+  it("答えの雨と雪から、いま・日ごと・3 時間ごとを、みぞれにする", () => {
+    const w = parseStationWeather(
+      {
+        ...body,
+        current: {
+          ...body.current,
+          weather_code: 71,
+          rain: 0.1,
+          snowfall: 0.1,
+        },
+        daily: {
+          ...body.daily,
+          rain_sum: [0, 5, 0, 0],
+          showers_sum: [0, 0, 0, 0],
+          snowfall_sum: [0, 1.2, 0, 0],
+        },
+        hourly: {
+          ...body.hourly,
+          rain: [0, 0, 0, 0, 0, 0, 0.3, 0, 0],
+          showers: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          snowfall: [0, 0, 0, 0, 0, 0, 0.1, 0, 0],
+        },
+      },
+      "2026-12-19"
+    );
+    if (!w) throw new Error("parse failed");
+    expect(w.now).toMatchObject({ label: "みぞれ", kind: "sleet" });
+    expect(w.days[1]).toMatchObject({ label: "みぞれ", kind: "sleet" });
+    expect(w.days[1].hours[0]).toMatchObject({ time: "06:00", kind: "sleet" });
+    expect(w.days[1].hours[1]).toMatchObject({ time: "09:00", kind: "rain" });
+    expect(weatherSentence(w)).toContain("明日はみぞれ、");
+  });
+
+  it("朝に雨・夜に雪（同じ時間に混じらない）日は、みぞれにしない", () => {
+    const w = parseStationWeather(
+      {
+        ...body,
+        daily: {
+          ...body.daily,
+          rain_sum: [0, 5, 0, 0],
+          showers_sum: [0, 0, 0, 0],
+          snowfall_sum: [0, 1.2, 0, 0],
+        },
+        hourly: {
+          ...body.hourly,
+          rain: [0, 0, 0, 0, 0, 0, 0.3, 0, 0],
+          showers: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          snowfall: [0, 0, 0, 0, 0, 0, 0, 0, 0.4],
+        },
+      },
+      "2026-12-19"
+    );
+    if (!w) throw new Error("parse failed");
+    expect(w.days[1]).toMatchObject({ label: "雨", kind: "rain" });
   });
 });
 
