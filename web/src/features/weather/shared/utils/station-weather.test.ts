@@ -188,6 +188,29 @@ describe("toSleetCode", () => {
     expect(w.days[1].hours[1]).toMatchObject({ time: "09:00", kind: "rain" });
     expect(weatherSentence(w)).toContain("明日はみぞれ、");
   });
+
+  it("朝に雨・夜に雪（同じ時間に混じらない）日は、みぞれにしない", () => {
+    const w = parseStationWeather(
+      {
+        ...body,
+        daily: {
+          ...body.daily,
+          rain_sum: [0, 5, 0, 0],
+          showers_sum: [0, 0, 0, 0],
+          snowfall_sum: [0, 1.2, 0, 0],
+        },
+        hourly: {
+          ...body.hourly,
+          rain: [0, 0, 0, 0, 0, 0, 0.3, 0, 0],
+          showers: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          snowfall: [0, 0, 0, 0, 0, 0, 0, 0, 0.4],
+        },
+      },
+      "2026-12-19"
+    );
+    if (!w) throw new Error("parse failed");
+    expect(w.days[1]).toMatchObject({ label: "雨", kind: "rain" });
+  });
 });
 
 describe("shortDayLabel", () => {

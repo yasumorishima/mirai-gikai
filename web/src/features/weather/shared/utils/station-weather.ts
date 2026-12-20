@@ -98,6 +98,22 @@ function readDayHours(
   return hours;
 }
 
+/** その日のどこかの 1 時間で、雨と雪が両方 0 より多いか */
+function hasMixedHour(hourly: Record<string, unknown>, date: string): boolean {
+  const times = Array.isArray(hourly.time) ? hourly.time : [];
+  const list = (key: string) =>
+    Array.isArray(hourly[key]) ? (hourly[key] as unknown[]) : [];
+  const rains = list("rain");
+  const showers = list("showers");
+  const snows = list("snowfall");
+  return times.some(
+    (t, i) =>
+      typeof t === "string" &&
+      t.startsWith(`${date}T`) &&
+      toSleetCode(61, rains[i], showers[i], snows[i]) === 68
+  );
+}
+
 function readDay(
   daily: Record<string, unknown>,
   hourly: Record<string, unknown> | null,
@@ -114,8 +130,18 @@ function readDay(
   const min = at("temperature_2m_min");
   if (typeof date !== "string") return null;
   if (code === null || max === null || min === null) return null;
+  // みぞれは「同じ 1 時間に雨と雪」が 1 回でもある日だけ（朝雨・夜雪はみぞれではない）。
+  // 時間ごとが無いときだけ日の合計で見る
+  const mixed = hourly
+    ? hasMixedHour(hourly, date)
+    : toSleetCode(
+        code,
+        at("rain_sum"),
+        at("showers_sum"),
+        at("snowfall_sum")
+      ) === 68;
   const described = describeWeatherCode(
-    toSleetCode(code, at("rain_sum"), at("showers_sum"), at("snowfall_sum"))
+    mixed ? toSleetCode(code, 1, 0, 1) : code
   );
   if (!described) return null;
   const rainMm = at("precipitation_sum");
