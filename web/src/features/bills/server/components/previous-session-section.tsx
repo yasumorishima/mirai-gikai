@@ -54,7 +54,7 @@ export function PreviousSessionSection({
             href={sessionBillsUrl as Route}
             className="flex items-center justify-between rounded-2xl border border-black px-5 py-4 text-base font-bold text-black hover:bg-gray-50"
           >
-            {totalBillCount}件をすべて見る
+            <span>{totalBillCount}件をすべて見る</span>
             <ChevronRight className="h-5 w-5 text-gray-500" aria-hidden />
           </Link>
         </div>

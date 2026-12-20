@@ -57,9 +57,9 @@ export function CurrentSessionBillsSection({
             }
             className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 transition-opacity hover:opacity-80"
           >
-            {sessionName}の議案
+            <span>{sessionName}の議案</span>
             <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-normal text-mirai-text-secondary underline underline-offset-2">
-              日程を見る
+              <span>日程を見る</span>
               <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
             </span>
           </Link>

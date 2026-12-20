@@ -98,4 +98,72 @@ describe("useRubyToggle", () => {
     const { result } = renderHook(() => useRubyToggle());
     expect(result.current.ready).toBe(true);
   });
+
+  describe("ふりがなを付けている途中の表示", () => {
+    afterEach(() => {
+      document.body.innerHTML = "";
+    });
+
+    it("オンで開いて本文にまだふりがなが無いときは applying が true、付いたら false", async () => {
+      localStorage.setItem("rubyful-enabled", "true");
+      document.body.innerHTML = "<main><p>横浜</p></main>";
+      const { result } = renderHook(() => useRubyToggle());
+      expect(result.current.applying).toBe(true);
+
+      await act(async () => {
+        document.body.innerHTML =
+          '<main><p><ruby>横浜<rt class="rubyful-rt">よこはま</rt></ruby></p></main>';
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      expect(result.current.applying).toBe(false);
+    });
+
+    it("手で付けたふりがな（data-manual-ruby）だけでは付いたとみなさない", () => {
+      localStorage.setItem("rubyful-enabled", "true");
+      document.body.innerHTML =
+        '<main><ruby>横浜<rt data-manual-ruby="">よこはま</rt></ruby></main>';
+      const { result } = renderHook(() => useRubyToggle());
+      expect(result.current.applying).toBe(true);
+    });
+
+    it("オフで開いたときは applying にしない", () => {
+      document.body.innerHTML = "<main><p>横浜</p></main>";
+      const { result } = renderHook(() => useRubyToggle());
+      expect(result.current.applying).toBe(false);
+    });
+
+    it("押してオンにしたら、付いたあとに notice が done になる", async () => {
+      document.body.innerHTML = "<main><p>横浜</p></main>";
+      window.RubyfulV2 = { init: vi.fn() };
+      const { result } = renderHook(() => useRubyToggle());
+
+      act(() => {
+        result.current.handleRubyToggle(true);
+      });
+      expect(result.current.applying).toBe(true);
+      expect(result.current.notice).toBe(null);
+
+      await act(async () => {
+        document.body.innerHTML =
+          '<main><p><ruby>横浜<rt class="rubyful-rt">よこはま</rt></ruby></p></main>';
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      expect(result.current.applying).toBe(false);
+      expect(result.current.notice).toBe("done");
+      window.RubyfulV2 = undefined;
+    });
+
+    it("オンのまま開いただけのときは、付いても notice を出さない", async () => {
+      localStorage.setItem("rubyful-enabled", "true");
+      document.body.innerHTML = "<main><p>横浜</p></main>";
+      const { result } = renderHook(() => useRubyToggle());
+      await act(async () => {
+        document.body.innerHTML =
+          '<main><p><ruby>横浜<rt class="rubyful-rt">よこはま</rt></ruby></p></main>';
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      expect(result.current.applying).toBe(false);
+      expect(result.current.notice).toBe(null);
+    });
+  });
 });

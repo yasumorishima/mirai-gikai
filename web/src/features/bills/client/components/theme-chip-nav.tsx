@@ -54,7 +54,7 @@ export function ThemeChipNav({
       <nav aria-label={heading}>
         <details className="group/theme">
           <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
-            {heading}
+            <span>{heading}</span>
             <ChevronDown
               className="h-5 w-5 transition-transform group-open/theme:rotate-180"
               aria-hidden

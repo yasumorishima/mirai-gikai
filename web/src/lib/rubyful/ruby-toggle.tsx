@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, CircleAlert, Loader2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { useRubyToggle } from "./use-ruby-toggle";
 
@@ -10,7 +11,8 @@ interface RubyToggleProps {
 }
 
 export function RubyToggle({ className, compact }: RubyToggleProps) {
-  const { rubyEnabled, ready, handleRubyToggle } = useRubyToggle();
+  const { rubyEnabled, ready, applying, notice, handleRubyToggle } =
+    useRubyToggle();
 
   // 保存された設定を読むまでは同じ大きさの空きだけ置く。読んだあとに
   // 初めてスイッチを出すので、開いた直後に左→右と動いて見えない
@@ -24,11 +26,43 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
     <span className="inline-block h-[1.5rem] w-10 shrink-0" aria-hidden />
   );
 
+  // ふりがなは付くまで数秒かかるので、そのあいだ画面の下に出しておく
+  // （読み上げにも伝わるように status にする）
+  const status = (
+    <div
+      role="status"
+      className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
+    >
+      {(applying || notice) && (
+        <span className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background shadow-lg">
+          {applying ? (
+            <Loader2
+              className="size-4 shrink-0 animate-spin motion-reduce:animate-none"
+              aria-hidden
+            />
+          ) : notice === "done" ? (
+            <Check className="size-4 shrink-0" aria-hidden />
+          ) : (
+            <CircleAlert className="size-4 shrink-0" aria-hidden />
+          )}
+          <span>
+            {applying
+              ? "ふりがなを付けています…"
+              : notice === "done"
+                ? "ふりがなを付けました"
+                : "ふりがなを付けられませんでした。時間をおいて開き直してください"}
+          </span>
+        </span>
+      )}
+    </div>
+  );
+
   if (compact) {
     return (
       <div className={`flex items-center gap-2 ${className ?? ""}`}>
         <span className="whitespace-nowrap text-sm font-bold">ふりがな</span>
         {control}
+        {status}
       </div>
     );
   }
@@ -41,6 +75,7 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
         <div className="text-sm font-medium">ふりがな表示</div>
       </div>
       {control}
+      {status}
     </div>
   );
 }

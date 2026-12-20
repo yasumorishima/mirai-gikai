@@ -63,7 +63,7 @@ export function CurrentCouncilSession({
                   : "bg-mirai-surface-muted text-mirai-text-secondary"
               }`}
             >
-              {inSession ? "市会の開会中" : "市会の閉会中"}
+              <span>{inSession ? "市会の開会中" : "市会の閉会中"}</span>
               <span className="whitespace-nowrap text-xs font-normal underline underline-offset-2">
                 日程を見る
               </span>

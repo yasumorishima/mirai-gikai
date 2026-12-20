@@ -69,7 +69,7 @@ function Ticker({ weather }: { weather: StationWeather }) {
     <>
       <span className="inline-flex items-center gap-1.5 font-bold">
         <MapPin className="size-5 shrink-0" aria-hidden />
-        横浜駅のあたり
+        <span>横浜駅のあたり</span>
       </span>
       <span className="inline-flex items-center gap-2">
         <KindIcon
@@ -114,7 +114,7 @@ function DayCard({ index, day }: { index: number; day: DayWeather }) {
       />
       {/* 「晴れ時々くもり」は狭いカードで 2 行になるので、どのカードも 2 行分の高さにして、下の気温の段をそろえる */}
       <p className="flex min-h-[2lh] items-center text-sm leading-tight">
-        {day.label}
+        <span>{day.label}</span>
       </p>
       {/* 2 けたの気温（10° / 2°）がごく狭い画面で 2 行にならないよう、1 行にしてそこだけ字を少し小さく */}
       <p className="whitespace-nowrap text-lg font-bold tabular-nums max-[359px]:text-base sm:text-2xl">
@@ -133,7 +133,7 @@ function DayCard({ index, day }: { index: number; day: DayWeather }) {
           </div>
           {/* 狭いスマホでは「降水 100%」だけ 2 行になるので、2 行分の高さにして下の雨量の段をそろえる */}
           <p className="mt-1 flex items-center justify-center text-base font-bold leading-tight tabular-nums max-sm:min-h-[2lh]">
-            降水 {day.rain}%
+            <span>降水 {day.rain}%</span>
           </p>
         </div>
       )}
