@@ -19,8 +19,13 @@ export function describeWeatherCode(
   if (code === 2) return { label: "晴れ時々くもり", kind: "partly-cloudy" };
   if (code === 3) return { label: "くもり", kind: "cloudy" };
   if (code === 45 || code === 48) return { label: "霧", kind: "fog" };
-  if (code >= 51 && code <= 57) return { label: "小雨", kind: "drizzle" };
-  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82))
+  if (code >= 51 && code <= 55) return { label: "小雨", kind: "drizzle" };
+  // 着氷性の霧雨・雨（凍る雨）は、みぞれと同じ絵にする
+  if (code === 56 || code === 57 || code === 66 || code === 67)
+    return { label: "凍る雨", kind: "sleet" };
+  // 68・69＝雨と雪（Open-Meteo は返さないので、toSleetCode で作る）
+  if (code === 68 || code === 69) return { label: "みぞれ", kind: "sleet" };
+  if ((code >= 61 && code <= 65) || (code >= 80 && code <= 82))
     return { label: "雨", kind: "rain" };
   if ((code >= 71 && code <= 77) || code === 85 || code === 86)
     return { label: "雪", kind: "snow" };
@@ -31,6 +36,27 @@ export function describeWeatherCode(
 
 const num = (v: unknown): number | null =>
   typeof v === "number" && Number.isFinite(v) ? v : null;
+
+/**
+ * Open-Meteo には「みぞれ」の番号が無い（雨 61 や雪 71 で返る）。
+ * 同じ時間・同じ日に雨（rain + showers）と雪（snowfall）が両方 0 より多ければ、
+ * WMO の「雨と雪」の番号 68 にする。雨・雪の番号のときだけ（雷雨は雷雨のまま）
+ */
+export function toSleetCode(
+  code: number,
+  rain: unknown,
+  showers: unknown,
+  snowfall: unknown
+): number {
+  const isPrecip =
+    (code >= 51 && code <= 67) ||
+    (code >= 71 && code <= 77) ||
+    (code >= 80 && code <= 86);
+  if (!isPrecip) return code;
+  const liquid = (num(rain) ?? 0) + (num(showers) ?? 0);
+  const snow = num(snowfall) ?? 0;
+  return liquid > 0 && snow > 0 ? 68 : code;
+}
 
 /**
  * その日の 6〜21 時の 3 時間ごと（6・9・12・15・18・21 時）を取り出す
@@ -46,6 +72,9 @@ function readDayHours(
   const temps = list("temperature_2m");
   const codes = list("weather_code");
   const rains = list("precipitation_probability");
+  const rainMms = list("rain");
+  const showerMms = list("showers");
+  const snowfalls = list("snowfall");
   const hours: HourWeather[] = [];
   for (let i = 0; i < times.length; i++) {
     const t = times[i];
@@ -55,7 +84,9 @@ function readDayHours(
     const temperature = num(temps[i]);
     const code = num(codes[i]);
     if (temperature === null || code === null) continue;
-    const described = describeWeatherCode(code);
+    const described = describeWeatherCode(
+      toSleetCode(code, rainMms[i], showerMms[i], snowfalls[i])
+    );
     if (!described) continue;
     hours.push({
       time: t.slice(11, 16),
@@ -83,7 +114,9 @@ function readDay(
   const min = at("temperature_2m_min");
   if (typeof date !== "string") return null;
   if (code === null || max === null || min === null) return null;
-  const described = describeWeatherCode(code);
+  const described = describeWeatherCode(
+    toSleetCode(code, at("rain_sum"), at("showers_sum"), at("snowfall_sum"))
+  );
   if (!described) return null;
   const rainMm = at("precipitation_sum");
   return {
@@ -123,7 +156,9 @@ export function parseStationWeather(
   if (!time.startsWith(`${today}T`)) return null;
   const observedAt = /T(\d{2}:\d{2})/.exec(time)?.[1];
   if (temperature === null || code === null || !observedAt) return null;
-  const nowDescribed = describeWeatherCode(code);
+  const nowDescribed = describeWeatherCode(
+    toSleetCode(code, cur.rain, cur.showers, cur.snowfall)
+  );
   if (!nowDescribed) return null;
 
   const dates = Array.isArray(day.time) ? day.time : [];

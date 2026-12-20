@@ -6,6 +6,7 @@ export type WeatherKind =
   | "fog"
   | "drizzle"
   | "rain"
+  | "sleet"
   | "snow"
   | "thunder";
 
