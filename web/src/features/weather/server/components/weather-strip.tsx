@@ -112,8 +112,12 @@ function DayCard({ index, day }: { index: number; day: DayWeather }) {
         kind={day.kind}
         className="my-1 size-10 text-primary-accent sm:size-12"
       />
-      <p className="text-sm leading-tight">{day.label}</p>
-      <p className="text-lg font-bold tabular-nums sm:text-2xl">
+      {/* 「晴れ時々くもり」は狭いカードで 2 行になるので、どのカードも 2 行分の高さにして、下の気温の段をそろえる */}
+      <p className="flex min-h-[2lh] items-center text-sm leading-tight">
+        {day.label}
+      </p>
+      {/* 2 けたの気温（10° / 2°）がごく狭い画面で 2 行にならないよう、1 行にしてそこだけ字を少し小さく */}
+      <p className="whitespace-nowrap text-lg font-bold tabular-nums max-[359px]:text-base sm:text-2xl">
         <span className="sr-only">最高</span>
         {day.max}°<span aria-hidden> / </span>
         <span className="sr-only">、最低</span>
@@ -127,7 +131,8 @@ function DayCard({ index, day }: { index: number; day: DayWeather }) {
               style={{ width: `${day.rain}%` }}
             />
           </div>
-          <p className="mt-1 text-base font-bold tabular-nums">
+          {/* 狭いスマホでは「降水 100%」だけ 2 行になるので、2 行分の高さにして下の雨量の段をそろえる */}
+          <p className="mt-1 flex items-center justify-center text-base font-bold leading-tight tabular-nums max-sm:min-h-[2lh]">
             降水 {day.rain}%
           </p>
         </div>
