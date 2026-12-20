@@ -214,6 +214,12 @@ export function shortDayLabel(date: string): string {
   return `${weekday} ${m}/${d}`;
 }
 
+/** "2026-12-31" に n 日足す → "2027-01-02" */
+export function addDays(date: string, n: number): string {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+
 /** 3 日分の呼び名（きょう・あす・あさって） */
 export const DAY_NAMES = ["今日", "明日", "明後日"] as const;
 

@@ -2,6 +2,7 @@ import "server-only";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import type { StationWeather } from "../../shared/types/weather";
 import {
+  addDays,
   parseStationWeather,
   YOKOHAMA_STATION,
 } from "../../shared/utils/station-weather";
@@ -15,6 +16,7 @@ const REVALIDATE_SECONDS = 30 * 60;
  * 利用者のブラウザからは呼ばない（サーバーから読むので、利用者の情報は渡らない）
  */
 export async function getStationWeather(): Promise<StationWeather | null> {
+  const today = todayInJapan();
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
     latitude: String(YOKOHAMA_STATION.latitude),
@@ -25,8 +27,10 @@ export async function getStationWeather(): Promise<StationWeather | null> {
     hourly:
       "temperature_2m,weather_code,precipitation_probability,rain,showers,snowfall",
     timezone: "Asia/Tokyo",
-    // 今日・明日・明後日（時間ごとも、夜は明日の分まで使う）
-    forecast_days: "3",
+    // 今日・明日・明後日。日付で頼む：取っておいた答え（30 分）は頼む中身ごとなので、
+    // 日付が変わるとすぐ取り直す（forecast_days だと 0 時すぎに前の日の答えが残り、帯が消えていた）
+    start_date: today,
+    end_date: addDays(today, 2),
   }).toString();
 
   try {
@@ -35,7 +39,7 @@ export async function getStationWeather(): Promise<StationWeather | null> {
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) return null;
-    return parseStationWeather(await res.json(), todayInJapan());
+    return parseStationWeather(await res.json(), today);
   } catch {
     return null;
   }
