@@ -4,8 +4,6 @@ import { Pause, Play } from "lucide-react";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 
-const PAUSED_STORAGE_KEY = "weather-marquee-paused";
-
 type WeatherBandProps = {
   /** 画面読み上げ用の 1 つの文（流れているときに読ませる） */
   sentence: string;
@@ -17,7 +15,8 @@ type WeatherBandProps = {
 
 /**
  * 天気の帯。いつもは横に流し、「止める」を押すと帯を止めて、
- * 日ごとのカードとこれからの時間ごとを見やすく出す。止めたことは覚えておく。
+ * 日ごとのカードとこれからの時間ごとを見やすく出す。止めたことは覚えない
+ * （サイトに入り直すと、いつも流れる帯・畳んだ状態から始める）。
  * 流れる帯と止めたときの並びは両方ともサーバーで描いておき、どちらを見せるかは
  * globals.css が data-paused と「視差効果を減らす」の設定で決める
  * （JS を待たずに出し分けるので、動きを減らす設定の人の画面がずれない）
@@ -27,25 +26,12 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
   const [ready, setReady] = useState(false);
   const detailId = useId();
 
+  // ボタンは JS が動いてから出す（押しても何も起きないボタンを見せない）
   useEffect(() => {
-    try {
-      setPaused(localStorage.getItem(PAUSED_STORAGE_KEY) === "1");
-    } catch {
-      // 読めなければ流す
-    }
     setReady(true);
   }, []);
 
-  const toggle = () => {
-    const next = !paused;
-    setPaused(next);
-    try {
-      if (next) localStorage.setItem(PAUSED_STORAGE_KEY, "1");
-      else localStorage.removeItem(PAUSED_STORAGE_KEY);
-    } catch {
-      // 覚えられなくても、開いている間は止まる
-    }
-  };
+  const toggle = () => setPaused((p) => !p);
 
   return (
     <div
@@ -60,11 +46,7 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
           <p className="sr-only">{sentence}</p>
           <div className="overflow-hidden" aria-hidden>
             {/* 同じ中身を 2 つ並べて、半分ずらしたら最初に戻る（切れ目なく回る） */}
-            <div
-              className="weather-marquee-track py-1.5"
-              // 止めたかどうか読むまでは動かさない（止めた人に一瞬でも動いて見せない）
-              data-still={ready ? undefined : ""}
-            >
+            <div className="weather-marquee-track py-1.5">
               <div className="weather-marquee-copy">{ticker}</div>
               <div className="weather-marquee-copy">{ticker}</div>
             </div>
