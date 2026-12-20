@@ -148,6 +148,7 @@ function DayCard({ index, day }: { index: number; day: DayWeather }) {
 }
 
 function Detail({ weather }: { weather: StationWeather }) {
+  const hasTomorrow = weather.hours.some((h) => h.isTomorrow);
   return (
     <Container>
       <div className="flex flex-col gap-4 rounded-2xl bg-white p-4">
@@ -181,11 +182,18 @@ function Detail({ weather }: { weather: StationWeather }) {
               {weather.hours.map((h) => (
                 <div
                   key={h.time}
-                  className="flex min-w-13 flex-col items-center gap-1"
+                  className="flex min-w-13 shrink-0 flex-col items-center gap-1"
                 >
-                  <span className="whitespace-nowrap text-sm text-mirai-text-muted tabular-nums">
-                    {/* 夜に開くと明日の分まで出すので、日付が変わったら分かるように（折り返すとその列だけ下がるので 1 行に） */}
-                    {h.isTomorrow && <span className="font-bold">明日 </span>}
+                  {/* 夜に開くと明日の分まで出すので、日付が変わったら分かるように「明日」を時刻の上の行に出す（横に並べると列の幅を超えて隣と重なる）。
+                      表示する時間帯に明日の列が 1 つでもあるときは、全部の列に同じ高さの行を取って段をそろえる */}
+                  <span className="flex flex-col items-center whitespace-nowrap text-sm leading-tight text-mirai-text-muted tabular-nums">
+                    {hasTomorrow && (
+                      <span className="min-h-[1lh] font-bold">
+                        {h.isTomorrow ? "明日" : ""}
+                        {/* 読み上げで「明日」と時刻がつながって読めるように */}
+                        {h.isTomorrow && <span className="sr-only"> </span>}
+                      </span>
+                    )}
                     {h.time}
                   </span>
                   <KindIcon
