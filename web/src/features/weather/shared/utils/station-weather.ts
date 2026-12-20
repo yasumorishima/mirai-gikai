@@ -32,8 +32,44 @@ export function describeWeatherCode(
 const num = (v: unknown): number | null =>
   typeof v === "number" && Number.isFinite(v) ? v : null;
 
+/**
+ * その日の 6〜21 時の 3 時間ごと（6・9・12・15・18・21 時）を取り出す
+ * （ファニーズ・南高の天気のページと同じ時間帯）。読めない時刻は飛ばす
+ */
+function readDayHours(
+  hourly: Record<string, unknown>,
+  date: string
+): HourWeather[] {
+  const times = Array.isArray(hourly.time) ? hourly.time : [];
+  const list = (key: string) =>
+    Array.isArray(hourly[key]) ? (hourly[key] as unknown[]) : [];
+  const temps = list("temperature_2m");
+  const codes = list("weather_code");
+  const rains = list("precipitation_probability");
+  const hours: HourWeather[] = [];
+  for (let i = 0; i < times.length; i++) {
+    const t = times[i];
+    if (typeof t !== "string" || !t.startsWith(`${date}T`)) continue;
+    const hour = Number(t.slice(11, 13));
+    if (hour < 6 || hour > 21 || hour % 3 !== 0) continue;
+    const temperature = num(temps[i]);
+    const code = num(codes[i]);
+    if (temperature === null || code === null) continue;
+    const described = describeWeatherCode(code);
+    if (!described) continue;
+    hours.push({
+      time: t.slice(11, 16),
+      ...described,
+      temperature: Math.round(temperature),
+      rain: num(rains[i]),
+    });
+  }
+  return hours;
+}
+
 function readDay(
   daily: Record<string, unknown>,
+  hourly: Record<string, unknown> | null,
   index: number
 ): DayWeather | null {
   const at = (key: string) => {
@@ -57,52 +93,12 @@ function readDay(
     min: Math.round(min),
     rain: at("precipitation_probability_max"),
     rainMm: rainMm === null ? null : Math.round(rainMm * 10) / 10,
+    hours: hourly ? readDayHours(hourly, date) : [],
   };
 }
 
-/** 時間ごとに出す数 */
-const HOUR_SLOTS = 6;
-
 /**
- * いまの時刻から先の 3 時間ごと（0・3・6…21 時）を 6 つ取り出す（明日にまたがってよい）。
- * いまの時刻を含む枠から始める（19:30 なら 18:00 から）。読めない時刻は飛ばす
- */
-function readHours(
-  hourly: Record<string, unknown>,
-  today: string,
-  nowTime: string
-): HourWeather[] {
-  const times = Array.isArray(hourly.time) ? hourly.time : [];
-  const list = (key: string) =>
-    Array.isArray(hourly[key]) ? (hourly[key] as unknown[]) : [];
-  const temps = list("temperature_2m");
-  const codes = list("weather_code");
-  const rains = list("precipitation_probability");
-  const slotHour = Math.floor(Number(nowTime.slice(11, 13)) / 3) * 3;
-  const from = `${today}T${String(slotHour).padStart(2, "0")}:00`;
-  const hours: HourWeather[] = [];
-  for (let i = 0; i < times.length && hours.length < HOUR_SLOTS; i++) {
-    const t = times[i];
-    if (typeof t !== "string" || t < from) continue;
-    if (Number(t.slice(11, 13)) % 3 !== 0) continue;
-    const temperature = num(temps[i]);
-    const code = num(codes[i]);
-    if (temperature === null || code === null) continue;
-    const described = describeWeatherCode(code);
-    if (!described) continue;
-    hours.push({
-      time: t.slice(11, 16),
-      isTomorrow: !t.startsWith(`${today}T`),
-      ...described,
-      temperature: Math.round(temperature),
-      rain: num(rains[i]),
-    });
-  }
-  return hours;
-}
-
-/**
- * Open-Meteo の答え（timezone=Asia/Tokyo）から、いま・3 日分・これからの時間ごとを取り出す。
+ * Open-Meteo の答え（timezone=Asia/Tokyo）から、いまと 3 日分（日ごとに 3 時間ごとも）を取り出す。
  * 形が違う・きょうの日付が無い・いまの値が前の日のものなら null（帯を出さない）
  */
 export function parseStationWeather(
@@ -115,6 +111,10 @@ export function parseStationWeather(
   if (!daily || typeof daily !== "object") return null;
   const cur = current as Record<string, unknown>;
   const day = daily as Record<string, unknown>;
+  const hour =
+    hourly && typeof hourly === "object"
+      ? (hourly as Record<string, unknown>)
+      : null;
 
   const temperature = num(cur.temperature_2m);
   const code = num(cur.weather_code);
@@ -131,7 +131,7 @@ export function parseStationWeather(
   if (index < 0) return null;
   const days: DayWeather[] = [];
   for (let i = index; i < index + 3; i++) {
-    const d = readDay(day, i);
+    const d = readDay(day, hour, i);
     if (!d) break;
     days.push(d);
   }
@@ -141,10 +141,6 @@ export function parseStationWeather(
     observedAt,
     now: { ...nowDescribed, temperature: Math.round(temperature) },
     days,
-    hours:
-      hourly && typeof hourly === "object"
-        ? readHours(hourly as Record<string, unknown>, today, time)
-        : [],
   };
 }
 

@@ -20,13 +20,13 @@ export type DayWeather = {
   rain: number | null;
   /** 1 日の雨の量（mm） */
   rainMm: number | null;
+  /** その日の 6〜21 時の 3 時間ごと（日のカードを押すと出す） */
+  hours: HourWeather[];
 };
 
 export type HourWeather = {
   /** "06:00" */
   time: string;
-  /** 明日の時刻か（夜に開くと、日付をまたいで先を出すため） */
-  isTomorrow: boolean;
   label: string;
   kind: WeatherKind;
   temperature: number;
@@ -40,6 +40,4 @@ export type StationWeather = {
   now: { label: string; kind: WeatherKind; temperature: number };
   /** きょうから最大 3 日（きょう・あす・あさって） */
   days: DayWeather[];
-  /** いまから先の 3 時間ごと（6 つ・明日にまたがってよい） */
-  hours: HourWeather[];
 };
