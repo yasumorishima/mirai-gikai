@@ -49,7 +49,12 @@ export function UpcomingChangesView({
                 </h3>
                 <ul className="flex flex-col gap-2">
                   {day.items.map((item) => (
-                    <li key={item.billId} className="rounded-2xl bg-white p-4">
+                    // 題名は説明の詳しさで変わるので、切り替えたら光らせる
+                    <li
+                      key={item.billId}
+                      data-difficulty-content
+                      className="rounded-2xl bg-white p-4"
+                    >
                       <Link
                         href={routes.billDetail(item.billId) as Route}
                         className="block font-bold underline underline-offset-2"

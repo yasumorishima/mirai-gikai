@@ -61,7 +61,11 @@ export async function PublicOpinionsPage({ billId }: PublicOpinionsPageProps) {
         {/* 議案タイトル（議案詳細へのリンク） */}
         <div className={bill.thumbnail_url ? "py-6" : "pt-40 pb-6 md:py-6"}>
           <Link href={routes.billDetail(billId)}>
-            <h1 className="text-2xl font-bold leading-[1.5] text-black hover:underline">
+            {/* 題名は説明の詳しさで変わるので、切り替えたら光らせる */}
+            <h1
+              data-difficulty-content
+              className="text-2xl font-bold leading-[1.5] text-black hover:underline"
+            >
               {billTitle}
             </h1>
           </Link>
