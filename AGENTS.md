@@ -31,6 +31,8 @@
 - CI の Code Check と結合テストは PR のときだけ走り、`data/` だけの PR では結合テストを飛ばす（push と PR の二重の run が多すぎて 2026-12-18 に GitHub に Actions を止められたため）。鍵の混入は `gitleaks.yml` が PR と `yokohama/develop` への push で調べる
 - 結合テストは CI（`integration_test.yml`・手元の Supabase を立てる）で走る。`web/vitest.integration.config.mts` は `maxWorkers: 1`（Vitest 4 では `poolOptions.forks.singleFork` が効かない）
 - ふりがな（Rubyful・`web/src/lib/rubyful`）は、本文（`main`）の文字を `<ruby>` に置き換えて付く。flex・grid の中に文字をじかに置くと、`<ruby>` が字ごとに別の並びになり、縦に積まれたり gap の分だけ間が空いたりするので、文字は `<span>` に入れる（`Badge` は中の文字を自動でまとめる）
+- Rubyful は選んだ要素を 1 つずつ外のサービスに問い合わせ、全部の返事がそろってから一度に付ける（1 つでも返事が来ないと何も付かない）。選び方は外側の要素だけ（`ruby-target-selector.ts`・入れ物の中まで選ぶとトップで 580 件になり付かなかった）。問い合わせ中の変化は捨てられるので、書き込んだ直後に見直させている（`rubyful-rescan.ts`）。問い合わせは件数に比例して遅く、トップで 17 秒ほどかかる
+- 説明の詳しさ（「詳しく」のスイッチ・全ページのヘッダー）で変わる文の入れ物には `data-difficulty-content` を付ける。切り替えたときにそこが光り、無いページでは「議案のページで変わります」と知らせる
 - このリポジトリには秘密の値（鍵・接続文字列・JWT）を書かない
 
 ## 必須ルール
