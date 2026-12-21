@@ -137,7 +137,12 @@ export function DifficultySelector({
 
     try {
       await setDifficultyLevel(newLevel);
-      setNotice(getDifficultyNoticeLines(newLevel));
+      setNotice(
+        getDifficultyNoticeLines(
+          newLevel,
+          document.querySelector("[data-difficulty-content]") !== null
+        )
+      );
       if (scrollToTop) {
         window.scrollTo(0, 0);
       }

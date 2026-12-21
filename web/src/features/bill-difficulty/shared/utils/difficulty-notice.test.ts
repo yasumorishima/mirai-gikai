@@ -16,10 +16,23 @@ describe("getDifficultyNoticeLines", () => {
     ]);
   });
 
+  it("議案の説明が無いページでは、議案のページで変わると知らせる", () => {
+    expect(getDifficultyNoticeLines("hard", false)).toEqual([
+      "説明を詳しくします。",
+      "議案のページで変わります。",
+    ]);
+    expect(getDifficultyNoticeLines("normal", false)).toEqual([
+      "説明をやさしくします。",
+      "議案のページで変わります。",
+    ]);
+  });
+
   it("どの行も、狭い画面で 1 行に収まる長さ（13 字以内）", () => {
     for (const level of ["normal", "hard"] as const) {
-      for (const line of getDifficultyNoticeLines(level)) {
-        expect(line.length).toBeLessThanOrEqual(13);
+      for (const hasContent of [true, false]) {
+        for (const line of getDifficultyNoticeLines(level, hasContent)) {
+          expect(line.length).toBeLessThanOrEqual(13);
+        }
       }
     }
   });

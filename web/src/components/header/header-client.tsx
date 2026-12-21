@@ -10,7 +10,7 @@ import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
 import { ColorSchemeToggle } from "@/lib/color-scheme/color-scheme-toggle";
 import { FontSizeToggle } from "@/lib/font-size/font-size-toggle";
-import { isInterviewPage, isMainPage } from "@/lib/page-layout-utils";
+import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
 import { RubyToggle } from "@/lib/rubyful";
 import { HamburgerMenu } from "./hamburger-menu";
@@ -35,9 +35,8 @@ interface HeaderClientProps {
 
 export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
   const pathname = usePathname();
-  // 議案一覧のカードも説明の詳しさで文が変わるので、そこでも出す
-  const showDifficultySelector =
-    isMainPage(pathname) || /^\/sessions\/[^/]+\/bills$/.test(pathname);
+  // 「詳しく」はどのページでも同じ所に出す（ページで有ったり無かったりすると
+  // 迷う）。議案の説明が無いページで切り替えたら、議案のページで変わると知らせる
   const showInterviewActions = isInterviewPage(pathname);
 
   return (
@@ -75,9 +74,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
             {/* 幅のある画面では 1 行に並べる */}
             <div className="hidden md:flex items-center gap-4 mr-2">
               <RubyToggle compact />
-              {showDifficultySelector && (
-                <DifficultySelector currentLevel={difficultyLevel} />
-              )}
+              <DifficultySelector currentLevel={difficultyLevel} />
               <ColorSchemeToggle />
             </div>
             {showInterviewActions && <InterviewHeaderActions />}
@@ -87,17 +84,13 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
         </div>
         {/* スマホでは 2 行目に、メニューを開かなくても見えるように置く */}
         {/*
-          3 つが横に並びきらないとき（「詳しく」もあるページの 360px 未満、
+          3 つが横に並びきらないとき（360px 未満、
           文字を「大きく」していると 408px 未満）は、名前の下にスイッチを置いて
           幅を詰める。メニューの中に隠すと、スイッチが消えたように見える
         */}
-        <div
-          className={`flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 ${showDifficultySelector ? "max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5" : ""}`}
-        >
+        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5">
           <RubyToggle compact />
-          {showDifficultySelector && (
-            <DifficultySelector currentLevel={difficultyLevel} />
-          )}
+          <DifficultySelector currentLevel={difficultyLevel} />
           <ColorSchemeToggle />
         </div>
       </div>
