@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -24,9 +25,12 @@ interface HamburgerMenuProps {
 
 export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
   const yearGroups = groupSessionsByYear(sessions);
+  // 行き先を押したら閉じる（ページが変わってもヘッダーは残るので、開いたままになっていた）
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
@@ -47,18 +51,21 @@ export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
           </div>
           <Link
             href={routes.search()}
+            onClick={close}
             className="block text-base font-semibold py-2 hover:underline"
           >
             議案を言葉で探す
           </Link>
           <Link
             href={routes.schedule()}
+            onClick={close}
             className="block text-base font-semibold py-2 hover:underline"
           >
             定例会の日程
           </Link>
           <Link
             href={routes.upcomingChanges()}
+            onClick={close}
             className="block text-base font-semibold py-2 hover:underline"
           >
             これから変わること
@@ -76,6 +83,7 @@ export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
                     <li key={group.year}>
                       <Link
                         href={routes.sessionBills(latest.slug)}
+                        onClick={close}
                         className="block text-base py-2 hover:underline"
                       >
                         {withWesternYear(group.year)}
