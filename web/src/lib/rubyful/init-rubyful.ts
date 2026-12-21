@@ -1,3 +1,4 @@
+import { rubyTargetSelector } from "./ruby-target-selector";
 import { observeRubyTightening } from "./tighten-ruby";
 
 /**
@@ -17,6 +18,8 @@ declare global {
         observeChanges?: boolean;
         styles?: object;
       }) => void;
+      /** 起動後の本体。processedElements は「付けた要素 → 付けたときの中身」 */
+      getInstance?: () => { processedElements?: Map<Element, string> };
     };
   }
 }
@@ -29,8 +32,10 @@ export function initRubyful(): boolean {
   if (initialized) return true;
   initialized = true;
   window.RubyfulV2.init({
-    selector:
-      "main p, main h1, main h2, main h3, main h4, main h5, main h6, main li, main td, main th, main span, main a",
+    selector: rubyTargetSelector(
+      typeof CSS !== "undefined" &&
+        CSS.supports("selector(:is(a):not(:is(b) *))")
+    ),
     defaultDisplay: true,
     observeChanges: true,
     styles: {

@@ -11,6 +11,13 @@
  *    はみ出させる（<rt> の左右を詰める）
  */
 
+import {
+  addsRubyResult,
+  rememberTightenedContent,
+  requestRubyRescan,
+  rubyfulProcessedElements,
+} from "./rubyful-rescan";
+
 /** まとめた語の字の数の上限（長いと行に入りきらない） */
 export const MAX_MERGED_BASE_LENGTH = 6;
 
@@ -226,7 +233,11 @@ export function observeRubyTightening(): void {
   observing = true;
   let timer: number | undefined;
   const options = { childList: true, subtree: true };
-  const observer = new MutationObserver(() => schedule());
+  const observer = new MutationObserver((records) => {
+    // Rubyful がふりがなを書き込んだら、途中で捨てた変化を拾うよう見直させる
+    if (records.some(addsRubyResult)) requestRubyRescan();
+    schedule();
+  });
   const run = () => {
     timer = undefined;
     // 詰めるときの書き換え（まとめる・測る）で、また呼ばれないようにする
@@ -238,6 +249,7 @@ export function observeRubyTightening(): void {
       }
     } finally {
       measure.dispose();
+      rememberTightenedContent(rubyfulProcessedElements());
       observer.observe(document.body, options);
     }
   };
