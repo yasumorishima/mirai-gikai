@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { rubyfulClient } from "./index";
 import { initRubyful } from "./init-rubyful";
 
@@ -80,6 +81,10 @@ export function useRubyToggle() {
     const timer = window.setTimeout(() => setNotice(null), NOTICE_MS);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  // スクロールして本文を読み始めたら、終わりの知らせは閉じる（本文に重ねたままにしない）。
+  // 「付けています」は付け終わるまで出しておく
+  useDismissOnScroll(notice !== null, () => setNotice(null));
 
   const handleRubyToggle = (checked: boolean) => {
     setRubyEnabled(checked);
