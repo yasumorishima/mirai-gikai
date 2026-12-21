@@ -82,27 +82,23 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
             </div>
             {showInterviewActions && <InterviewHeaderActions />}
             <FontSizeToggle />
-            <HamburgerMenu
-              sessions={sessions}
-              crowded={showDifficultySelector}
-            />
+            <HamburgerMenu sessions={sessions} />
           </nav>
         </div>
         {/* スマホでは 2 行目に、メニューを開かなくても見えるように置く */}
-        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12">
+        {/*
+          3 つが横に並びきらないとき（「詳しく」もあるページの 360px 未満、
+          文字を「大きく」していると 408px 未満）は、名前の下にスイッチを置いて
+          幅を詰める。メニューの中に隠すと、スイッチが消えたように見える
+        */}
+        <div
+          className={`flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 ${showDifficultySelector ? "max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5" : ""}`}
+        >
           <RubyToggle compact />
           {showDifficultySelector && (
             <DifficultySelector currentLevel={difficultyLevel} />
           )}
-          {/*
-            360px 未満は 3 つ並ばないので、≡ のメニューの中に出す。
-            文字を「大きく」していて「詳しく」もあるときは 408px 未満で同じにする
-          */}
-          <div
-            className={`hidden min-[360px]:flex ${showDifficultySelector ? "large-font:max-[408px]:hidden" : ""}`}
-          >
-            <ColorSchemeToggle />
-          </div>
+          <ColorSchemeToggle />
         </div>
       </div>
     </header>

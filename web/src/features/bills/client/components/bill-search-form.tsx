@@ -7,6 +7,9 @@ import { SEARCH_QUERY_MAX_LENGTH } from "../../shared/utils/search-query";
  *
  * 本家は窓を開いてから打つが、最初から見えている入力欄のほうが迷わないので、
  * 欄とボタンをそのまま置く。送り先は /search?q=…
+ *
+ * 例は欄の中（placeholder）ではなく欄の下に出す。欄の中だと、狭い画面や
+ * 文字を大きくしたときに途中で切れ、打ち始めると消えてしまう。
  */
 export function BillSearchForm({
   defaultValue = "",
@@ -14,26 +17,38 @@ export function BillSearchForm({
   defaultValue?: string;
 }) {
   return (
-    <Form action={routes.search()} role="search" className="flex gap-2">
+    <Form
+      action={routes.search()}
+      role="search"
+      className="flex flex-col gap-1.5"
+    >
       <label htmlFor="bill-search-q" className="sr-only">
         議案を言葉で探す
       </label>
-      <input
-        id="bill-search-q"
-        type="search"
-        name="q"
-        defaultValue={defaultValue}
-        maxLength={SEARCH_QUERY_MAX_LENGTH}
-        placeholder="例：保育、道路、予算"
-        // 16px 未満だと iPhone が入力時に拡大する
-        className="h-12 min-w-0 flex-1 rounded-full border border-black/30 bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
-      />
-      <button
-        type="submit"
-        className="h-12 shrink-0 cursor-pointer rounded-full bg-black px-6 text-base font-bold text-white"
+      <div className="flex gap-2">
+        <input
+          id="bill-search-q"
+          type="search"
+          name="q"
+          defaultValue={defaultValue}
+          maxLength={SEARCH_QUERY_MAX_LENGTH}
+          aria-describedby="bill-search-q-example"
+          // 16px 未満だと iPhone が入力時に拡大する
+          className="h-12 min-w-0 flex-1 rounded-full border border-black/30 bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
+        />
+        <button
+          type="submit"
+          className="h-12 shrink-0 cursor-pointer rounded-full bg-black px-6 text-base font-bold text-white"
+        >
+          探す
+        </button>
+      </div>
+      <p
+        id="bill-search-q-example"
+        className="px-5 text-sm text-mirai-text-secondary"
       >
-        探す
-      </button>
+        例：保育、道路、予算
+      </p>
     </Form>
   );
 }
