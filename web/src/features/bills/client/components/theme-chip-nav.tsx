@@ -6,6 +6,7 @@ import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { ThemeChip } from "../../shared/utils/theme-chips";
 import { splitThemeLabel } from "../../shared/utils/theme-label";
+import { ThemeIcon } from "./theme-icon";
 
 interface ThemeChipNavProps {
   chips: ThemeChip[];
@@ -17,8 +18,8 @@ interface ThemeChipNavProps {
 }
 
 /**
- * 「・」のあとでだけ折り返す（「道／路」や、絵文字だけが次の行に行くのを防ぐ）。
- * 絵文字は画面読み上げで読まない（「赤ちゃん」などと読まれるため）
+ * 「・」のあとでだけ折り返す（「道／路」のように語の途中で切れないように）。
+ * 前に線の絵を添える（絵は読み上げない）
  */
 function ThemeLabel({ label }: { label: string }) {
   const { text, emoji } = splitThemeLabel(label);
@@ -28,11 +29,9 @@ function ThemeLabel({ label }: { label: string }) {
     // biome-ignore lint/suspicious/noArrayIndexKey: 並びが変わらない
     <Fragment key={i}>
       <span className="whitespace-nowrap">
+        {i === 0 && <ThemeIcon text={text} emoji={emoji} />}
         {part}
         {i < parts.length - 1 && "・"}
-        {i === parts.length - 1 && emoji && (
-          <span aria-hidden="true">{emoji}</span>
-        )}
       </span>
       {i < parts.length - 1 && <wbr />}
     </Fragment>
