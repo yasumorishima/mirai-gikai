@@ -35,3 +35,18 @@ export function countBillsByWard(
   }
   return wards.map((ward) => ({ ward, count: counts.get(ward) ?? 0 }));
 }
+
+/** 区で探した結果のカードに出す「場所」の文（並べきれないときは数でまとめる） */
+export function formatWardPlace(
+  wards: readonly string[],
+  activeWard: string
+): string {
+  const list = [...new Set(wards)];
+  if (list.length <= 3) {
+    // 探した区を先に出す（その区の議案だと分かるように）
+    return [activeWard, ...list.filter((w) => w !== activeWard)]
+      .filter((w) => list.includes(w))
+      .join("・");
+  }
+  return `${activeWard}など${list.length}区`;
+}
