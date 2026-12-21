@@ -1,3 +1,5 @@
+import { observeRubyTightening } from "./tighten-ruby";
+
 /**
  * Rubyful V2 を起動する（1 ページにつき 1 回だけ）。
  *
@@ -35,5 +37,7 @@ export function initRubyful(): boolean {
       toggleButtonClass: "ruby-button",
     },
   });
+  // ふりがなが字より長い所で、字の間が空かないようにする
+  observeRubyTightening();
   return true;
 }
