@@ -1,5 +1,6 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Landmark } from "lucide-react";
 import Link from "next/link";
+import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
 import {
@@ -79,7 +80,9 @@ export function SessionYearNav({
 
   return (
     <nav aria-label="定例会ごとの議案一覧">
-      <h2 className="text-lg font-bold text-black mb-1">{heading}</h2>
+      <h2 className="text-lg font-bold text-black mb-1">
+        <IconLabel icon={Landmark}>{heading}</IconLabel>
+      </h2>
       <p className="text-base font-bold text-black py-2">
         {withWesternYear(latest.year)}
       </p>
