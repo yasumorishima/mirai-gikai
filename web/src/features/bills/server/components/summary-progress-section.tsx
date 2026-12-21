@@ -1,3 +1,5 @@
+import { ListChecks } from "lucide-react";
+import { IconLabel } from "@/components/icon-label";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { SummaryProgress } from "../../shared/utils/summary-progress";
 
@@ -28,7 +30,7 @@ export function SummaryProgressSection({
         id="summary-progress-heading"
         className="text-lg font-bold text-black leading-[1.48]"
       >
-        議案の要約の進み具合
+        <IconLabel icon={ListChecks}>議案の要約の進み具合</IconLabel>
       </h2>
       <p className="text-base text-black">
         要約がある議案{" "}

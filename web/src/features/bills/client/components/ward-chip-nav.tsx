@@ -1,6 +1,7 @@
 import { ChevronDown, MapPin } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { WardChip } from "../../shared/utils/bill-wards";
 
@@ -25,10 +26,7 @@ export function WardChipNav({
     <nav aria-label={heading}>
       <details className="group/ward">
         <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
-          <span className="flex items-center gap-2">
-            <MapPin className="size-5 text-primary-accent" aria-hidden />
-            <span>{heading}</span>
-          </span>
+          <IconLabel icon={MapPin}>{heading}</IconLabel>
           <ChevronDown
             className="h-5 w-5 transition-transform group-open/ward:rotate-180"
             aria-hidden

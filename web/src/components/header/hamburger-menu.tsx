@@ -1,8 +1,15 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import {
+  CalendarClock,
+  CalendarDays,
+  Library,
+  Menu,
+  Search,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { IconLabel } from "@/components/icon-label";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -52,31 +59,43 @@ export function HamburgerMenu({ sessions, crowded }: HamburgerMenuProps) {
           <Link
             href={routes.search()}
             onClick={close}
-            className="block text-base font-semibold py-2 hover:underline"
+            className="group block text-base font-semibold py-2"
           >
-            議案を言葉で探す
+            <IconLabel icon={Search} textClassName="group-hover:underline">
+              議案を言葉で探す
+            </IconLabel>
           </Link>
           <Link
             href={routes.schedule()}
             onClick={close}
-            className="block text-base font-semibold py-2 hover:underline"
+            className="group block text-base font-semibold py-2"
           >
-            定例会の日程
+            <IconLabel
+              icon={CalendarClock}
+              textClassName="group-hover:underline"
+            >
+              定例会の日程
+            </IconLabel>
           </Link>
           <Link
             href={routes.upcomingChanges()}
             onClick={close}
-            className="block text-base font-semibold py-2 hover:underline"
+            className="group block text-base font-semibold py-2"
           >
-            これから変わること
+            <IconLabel
+              icon={CalendarDays}
+              textClassName="group-hover:underline"
+            >
+              これから変わること
+            </IconLabel>
           </Link>
           {yearGroups.length > 0 && (
             <div>
               <p className="text-sm font-semibold text-gray-600 mb-1">
-                年ごとの議案
+                <IconLabel icon={Library}>年ごとの議案</IconLabel>
               </p>
-              {/* 年だけ並べる。回はそれぞれのページで選ぶ */}
-              <ul className="flex flex-col">
+              {/* 年だけ並べる。回はそれぞれのページで選ぶ（見出しの文字の下にそろえる） */}
+              <ul className="flex flex-col pl-7">
                 {yearGroups.map((group) => {
                   const latest = group.sessions[group.sessions.length - 1];
                   return (

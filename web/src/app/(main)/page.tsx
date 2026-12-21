@@ -1,6 +1,7 @@
-import { ArrowDown, CalendarDays, ChevronRight } from "lucide-react";
+import { ArrowDown, CalendarDays, ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
+import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 
@@ -114,7 +115,9 @@ export default async function Home() {
         <div className="pt-4">
           <div className="flex flex-col gap-5 rounded-2xl bg-white p-4">
             <div className="flex flex-col gap-2">
-              <h2 className="text-base font-bold">言葉で探す</h2>
+              <h2 className="text-base font-bold">
+                <IconLabel icon={Search}>言葉で探す</IconLabel>
+              </h2>
               <BillSearchForm />
             </div>
             <ThemeChipNav chips={themeChips} />
@@ -125,13 +128,7 @@ export default async function Home() {
               href={routes.upcomingChanges()}
               className="flex h-12 items-center justify-between border-t border-mirai-border pt-3 text-base font-bold"
             >
-              <span className="flex items-center gap-2">
-                <CalendarDays
-                  className="size-5 text-primary-accent"
-                  aria-hidden
-                />
-                <span>これから変わること</span>
-              </span>
+              <IconLabel icon={CalendarDays}>これから変わること</IconLabel>
               <ChevronRight className="size-5" aria-hidden />
             </Link>
           </div>
