@@ -14,6 +14,7 @@ import {
 } from "react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { setDifficultyLevel } from "../../server/actions/set-difficulty-level";
 import type { DifficultyLevelEnum } from "../../shared/types";
 import { getDifficultyNoticeLines } from "../../shared/utils/difficulty-notice";
@@ -29,7 +30,8 @@ interface DifficultySelectorProps {
 const CHANGING_ATTR = "data-difficulty-changing";
 const CHANGED_ATTR = "data-difficulty-changed";
 // 知らせを読み終わる前に消えないよう長めに出す（光る時間は globals.css の
-// difficulty-changed と同じ）。× を押せば、すぐに消える
+// difficulty-changed と同じ）。× を押すか、スクロールして本文を読み始めたら
+// 知らせだけ先に閉じる（本文に重なったまま残らないように。光るのは続ける）
 const HIGHLIGHT_MS = 8000;
 // 同じ画面にスイッチが複数ある（ヘッダー・議案の説明カードなど）。
 // どれかで切り替えたら、ほかのスイッチの知らせは閉じて 1 枚だけにする
@@ -51,6 +53,7 @@ export function DifficultySelector({
   const waitingForRefresh = useRef(false);
   const noticeTimer = useRef<number | null>(null);
   const switchRef = useRef<HTMLButtonElement>(null);
+  const noticeRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const lastPathname = useRef(pathname);
 
@@ -66,6 +69,15 @@ export function DifficultySelector({
     document.documentElement.removeAttribute(CHANGED_ATTR);
     setNotice(null);
   }, [clearNoticeTimer]);
+
+  // 文章の入れ替えが終わってから見張る（入れ替えでページの高さが変わっても閉じない）
+  useDismissOnScroll(notice !== null && !isPending, () => {
+    // × にいた人の居場所が消えないよう、スイッチに戻す
+    if (noticeRef.current?.contains(document.activeElement)) {
+      switchRef.current?.focus({ preventScroll: true });
+    }
+    setNotice(null);
+  });
 
   // 切り替えの途中でほかのページへ移っても、薄いまま・光ったままにしない
   useEffect(() => {
@@ -185,6 +197,7 @@ export function DifficultySelector({
       />
       {/* 何が起きたかを文字でも出す（読み上げにも届く）。文ごとに改行する */}
       <div
+        ref={noticeRef}
         className={
           notice
             ? "fixed bottom-6 left-1/2 z-[60] flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 rounded-2xl bg-black py-3 pr-1 pl-4 text-base leading-relaxed font-bold text-white shadow-lg"
