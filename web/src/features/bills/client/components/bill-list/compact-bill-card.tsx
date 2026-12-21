@@ -19,6 +19,8 @@ interface CompactBillCardProps {
   className?: string;
   /** 題名の代わりに出すもの（サーバーで文節に分けた題名など）。無ければ題名の文字 */
   title?: ReactNode;
+  /** 区で探したときに出す場所（例：鶴見区・西区）。題名に区の名前が無い議案でも、なぜ出たか分かるように */
+  place?: ReactNode;
 }
 
 /**
@@ -29,6 +31,7 @@ export function CompactBillCard({
   bill,
   className,
   title,
+  place,
 }: CompactBillCardProps) {
   const displayTitle = title ?? getCompactBillTitle(bill);
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
@@ -59,6 +62,7 @@ export function CompactBillCard({
               </span>
             )}
           </div>
+          {place && <p className="text-sm text-mirai-text">場所：{place}</p>}
           {/* 写真の横では進み具合の図を出さない（幅が足りない） */}
           {!image && (
             <BillStatusMini

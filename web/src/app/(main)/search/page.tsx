@@ -9,6 +9,7 @@ import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav"
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
 import {
+  getAllBillWards,
   getWardChips,
   getWards,
 } from "@/features/bills/server/loaders/get-bill-wards";
@@ -18,7 +19,10 @@ import {
   listPublishedBillsByWard,
   searchPublishedBills,
 } from "@/features/bills/server/loaders/search-published-bills";
-import { findWard } from "@/features/bills/shared/utils/bill-wards";
+import {
+  findWard,
+  formatWardPlace,
+} from "@/features/bills/shared/utils/bill-wards";
 import { groupConsecutiveBySession } from "@/features/bills/shared/utils/group-by-session";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
@@ -83,11 +87,12 @@ export default async function SearchPage({ searchParams }: Props) {
           : null,
     getAllCouncilSessions(),
   ]);
+  const billWards = getAllBillWards();
   const sessionNameById = new Map(sessions.map((s) => [s.id, s.name]));
   const heading = q
     ? `「${q}」の議案`
     : theme
-      ? `「${splitThemeLabel(theme.label).text}」の議案`
+      ? `テーマ「${splitThemeLabel(theme.label).text}」の議案`
       : ward
         ? `${ward}の議案`
         : "";
@@ -96,8 +101,9 @@ export default async function SearchPage({ searchParams }: Props) {
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
     <Container className="pt-40 pb-8 md:pt-12">
       <div className="flex flex-col gap-6">
+        {/* 結果を出しているときは、何の議案かを大見出しにする */}
         <h1 className="text-[1.375rem] font-bold text-black leading-[1.48]">
-          議案を探す
+          {heading || "議案を探す"}
         </h1>
 
         <div className="flex flex-col gap-5 rounded-2xl bg-white p-4">
@@ -134,7 +140,8 @@ export default async function SearchPage({ searchParams }: Props) {
         {result && result.total > 0 && (
           <div className="flex flex-col gap-4">
             <p className="text-lg font-bold">
-              {`${heading} ${result.total.toLocaleString()}件`}
+              {/* 何の議案かは大見出しにあるので、ここは数だけ */}
+              {`${result.total.toLocaleString()}件あります`}
             </p>
             {theme && (
               <p className="text-sm text-mirai-text">
@@ -170,7 +177,17 @@ export default async function SearchPage({ searchParams }: Props) {
                   {group.bills.map((bill) => (
                     <li key={bill.id}>
                       <Link href={routes.billDetail(bill.id)}>
-                        <PhrasedCompactBillCard bill={bill} />
+                        <PhrasedCompactBillCard
+                          bill={bill}
+                          place={
+                            ward
+                              ? formatWardPlace(
+                                  billWards[bill.id] ?? [ward],
+                                  ward
+                                )
+                              : undefined
+                          }
+                        />
                       </Link>
                     </li>
                   ))}
