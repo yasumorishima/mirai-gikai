@@ -54,6 +54,24 @@ describe("applySourceCorrections", () => {
     expect(dates(result)).toEqual(["2025-05-24"]);
   });
 
+  it("議案名の字の抜けを直し、市のページが直っていればそのまま使う", () => {
+    const names = [
+      "よこはま保健医療プラ2024の策定",
+      "よこはま保健医療プラン2024の策定",
+      "ほかの名前",
+    ].map(
+      (name) =>
+        applySourceCorrections(
+          session("r06-1", [{ ...bill("市第114号議案", "2024-02-09"), name }])
+        ).bills[0].name
+    );
+    expect(names).toEqual([
+      "よこはま保健医療プラン2024の策定",
+      "よこはま保健医療プラン2024の策定",
+      "ほかの名前",
+    ]);
+  });
+
   it("ほかの会期の同じ番号の議案は変えない", () => {
     const input = session("r08-2", [bill("市第2号議案", "2025-05-15")]);
     expect(applySourceCorrections(input)).toBe(input);

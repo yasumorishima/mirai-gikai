@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   createBatchRubyFetch,
   groupByLength,
+  packTags,
   readRubyRequest,
+  unpackTags,
 } from "./batch-ruby-fetch";
 
 const API = "https://ruby.example/api/v1/ruby";
@@ -33,6 +35,30 @@ describe("groupByLength", () => {
       [1],
     ]);
     expect(groupByLength([], (n: number) => n, 10)).toEqual([]);
+  });
+});
+
+describe("packTags / unpackTags", () => {
+  it("続いたタグを 1 つの印にまとめ、元に戻せる", () => {
+    const html =
+      '<a href="/x"><span class="[&>svg]:size-3">議案</span>\n  </a>と<!-- --><br>&lt;i0&gt;';
+    const { text, tags } = packTags(html);
+    expect(text).toBe("<i0>議案<i1>と<i2>&lt;i0&gt;");
+    expect(unpackTags(text, tags)).toBe(html);
+  });
+
+  it("印が欠けた・増えた・入れ替わったときは戻さない", () => {
+    const { tags } = packTags("<b>議</b>");
+    expect(unpackTags("<i0>議", tags)).toBeNull();
+    expect(unpackTags("<i0>議<i1><i2>", tags)).toBeNull();
+    expect(unpackTags("<i1>議<i0>", tags)).toBeNull();
+    expect(unpackTags("<i0>議<i1></i0>", tags)).toBeNull();
+    expect(unpackTags("議案", [])).toBe("議案");
+  });
+
+  it("もうふりがなの付いている文は、置き換えずに送る", () => {
+    const html = "<b><ruby>議会<rt>ぎかい</rt></ruby></b>と傍聴";
+    expect(packTags(html)).toEqual({ text: html, tags: [] });
   });
 });
 
@@ -66,6 +92,33 @@ describe("createBatchRubyFetch", () => {
     const long = "議".repeat(9000);
     await Promise.all([batched(API, init(long)), batched(API, init(long))]);
     expect(sent).toEqual([long, long]);
+  });
+
+  it("印が崩れて返った文だけ、元のまま送り直す", async () => {
+    const { sent, fetchFn } = fakeApi((text) =>
+      text.includes("data-ruby-cut") ? text.replace("<i0>", "") : text
+    );
+    const batched = createBatchRubyFetch(fetchFn);
+    const texts = ["<b>議</b>案", "<b>市</b>長"];
+    const responses = await Promise.all(
+      texts.map((t) => batched(API, init(t)))
+    );
+    expect(sent.slice(1)).toEqual(["<b>議</b>案"]);
+    expect(await Promise.all(responses.map(textOf))).toEqual(texts);
+  });
+
+  it("返事に文が無いときは、画面に出さずに送り直す", async () => {
+    let count = 0;
+    const batched = createBatchRubyFetch(async () => {
+      count++;
+      return new Response(
+        JSON.stringify(
+          count === 1 ? { status: "error" } : { data: { text: "議案" } }
+        )
+      );
+    });
+    expect(await textOf(await batched(API, init("議案")))).toBe("議案");
+    expect(count).toBe(2);
   });
 
   it("返事の数が合わないときは、1 件ずつ送り直す", async () => {

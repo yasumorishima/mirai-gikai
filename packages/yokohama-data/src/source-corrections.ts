@@ -27,22 +27,48 @@ const SUBMITTED_ON_CORRECTIONS: SubmittedOnCorrection[] = [
   },
 ];
 
+type NameCorrection = {
+  slug: string;
+  billNumber: string;
+  /** 市のページに書いてある議案名 */
+  from: string;
+  /** 議案の PDF に書いてある議案名 */
+  to: string;
+};
+
+/** 市のページの議案名に字の抜けがある議案（議案の PDF で確かめた） */
+const NAME_CORRECTIONS: NameCorrection[] = [
+  {
+    slug: "r06-1",
+    billNumber: "市第114号議案",
+    from: "よこはま保健医療プラ2024の策定",
+    to: "よこはま保健医療プラン2024の策定",
+  },
+];
+
 /** 市のページの誤りを直す。ページの側が直っていれば何もしない */
 export function applySourceCorrections(
   session: ScrapedSession
 ): ScrapedSession {
-  const corrections = SUBMITTED_ON_CORRECTIONS.filter(
-    (c) => c.slug === session.slug
-  );
-  if (corrections.length === 0) return session;
+  const dates = SUBMITTED_ON_CORRECTIONS.filter((c) => c.slug === session.slug);
+  const names = NAME_CORRECTIONS.filter((c) => c.slug === session.slug);
+  if (dates.length === 0 && names.length === 0) return session;
   return {
     ...session,
     bills: session.bills.map((bill) => {
-      const hit = corrections.find(
+      const date = dates.find(
         (c) =>
           c.billNumbers.includes(bill.billNumber) && c.from === bill.submittedOn
       );
-      return hit ? { ...bill, submittedOn: hit.to } : bill;
+      const name = names.find(
+        (c) => c.billNumber === bill.billNumber && c.from === bill.name
+      );
+      if (!date && !name) return bill;
+      return {
+        ...bill,
+        submittedOn: date?.to ?? bill.submittedOn,
+        name: name?.to ?? bill.name,
+      };
     }),
   };
 }
