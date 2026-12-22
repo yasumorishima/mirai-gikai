@@ -114,4 +114,11 @@ describe("routes", () => {
       `/search?ward=${encodeURIComponent("保土ケ谷区")}`
     );
   });
+
+  it("探した結果のページの住所を作る（1 ページ目は page を付けない）", () => {
+    expect(routes.searchPage("q", "保育 料金", 2)).toBe(
+      `/search?q=${encodeURIComponent("保育 料金")}&page=2#results`
+    );
+    expect(routes.searchPage("tag", "abc", 1)).toBe("/search?tag=abc#results");
+  });
 });

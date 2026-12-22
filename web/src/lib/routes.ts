@@ -60,6 +60,11 @@ export const routes = {
     `/search?tag=${encodeURIComponent(tagId)}` as const,
   searchByWard: (ward: string) =>
     `/search?ward=${encodeURIComponent(ward)}` as const,
+  /** 探した結果のそのページ（結果の先頭へ飛ぶ） */
+  searchPage: (key: "q" | "tag" | "ward", value: string, page: number) =>
+    `/search?${key}=${encodeURIComponent(value)}${
+      page > 1 ? `&page=${page}` : ""
+    }#results` as const,
 
   // ── その他 ────────────────────────────────────────
   /** これから変わること（議案の始まる日の一覧） */

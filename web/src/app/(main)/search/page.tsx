@@ -5,6 +5,7 @@ import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
+import { SearchPageNav } from "@/features/bills/client/components/search-page-nav";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
@@ -24,6 +25,7 @@ import {
   formatWardPlace,
 } from "@/features/bills/shared/utils/bill-wards";
 import { groupConsecutiveBySession } from "@/features/bills/shared/utils/group-by-session";
+import { parseSearchPage } from "@/features/bills/shared/utils/search-page";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
@@ -34,6 +36,7 @@ type Props = {
     q?: string | string[];
     tag?: string | string[];
     ward?: string | string[];
+    page?: string | string[];
   }>;
 };
 
@@ -52,41 +55,58 @@ async function readParams(searchParams: Props["searchParams"]) {
   const theme = q ? undefined : chips.find((c) => c.id === tagId);
   const ward =
     q || theme ? undefined : findWard(getWards(), first(params.ward));
-  return { q, theme, ward, chips };
+  return { q, theme, ward, chips, page: parseSearchPage(first(params.page)) };
+}
+
+function findBills({
+  q,
+  theme,
+  ward,
+  page,
+}: Awaited<ReturnType<typeof readParams>>) {
+  if (q) return searchPublishedBills(q, page);
+  if (theme) return listPublishedBillsByTag(theme.id, page);
+  if (ward) return listPublishedBillsByWard(ward, page);
+  return null;
 }
 
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
-  const { q, theme, ward } = await readParams(searchParams);
+  const read = await readParams(searchParams);
+  const { q, theme, ward } = read;
+  // 2 ページ目からは、題でも何ページ目かが分かるようにする
+  const shownPage = read.page > 1 ? (await findBills(read))?.range.page : 1;
+  const pageNote = shownPage && shownPage > 1 ? `（${shownPage}ページ目）` : "";
   if (q) {
     return {
-      title: `「${q}」の議案 | ${siteConfig.siteName}`,
+      title: `「${q}」の議案${pageNote} | ${siteConfig.siteName}`,
       // 検索結果のページは検索エンジンに載せない
       robots: { index: false },
     };
   }
   return {
     title: theme
-      ? `テーマ「${splitThemeLabel(theme.label).text}」の議案 | ${siteConfig.siteName}`
+      ? `テーマ「${splitThemeLabel(theme.label).text}」の議案${pageNote} | ${siteConfig.siteName}`
       : ward
-        ? `${ward}の議案 | ${siteConfig.siteName}`
+        ? `${ward}の議案${pageNote} | ${siteConfig.siteName}`
         : `議案を探す | ${siteConfig.siteName}`,
   };
 }
 
 export default async function SearchPage({ searchParams }: Props) {
-  const { q, theme, ward, chips } = await readParams(searchParams);
+  const read = await readParams(searchParams);
+  const { q, theme, ward, chips } = read;
   const [result, sessions] = await Promise.all([
-    q
-      ? searchPublishedBills(q)
-      : theme
-        ? listPublishedBillsByTag(theme.id)
-        : ward
-          ? listPublishedBillsByWard(ward)
-          : null,
+    findBills(read),
     getAllCouncilSessions(),
   ]);
+  const hrefOf = (page: number) =>
+    q
+      ? routes.searchPage("q", q, page)
+      : theme
+        ? routes.searchPage("tag", theme.id, page)
+        : routes.searchPage("ward", ward ?? "", page);
   const billWards = getAllBillWards();
   const sessionNameById = new Map(sessions.map((s) => [s.id, s.name]));
   const heading = q
@@ -139,7 +159,12 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {result && result.total > 0 && (
           <div className="flex flex-col gap-4">
-            <p className="text-lg font-bold">
+            {/* 「続きを見る」を押すと、画面とキーボードの位置をここへ移す（SearchPageNav） */}
+            <p
+              id="results"
+              tabIndex={-1}
+              className="scroll-mt-44 text-lg font-bold outline-hidden md:scroll-mt-24"
+            >
               {/* 何の議案かは大見出しにあるので、ここは数だけ */}
               {`${result.total.toLocaleString()}件あります`}
             </p>
@@ -154,13 +179,10 @@ export default async function SearchPage({ searchParams }: Props) {
                 の場所（施設・工事・道路など）が書かれた議案だけを、新しい定例会から出しています。市の全体にかかる議案は入っていません。
               </p>
             )}
-            {result.total > result.bills.length && (
+            {result.range.lastPage > 1 && (
               <p className="text-sm text-mirai-text">
-                {q
-                  ? `新しい順に ${result.bills.length}件を出しています。言葉を足すと絞れます（例：保育 料金）`
-                  : ward
-                    ? `新しい順に ${result.bills.length}件を出しています。`
-                    : `新しい順に ${result.bills.length}件を出しています。それより前の議案は、定例会ごとの議案の一覧でテーマを選ぶと見られます。`}
+                {`新しい順に、${result.range.from.toLocaleString()}〜${result.range.to.toLocaleString()}件目を出しています（全${result.range.lastPage}ページの${result.range.page}ページ目）。`}
+                {q && "言葉を足すと絞れます（例：保育 料金）。"}
               </p>
             )}
             {groupConsecutiveBySession(result.bills).map((group) => (
@@ -194,6 +216,13 @@ export default async function SearchPage({ searchParams }: Props) {
                 </ul>
               </section>
             ))}
+            <SearchPageNav
+              total={result.total}
+              range={result.range}
+              prevHref={hrefOf(result.range.page - 1)}
+              nextHref={hrefOf(result.range.page + 1)}
+              resultsId="results"
+            />
           </div>
         )}
       </div>

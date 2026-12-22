@@ -1,10 +1,15 @@
 import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
 import { billIdsInWard } from "../../shared/utils/bill-wards";
+import {
+  type SearchPageRange,
+  searchPageRange,
+} from "../../shared/utils/search-page";
 import {
   rankSearchCandidates,
   splitSearchTerms,
@@ -21,13 +26,18 @@ import {
 import { withVoteFacts } from "./get-bill-votes";
 import { getAllBillWards } from "./get-bill-wards";
 
-/** 一度に出す件数。多いときは言葉を足して絞ってもらう。 */
-export const SEARCH_RESULTS_LIMIT = 50;
-
 export type BillSearchResult = {
   bills: BillWithContent[];
-  /** 当たった議案の数（出すのは新しい順に SEARCH_RESULTS_LIMIT 件まで） */
+  /** 当たった議案の数（全部のページを合わせた数） */
   total: number;
+  /** 出しているページと、何件目から何件目までか */
+  range: SearchPageRange;
+};
+
+const EMPTY_RESULT: BillSearchResult = {
+  bills: [],
+  total: 0,
+  range: searchPageRange(0, 1),
 };
 
 /**
@@ -38,25 +48,21 @@ export type BillSearchResult = {
  *
  * @param query normalizeSearchQuery を通した文字列
  */
-/** 賛否の記録から分かることはキャッシュの外で付ける（賛否の JSON を merge したらすぐ出るように） */
-function withNotes(result: BillSearchResult): BillSearchResult {
-  return { ...result, bills: withVoteFacts(result.bills) };
-}
+export const searchPublishedBills = cache(
+  async (query: string, page: number): Promise<BillSearchResult> => {
+    const difficultyLevel = await getDifficultyLevel();
+    const ids = await _getCachedSearchIds(query, difficultyLevel);
+    return toSearchResult(ids, difficultyLevel, page);
+  }
+);
 
-export async function searchPublishedBills(
-  query: string
-): Promise<BillSearchResult> {
-  const difficultyLevel = await getDifficultyLevel();
-  return withNotes(await _getCachedSearch(query, difficultyLevel));
-}
-
-const _getCachedSearch = unstable_cache(
+const _getCachedSearchIds = unstable_cache(
   async (
     query: string,
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<BillSearchResult> => {
+  ): Promise<string[]> => {
     const terms = splitSearchTerms(query);
-    if (terms.length === 0) return { bills: [], total: 0 };
+    if (terms.length === 0) return [];
 
     const perTerm = await Promise.all(
       terms.map((term) =>
@@ -68,10 +74,9 @@ const _getCachedSearch = unstable_cache(
       const ids = new Set(next.map((c) => c.id));
       candidates = candidates.filter((c) => ids.has(c.id));
     }
-    return toSearchResult(candidates, difficultyLevel);
+    return toRankedIds(candidates);
   },
-  // 名前を変えると、検索の写しの列に切り替える前のためた結果を使わない
-  ["search-published-bills-nfkc"],
+  ["search-published-bill-ids"],
   {
     revalidate: 600, // 10分
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
@@ -83,25 +88,26 @@ const _getCachedSearch = unstable_cache(
  *
  * @param tagId 形を確かめた（UUID の）テーマの id
  */
-export async function listPublishedBillsByTag(
-  tagId: string
-): Promise<BillSearchResult> {
-  const difficultyLevel = await getDifficultyLevel();
-  return withNotes(await _getCachedTagList(tagId, difficultyLevel));
-}
+export const listPublishedBillsByTag = cache(
+  async (tagId: string, page: number): Promise<BillSearchResult> => {
+    const difficultyLevel = await getDifficultyLevel();
+    const ids = await _getCachedTagIds(tagId, difficultyLevel);
+    return toSearchResult(ids, difficultyLevel, page);
+  }
+);
 
-const _getCachedTagList = unstable_cache(
+const _getCachedTagIds = unstable_cache(
   async (
     tagId: string,
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<BillSearchResult> => {
+  ): Promise<string[]> => {
     const candidates = await findPublishedBillCandidatesByTag(
       tagId,
       difficultyLevel
     );
-    return toSearchResult(candidates, difficultyLevel);
+    return toRankedIds(candidates);
   },
-  ["published-bills-by-tag"],
+  ["published-bill-ids-by-tag"],
   {
     revalidate: 600, // 10分
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
@@ -113,73 +119,95 @@ const _getCachedTagList = unstable_cache(
  *
  * @param ward 区の一覧にあることを確かめた名前
  */
-export async function listPublishedBillsByWard(
-  ward: string
-): Promise<BillSearchResult> {
-  const ids = billIdsInWard(getAllBillWards(), ward);
-  if (ids.length === 0) return { bills: [], total: 0 };
-  const difficultyLevel = await getDifficultyLevel();
-  // id の並びもキャッシュの鍵に入れる（区の JSON を merge したら、古い結果を使わない）
-  return withNotes(await _getCachedWardList(ids, difficultyLevel));
-}
+export const listPublishedBillsByWard = cache(
+  async (ward: string, page: number): Promise<BillSearchResult> => {
+    const wardIds = billIdsInWard(getAllBillWards(), ward);
+    if (wardIds.length === 0) return EMPTY_RESULT;
+    const difficultyLevel = await getDifficultyLevel();
+    // id の並びもキャッシュの鍵に入れる（区の JSON を merge したら、古い結果を使わない）
+    const ids = await _getCachedWardIds(wardIds, difficultyLevel);
+    return toSearchResult(ids, difficultyLevel, page);
+  }
+);
 
-const _getCachedWardList = unstable_cache(
+const _getCachedWardIds = unstable_cache(
   async (
     ids: string[],
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<BillSearchResult> => {
+  ): Promise<string[]> => {
     const candidates = await findPublishedBillCandidatesByIds(
       ids,
       difficultyLevel
     );
-    return toSearchResult(candidates, difficultyLevel);
+    return toRankedIds(candidates);
   },
-  ["published-bills-by-ward"],
+  ["published-bill-ids-by-ward"],
   {
     revalidate: 600, // 10分
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
   }
 );
 
-/**
- * 当たった議案を新しい定例会から並べ、先頭の SEARCH_RESULTS_LIMIT 件に説明とテーマを付ける。
- */
-async function toSearchResult(
-  candidates: Parameters<typeof rankSearchCandidates>[0],
-  difficultyLevel: DifficultyLevelEnum
-): Promise<BillSearchResult> {
-  if (candidates.length === 0) return { bills: [], total: 0 };
-
+/** 当たった議案の id を、新しい定例会から並べる（ページを分ける前の全部） */
+async function toRankedIds(
+  candidates: Parameters<typeof rankSearchCandidates>[0]
+): Promise<string[]> {
+  if (candidates.length === 0) return [];
   const sessions = await getAllCouncilSessions();
   const startById = new Map(sessions.map((s) => [s.id, s.start_date]));
-  const top = rankSearchCandidates(candidates, startById, SEARCH_RESULTS_LIMIT);
-
-  const ids = top.map((c) => c.id);
-  const [rows, tagsByBillId, interviewBillIds] = await Promise.all([
-    findPublishedBillsByIds(ids, difficultyLevel),
-    findTagsByBillIds(ids),
-    findBillIdsWithPublicInterview(ids),
-  ]);
-
-  const byId = new Map<string, BillWithContent>();
-  for (const item of rows) {
-    const { bill_contents, ...bill } = item;
-    byId.set(item.id, {
-      ...bill,
-      // 本文は取っていない（結果のカードは題と状態だけを出す）
-      bill_content:
-        Array.isArray(bill_contents) && bill_contents[0]
-          ? { ...bill_contents[0], content: "" }
-          : undefined,
-      tags: tagsByBillId.get(item.id) ?? [],
-      hasPublicInterview: interviewBillIds.has(item.id),
-    });
-  }
-
-  // 並びは rankSearchCandidates の順（新しい定例会から）
-  const bills = ids
-    .map((id) => byId.get(id))
-    .filter((b): b is BillWithContent => b !== undefined);
-
-  return { bills, total: candidates.length };
+  return rankSearchCandidates(candidates, startById).map((c) => c.id);
 }
+
+/** そのページの分（SEARCH_PAGE_SIZE 件まで）だけ、説明とテーマを付ける */
+async function toSearchResult(
+  ids: string[],
+  difficultyLevel: DifficultyLevelEnum,
+  page: number
+): Promise<BillSearchResult> {
+  if (ids.length === 0) return EMPTY_RESULT;
+  const range = searchPageRange(ids.length, page);
+  const bills = await _getCachedBills(
+    ids.slice(range.from - 1, range.to),
+    difficultyLevel
+  );
+  // 賛否の記録から分かることはキャッシュの外で付ける（賛否の JSON を merge したらすぐ出るように）
+  return { bills: withVoteFacts(bills), total: ids.length, range };
+}
+
+const _getCachedBills = unstable_cache(
+  async (
+    ids: string[],
+    difficultyLevel: DifficultyLevelEnum
+  ): Promise<BillWithContent[]> => {
+    const [rows, tagsByBillId, interviewBillIds] = await Promise.all([
+      findPublishedBillsByIds(ids, difficultyLevel),
+      findTagsByBillIds(ids),
+      findBillIdsWithPublicInterview(ids),
+    ]);
+
+    const byId = new Map<string, BillWithContent>();
+    for (const item of rows) {
+      const { bill_contents, ...bill } = item;
+      byId.set(item.id, {
+        ...bill,
+        // 本文は取っていない（結果のカードは題と状態だけを出す）
+        bill_content:
+          Array.isArray(bill_contents) && bill_contents[0]
+            ? { ...bill_contents[0], content: "" }
+            : undefined,
+        tags: tagsByBillId.get(item.id) ?? [],
+        hasPublicInterview: interviewBillIds.has(item.id),
+      });
+    }
+
+    // 並びは ids の順（新しい定例会から）
+    return ids
+      .map((id) => byId.get(id))
+      .filter((b): b is BillWithContent => b !== undefined);
+  },
+  ["search-result-bills"],
+  {
+    revalidate: 600, // 10分
+    tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
+  }
+);

@@ -52,22 +52,22 @@ export type SearchCandidate = {
 };
 
 /**
- * 候補を新しい定例会から順に並べ、先頭から limit 件を返す。
+ * 候補を新しい定例会から順に並べる。
  *
  * 同じ定例会の中は議案名の番号順（「市第2号」が「市第10号」より先）。
+ * 名前も同じなら id の順（ページを分けても、重なりや抜けが出ないように）。
  */
 export function rankSearchCandidates(
   candidates: readonly SearchCandidate[],
-  sessionStartById: ReadonlyMap<string, string>,
-  limit: number
+  sessionStartById: ReadonlyMap<string, string>
 ): SearchCandidate[] {
   const startOf = (c: SearchCandidate) =>
     (c.council_session_id && sessionStartById.get(c.council_session_id)) || "";
-  return [...candidates]
-    .sort((a, b) => {
-      const byDate = startOf(b).localeCompare(startOf(a));
-      if (byDate !== 0) return byDate;
-      return a.name.localeCompare(b.name, "ja", { numeric: true });
-    })
-    .slice(0, limit);
+  return [...candidates].sort((a, b) => {
+    const byDate = startOf(b).localeCompare(startOf(a));
+    if (byDate !== 0) return byDate;
+    const byName = a.name.localeCompare(b.name, "ja", { numeric: true });
+    if (byName !== 0) return byName;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
 }
