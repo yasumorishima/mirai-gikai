@@ -2,9 +2,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   addsRubyResult,
-  rememberTightenedContent,
+  isFinishedContent,
+  rememberFinishedContents,
   requestRubyRescan,
 } from "./rubyful-rescan";
+
+const RUBY = '<ruby>議会<rt class="rubyful-rt">ぎかい</rt></ruby>';
 
 function recordOf(...nodes: Node[]): MutationRecord {
   return { addedNodes: nodes as unknown as NodeList } as MutationRecord;
@@ -13,7 +16,7 @@ function recordOf(...nodes: Node[]): MutationRecord {
 describe("addsRubyResult", () => {
   it("Rubyful の書き込んだふりがなを含む変化を見分ける", () => {
     const p = document.createElement("p");
-    p.innerHTML = '<ruby>議会<rt class="rubyful-rt">ぎかい</rt></ruby>';
+    p.innerHTML = RUBY;
     expect(addsRubyResult(recordOf(p))).toBe(true);
     expect(addsRubyResult(recordOf(p.querySelector("rt") as Node))).toBe(true);
   });
@@ -55,24 +58,23 @@ describe("requestRubyRescan", () => {
   });
 });
 
-describe("rememberTightenedContent", () => {
-  it("詰めて中身が変わった要素だけ、今の中身を覚え直す", () => {
-    document.body.innerHTML = "<p id='a'>あ</p><p id='b'>い</p>";
-    const a = document.getElementById("a") as HTMLElement;
-    const b = document.getElementById("b") as HTMLElement;
-    const detached = document.createElement("p");
-    const processed = new Map<Element, string>([
-      [a, "古い"],
-      [b, "い"],
-      [detached, "外れた"],
-    ]);
-    rememberTightenedContent(processed);
-    expect(processed.get(a)).toBe("あ");
-    expect(processed.get(b)).toBe("い");
-    expect(processed.get(detached)).toBe("外れた");
+describe("rememberFinishedContents", () => {
+  it("ふりがなの付いた要素の中身だけを、付け終わったものとして覚える", () => {
+    document.body.innerHTML = `<p>${RUBY}</p><p>議案</p>`;
+    rememberFinishedContents(document.querySelectorAll("p"));
+
+    const [done, notYet] = document.querySelectorAll("p");
+    expect(isFinishedContent(done.innerHTML)).toBe(true);
+    expect(isFinishedContent(notYet.innerHTML)).toBe(false);
+    // 文が足されたら、付け終わっていない
+    expect(isFinishedContent(`${done.innerHTML}議案`)).toBe(false);
   });
 
-  it("控えが無ければ何もしない", () => {
-    expect(() => rememberTightenedContent(undefined)).not.toThrow();
+  it("覚え直すと、前の中身は忘れる", () => {
+    document.body.innerHTML = `<p>${RUBY}</p>`;
+    const html = document.querySelector("p")?.innerHTML ?? "";
+    rememberFinishedContents(document.querySelectorAll("p"));
+    rememberFinishedContents([]);
+    expect(isFinishedContent(html)).toBe(false);
   });
 });

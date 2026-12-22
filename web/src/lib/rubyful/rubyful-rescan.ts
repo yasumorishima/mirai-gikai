@@ -29,28 +29,22 @@ export function requestRubyRescan(doc: Document = document): void {
   window.setTimeout(() => marker.remove(), 0);
 }
 
+/** ふりがなを付けて、字の間も詰め終えた要素の中身 */
+let finishedContents: ReadonlySet<string> = new Set();
+
 /**
  * 字の間を詰めると要素の中身が変わり、Rubyful は「まだ付けていない」と見て
- * 次の見直しで（ふりがなごと）また問い合わせてしまう。詰めたあとの中身を、
- * 付けたときの中身として覚え直させる
+ * 次の見直しで（ふりがなごと）また問い合わせてしまう。詰めたあとの中身を
+ * 覚えておき、同じ中身なら問い合わせずに済ませる（createBatchRubyFetch）
  */
-export function rememberTightenedContent(
-  processed: Map<Element, string> | undefined
-): void {
-  if (!processed) return;
-  for (const [element, html] of processed) {
-    if (element.isConnected && element.innerHTML !== html) {
-      processed.set(element, element.innerHTML);
-    }
+export function rememberFinishedContents(elements: Iterable<Element>): void {
+  const contents = new Set<string>();
+  for (const element of elements) {
+    if (element.querySelector(RUBY_RESULT)) contents.add(element.innerHTML);
   }
+  finishedContents = contents;
 }
 
-/** 起動している Rubyful の「付けた要素」の控え（無ければ undefined） */
-export function rubyfulProcessedElements(): Map<Element, string> | undefined {
-  try {
-    const processed = window.RubyfulV2?.getInstance?.()?.processedElements;
-    return processed instanceof Map ? processed : undefined;
-  } catch {
-    return undefined;
-  }
+export function isFinishedContent(html: string): boolean {
+  return finishedContents.has(html);
 }

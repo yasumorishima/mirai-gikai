@@ -1,4 +1,6 @@
+import { createBatchRubyFetch } from "./batch-ruby-fetch";
 import { rubyTargetSelector } from "./ruby-target-selector";
+import { isFinishedContent } from "./rubyful-rescan";
 import { observeRubyTightening } from "./tighten-ruby";
 
 /**
@@ -18,8 +20,6 @@ declare global {
         observeChanges?: boolean;
         styles?: object;
       }) => void;
-      /** 起動後の本体。processedElements は「付けた要素 → 付けたときの中身」 */
-      getInstance?: () => { processedElements?: Map<Element, string> };
     };
   }
 }
@@ -31,11 +31,16 @@ export function initRubyful(): boolean {
   if (typeof window === "undefined" || !window.RubyfulV2) return false;
   if (initialized) return true;
   initialized = true;
+  const selector = rubyTargetSelector(
+    typeof CSS !== "undefined" && CSS.supports("selector(:is(a):not(:is(b) *))")
+  );
+  // Rubyful は送り方を変えられないので、fetch の所でふりがなの問い合わせだけをまとめる
+  window.fetch = createBatchRubyFetch(
+    window.fetch.bind(window),
+    isFinishedContent
+  );
   window.RubyfulV2.init({
-    selector: rubyTargetSelector(
-      typeof CSS !== "undefined" &&
-        CSS.supports("selector(:is(a):not(:is(b) *))")
-    ),
+    selector,
     defaultDisplay: true,
     observeChanges: true,
     styles: {
@@ -43,6 +48,6 @@ export function initRubyful(): boolean {
     },
   });
   // ふりがなが字より長い所で、字の間が空かないようにする
-  observeRubyTightening();
+  observeRubyTightening(selector);
   return true;
 }
