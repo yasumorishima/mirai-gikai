@@ -13,9 +13,8 @@
 
 import {
   addsRubyResult,
-  rememberTightenedContent,
+  rememberFinishedContents,
   requestRubyRescan,
-  rubyfulProcessedElements,
 } from "./rubyful-rescan";
 
 /** まとめた語の字の数の上限（長いと行に入りきらない） */
@@ -227,8 +226,10 @@ let observing = false;
 /**
  * ふりがなが付くたび（ページを移ったとき・文が入れ替わったときも）に詰める。
  * 1 ページにつき 1 回呼ぶ。
+ *
+ * @param targetSelector Rubyful に渡した、ふりがなを付ける要素の選び方
  */
-export function observeRubyTightening(): void {
+export function observeRubyTightening(targetSelector: string): void {
   if (observing || typeof window === "undefined") return;
   observing = true;
   let timer: number | undefined;
@@ -249,7 +250,7 @@ export function observeRubyTightening(): void {
       }
     } finally {
       measure.dispose();
-      rememberTightenedContent(rubyfulProcessedElements());
+      rememberFinishedContents(document.querySelectorAll(targetSelector));
       observer.observe(document.body, options);
     }
   };
