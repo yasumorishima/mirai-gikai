@@ -3,10 +3,11 @@ import {
   calculateProgressWidth,
   getCurrentStep,
   getOrderedSteps,
+  getSkippedStages,
   isStepDone,
   lastStepLabel,
+  NO_COMMITTEE_NOTE,
   progressNote,
-  skipsDeliberation,
 } from "../../../shared/utils/bill-progress";
 
 interface BillStatusProgressProps {
@@ -14,6 +15,8 @@ interface BillStatusProgressProps {
   statusNote?: string | null;
   /** 結果の言葉を差し替えるとき（撤回・不採択など・getResultLabel） */
   resultLabel?: string | null;
+  /** 議案の正式な名前（委員会にかけない議案を見分けるのに使う） */
+  billName: string;
 }
 
 interface StatusBadgeProps {
@@ -113,10 +116,11 @@ export function BillStatusProgress({
   status,
   statusNote,
   resultLabel,
+  billName,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
-  const skipped = skipsDeliberation(status, resultLabel);
+  const skipped = getSkippedStages(status, resultLabel, billName);
   const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
   const note = progressNote(statusNote, resultLabel);
 
@@ -127,7 +131,9 @@ export function BillStatusProgress({
 
   const orderedSteps = getOrderedSteps(BASE_STEPS);
   // 撤回・取り下げ・報告の了承は、線を上程の段までにする（審査・採決を通っていない）
-  const progressWidth = calculateProgressWidth(skipped ? 1 : currentStep);
+  const progressWidth = calculateProgressWidth(
+    skipped === "deliberation" ? 1 : currentStep
+  );
 
   return (
     <>
@@ -179,6 +185,12 @@ export function BillStatusProgress({
               })}
             </div>
           </div>
+
+          {skipped === "committee" && (
+            <p className="text-sm text-gray-600 text-center">
+              {NO_COMMITTEE_NOTE}
+            </p>
+          )}
         </div>
       </div>
     </>
