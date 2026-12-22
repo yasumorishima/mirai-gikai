@@ -100,6 +100,7 @@ export async function BillDetailLayout({
               status={bill.status}
               statusNote={bill.status_note}
               resultLabel={getResultLabel(bill)}
+              billName={bill.name}
             />
           </div>
 

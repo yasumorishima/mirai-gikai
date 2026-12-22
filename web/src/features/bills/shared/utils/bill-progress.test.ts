@@ -3,11 +3,13 @@ import {
   calculateProgressWidth,
   getCurrentStep,
   getOrderedSteps,
+  getSkippedStages,
   getStatusMessage,
   getStepState,
   isStepDone,
   isWithdrawnResult,
   lastStepLabel,
+  miniProgressLabel,
   miniResultLabel,
   progressNote,
   skipsDeliberation,
@@ -159,7 +161,7 @@ describe("skipsDeliberation", () => {
 
 describe("isStepDone", () => {
   test("ふつうは今の段までが済み", () => {
-    expect([1, 2, 3, 4].map((s) => isStepDone(s, 3, false))).toEqual([
+    expect([1, 2, 3, 4].map((s) => isStepDone(s, 3, "none"))).toEqual([
       true,
       true,
       true,
@@ -168,12 +170,80 @@ describe("isStepDone", () => {
   });
 
   test("撤回・取り下げ・報告の了承は上程と結果の段だけ済み（委員会・本会議は通っていない）", () => {
-    expect([1, 2, 3, 4].map((s) => isStepDone(s, 4, true))).toEqual([
+    expect([1, 2, 3, 4].map((s) => isStepDone(s, 4, "deliberation"))).toEqual([
       true,
       false,
       false,
       true,
     ]);
+  });
+
+  test("委員会を通らない議案は、委員会の段だけ済みにしない", () => {
+    expect([1, 2, 3, 4].map((s) => isStepDone(s, 4, "committee"))).toEqual([
+      true,
+      false,
+      true,
+      true,
+    ]);
+  });
+});
+
+describe("getSkippedStages", () => {
+  test("人事の「同意」は委員会を通らない", () => {
+    expect(getSkippedStages("approved", "同意", "横浜市副市長の選任")).toBe(
+      "committee"
+    );
+  });
+
+  test("題名に「同意」が付くだけの可決の議案は、委員会を通る", () => {
+    expect(
+      getSkippedStages("approved", null, "架空の事業の変更についての同意")
+    ).toBe("none");
+  });
+
+  test("諮問は、人権擁護委員の推薦だけ委員会を通らない", () => {
+    expect(
+      getSkippedStages("approved", "異議なしと答申", "人権擁護委員候補者の推薦")
+    ).toBe("committee");
+    expect(
+      getSkippedStages(
+        "approved",
+        "異議なしと答申",
+        "退職手当支給制限処分に係る審査請求に関する諮問"
+      )
+    ).toBe("none");
+  });
+
+  test("了承・撤回は審査も採決もなし、ほかは全部の段を通る", () => {
+    expect(getSkippedStages("reported", null, "予算繰越計算書")).toBe(
+      "deliberation"
+    );
+    expect(getSkippedStages("rejected", "撤回", "架空の条例")).toBe(
+      "deliberation"
+    );
+    expect(getSkippedStages("approved", "認定", "一般会計決算")).toBe("none");
+    expect(getSkippedStages("submitted", null, "横浜市副市長の選任")).toBe(
+      "none"
+    );
+  });
+});
+
+describe("miniProgressLabel", () => {
+  const labels = ["上程", "委員会", "本会議", "同意"];
+
+  test("通った段だけを読む", () => {
+    expect(miniProgressLabel(labels, 4, "committee")).toBe(
+      "審議の進み具合：上程、本会議、同意まで（委員会の審査はなし）"
+    );
+    expect(miniProgressLabel(labels, 2, "none")).toBe(
+      "審議の進み具合：上程、委員会まで"
+    );
+    expect(miniProgressLabel(labels, 4, "deliberation")).toBe(
+      "審議の進み具合：上程のあと、同意"
+    );
+    expect(miniProgressLabel(labels, 0, "none")).toBe(
+      "審議の進み具合：上程の前"
+    );
   });
 });
 

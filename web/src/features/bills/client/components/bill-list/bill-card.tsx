@@ -88,6 +88,7 @@ export function BillCard({ bill }: BillCardProps) {
               <BillStatusMini
                 status={bill.status}
                 resultLabel={getResultLabel(bill)}
+                billName={bill.name}
               />
               <OppositionNote note={bill.opposition_note} />
               <RubySafeLineClamp

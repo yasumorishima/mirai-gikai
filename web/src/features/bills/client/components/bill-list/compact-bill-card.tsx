@@ -68,6 +68,7 @@ export function CompactBillCard({
             <BillStatusMini
               status={bill.status}
               resultLabel={getResultLabel(bill)}
+              billName={bill.name}
             />
           )}
           <OppositionNote note={bill.opposition_note} />

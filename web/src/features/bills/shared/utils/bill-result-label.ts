@@ -9,8 +9,11 @@ export const NO_OBJECTION_LABEL = "異議なしと答申";
 /** 市のページの表記（取り込みが status_note にそのまま残す） */
 export const NO_OBJECTION_RESULT = "異議のない旨答申";
 
+/** 人事の議案の結果の言葉（進み具合の図でも使う） */
+export const CONSENT_LABEL = "同意";
+
 /** 市会が認めたという結果のうち、「可決」とは言わないもの（決算・人事・専決処分など）。市のページの表記のまま出す */
-const CONSENT_RESULTS = ["認定", "同意", "承認", "追認"];
+const CONSENT_RESULTS = ["認定", CONSENT_LABEL, "承認", "追認"];
 
 /**
  * 結果の段に出す言葉を、実際の結果に合わせる。

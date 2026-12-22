@@ -1,5 +1,6 @@
 import type { BillStatusEnum } from "../types";
 import {
+  CONSENT_LABEL,
   DROPPED_LABEL,
   NO_OBJECTION_LABEL,
   NO_OBJECTION_RESULT,
@@ -84,17 +85,60 @@ export function skipsDeliberation(
   return status === "reported" || isWithdrawnResult(resultLabel);
 }
 
+/** 通らなかった段：委員会だけ／委員会と本会議の採決の両方／なし */
+export type SkippedStages = "none" | "committee" | "deliberation";
+
+/** 委員会を通らなかった議案の図の下に出す説明 */
+export const NO_COMMITTEE_NOTE =
+  "委員会の審査はなく、本会議だけで決めた議案です。";
+
 /**
- * その段が済んだか。審査も採決もせずに終わったもの（skipsDeliberation）は、
- * 上程と最後（結果）の段だけ済んだことにする（委員会・本会議の段を通ったように見せない）。
+ * 通らなかった段を見分ける。人事の議案（結果は「同意」だけに使う）と、人権擁護委員の
+ * 候補者の推薦の諮問は、委員会にかけず本会議だけで決める。市の委員会付託区分表と賛否の一覧が
+ * ある会期では、表に 1 件も載らず、委員会の報告も無い（ほかの諮問は総務の委員会などにかかる）。
+ */
+export function getSkippedStages(
+  status: BillStatusEnum,
+  resultLabel: string | null | undefined,
+  billName: string
+): SkippedStages {
+  if (skipsDeliberation(status, resultLabel)) return "deliberation";
+  if (resultLabel === CONSENT_LABEL) return "committee";
+  if (resultLabel === NO_OBJECTION_LABEL && billName.includes("人権擁護委員")) {
+    return "committee";
+  }
+  return "none";
+}
+
+/**
+ * その段が済んだか。通らなかった段（getSkippedStages）は済んだことにしない。
+ * 審査も採決もせずに終わったものは、上程と最後（結果）の段だけ済みになる。
  */
 export function isStepDone(
   stepNumber: number,
   currentStep: number,
-  skipped: boolean
+  skipped: SkippedStages
 ): boolean {
-  if (skipped) return stepNumber === 1 || stepNumber === currentStep;
+  if (skipped === "deliberation") {
+    return stepNumber === 1 || stepNumber === currentStep;
+  }
+  if (skipped === "committee" && stepNumber === 2) return false;
   return stepNumber <= currentStep;
+}
+
+/** カードの小さな図の読み上げ文。通らなかった段は読まない */
+export function miniProgressLabel(
+  labels: readonly string[],
+  currentStep: number,
+  skipped: SkippedStages
+): string {
+  if (skipped === "deliberation") {
+    return `審議の進み具合：上程のあと、${labels[3]}`;
+  }
+  if (currentStep === 0) return `審議の進み具合：${labels[0]}の前`;
+  const done = labels.filter((_, i) => isStepDone(i + 1, currentStep, skipped));
+  const note = skipped === "committee" ? "（委員会の審査はなし）" : "";
+  return `審議の進み具合：${done.join("、")}まで${note}`;
 }
 
 /**
