@@ -1,0 +1,79 @@
+"use client";
+
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { Route } from "next";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  type SearchPageRange,
+  searchPageRange,
+} from "../../shared/utils/search-page";
+
+interface SearchPageNavProps {
+  total: number;
+  range: SearchPageRange;
+  /** 前と次のページの住所 */
+  prevHref: string;
+  nextHref: string;
+  /** ページを変えたあと、キーボードと読み上げの位置を移す先の id */
+  resultsId: string;
+}
+
+/** 探した結果の「続きを見る」「前の議案を見る」。1 ページに収まるときは出さない。 */
+export function SearchPageNav({
+  total,
+  range,
+  prevHref,
+  nextHref,
+  resultsId,
+}: SearchPageNavProps) {
+  // Next.js のリンクは画面を動かすだけで、キーボードの位置は一覧の下に残る。
+  // ここのボタンで動いたときだけ移す（ブラウザの「戻る」などでは動かさない）。
+  const pressedFrom = useRef<number | null>(null);
+  useEffect(() => {
+    if (pressedFrom.current === null || pressedFrom.current === range.page) {
+      return;
+    }
+    pressedFrom.current = null;
+    document.getElementById(resultsId)?.focus({ preventScroll: true });
+  }, [range.page, resultsId]);
+  const remember = () => {
+    pressedFrom.current = range.page;
+  };
+
+  if (range.lastPage === 1) return null;
+  return (
+    <nav
+      aria-label="議案の一覧の続き"
+      className="flex flex-col gap-3 pt-2 md:flex-row md:justify-center"
+    >
+      {range.page > 1 && (
+        <Button
+          asChild
+          variant="outline"
+          className="h-auto min-h-13 whitespace-normal"
+        >
+          <Link href={prevHref as Route} onClick={remember}>
+            <ArrowLeft aria-hidden />
+            <span>{`前の議案を見る（${rangeText(searchPageRange(total, range.page - 1))}）`}</span>
+          </Link>
+        </Button>
+      )}
+      {range.page < range.lastPage && (
+        <Button asChild className="h-auto min-h-13 whitespace-normal">
+          <Link href={nextHref as Route} onClick={remember}>
+            <span>{`続きを見る（${rangeText(searchPageRange(total, range.page + 1))}）`}</span>
+            <ArrowRight aria-hidden />
+          </Link>
+        </Button>
+      )}
+    </nav>
+  );
+}
+
+function rangeText({ from, to }: SearchPageRange): string {
+  return from === to
+    ? `${from.toLocaleString()}件目`
+    : `${from.toLocaleString()}〜${to.toLocaleString()}件目`;
+}

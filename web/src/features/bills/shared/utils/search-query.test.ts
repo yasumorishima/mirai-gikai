@@ -55,7 +55,7 @@ describe("rankSearchCandidates", () => {
     ["new", "2026-09-01"],
   ]);
 
-  it("新しい定例会から、同じ回は番号順に並べて limit 件", () => {
+  it("新しい定例会から、同じ回は番号順に並べる", () => {
     const ranked = rankSearchCandidates(
       [
         { id: "a", name: "市第10号議案", council_session_id: "new" },
@@ -63,9 +63,18 @@ describe("rankSearchCandidates", () => {
         { id: "c", name: "市第2号議案", council_session_id: "new" },
         { id: "d", name: "市第3号議案", council_session_id: null },
       ],
-      starts,
-      3
+      starts
     );
-    expect(ranked.map((c) => c.id)).toEqual(["c", "a", "b"]);
+    expect(ranked.map((c) => c.id)).toEqual(["c", "a", "b", "d"]);
+  });
+
+  it("名前が同じでも、候補の並びによらず同じ順になる（ページの境目で重なりや抜けを出さない）", () => {
+    const candidates = ["a", "b", "c"].map((id) => ({
+      id,
+      name: "請願",
+      council_session_id: "new",
+    }));
+    const ranked = rankSearchCandidates([...candidates].reverse(), starts);
+    expect(ranked.map((c) => c.id)).toEqual(["a", "b", "c"]);
   });
 });
