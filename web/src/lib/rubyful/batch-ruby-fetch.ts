@@ -6,13 +6,16 @@
  * 送れない。トップでは 85 件が順番待ちになり、付くまで 10 秒かかっていた。
  * 同じときに出た問い合わせの文を区切りの印でつないで送り、返事を分けて返す
  * （2026-12-22 にトップの 85 件で比べ、1 件ずつ送ったときと同じ結果だった）。
+ *
+ * 送る量のほとんどは要素のタグ（class など）で、多いほど返事が遅い。そこで、
+ * 続いたタグを短い印に置き換えて送り、返事で元に戻す（トップで 14 分の 1 になる）。
  */
 
 const RUBY_API_PATH = "/api/v1/ruby";
 /** 文と文の間に置く印。返事をこれで分ける */
 const CUT = '<hr data-ruby-cut="">';
-/** 1 回に送る文の長さの目安（長いほど返事が遅い。15,000 字で約 1 秒） */
-const MAX_BATCH_LENGTH = 15000;
+/** 1 回に送る、印に置き換えたあとの長さの目安（長いほど返事が遅い） */
+const MAX_BATCH_LENGTH = 3000;
 /** 問い合わせがそろうのを待つ時間（Rubyful のやり直しは少しずつずれて来る） */
 const COLLECT_MS = 10;
 
@@ -27,6 +30,7 @@ interface Waiting {
   input: Parameters<Fetch>[0];
   init: RequestInit;
   request: RubyRequest;
+  packed: PackedHtml;
   resolve: (response: Response | Promise<Response>) => void;
 }
 
@@ -44,6 +48,40 @@ export function readRubyRequest(
   } catch {
     return null;
   }
+}
+
+/** 続いたタグ。属性の値の中の「>」では切らない（innerHTML の値は必ず " で囲まれる） */
+const TAG_RUN = /(?:<(?:"[^"]*"|[^">])*>\s*)*<(?:"[^"]*"|[^">])*>/g;
+/** タグの代わりに置く印。文の中の「<」は &lt; になっているので、文とは混ざらない */
+const MARK = /<i(\d+)>/g;
+
+/** タグを印に置き換えた文と、元のタグ */
+export interface PackedHtml {
+  text: string;
+  tags: string[];
+}
+
+export function packTags(html: string): PackedHtml {
+  // もう付いているふりがなを印にすると、ただの文と見て二重に付くので、そのまま送る
+  if (html.includes("<ruby")) return { text: html, tags: [] };
+  const tags: string[] = [];
+  const text = html.replace(TAG_RUN, (run) => {
+    tags.push(run);
+    return `<i${tags.length - 1}>`;
+  });
+  return { text, tags };
+}
+
+/** 印を元のタグに戻す。印が欠けた・順番が変わった・閉じタグが足されたときは null */
+export function unpackTags(text: string, tags: readonly string[]) {
+  let next = 0;
+  let broken = /<\/i\d+>/.test(text);
+  const html = text.replace(MARK, (_mark, index) => {
+    if (Number(index) !== next) broken = true;
+    next++;
+    return tags[Number(index)] ?? "";
+  });
+  return broken || next !== tags.length ? null : html;
 }
 
 /** 順番を変えずに、長さの目安までずつの組に分ける（長い文は 1 つで 1 組） */
@@ -94,7 +132,6 @@ export function createBatchRubyFetch(
   };
 
   const sendGroup = async (group: Waiting[]) => {
-    if (group.length === 1) return sendOne(group[0]);
     const [{ input, init, request }] = group;
     let response: Response;
     try {
@@ -102,7 +139,7 @@ export function createBatchRubyFetch(
         ...init,
         body: JSON.stringify({
           ...request,
-          text: group.map((w) => w.request.text).join(CUT),
+          text: group.map((w) => w.packed.text).join(CUT),
         }),
       });
     } catch (error) {
@@ -114,10 +151,15 @@ export function createBatchRubyFetch(
     }
     try {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const texts = String((await response.json())?.data?.text).split(CUT);
+      const text = (await response.json())?.data?.text;
+      if (typeof text !== "string") throw new Error("返事に文が無い");
+      const texts = text.split(CUT);
       if (texts.length !== group.length) throw new Error("数が合わない");
       group.forEach((w, i) => {
-        w.resolve(rubyResponse(texts[i]));
+        const html = unpackTags(texts[i], w.packed.tags);
+        // 印が崩れた文だけ、元のまま送り直す
+        if (html === null) sendOne(w);
+        else w.resolve(rubyResponse(html));
       });
     } catch {
       // まとめた文を受け付けてもらえなかったら、 1 件ずつ送る
@@ -130,7 +172,7 @@ export function createBatchRubyFetch(
     waiting = [];
     const groups = groupByLength(
       items,
-      (w) => w.request.text.length,
+      (w) => w.packed.text.length,
       MAX_BATCH_LENGTH
     );
     for (const group of groups) void sendGroup(group);
@@ -144,7 +186,13 @@ export function createBatchRubyFetch(
     }
     return new Promise((resolve) => {
       if (waiting.length === 0) window.setTimeout(flush, COLLECT_MS);
-      waiting.push({ input, init, request, resolve });
+      waiting.push({
+        input,
+        init,
+        request,
+        packed: packTags(request.text),
+        resolve,
+      });
     });
   };
 }
