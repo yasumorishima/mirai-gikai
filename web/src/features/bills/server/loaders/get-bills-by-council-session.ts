@@ -8,7 +8,7 @@ import {
   findPublishedBillsByDietSession,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
-import { withOppositionNotes } from "./get-bill-votes";
+import { withVoteFacts } from "./get-bill-votes";
 
 /**
  * 定例会IDに紐づく議案一覧を取得
@@ -17,7 +17,7 @@ export async function getBillsByCouncilSession(
   councilSessionId: string
 ): Promise<BillWithContent[]> {
   const difficultyLevel = await getDifficultyLevel();
-  return withOppositionNotes(
+  return withVoteFacts(
     await _getCachedBillsByCouncilSession(councilSessionId, difficultyLevel)
   );
 }

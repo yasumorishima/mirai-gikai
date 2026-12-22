@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { BillVote, FactionVote } from "../types/bill-vote";
 import {
   committeeReportNote,
+  decidedWithoutCommittee,
   isBeforeVoteRecords,
   isUnanimous,
   minorityFactions,
@@ -269,5 +270,34 @@ describe("oppositionNote", () => {
       factions: [faction("自", 30, 0)],
     });
     expect(oppositionNote([newer, older])).toBeNull();
+  });
+});
+
+describe("decidedWithoutCommittee", () => {
+  it("議案そのものの採決に委員会の報告が無ければ true", () => {
+    expect(decidedWithoutCommittee([vote({ committeeReport: null })])).toBe(
+      true
+    );
+  });
+  it("委員会の報告があれば、動議に報告が無くても false", () => {
+    expect(
+      decidedWithoutCommittee([
+        vote(),
+        vote({ motion: "amendment", committeeReport: null }),
+      ])
+    ).toBe(false);
+  });
+  it("賛否の記録が無い・動議だけなら分からないので false", () => {
+    expect(decidedWithoutCommittee([])).toBe(false);
+    expect(
+      decidedWithoutCommittee([
+        vote({ motion: "amendment", committeeReport: null }),
+      ])
+    ).toBe(false);
+  });
+  it("本議案の採決が 2 回あり、片方に報告があれば false", () => {
+    expect(
+      decidedWithoutCommittee([vote({ committeeReport: null }), vote()])
+    ).toBe(false);
   });
 });

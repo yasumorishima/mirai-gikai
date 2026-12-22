@@ -11,7 +11,7 @@ import {
   findPreviousSessionBills,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
-import { withOppositionNotes } from "./get-bill-votes";
+import { withVoteFacts } from "./get-bill-votes";
 
 const MAX_PREVIEW_BILLS = 5;
 
@@ -39,7 +39,7 @@ export async function getPreviousSessionBills(): Promise<PreviousSessionBillsRes
 
   return {
     session: previousSession,
-    bills: withOppositionNotes(bills),
+    bills: withVoteFacts(bills),
     totalBillCount,
   };
 }

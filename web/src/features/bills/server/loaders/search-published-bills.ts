@@ -18,7 +18,7 @@ import {
   findPublishedBillsByIds,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
-import { withOppositionNotes } from "./get-bill-votes";
+import { withVoteFacts } from "./get-bill-votes";
 import { getAllBillWards } from "./get-bill-wards";
 
 /** 一度に出す件数。多いときは言葉を足して絞ってもらう。 */
@@ -38,9 +38,9 @@ export type BillSearchResult = {
  *
  * @param query normalizeSearchQuery を通した文字列
  */
-/** 反対した会派の一行はキャッシュの外で付ける（賛否の JSON を merge したらすぐ出るように） */
+/** 賛否の記録から分かることはキャッシュの外で付ける（賛否の JSON を merge したらすぐ出るように） */
 function withNotes(result: BillSearchResult): BillSearchResult {
-  return { ...result, bills: withOppositionNotes(result.bills) };
+  return { ...result, bills: withVoteFacts(result.bills) };
 }
 
 export async function searchPublishedBills(

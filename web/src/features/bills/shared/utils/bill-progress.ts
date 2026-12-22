@@ -93,16 +93,20 @@ export const NO_COMMITTEE_NOTE =
   "委員会の審査はなく、本会議だけで決めた議案です。";
 
 /**
- * 通らなかった段を見分ける。人事の議案（結果は「同意」だけに使う）と、人権擁護委員の
+ * 通らなかった段を見分ける。noCommittee は賛否の記録から分かったこと（decidedWithoutCommittee）で、
+ * 議員提出議案はこれで見分ける。記録が無い議案でも、人事の議案（結果は「同意」だけに使う）と、人権擁護委員の
  * 候補者の推薦の諮問は、委員会にかけず本会議だけで決める。市の委員会付託区分表と賛否の一覧が
  * ある会期では、表に 1 件も載らず、委員会の報告も無い（ほかの諮問は総務の委員会などにかかる）。
  */
 export function getSkippedStages(
   status: BillStatusEnum,
   resultLabel: string | null | undefined,
-  billName: string
+  billName: string,
+  noCommittee = false
 ): SkippedStages {
   if (skipsDeliberation(status, resultLabel)) return "deliberation";
+  // 結果が決まる前は「本会議だけで決めた」と言えない（賛否の記録が先に入ることがある）
+  if (noCommittee && getCurrentStep(status) === 4) return "committee";
   if (resultLabel === CONSENT_LABEL) return "committee";
   if (resultLabel === NO_OBJECTION_LABEL && billName.includes("人権擁護委員")) {
     return "committee";

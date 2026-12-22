@@ -201,6 +201,25 @@ describe("getSkippedStages", () => {
     ).toBe("none");
   });
 
+  test("賛否の記録に委員会の報告が無ければ、委員会を通らない", () => {
+    const name = "架空の支援を求める意見書の提出";
+    expect(getSkippedStages("approved", null, name, true)).toBe("committee");
+    expect(getSkippedStages("rejected", null, name, true)).toBe("committee");
+    expect(getSkippedStages("approved", null, name, false)).toBe("none");
+    expect(getSkippedStages("rejected", "撤回", name, true)).toBe(
+      "deliberation"
+    );
+  });
+
+  test("結果が決まる前は、委員会の報告が無くても全部の段のまま", () => {
+    expect(getSkippedStages("submitted", null, "架空の意見書", true)).toBe(
+      "none"
+    );
+    expect(getSkippedStages("reported", null, "架空の報告", true)).toBe(
+      "deliberation"
+    );
+  });
+
   test("諮問は、人権擁護委員の推薦だけ委員会を通らない", () => {
     expect(
       getSkippedStages("approved", "異議なしと答申", "人権擁護委員候補者の推薦")

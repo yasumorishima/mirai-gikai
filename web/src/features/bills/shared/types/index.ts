@@ -81,6 +81,8 @@ export type BillWithContent = Bill & {
   hasPublicInterview?: boolean;
   /** 一覧のカードに出す、反対した会派の一行（全会一致・賛否が無ければ null） */
   opposition_note?: string | null;
+  /** 賛否の記録に委員会の報告が無い（委員会にかけずに本会議で決めた） */
+  no_committee?: boolean;
 };
 
 // ステータスのソート順（DBのstatus_order generated columnと一致させる）
