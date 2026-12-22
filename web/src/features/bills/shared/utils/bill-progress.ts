@@ -1,5 +1,10 @@
 import type { BillStatusEnum } from "../types";
-import { DROPPED_LABEL, WITHDRAWN_LABEL } from "./bill-result-label";
+import {
+  DROPPED_LABEL,
+  NO_OBJECTION_LABEL,
+  NO_OBJECTION_RESULT,
+  WITHDRAWN_LABEL,
+} from "./bill-result-label";
 
 // ステップ番号マッピング（地方議会: 一院制）
 const STATUS_TO_STEP: Record<BillStatusEnum, number> = {
@@ -59,7 +64,7 @@ export function calculateProgressWidth(currentStep: number): number {
 
 /**
  * 撤回・取り下げ（委員会の審査や本会議の採決をせずに終わった）か。
- * 結果の言葉（getRejectedResultLabel）で見分ける。
+ * 結果の言葉（getResultLabel）で見分ける。
  */
 export function isWithdrawnResult(
   resultLabel: string | null | undefined
@@ -108,7 +113,34 @@ export function lastStepLabel(
   resultLabel: string | null | undefined,
   base: string
 ): string {
+  // 長いので、ほかの段と同じ 2 行にする
+  if (resultLabel === NO_OBJECTION_LABEL) return "異議なし\nと答申";
   if (resultLabel) return resultLabel;
   if (status === "reported") return "了承";
   return base;
+}
+
+/**
+ * 議案ページの進み具合の札の下に出す備考。札の言葉と同じ意味の原文
+ * （「撤回」や、「異議なしと答申」に対する「異議のない旨答申」）は重ねて出さない。
+ */
+export function progressNote(
+  statusNote: string | null | undefined,
+  resultLabel: string | null | undefined
+): string | null {
+  if (!statusNote || statusNote === resultLabel) return null;
+  if (
+    resultLabel === NO_OBJECTION_LABEL &&
+    statusNote === NO_OBJECTION_RESULT
+  ) {
+    return null;
+  }
+  return statusNote;
+}
+
+/**
+ * カードの小さな図の、結果の段の文字。1 行で狭いので、長い言葉は短くする
+ */
+export function miniResultLabel(resultLabel: string): string {
+  return resultLabel === NO_OBJECTION_LABEL ? "異議なし" : resultLabel;
 }

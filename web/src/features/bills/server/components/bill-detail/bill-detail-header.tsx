@@ -17,7 +17,7 @@ import { BillTag } from "../../../client/components/bill-list/bill-tag";
 import { getBillShareData } from "../../../client/utils/share";
 import type { BillWithContent } from "../../../shared/types";
 import type { BillStart } from "../../../shared/types/bill-start";
-import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStartDates } from "./bill-start-dates";
 import { BillWards } from "./bill-wards";
@@ -94,7 +94,7 @@ export async function BillDetailHeader({
         <div className="flex flex-row gap-4">
           <BillStatusBadge
             status={bill.status}
-            resultLabel={getRejectedResultLabel(bill)}
+            resultLabel={getResultLabel(bill)}
             className="w-fit"
           />
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">

@@ -227,6 +227,22 @@ describe("buildSyncPayload", () => {
     expect(() => buildSyncPayload([])).toThrow();
   });
 
+  it("諮問への答申は、原文を status_note に残す（サイトの札「異議なしと答申」が見る）", () => {
+    const row = buildSyncPayload([
+      session("r03-2", [
+        bill({
+          billNumber: "諮問市第1号",
+          submittedOn: "2021-05-20",
+          result: "異議のない旨答申",
+        }),
+      ]),
+    ]).bills[0];
+    expect(row).toMatchObject({
+      status: "approved",
+      status_note: "異議のない旨答申",
+    });
+  });
+
   it("表記の原文と修正の動議を status_note に残す", () => {
     expect(
       payload.bills.find((b) => b.id === uuidV5("bill:r03-4:市第1号議案"))

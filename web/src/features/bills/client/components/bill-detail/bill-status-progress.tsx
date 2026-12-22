@@ -5,13 +5,14 @@ import {
   getOrderedSteps,
   isStepDone,
   lastStepLabel,
+  progressNote,
   skipsDeliberation,
 } from "../../../shared/utils/bill-progress";
 
 interface BillStatusProgressProps {
   status: BillStatusEnum;
   statusNote?: string | null;
-  /** 結果の言葉を差し替えるとき（撤回・不採択など・getRejectedResultLabel） */
+  /** 結果の言葉を差し替えるとき（撤回・不採択など・getResultLabel） */
   resultLabel?: string | null;
 }
 
@@ -117,8 +118,7 @@ export function BillStatusProgress({
   const currentStep = getCurrentStep(status);
   const skipped = skipsDeliberation(status, resultLabel);
   const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
-  // 差し替えた言葉と同じ原文（「撤回」など）は、下に重ねて出さない
-  const note = statusNote === resultLabel ? null : statusNote;
+  const note = progressNote(statusNote, resultLabel);
 
   const getStepState = (stepNumber: number): "active" | "inactive" => {
     if (isPreparing) return "inactive";

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
-import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { getCompactBillTitle } from "../../../shared/utils/compact-bill-title";
 import {
   getBillImage,
@@ -53,7 +53,7 @@ export function CompactBillCard({
           <div className="flex items-center gap-3">
             <BillStatusBadge
               status={bill.status}
-              resultLabel={getRejectedResultLabel(bill)}
+              resultLabel={getResultLabel(bill)}
               className="w-fit"
             />
             {bill.published_at && (
@@ -67,7 +67,7 @@ export function CompactBillCard({
           {!image && (
             <BillStatusMini
               status={bill.status}
-              resultLabel={getRejectedResultLabel(bill)}
+              resultLabel={getResultLabel(bill)}
             />
           )}
           <OppositionNote note={bill.opposition_note} />
