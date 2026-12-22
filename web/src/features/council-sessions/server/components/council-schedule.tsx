@@ -1,6 +1,7 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
 import { NewTabNote } from "@/components/ui/new-tab-note";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import { scheduleSessionAnchor } from "@/lib/routes";
 import { CITY_SCHEDULE_URL } from "../../shared/constants";
@@ -79,7 +80,7 @@ function SessionTitle({
 }) {
   return (
     <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold text-black">
-      <span>{name}</span>
+      <span>{withWesternYear(name)}</span>
       <span
         className={`rounded-full px-2 py-0.5 text-xs font-bold ${
           status === "open"

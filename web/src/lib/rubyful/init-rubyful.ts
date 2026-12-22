@@ -1,3 +1,4 @@
+import { isPageTranslated } from "@/lib/translation/page-translation";
 import { createBatchRubyFetch } from "./batch-ruby-fetch";
 import { rubyTargetSelector } from "./ruby-target-selector";
 import { isFinishedContent } from "./rubyful-rescan";
@@ -37,7 +38,8 @@ export function initRubyful(): boolean {
   // Rubyful は送り方を変えられないので、fetch の所でふりがなの問い合わせだけをまとめる
   window.fetch = createBatchRubyFetch(
     window.fetch.bind(window),
-    isFinishedContent
+    isFinishedContent,
+    isPageTranslated
   );
   window.RubyfulV2.init({
     selector,

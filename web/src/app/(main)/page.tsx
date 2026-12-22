@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
-
 import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
@@ -29,6 +28,7 @@ import { CurrentCouncilSession } from "@/features/council-sessions/client/compon
 import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import {
   WeatherStrip,
@@ -98,7 +98,7 @@ export default async function Home() {
               <span className="flex flex-col">
                 <span>最新の議案を見る</span>
                 <span className="text-xs font-normal text-mirai-text-secondary">
-                  {activeSessionName}
+                  {withWesternYear(activeSessionName)}
                 </span>
               </span>
               <ArrowDown

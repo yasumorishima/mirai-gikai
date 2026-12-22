@@ -3,6 +3,7 @@
 import {
   CalendarClock,
   CalendarDays,
+  Languages,
   Library,
   Menu,
   Search,
@@ -45,7 +46,7 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
           <Menu className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-56" align="end" aria-label="メニュー">
+      <PopoverContent className="w-60" align="end" aria-label="メニュー">
         <div className="flex flex-col gap-3">
           <Link
             href={routes.search()}
@@ -78,6 +79,19 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
               textClassName="group-hover:underline"
             >
               これから変わること
+            </IconLabel>
+          </Link>
+          {/* 日本語が読みにくい人が見つけられるように、その言葉で書く */}
+          <Link
+            href={routes.languages()}
+            onClick={close}
+            className="group block text-base font-semibold py-2"
+          >
+            <IconLabel icon={Languages} textClassName="group-hover:underline">
+              <span translate="no" className="[word-break:keep-all]">
+                <span lang="en">English</span>・<span lang="zh-Hans">中文</span>
+                ・<span lang="ko">한국어</span>
+              </span>
             </IconLabel>
           </Link>
           {yearGroups.length > 0 && (

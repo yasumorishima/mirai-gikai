@@ -70,5 +70,7 @@ export const routes = {
   /** これから変わること（議案の始まる日の一覧） */
   upcomingChanges: () => "/changes" as const,
   faq: () => "/faq" as const,
+  /** 英語・中国語・韓国語・やさしい日本語の案内 */
+  languages: () => "/languages" as const,
   photoCredits: () => "/photo-credits" as const,
 } as const;

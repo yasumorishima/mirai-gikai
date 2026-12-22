@@ -117,10 +117,15 @@ function rubyResponse(text: string): Response {
  * ふりがなの問い合わせだけをまとめる fetch を作る。ほかの通信はそのまま通す。
  *
  * @param isDone その文にもうふりがなを付け終えているか（true なら問い合わせない）
+ * @param isPaused ふりがなを付けるのを止めているか（ブラウザの翻訳で訳されている
+ *   あいだ）。返事を待つうちに止まったときも、空の文を返す。Rubyful は空なら何も
+ *   書き込まない（失敗を返すと、やり直したあとに問い合わせたときの文を書き戻し、
+ *   訳した文が日本語に戻ってしまう）
  */
 export function createBatchRubyFetch(
   baseFetch: Fetch,
-  isDone: (html: string) => boolean = () => false
+  isDone: (html: string) => boolean = () => false,
+  isPaused: () => boolean = () => false
 ): Fetch {
   let waiting: Waiting[] = [];
 
@@ -181,10 +186,11 @@ export function createBatchRubyFetch(
   return (input, init) => {
     const request = readRubyRequest(input, init);
     if (!request || !init) return baseFetch(input, init);
+    if (isPaused()) return Promise.resolve(rubyResponse(""));
     if (isDone(request.text)) {
       return Promise.resolve(rubyResponse(request.text));
     }
-    return new Promise((resolve) => {
+    return new Promise<Response>((resolve) => {
       if (waiting.length === 0) window.setTimeout(flush, COLLECT_MS);
       waiting.push({
         input,
@@ -193,6 +199,12 @@ export function createBatchRubyFetch(
         packed: packTags(request.text),
         resolve,
       });
-    });
+    }).then(
+      (response) => (isPaused() ? rubyResponse("") : response),
+      (error) => {
+        if (isPaused()) return rubyResponse("");
+        throw error;
+      }
+    );
   };
 }

@@ -29,6 +29,7 @@ import { parseSearchPage } from "@/features/bills/shared/utils/search-page";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
 
 type Props = {
@@ -108,7 +109,9 @@ export default async function SearchPage({ searchParams }: Props) {
         ? routes.searchPage("tag", theme.id, page)
         : routes.searchPage("ward", ward ?? "", page);
   const billWards = getAllBillWards();
-  const sessionNameById = new Map(sessions.map((s) => [s.id, s.name]));
+  const sessionNameById = new Map(
+    sessions.map((s) => [s.id, withWesternYear(s.name)])
+  );
   const heading = q
     ? `「${q}」の議案`
     : theme

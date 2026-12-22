@@ -1,4 +1,5 @@
 import type { BreadcrumbItem } from "@/components/ui/breadcrumb";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../types";
 
@@ -18,8 +19,11 @@ export function buildSessionBreadcrumb(
   if (session) {
     items.push(
       page === "bill" && session.slug
-        ? { label: session.name, href: routes.sessionBills(session.slug) }
-        : { label: session.name }
+        ? {
+            label: withWesternYear(session.name),
+            href: routes.sessionBills(session.slug),
+          }
+        : { label: withWesternYear(session.name) }
     );
   }
   if (page === "bill") {

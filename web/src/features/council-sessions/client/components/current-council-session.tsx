@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layouts/container";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
 import {
@@ -72,7 +73,7 @@ export function CurrentCouncilSession({
           </div>
           {inSession && (
             <p className="text-base font-bold text-primary-accent">
-              {session.name}
+              {withWesternYear(session.name)}
               <span className="ml-2 whitespace-nowrap text-sm text-mirai-text-secondary">
                 {formatSessionPeriodWithDots(
                   session.start_date,

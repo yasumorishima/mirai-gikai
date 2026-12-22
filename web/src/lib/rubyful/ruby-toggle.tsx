@@ -2,6 +2,7 @@
 
 import { Check, CircleAlert, Loader2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import { usePageTranslated } from "@/lib/translation/use-page-translated";
 import { useRubyToggle } from "./use-ruby-toggle";
 
 interface RubyToggleProps {
@@ -13,6 +14,9 @@ interface RubyToggleProps {
 export function RubyToggle({ className, compact }: RubyToggleProps) {
   const { rubyEnabled, ready, applying, notice, handleRubyToggle } =
     useRubyToggle();
+  // 翻訳しているあいだは付けない（文がこわれる）ので、スイッチも出さない
+  const translated = usePageTranslated();
+  if (translated) return null;
 
   // 保存された設定を読むまでは同じ大きさの空きだけ置く。読んだあとに
   // 初めてスイッチを出すので、開いた直後に左→右と動いて見えない

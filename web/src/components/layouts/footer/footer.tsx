@@ -68,7 +68,7 @@ function FooterPrimaryLinks() {
       "
       >
         {primaryLinks.map((link) => (
-          <li key={link.label}>
+          <li key={link.label} translate={link.untranslated ? "no" : undefined}>
             <Link
               href={link.href as Route}
               target={link.external ? "_blank" : undefined}

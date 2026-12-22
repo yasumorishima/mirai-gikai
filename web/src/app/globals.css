@@ -505,6 +505,11 @@ button {
 [data-difficulty-content] {
   transition: opacity 0.25s ease;
 }
+/* ブラウザの翻訳で訳しているあいだは、折り返さない指定を外す（訳した文は長く、枠からはみ出す） */
+html[data-translated] main .whitespace-nowrap {
+  white-space: normal;
+}
+
 html[data-difficulty-changing] [data-difficulty-content] {
   opacity: 0.3;
 }

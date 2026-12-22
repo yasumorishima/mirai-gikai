@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
@@ -16,7 +17,12 @@ interface BillOrdinanceHistoryProps {
 const SHOWN = 5;
 
 function Item({ item }: { item: OrdinanceHistoryItem }) {
-  const where = [item.sessionName, item.bill_number].filter(Boolean).join("・");
+  const where = [
+    item.sessionName && withWesternYear(item.sessionName),
+    item.bill_number,
+  ]
+    .filter(Boolean)
+    .join("・");
   const body = (
     <>
       <span className="text-xs text-mirai-text-secondary">{where}</span>

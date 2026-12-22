@@ -9,6 +9,7 @@ import { MainLayout } from "@/components/layouts/main-layout";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 import { RubyfulInitializer } from "@/lib/rubyful";
+import { SKIP_LINK_LABEL } from "@/lib/translation/page-translation";
 
 export default function MainGroupLayout({
   children,
@@ -33,7 +34,7 @@ export default function MainGroupLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-primary-accent focus:shadow-md"
         >
-          本文へ移動
+          {SKIP_LINK_LABEL}
         </a>
         <Header />
         {/* 「本文へ移動」で移ったとき、本文のまわりに枠を出して、移ったことを目でも分かるように（マウスで押したときは出ない） */}

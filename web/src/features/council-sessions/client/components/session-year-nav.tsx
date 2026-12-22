@@ -44,7 +44,7 @@ function SessionButtons({
           <li key={session.slug}>
             <Link
               href={routes.sessionBills(session.slug)}
-              aria-label={`${session.label}（${session.name}）の議案一覧`}
+              aria-label={`${session.label}（${withWesternYear(session.name)}）の議案一覧`}
               aria-current={isCurrent ? "page" : undefined}
               className={`inline-flex h-11 min-w-[4.5em] items-center justify-center rounded-full border px-3 text-base font-bold ${
                 isCurrent
