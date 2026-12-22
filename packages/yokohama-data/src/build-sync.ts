@@ -483,10 +483,12 @@ export function stripFiscalYear(number: string): string {
 
 function statusNote(bill: ScrapedBill): string | null {
   const parts: string[] = [];
-  // 列挙型にそのまま当てはまらない表記は原文を残す
+  // 列挙型にそのまま当てはまらない表記は原文を残す（サイトの札はこれを見て言葉を選ぶ）
   if (
     bill.result &&
-    /撤回|取り下げ|取下げ|附帯意見|継続|答申|追認/.test(bill.result)
+    /撤回|取り下げ|取下げ|附帯意見|継続|答申|追認|認定|同意|承認/.test(
+      bill.result
+    )
   ) {
     parts.push(bill.result);
   }
