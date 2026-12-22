@@ -7,6 +7,7 @@ import type {
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
 import { SessionYearNav } from "../../client/components/session-year-nav";
@@ -64,7 +65,7 @@ export function CouncilSessionBillList({
           className="mb-3 print:hidden"
         />
         <h1 className="text-[1.375rem] font-bold text-black leading-[1.48]">
-          {session.name}の議案
+          <Phrased text={`${withWesternYear(session.name)}の議案`} />
           <span className="ml-3 whitespace-nowrap">
             {unsummarized > 0 ? totalBillCount : bills.length}件
           </span>
@@ -127,7 +128,7 @@ export function CouncilSessionBillList({
       {/* 議会リンク */}
       {session.council_url && (
         <div className="flex items-center gap-1 text-[0.8125rem] font-medium text-mirai-text">
-          <span>{session.name}のすべての議案は</span>
+          <span>{withWesternYear(session.name)}のすべての議案は</span>
           <a
             href={session.council_url}
             target="_blank"

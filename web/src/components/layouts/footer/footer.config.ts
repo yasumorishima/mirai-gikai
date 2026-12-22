@@ -6,6 +6,8 @@ export type FooterLink = {
   label: string;
   href: string;
   external?: boolean;
+  /** ブラウザの翻訳で訳さない */
+  untranslated?: boolean;
 };
 
 export type FooterPolicyLink = {
@@ -19,6 +21,12 @@ export const primaryLinks: FooterLink[] = [
     // 英語の飾りは使わず、行き先を日本語で書く
     label: "トップページ",
     href: routes.home(),
+  },
+  {
+    // 日本語が読みにくい人が見つけられるように、その言葉で書く
+    label: "English・中文・한국어",
+    href: routes.languages(),
+    untranslated: true,
   },
   ...(siteConfig.externalLinks.aboutNote
     ? [

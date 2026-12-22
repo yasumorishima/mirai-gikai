@@ -9,6 +9,8 @@ const RUBY_TARGET_TAGS = "p,h1,h2,h3,h4,h5,h6,li,td,th,span,a";
  * 時点で中は書き換わるのに問い合わせだけ増え（トップで 580 件のうち 432 件）、
  * 返事を待ちきれずに 1 つも付かなかった。そこで、ほかの入れ物の中に無い
  * 外側の要素だけを選ぶ（中の文は外側と一緒に付く）。
+ * lang の付いた所（いろいろな言葉での案内）は、中国語などの漢字に日本語の
+ * ふりがなが付いてしまうので選ばない。
  * `:is()` を使えないブラウザでは、これまでどおりすべてを選ぶ。
  */
 export function rubyTargetSelector(supportsIs: boolean): string {
@@ -17,5 +19,5 @@ export function rubyTargetSelector(supportsIs: boolean): string {
       .map((tag) => `main ${tag}`)
       .join(", ");
   }
-  return `main :is(${RUBY_TARGET_TAGS}):not(:is(${RUBY_TARGET_TAGS}) *)`;
+  return `main :is(${RUBY_TARGET_TAGS}):not(:is(${RUBY_TARGET_TAGS}) *, main [lang], main [lang] *)`;
 }

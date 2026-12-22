@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   createBatchRubyFetch,
   groupByLength,
@@ -105,6 +105,32 @@ describe("createBatchRubyFetch", () => {
     );
     expect(sent.slice(1)).toEqual(["<b>議</b>案"]);
     expect(await Promise.all(responses.map(textOf))).toEqual(texts);
+  });
+
+  it("止めているあいだは送らず、待つうちに止まったら空の文を返す", async () => {
+    let paused = true;
+    const base = vi.fn(async () => {
+      paused = true;
+      return new Response(JSON.stringify({ data: { text: "議案" } }));
+    });
+    const batched = createBatchRubyFetch(
+      base,
+      () => false,
+      () => paused
+    );
+    expect(await textOf(await batched(API, init("議案")))).toBe("");
+    expect(base).not.toHaveBeenCalled();
+    paused = false;
+    expect(await textOf(await batched(API, init("議案")))).toBe("");
+    expect(base).toHaveBeenCalledTimes(1);
+
+    // 待つうちに止まり、通信も失敗したとき
+    paused = false;
+    base.mockImplementationOnce(async () => {
+      paused = true;
+      throw new TypeError("Failed to fetch");
+    });
+    expect(await textOf(await batched(API, init("議案")))).toBe("");
   });
 
   it("返事に文が無いときは、画面に出さずに送り直す", async () => {

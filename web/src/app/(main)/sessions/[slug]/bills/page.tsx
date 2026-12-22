@@ -9,6 +9,7 @@ import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import { CouncilSessionBillList } from "@/features/council-sessions/server/components/council-session-bill-list";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: `${session.name}の議案一覧 | ${siteConfig.siteName}`,
-    description: `${session.name}（${session.start_date}〜${session.end_date}）に上程された議案の一覧です。`,
+    title: `${withWesternYear(session.name)}の議案一覧 | ${siteConfig.siteName}`,
+    description: `${withWesternYear(session.name)}（${session.start_date}〜${session.end_date}）に上程された議案の一覧です。`,
   };
 }
 

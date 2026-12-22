@@ -90,6 +90,15 @@ describe("withWesternYear", () => {
     expect(withWesternYear("平成31年")).toBe("平成31年（2019年）");
   });
 
+  it("定例会の名前にも、年のあとに添える（もう付いていれば重ねない）", () => {
+    expect(withWesternYear("令和8年第4回定例会")).toBe(
+      "令和8年（2026年）第4回定例会"
+    );
+    expect(withWesternYear("令和8年（2026年）第4回定例会")).toBe(
+      "令和8年（2026年）第4回定例会"
+    );
+  });
+
   it("和暦でなければそのまま", () => {
     expect(withWesternYear("2018年")).toBe("2018年");
   });

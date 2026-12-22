@@ -1,5 +1,6 @@
 import { ListChecks } from "lucide-react";
 import { IconLabel } from "@/components/icon-label";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { SummaryProgress } from "../../shared/utils/summary-progress";
 
@@ -63,7 +64,7 @@ export function SummaryProgressSection({
           {progress.oldestSessionName && progress.newestSessionName && (
             <p>
               <Phrased
-                text={`数えているのは${progress.oldestSessionName}から${progress.newestSessionName}までの議案です。`}
+                text={`数えているのは${withWesternYear(progress.oldestSessionName)}から${withWesternYear(progress.newestSessionName)}までの議案です。`}
               />
             </p>
           )}
@@ -71,10 +72,10 @@ export function SummaryProgressSection({
             <Phrased
               text={
                 (completeSinceName
-                  ? `${completeSinceName}以降の議案には、すべて要約があります。`
+                  ? `${withWesternYear(completeSinceName)}以降の議案には、すべて要約があります。`
                   : "") +
                 (inProgress
-                  ? `いまは${inProgress.name}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
+                  ? `いまは${withWesternYear(inProgress.name)}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
                   : "すべての議案に要約があります。")
               }
             />

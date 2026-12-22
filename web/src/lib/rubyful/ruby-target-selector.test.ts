@@ -33,6 +33,15 @@ describe("rubyTargetSelector", () => {
     expect(inner?.matches(rubyTargetSelector(true))).toBe(false);
   });
 
+  it("lang の付いた所は選ばない", () => {
+    document.documentElement.lang = "ja";
+    document.body.innerHTML = `
+      <main><p id="ja">横浜市会</p>
+      <section lang="zh-Hans"><h2 id="zh">横滨市会</h2></section>
+      <p id="ko" lang="ko">요코하마</p></main>`;
+    expect(ids(rubyTargetSelector(true))).toEqual(["ja"]);
+  });
+
   it(":is() を使えないときは、これまでどおり中の要素も選ぶ", () => {
     setup();
     expect(ids(rubyTargetSelector(false))).toEqual([

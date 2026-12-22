@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
 import { BillCard } from "../../client/components/bill-list/bill-card";
 import type { BillWithContent } from "../../shared/types";
@@ -57,7 +58,7 @@ export function CurrentSessionBillsSection({
             }
             className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 transition-opacity hover:opacity-80"
           >
-            <span>{sessionName}の議案</span>
+            <span>{withWesternYear(sessionName)}の議案</span>
             <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-normal text-mirai-text-secondary underline underline-offset-2">
               <span>日程を見る</span>
               <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
@@ -85,7 +86,7 @@ export function CurrentSessionBillsSection({
           <Card className="border border-black hover:bg-gray-50 transition-colors cursor-pointer">
             <CardContent className="flex items-center justify-between py-4 px-5">
               <span className="font-bold text-base text-black">
-                {sessionName}の議案をすべて見る
+                {withWesternYear(sessionName)}の議案をすべて見る
               </span>
               <ChevronRight className="h-5 w-5 text-gray-400 flex-shrink-0" />
             </CardContent>

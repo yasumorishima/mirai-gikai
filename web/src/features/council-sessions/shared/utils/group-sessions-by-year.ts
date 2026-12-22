@@ -82,13 +82,14 @@ export function groupSessionsByYear(
 }
 
 /**
- * 「令和8年」→「令和8年（2026年）」。和暦だけだと西暦の年が分からない人がいるため。
- * 和暦でなければそのまま返す。
+ * 「令和8年」→「令和8年（2026年）」、「令和8年第4回定例会」→「令和8年（2026年）第4回定例会」。
+ * 和暦だけだと西暦の年が分からない人がいるため（ブラウザの翻訳でも、和暦だけだと
+ * 「令和8年」が 2020 年と訳される）。和暦で始まらなければそのまま返す。
  */
-export function withWesternYear(year: string): string {
-  const m = year.match(/^(令和|平成)(元|\d+)年$/);
-  if (!m) return year;
+export function withWesternYear(name: string): string {
+  const m = name.match(/^(令和|平成)(元|\d+)年(?!（)/);
+  if (!m) return name;
   const n = m[2] === "元" ? 1 : Number(m[2]);
   const western = (m[1] === "令和" ? 2018 : 1988) + n;
-  return `${year}（${western}年）`;
+  return `${m[0]}（${western}年）${name.slice(m[0].length)}`;
 }
