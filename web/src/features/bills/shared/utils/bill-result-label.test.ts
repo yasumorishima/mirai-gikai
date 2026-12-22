@@ -97,8 +97,30 @@ describe("getResultLabel", () => {
     }
   });
 
+  it("認定・同意・承認・追認は、市のページの言葉のまま", () => {
+    for (const result of ["認定", "同意", "承認", "追認"]) {
+      for (const status_note of [
+        result,
+        `継続審査／${result}`,
+        `附帯意見を付し${result}`,
+      ]) {
+        expect(
+          getResultLabel({
+            status: "approved",
+            status_note,
+            bill_number: "市第1号議案",
+          })
+        ).toBe(result);
+      }
+    }
+  });
+
   it("可決の議案は、備考があっても null（今までの「可決」）", () => {
-    for (const status_note of [null, "附帯意見を付し可決", "追認"]) {
+    for (const status_note of [
+      null,
+      "附帯意見を付し可決",
+      "修正の動議（架空君ほか3名）：同意",
+    ]) {
       expect(
         getResultLabel({
           status: "approved",

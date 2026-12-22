@@ -227,6 +227,21 @@ describe("buildSyncPayload", () => {
     expect(() => buildSyncPayload([])).toThrow();
   });
 
+  it("可決のほかの、認めたという結果は原文を status_note に残す（サイトの札が見る）", () => {
+    for (const result of ["認定", "同意", "承認", "追認"]) {
+      const row = buildSyncPayload([
+        session("r03-2", [
+          bill({
+            billNumber: "市第1号議案",
+            submittedOn: "2021-05-20",
+            result,
+          }),
+        ]),
+      ]).bills[0];
+      expect(row).toMatchObject({ status: "approved", status_note: result });
+    }
+  });
+
   it("諮問への答申は、原文を status_note に残す（サイトの札「異議なしと答申」が見る）", () => {
     const row = buildSyncPayload([
       session("r03-2", [
