@@ -8,12 +8,12 @@ import {
   findPublishedBillsWithContents,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
-import { withOppositionNotes } from "./get-bill-votes";
+import { withVoteFacts } from "./get-bill-votes";
 
 export async function getBills(): Promise<BillWithContent[]> {
   // キャッシュ外でcookiesにアクセス
   const difficultyLevel = await getDifficultyLevel();
-  return withOppositionNotes(await _getCachedBills(difficultyLevel));
+  return withVoteFacts(await _getCachedBills(difficultyLevel));
 }
 
 const _getCachedBills = unstable_cache(

@@ -23,15 +23,18 @@ export function BillStatusMini({
   status,
   resultLabel,
   billName,
+  noCommittee,
 }: {
   status: BillStatusEnum;
   /** 結果の言葉を差し替えるとき（撤回・不採択など・getResultLabel） */
   resultLabel?: string | null;
   /** 議案の正式な名前（委員会にかけない議案を見分けるのに使う） */
   billName: string;
+  /** 賛否の記録に委員会の報告が無い（decidedWithoutCommittee） */
+  noCommittee?: boolean;
 }) {
   const current = getCurrentStep(status);
-  const skipped = getSkippedStages(status, resultLabel, billName);
+  const skipped = getSkippedStages(status, resultLabel, billName, noCommittee);
   const labels = [
     "上程",
     "委員会",

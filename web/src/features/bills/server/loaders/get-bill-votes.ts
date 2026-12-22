@@ -5,6 +5,7 @@ import billVotes from "../../../../../../data/yokohama/bill-votes.json";
 import type { BillWithContent } from "../../shared/types";
 import type { BillVote } from "../../shared/types/bill-vote";
 import {
+  decidedWithoutCommittee,
   oppositionNote,
   orderVotes,
 } from "../../shared/utils/bill-vote-summary";
@@ -14,12 +15,14 @@ export function getBillVotes(billId: string): BillVote[] {
   return votes ? orderVotes(votes) : [];
 }
 
-/** 一覧のカード用に、反対した会派の一行（opposition_note）を付ける */
-export function withOppositionNotes<T extends BillWithContent>(
-  bills: T[]
-): T[] {
-  return bills.map((bill) => ({
-    ...bill,
-    opposition_note: oppositionNote(getBillVotes(bill.id)),
-  }));
+/** 一覧のカード用に、賛否の記録から分かること（反対した会派の一行・委員会にかけたか）を付ける */
+export function withVoteFacts<T extends BillWithContent>(bills: T[]): T[] {
+  return bills.map((bill) => {
+    const votes = getBillVotes(bill.id);
+    return {
+      ...bill,
+      opposition_note: oppositionNote(votes),
+      no_committee: decidedWithoutCommittee(votes),
+    };
+  });
 }

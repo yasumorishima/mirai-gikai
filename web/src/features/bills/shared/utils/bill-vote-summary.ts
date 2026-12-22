@@ -133,6 +133,17 @@ export function isBeforeVoteRecords(
   return sessionStartDate.slice(0, 10) < VOTES_AVAILABLE_FROM;
 }
 
+/**
+ * 委員会にかけず本会議だけで決めたか。市の賛否一覧は、委員会にかけた議案に必ず委員会の報告を
+ * 書くので、議案そのものの採決に報告が無ければかけていない（人事の議案と、多くの議員提出議案）。
+ * 逆は言えない（委員会にかけていないと見られる議員提出議案に、報告が書かれていることがある）。
+ * 賛否の記録が無ければ分からないので false
+ */
+export function decidedWithoutCommittee(votes: BillVote[]): boolean {
+  const main = votes.filter((v) => v.motion === "main");
+  return main.length > 0 && main.every((v) => !v.committeeReport);
+}
+
 /** カードに並べる会派の数の上限（残りは「ほか◯」） */
 const CARD_FACTION_LIMIT = 3;
 

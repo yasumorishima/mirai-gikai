@@ -15,6 +15,7 @@ import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disc
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import type { BillWithContent } from "../../../shared/types";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
+import { decidedWithoutCommittee } from "../../../shared/utils/bill-vote-summary";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
@@ -101,6 +102,7 @@ export async function BillDetailLayout({
               statusNote={bill.status_note}
               resultLabel={getResultLabel(bill)}
               billName={bill.name}
+              noCommittee={decidedWithoutCommittee(votes)}
             />
           </div>
 

@@ -69,6 +69,7 @@ export function CompactBillCard({
               status={bill.status}
               resultLabel={getResultLabel(bill)}
               billName={bill.name}
+              noCommittee={bill.no_committee}
             />
           )}
           <OppositionNote note={bill.opposition_note} />

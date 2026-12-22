@@ -17,6 +17,8 @@ interface BillStatusProgressProps {
   resultLabel?: string | null;
   /** 議案の正式な名前（委員会にかけない議案を見分けるのに使う） */
   billName: string;
+  /** 賛否の記録に委員会の報告が無い（decidedWithoutCommittee） */
+  noCommittee?: boolean;
 }
 
 interface StatusBadgeProps {
@@ -117,10 +119,11 @@ export function BillStatusProgress({
   statusNote,
   resultLabel,
   billName,
+  noCommittee,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
-  const skipped = getSkippedStages(status, resultLabel, billName);
+  const skipped = getSkippedStages(status, resultLabel, billName, noCommittee);
   const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
   const note = progressNote(statusNote, resultLabel);
 

@@ -9,7 +9,7 @@ import {
   findFeaturedBillsWithContents,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
-import { withOppositionNotes } from "./get-bill-votes";
+import { withVoteFacts } from "./get-bill-votes";
 
 /**
  * 注目の議案を取得する
@@ -21,7 +21,7 @@ export async function getFeaturedBills(): Promise<BillWithContent[]> {
   const difficultyLevel = await getDifficultyLevel();
   const activeSession = await getActiveCouncilSession();
 
-  return withOppositionNotes(
+  return withVoteFacts(
     await _getCachedFeaturedBills(difficultyLevel, activeSession?.id ?? null)
   );
 }
