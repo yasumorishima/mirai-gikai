@@ -23,6 +23,7 @@ import {
 } from "./parse-schedule";
 import { parseSessionIndex, parseSessionPage } from "./parse-session";
 import { writeSessionResults } from "./session-results";
+import { applySourceCorrections } from "./source-corrections";
 import type { ScheduleFile, ScrapedSession } from "./types";
 
 export const INDEX_URL = "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/";
@@ -109,10 +110,11 @@ async function main() {
   for (const target of targets) {
     await sleep(WAIT_MS);
     try {
-      const { session, content } = parseSessionPage(
+      const { session: parsed, content } = parseSessionPage(
         await fetchHtml(target.url),
         target.url
       );
+      const session = applySourceCorrections(parsed);
       if (session.slug !== target.name.slug) {
         throw new Error(
           `一覧（${target.name.slug}）とページ（${session.slug}）の会期が一致しません`
