@@ -29,7 +29,17 @@ export function requestRubyRescan(doc: Document = document): void {
   window.setTimeout(() => marker.remove(), 0);
 }
 
-/** ふりがなを付けて、字の間も詰め終えた要素の中身 */
+const KANJI = /\p{Script=Han}/u;
+
+/** どの漢字にもふりがなが付いているか（一部だけ付いた要素・漢字の無い要素は false） */
+export function isFullyAnnotated(element: Element): boolean {
+  if (!element.querySelector(RUBY_RESULT)) return false;
+  const rest = element.cloneNode(true) as Element;
+  for (const ruby of rest.querySelectorAll("ruby")) ruby.remove();
+  return !KANJI.test(rest.textContent ?? "");
+}
+
+/** ふりがなを全部付けて、字の間も詰め終えた要素の中身 */
 let finishedContents: ReadonlySet<string> = new Set();
 
 /**
@@ -40,7 +50,7 @@ let finishedContents: ReadonlySet<string> = new Set();
 export function rememberFinishedContents(elements: Iterable<Element>): void {
   const contents = new Set<string>();
   for (const element of elements) {
-    if (element.querySelector(RUBY_RESULT)) contents.add(element.innerHTML);
+    if (isFullyAnnotated(element)) contents.add(element.innerHTML);
   }
   finishedContents = contents;
 }

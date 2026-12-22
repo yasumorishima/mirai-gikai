@@ -70,6 +70,15 @@ describe("rememberFinishedContents", () => {
     expect(isFinishedContent(`${done.innerHTML}議案`)).toBe(false);
   });
 
+  it("一部にしか付いていない要素は、付け終わったものにしない", () => {
+    document.body.innerHTML = `<p>${RUBY}を<b>傍聴</b>する</p><p>${RUBY}をみる</p>`;
+    rememberFinishedContents(document.querySelectorAll("p"));
+
+    const [partly, done] = document.querySelectorAll("p");
+    expect(isFinishedContent(partly.innerHTML)).toBe(false);
+    expect(isFinishedContent(done.innerHTML)).toBe(true);
+  });
+
   it("覚え直すと、前の中身は忘れる", () => {
     document.body.innerHTML = `<p>${RUBY}</p>`;
     const html = document.querySelector("p")?.innerHTML ?? "";

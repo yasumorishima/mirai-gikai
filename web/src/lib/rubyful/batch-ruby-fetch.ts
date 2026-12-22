@@ -5,7 +5,7 @@
  * 一度に付ける。問い合わせ先は HTTP/1.1 なので、ブラウザは同時に 6 件しか
  * 送れない。トップでは 85 件が順番待ちになり、付くまで 10 秒かかっていた。
  * 同じときに出た問い合わせの文を区切りの印でつないで送り、返事を分けて返す
- * （1 件ずつ送ったときと同じ結果になる）。
+ * （2026-12-22 にトップの 85 件で比べ、1 件ずつ送ったときと同じ結果だった）。
  */
 
 const RUBY_API_PATH = "/api/v1/ruby";
@@ -89,17 +89,30 @@ export function createBatchRubyFetch(
   const sendOne = ({ input, init, resolve }: Waiting) =>
     resolve(baseFetch(input, init));
 
+  const failAll = (group: Waiting[], reason: unknown) => {
+    for (const w of group) w.resolve(Promise.reject(reason));
+  };
+
   const sendGroup = async (group: Waiting[]) => {
     if (group.length === 1) return sendOne(group[0]);
     const [{ input, init, request }] = group;
+    let response: Response;
     try {
-      const response = await baseFetch(input, {
+      response = await baseFetch(input, {
         ...init,
         body: JSON.stringify({
           ...request,
           text: group.map((w) => w.request.text).join(CUT),
         }),
       });
+    } catch (error) {
+      // つながらない。1 件ずつ送って混雑を増やさず、Rubyful のやり直しに任せる
+      return failAll(group, error);
+    }
+    if (response.status === 429 || response.status === 503) {
+      return failAll(group, new Error(`HTTP ${response.status}`));
+    }
+    try {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const texts = String((await response.json())?.data?.text).split(CUT);
       if (texts.length !== group.length) throw new Error("数が合わない");
@@ -107,7 +120,7 @@ export function createBatchRubyFetch(
         w.resolve(rubyResponse(texts[i]));
       });
     } catch {
-      // まとめて送れなかったら、これまでどおり 1 件ずつ送る
+      // まとめた文を受け付けてもらえなかったら、 1 件ずつ送る
       group.forEach(sendOne);
     }
   };
