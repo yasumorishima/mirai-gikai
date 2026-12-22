@@ -8,6 +8,8 @@ import {
   isStepDone,
   isWithdrawnResult,
   lastStepLabel,
+  miniResultLabel,
+  progressNote,
   skipsDeliberation,
 } from "./bill-progress";
 
@@ -184,7 +186,35 @@ describe("lastStepLabel", () => {
     expect(lastStepLabel("rejected", "撤回", "可決\n/否決")).toBe("撤回");
   });
 
+  test("諮問への答申は 2 行にする", () => {
+    expect(lastStepLabel("approved", "異議なしと答申", "可決\n/否決")).toBe(
+      "異議なし\nと答申"
+    );
+  });
+
   test("報告の了承は「了承」（可決・否決のどちらでもない）", () => {
     expect(lastStepLabel("reported", null, "可決\n/否決")).toBe("了承");
+  });
+});
+
+describe("progressNote", () => {
+  test("札の言葉と同じ意味の原文は出さない", () => {
+    expect(progressNote("撤回", "撤回")).toBeNull();
+    expect(progressNote("異議のない旨答申", "異議なしと答申")).toBeNull();
+    expect(progressNote(null, null)).toBeNull();
+  });
+
+  test("ほかの備考はそのまま出す", () => {
+    expect(progressNote("附帯意見を付し可決", null)).toBe("附帯意見を付し可決");
+    expect(progressNote("継続審査／異議のない旨答申", "異議なしと答申")).toBe(
+      "継続審査／異議のない旨答申"
+    );
+  });
+});
+
+describe("miniResultLabel", () => {
+  test("長い答申の言葉だけ短くする", () => {
+    expect(miniResultLabel("異議なしと答申")).toBe("異議なし");
+    expect(miniResultLabel("不採択")).toBe("不採択");
   });
 });

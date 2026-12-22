@@ -14,7 +14,7 @@ import { BillDetailClient } from "../../../client/components/bill-detail/bill-de
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import type { BillWithContent } from "../../../shared/types";
-import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
@@ -99,7 +99,7 @@ export async function BillDetailLayout({
             <BillStatusProgress
               status={bill.status}
               statusNote={bill.status_note}
-              resultLabel={getRejectedResultLabel(bill)}
+              resultLabel={getResultLabel(bill)}
             />
           </div>
 

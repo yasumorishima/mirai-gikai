@@ -4,7 +4,7 @@ import type { BillStatusEnum } from "../../../shared/types";
 interface BillStatusBadgeProps {
   status: BillStatusEnum;
   className?: string;
-  /** 結果の言葉を差し替えるとき（撤回・不採択など・getRejectedResultLabel） */
+  /** 結果の言葉を差し替えるとき（撤回・不採択など・getResultLabel） */
   resultLabel?: string | null;
 }
 

@@ -2,6 +2,7 @@ import type { BillStatusEnum } from "../../../shared/types";
 import {
   getCurrentStep,
   isStepDone,
+  miniResultLabel,
   skipsDeliberation,
 } from "../../../shared/utils/bill-progress";
 
@@ -22,7 +23,7 @@ export function BillStatusMini({
   resultLabel,
 }: {
   status: BillStatusEnum;
-  /** 結果の言葉を差し替えるとき（撤回・不採択など・getRejectedResultLabel） */
+  /** 結果の言葉を差し替えるとき（撤回・不採択など・getResultLabel） */
   resultLabel?: string | null;
 }) {
   const current = getCurrentStep(status);
@@ -78,7 +79,7 @@ export function BillStatusMini({
                       : "text-gray-500"
                 }`}
               >
-                {label}
+                {miniResultLabel(label)}
               </span>
             </div>
           );

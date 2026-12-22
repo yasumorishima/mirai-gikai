@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
-import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import {
   getBillImage,
   getBillImageLabel,
@@ -76,7 +76,7 @@ export function BillCard({ bill }: BillCardProps) {
               <div className="flex flex-row gap-4">
                 <BillStatusBadge
                   status={bill.status}
-                  resultLabel={getRejectedResultLabel(bill)}
+                  resultLabel={getResultLabel(bill)}
                   className="w-fit"
                 />
                 <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -87,7 +87,7 @@ export function BillCard({ bill }: BillCardProps) {
               </div>
               <BillStatusMini
                 status={bill.status}
-                resultLabel={getRejectedResultLabel(bill)}
+                resultLabel={getResultLabel(bill)}
               />
               <OppositionNote note={bill.opposition_note} />
               <RubySafeLineClamp

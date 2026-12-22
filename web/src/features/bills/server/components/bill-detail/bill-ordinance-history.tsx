@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
-import { getRejectedResultLabel } from "../../../shared/utils/bill-result-label";
+import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import type { OrdinanceHistoryItem } from "../../../shared/utils/ordinance-history";
 
 interface BillOrdinanceHistoryProps {
@@ -26,7 +26,7 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
       <span className="flex flex-wrap items-center gap-2">
         <BillStatusBadge
           status={item.status}
-          resultLabel={getRejectedResultLabel(item)}
+          resultLabel={getResultLabel(item)}
         />
         {!item.published && (
           <span className="text-xs text-mirai-text-secondary">
