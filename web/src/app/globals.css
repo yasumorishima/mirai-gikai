@@ -654,6 +654,18 @@ html[data-difficulty-changed] [data-difficulty-content] {
   fill: color-mix(in oklab, var(--ward) 68%, black);
   stroke: color-mix(in oklab, var(--ward) 68%, black);
 }
+/* 折りたたみの「開く」「閉じる」（fold-mark.tsx）。すぐ上の <details> が開いているかで切り替える */
+.fold-mark-close,
+details[open] > summary .fold-mark-open {
+  display: none;
+}
+details[open] > summary .fold-mark-close {
+  display: inline;
+}
+details[open] > summary .fold-mark-arrow {
+  rotate: 180deg;
+}
+
 /* 地図の区を押せることを知らせる手の絵（一度押すと消える） */
 .ward-hint {
   fill: var(--color-white);

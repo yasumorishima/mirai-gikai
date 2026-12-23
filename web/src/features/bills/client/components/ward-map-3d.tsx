@@ -21,6 +21,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
@@ -196,7 +197,12 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame || prefersReducedMotion()) return;
-    if (frame.getBoundingClientRect().top < window.innerHeight) return;
+    // 初めから見えているなら、立てたままにする。
+    // 畳んである間も位置は返るので、開いているかで見る（開いて見えたときに立ち上げる）
+    const folded = frame.closest("details")?.open === false;
+    if (!folded && frame.getBoundingClientRect().top < window.innerHeight) {
+      return;
+    }
     show(FLAT);
     waiting.current = true;
     const observer = new IntersectionObserver(
@@ -259,6 +265,8 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
     const frame = frameRef.current;
     if (!frame) return;
     const observer = new ResizeObserver(() => {
+      // 畳んである間に幅が 0 になるブラウザでは、字の大きさを決めない
+      if (frame.clientWidth === 0) return;
       const rem = getComputedStyle(document.documentElement).fontSize;
       setFrameSize({ width: frame.clientWidth, rem: Number.parseFloat(rem) });
     });
@@ -272,6 +280,8 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
   );
 
   if (!selected) return null;
+
+  const mostWard = topWard(total);
 
   const counts = years.find((y) => y.year === year)?.counts ?? total;
   const yearName = year === undefined ? "" : eraYear(year);
@@ -390,216 +400,247 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
   return (
     <section
       aria-labelledby="ward-map-heading"
-      className="flex flex-col gap-3 rounded-2xl bg-white p-4 print:hidden"
+      className="rounded-2xl bg-white print:hidden"
     >
-      <h2 id="ward-map-heading" className="text-lg font-bold leading-[1.48]">
-        <IconLabel icon={MapIcon}>立体地図で見る、区ごとの議案</IconLabel>
-      </h2>
-      <p className="text-base">
-        高い区ほど、その区の場所が出てくる議案が多くあります。
-      </p>
-
-      {years.length > 1 && (
-        <fieldset>
-          <legend className="mb-2 text-base font-bold">
-            年をえらぶ（令和）
-          </legend>
-          <div className="grid grid-cols-5 gap-2">
-            <YearButton
-              pressed={year === undefined}
-              onClick={() => pickYear(undefined)}
-            >
-              全部
-            </YearButton>
-            {years.map((y) => (
-              <YearButton
-                key={y.year}
-                label={`${eraYear(y.year)}（${y.year}年）`}
-                pressed={year === y.year}
-                onClick={() => pickYear(y.year)}
-              >
-                {eraYear(y.year).replace("令和", "")}
-              </YearButton>
-            ))}
-          </div>
-          <Button
-            variant="outline"
-            className="mt-2 h-11 w-full"
-            onClick={togglePlay}
+      {/* トップを短く保つため畳んでおく。閉じたままでも、いちばん多い区は読めるようにする */}
+      <details
+        onToggle={(e) => {
+          // 見ていない間に年が進まないように
+          if (!e.currentTarget.open) setPlaying(false);
+        }}
+      >
+        <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-4 [&::-webkit-details-marker]:hidden">
+          <h2
+            id="ward-map-heading"
+            className="text-lg font-bold leading-[1.48]"
           >
-            {playing ? <Square aria-hidden /> : <Play aria-hidden />}
-            {/* 文が変わるときは作り直す（ふりがなが付いた文字を書き換えないように） */}
-            <span key={playing ? "stop" : "play"}>
-              {playing ? "止める" : "古い年から順に見る"}
+            <IconLabel icon={MapIcon}>
+              <span className="inline-block">立体地図で見る、</span>
+              <span className="inline-block">区ごとの議案</span>
+            </IconLabel>
+          </h2>
+          <span className="row-span-2">
+            <FoldMark />
+          </span>
+          {mostWard && (
+            <span className="text-sm text-mirai-text">
+              {`いちばん多いのは${mostWard}の${total[mostWard]}件`}
             </span>
-          </Button>
-        </fieldset>
-      )}
-
-      {/* 順に見ているあいだ、地図のすぐ上でどの年かが分かるように */}
-      <p key={`year-${year}`} className="text-center text-lg font-bold">
-        {year === undefined ? "令和元年からの全部" : `${yearName}（${year}年）`}
-      </p>
-
-      <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-lg font-bold">
-        <Pointer className="size-6 shrink-0 text-primary-accent" aria-hidden />
-        <span>
-          <span className="inline-block">知りたい区を</span>
-          <span className="inline-block">押してください</span>
-        </span>
-      </p>
-
-      <div ref={frameRef} className="mx-auto w-full max-w-[34rem]">
-        {/* biome-ignore lint/a11y/useKeyWithClickEvents: キーボードと読み上げでは、下の「区の名前で選ぶ」を使う（地図は 1 枚の絵として読む） */}
-        <svg
-          role="img"
-          aria-label={`横浜市の18区を、${yearName || "令和元年から"}の議案の数だけ高くした立体の地図。${
-            top ? `いちばん多いのは${top}の${counts[top]}件です。` : ""
-          }区ごとの件数は「住んでいる区で探す」に並び、区を選ぶと年ごとの件数も出ます。`}
-          viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
-          // 回しても下の文が動かないよう、枠の形は変えない
-          className="aspect-square w-full touch-pan-y touch-pinch-zoom select-none"
-          onClick={onMapClick}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-        >
-          {map.blocks.map((block) => (
-            <g
-              key={block.ward}
-              data-ward={block.ward}
-              className="ward-block"
-              style={
-                {
-                  "--ward":
-                    block.ward === selected
-                      ? "var(--mirai-star)"
-                      : levelColor(block.level),
-                } as CSSProperties
-              }
-            >
-              <path className="ward-block-light" d={block.sides.light} />
-              <path className="ward-block-dark" d={block.sides.dark} />
-              <path className="ward-block-top" d={block.top} />
-            </g>
-          ))}
-          {labels.map((label) => (
-            <text
-              key={label.ward}
-              x={label.x}
-              y={label.y}
-              textAnchor="middle"
-              className="ward-label font-bold"
-              fontSize={labelSize}
-              strokeWidth={labelSize * 0.24}
-            >
-              {label.name}
-              {label.count !== undefined && (
-                <tspan x={label.x} dy={labelSize}>
-                  {label.count}
-                </tspan>
-              )}
-            </text>
-          ))}
-          {/* 平らなまま立ち上がるのを待つ間は出さない（画面に入ってから動くように） */}
-          {untouched && heights !== FLAT && hintAt && (
-            <Pointer
-              aria-hidden
-              className="ward-hint"
-              x={hintAt.x - labelSize * 0.4}
-              y={hintAt.y + labelSize * 1.1}
-              width={labelSize * 2.4}
-              height={labelSize * 2.4}
-            />
           )}
-        </svg>
-      </div>
+        </summary>
+        <div className="flex flex-col gap-3 px-4 pb-4">
+          <p className="text-base">
+            高い区ほど、その区の場所が出てくる議案が多くあります。
+          </p>
 
-      {/* 押した結果は、押した指のすぐ下で見えるように、地図の次に置く */}
-      {/* 区や年を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように） */}
-      {selectedCount > 0 ? (
-        <Link
-          key={`${selected}-${year}`}
-          href={routes.searchByWard(selected, year) as Route}
-          className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
-        >
-          <span>
-            <span className="inline-block">
-              {yearName && `${yearName}の`}
-              {selected}の議案
-            </span>{" "}
-            <span className="inline-block">{selectedCount}件を見る</span>
-          </span>
-          <ChevronRight
-            className="size-5 shrink-0 text-primary-accent"
-            aria-hidden
-          />
-        </Link>
-      ) : (
-        <p
-          key={`${selected}-${year}`}
-          className="flex min-h-14 items-center rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold"
-        >
-          {`${yearName && `${yearName}の`}${selected}の議案はありません`}
-        </p>
-      )}
+          {years.length > 1 && (
+            <fieldset>
+              <legend className="mb-2 text-base font-bold">
+                年をえらぶ（令和）
+              </legend>
+              <div className="grid grid-cols-5 gap-2">
+                <YearButton
+                  pressed={year === undefined}
+                  onClick={() => pickYear(undefined)}
+                >
+                  全部
+                </YearButton>
+                {years.map((y) => (
+                  <YearButton
+                    key={y.year}
+                    label={`${eraYear(y.year)}（${y.year}年）`}
+                    pressed={year === y.year}
+                    onClick={() => pickYear(y.year)}
+                  >
+                    {eraYear(y.year).replace("令和", "")}
+                  </YearButton>
+                ))}
+              </div>
+              <Button
+                variant="outline"
+                className="mt-2 h-11 w-full"
+                onClick={togglePlay}
+              >
+                {playing ? <Square aria-hidden /> : <Play aria-hidden />}
+                {/* 文が変わるときは作り直す（ふりがなが付いた文字を書き換えないように） */}
+                <span key={playing ? "stop" : "play"}>
+                  {playing ? "止める" : "古い年から順に見る"}
+                </span>
+              </Button>
+            </fieldset>
+          )}
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <label htmlFor="ward-map-select" className="shrink-0 text-base">
-          <span>区の名前で選ぶ</span>
-        </label>
-        <select
-          id="ward-map-select"
-          value={selected}
-          onChange={(e) => select(e.target.value)}
-          className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-mirai-border bg-white px-3 text-base"
-        >
-          {SHAPES.map(({ ward }) => (
-            <option key={ward} value={ward}>
-              {`${ward}（${counts[ward] ?? 0}件）`}
-            </option>
-          ))}
-        </select>
-      </div>
+          {/* 順に見ているあいだ、地図のすぐ上でどの年かが分かるように */}
+          <p key={`year-${year}`} className="text-center text-lg font-bold">
+            {year === undefined
+              ? "令和元年からの全部"
+              : `${yearName}（${year}年）`}
+          </p>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => turn(TURN_STEP)}>
-            <RotateCw aria-hidden />
-            <span>左へ回す</span>
-          </Button>
-          <Button variant="outline" onClick={() => turn(-TURN_STEP)}>
-            <RotateCcw aria-hidden />
-            <span>右へ回す</span>
-          </Button>
-        </div>
-        <p className="flex items-center gap-2 text-sm">
-          <span>少ない</span>
-          <span className="flex" aria-hidden>
-            {Array.from({ length: WARD_LEVELS }, (_, level) => (
-              <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: 段の番号そのもの
-                key={level}
-                className="h-4 w-5"
-                style={{ backgroundColor: levelColor(level) }}
+          <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-lg font-bold">
+            <Pointer
+              className="size-6 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+            <span>
+              <span className="inline-block">知りたい区を</span>
+              <span className="inline-block">押してください</span>
+            </span>
+          </p>
+
+          <div ref={frameRef} className="mx-auto w-full max-w-[34rem]">
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: キーボードと読み上げでは、下の「区の名前で選ぶ」を使う（地図は 1 枚の絵として読む） */}
+            <svg
+              role="img"
+              aria-label={`横浜市の18区を、${yearName || "令和元年から"}の議案の数だけ高くした立体の地図。${
+                top ? `いちばん多いのは${top}の${counts[top]}件です。` : ""
+              }区ごとの件数は「住んでいる区で探す」に並び、区を選ぶと年ごとの件数も出ます。`}
+              viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
+              // 回しても下の文が動かないよう、枠の形は変えない
+              className="aspect-square w-full touch-pan-y touch-pinch-zoom select-none"
+              onClick={onMapClick}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+            >
+              {map.blocks.map((block) => (
+                <g
+                  key={block.ward}
+                  data-ward={block.ward}
+                  className="ward-block"
+                  style={
+                    {
+                      "--ward":
+                        block.ward === selected
+                          ? "var(--mirai-star)"
+                          : levelColor(block.level),
+                    } as CSSProperties
+                  }
+                >
+                  <path className="ward-block-light" d={block.sides.light} />
+                  <path className="ward-block-dark" d={block.sides.dark} />
+                  <path className="ward-block-top" d={block.top} />
+                </g>
+              ))}
+              {labels.map((label) => (
+                <text
+                  key={label.ward}
+                  x={label.x}
+                  y={label.y}
+                  textAnchor="middle"
+                  className="ward-label font-bold"
+                  fontSize={labelSize}
+                  strokeWidth={labelSize * 0.24}
+                >
+                  {label.name}
+                  {label.count !== undefined && (
+                    <tspan x={label.x} dy={labelSize}>
+                      {label.count}
+                    </tspan>
+                  )}
+                </text>
+              ))}
+              {/* 平らなまま立ち上がるのを待つ間は出さない（画面に入ってから動くように） */}
+              {untouched && heights !== FLAT && hintAt && (
+                <Pointer
+                  aria-hidden
+                  className="ward-hint"
+                  x={hintAt.x - labelSize * 0.4}
+                  y={hintAt.y + labelSize * 1.1}
+                  width={labelSize * 2.4}
+                  height={labelSize * 2.4}
+                />
+              )}
+            </svg>
+          </div>
+
+          {/* 押した結果は、押した指のすぐ下で見えるように、地図の次に置く */}
+          {/* 区や年を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように） */}
+          {selectedCount > 0 ? (
+            <Link
+              key={`${selected}-${year}`}
+              href={routes.searchByWard(selected, year) as Route}
+              className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
+            >
+              <span>
+                <span className="inline-block">
+                  {yearName && `${yearName}の`}
+                  {selected}の議案
+                </span>{" "}
+                <span className="inline-block">{selectedCount}件を見る</span>
+              </span>
+              <ChevronRight
+                className="size-5 shrink-0 text-primary-accent"
+                aria-hidden
               />
-            ))}
-          </span>
-          <span>多い</span>
-        </p>
-      </div>
+            </Link>
+          ) : (
+            <p
+              key={`${selected}-${year}`}
+              className="flex min-h-14 items-center rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold"
+            >
+              {`${yearName && `${yearName}の`}${selected}の議案はありません`}
+            </p>
+          )}
 
-      <div role="status" className="sr-only">
-        {announcement}
-      </div>
-      <p className="text-sm text-mirai-text-secondary">
-        要約に場所（施設・工事・道路など）の区が書かれた議案だけを数えています。市の全体にかかる議案は入っていません。年ごとの高さは、どの年も同じ物差しです（「全部」とはちがいます）。区の形は
-        <Link href={routes.photoCredits()} className="underline">
-          国のデータを加工
-        </Link>
-        したものです。
-      </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <label htmlFor="ward-map-select" className="shrink-0 text-base">
+              <span>区の名前で選ぶ</span>
+            </label>
+            <select
+              id="ward-map-select"
+              value={selected}
+              onChange={(e) => select(e.target.value)}
+              className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-mirai-border bg-white px-3 text-base"
+            >
+              {SHAPES.map(({ ward }) => (
+                <option key={ward} value={ward}>
+                  {`${ward}（${counts[ward] ?? 0}件）`}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={() => turn(TURN_STEP)}>
+                <RotateCw aria-hidden />
+                <span>左へ回す</span>
+              </Button>
+              <Button variant="outline" onClick={() => turn(-TURN_STEP)}>
+                <RotateCcw aria-hidden />
+                <span>右へ回す</span>
+              </Button>
+            </div>
+            <p className="flex items-center gap-2 text-sm">
+              <span>少ない</span>
+              <span className="flex" aria-hidden>
+                {Array.from({ length: WARD_LEVELS }, (_, level) => (
+                  <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: 段の番号そのもの
+                    key={level}
+                    className="h-4 w-5"
+                    style={{ backgroundColor: levelColor(level) }}
+                  />
+                ))}
+              </span>
+              <span>多い</span>
+            </p>
+          </div>
+
+          <div role="status" className="sr-only">
+            {announcement}
+          </div>
+          <p className="text-sm text-mirai-text-secondary">
+            要約に場所（施設・工事・道路など）の区が書かれた議案だけを数えています。市の全体にかかる議案は入っていません。年ごとの高さは、どの年も同じ物差しです（「全部」とはちがいます）。区の形は
+            <Link href={routes.photoCredits()} className="underline">
+              国のデータを加工
+            </Link>
+            したものです。
+          </p>
+        </div>
+      </details>
     </section>
   );
 }
