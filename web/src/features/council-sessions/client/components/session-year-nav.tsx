@@ -1,5 +1,6 @@
-import { ChevronDown, Landmark } from "lucide-react";
+import { Landmark } from "lucide-react";
 import Link from "next/link";
+import { FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
@@ -18,16 +19,7 @@ interface SessionYearNavProps {
 }
 
 const SUMMARY_CLASS =
-  "flex h-12 cursor-pointer list-none items-center justify-between text-base font-bold text-black [&::-webkit-details-marker]:hidden";
-
-function Chevron({ openClass }: { openClass: string }) {
-  return (
-    <ChevronDown
-      className={`h-5 w-5 transition-transform ${openClass}`}
-      aria-hidden
-    />
-  );
-}
+  "flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-bold text-black [&::-webkit-details-marker]:hidden";
 
 function SessionButtons({
   group,
@@ -90,23 +82,20 @@ export function SessionYearNav({
 
       {past.length > 0 && (
         <details
-          className="group/past border-t border-mirai-border"
+          className="border-t border-mirai-border"
           open={currentPastYear !== undefined}
         >
           <summary className={SUMMARY_CLASS}>
             <span>過去の年</span>
-            <Chevron openClass="group-open/past:rotate-180" />
+            <FoldMark />
           </summary>
           <ul className="flex flex-col pl-3">
             {past.map((group) => (
               <li key={group.year} className="border-t border-mirai-border">
-                <details
-                  className="group/year"
-                  open={group.year === currentPastYear}
-                >
+                <details open={group.year === currentPastYear}>
                   <summary className={SUMMARY_CLASS}>
                     <span>{withWesternYear(group.year)}</span>
-                    <Chevron openClass="group-open/year:rotate-180" />
+                    <FoldMark />
                   </summary>
                   <SessionButtons group={group} currentSlug={currentSlug} />
                 </details>

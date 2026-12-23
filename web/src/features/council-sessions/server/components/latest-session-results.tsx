@@ -1,6 +1,7 @@
-import { ChartNoAxesColumn, ChevronDown, ChevronRight } from "lucide-react";
+import { ChartNoAxesColumn, ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -40,17 +41,16 @@ export function LatestSessionResults({ sessions, today }: Props) {
       aria-labelledby="latest-results-heading"
       className="rounded-2xl bg-white"
     >
-      <details className="group">
+      <details>
         <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-4 [&::-webkit-details-marker]:hidden">
           <h2 id="latest-results-heading" className="text-lg font-bold">
             <IconLabel icon={ChartNoAxesColumn}>
               <Phrased text={`${withWesternYear(session.name)}の結果`} />
             </IconLabel>
           </h2>
-          <ChevronDown
-            className="row-span-2 size-5 shrink-0 transition-transform group-open:rotate-180"
-            aria-hidden
-          />
+          <span className="row-span-2">
+            <FoldMark />
+          </span>
           <span className="text-sm text-mirai-text">
             <Phrased text={foldedResultsLine(results, MAIN_RESULTS)} />
           </span>

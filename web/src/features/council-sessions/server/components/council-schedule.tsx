@@ -1,5 +1,6 @@
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
+import { FoldMark } from "@/components/fold-mark";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -166,14 +167,11 @@ function SessionSchedule({
       <details
         id={scheduleSessionAnchor(session.slug)}
         open={open}
-        className={`group rounded-2xl bg-white ${ANCHOR_CLASS}`}
+        className={`rounded-2xl bg-white ${ANCHOR_CLASS}`}
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
           {title}
-          <ChevronDown
-            className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
-            aria-hidden
-          />
+          <FoldMark />
         </summary>
         <div className="flex flex-col gap-4 px-5 pb-5">
           {period}

@@ -1,7 +1,8 @@
-import { ChevronDown, Tags } from "lucide-react";
+import { Tags } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
+import { FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { ThemeChip } from "../../shared/utils/theme-chips";
@@ -52,13 +53,10 @@ export function ThemeChipNav({
   if (collapsed) {
     return (
       <nav aria-label={heading}>
-        <details className="group/theme">
-          <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
+        <details>
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
             <IconLabel icon={Tags}>{heading}</IconLabel>
-            <ChevronDown
-              className="h-5 w-5 transition-transform group-open/theme:rotate-180"
-              aria-hidden
-            />
+            <FoldMark />
           </summary>
           <ThemeChipList chips={chips} activeTagId={activeTagId} />
         </details>

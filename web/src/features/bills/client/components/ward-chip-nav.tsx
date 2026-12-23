@@ -1,6 +1,7 @@
-import { ChevronDown, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { WardChip } from "../../shared/utils/bill-wards";
@@ -24,13 +25,10 @@ export function WardChipNav({
   if (chips.length === 0) return null;
   return (
     <nav aria-label={heading}>
-      <details className="group/ward">
-        <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
+      <details>
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
           <IconLabel icon={MapPin}>{heading}</IconLabel>
-          <ChevronDown
-            className="h-5 w-5 transition-transform group-open/ward:rotate-180"
-            aria-hidden
-          />
+          <FoldMark />
         </summary>
         <p className="mb-2 text-sm text-mirai-text-secondary">
           要約に場所（施設・工事・道路など）の区が書かれた議案だけです。市の全体にかかる議案は入っていません。
