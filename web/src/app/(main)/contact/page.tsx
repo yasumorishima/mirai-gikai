@@ -6,11 +6,14 @@ import {
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
 import { ContactForm } from "@/features/contact/client/components/contact-form";
+import { routes } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  title: `お問い合わせ | ${siteConfig.siteName}`,
+export const metadata: Metadata = pageMetadata({
+  title: "お問い合わせ",
   description: `${siteConfig.siteName}へのお問い合わせ`,
-};
+  path: routes.contact(),
+});
 
 export default function ContactPage() {
   return (

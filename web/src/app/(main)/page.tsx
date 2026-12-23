@@ -1,4 +1,5 @@
 import { ArrowDown, CalendarDays, ChevronRight, Search } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { IconLabel } from "@/components/icon-label";
@@ -35,6 +36,11 @@ import {
   WeatherStripSkeleton,
 } from "@/features/weather/server/components/weather-strip";
 import { routes } from "@/lib/routes";
+import { FEED_ALTERNATES } from "@/lib/seo/page-metadata";
+
+export const metadata: Metadata = {
+  alternates: { canonical: routes.home(), types: FEED_ALTERNATES },
+};
 
 export default async function Home() {
   const {

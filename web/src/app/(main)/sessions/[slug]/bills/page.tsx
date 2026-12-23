@@ -10,6 +10,9 @@ import { CouncilSessionBillList } from "@/features/council-sessions/server/compo
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { formatSessionPeriod } from "@/features/council-sessions/shared/utils/session-period";
+import { routes } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -23,10 +26,12 @@ export async function generateMetadata({ params }: Props) {
     return { title: "定例会が見つかりません" };
   }
 
-  return {
-    title: `${withWesternYear(session.name)}の議案一覧 | ${siteConfig.siteName}`,
-    description: `${withWesternYear(session.name)}（${session.start_date}〜${session.end_date}）に上程された議案の一覧です。`,
-  };
+  const name = withWesternYear(session.name);
+  return pageMetadata({
+    title: `${name}の議案一覧`,
+    description: `${siteConfig.councilName}の${name}（${formatSessionPeriod(session.start_date, session.end_date)}）に出された議案と、その結果の一覧です。やさしい言葉の説明つき。`,
+    path: routes.sessionBills(slug),
+  });
 }
 
 export default async function SessionBillsPage({ params }: Props) {
