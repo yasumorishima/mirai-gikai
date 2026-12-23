@@ -1,7 +1,7 @@
 import { MapPin } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
-import { FoldMark } from "@/components/fold-mark";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { WardChip } from "../../shared/utils/bill-wards";
@@ -26,7 +26,7 @@ export function WardChipNav({
   return (
     <nav aria-label={heading}>
       <details>
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-bold [&::-webkit-details-marker]:hidden">
+        <summary className={FOLD_SUMMARY_CLASS}>
           <IconLabel icon={MapPin}>{heading}</IconLabel>
           <FoldMark />
         </summary>

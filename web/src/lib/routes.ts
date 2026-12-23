@@ -11,6 +11,9 @@ export function scheduleSessionAnchor(slug: string) {
   return `session-${slug}`;
 }
 
+/** 探すページの、年ごとの棒の欄の id */
+export const YEAR_BARS_ANCHOR = "year-bars";
+
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
 export const feedPath = () => "/feed.xml" as const;
 
@@ -72,6 +75,11 @@ export const routes = {
     `/search?ward=${encodeURIComponent(ward)}${
       year ? `&year=${year}` : ""
     }` as const,
+  /** テーマ・区の議案を年で絞る（年の棒とその下の結果が見える所へ飛ぶ） */
+  searchByYear: (key: "tag" | "ward", value: string, year?: number) =>
+    `/search?${key}=${encodeURIComponent(value)}${
+      year ? `&year=${year}` : ""
+    }#${YEAR_BARS_ANCHOR}` as const,
   /** 探した結果のそのページ（結果の先頭へ飛ぶ） */
   searchPage: (
     key: "q" | "tag" | "ward",

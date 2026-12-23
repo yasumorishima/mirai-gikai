@@ -104,7 +104,7 @@ export function ReadAloudButton() {
       variant="outline"
       size="sm"
       onClick={speaking ? stop : start}
-      className="text-xs gap-1"
+      className="min-h-11 gap-1 text-sm"
     >
       {speaking ? (
         <Square className="size-4" aria-hidden="true" />

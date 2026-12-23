@@ -206,10 +206,11 @@ export default async function SearchPage({ searchParams }: Props) {
           <YearBarsNav
             years={years}
             current={year}
+            resultsId="results"
             hrefOf={(y) =>
               theme
-                ? routes.searchByTag(theme.id, y)
-                : routes.searchByWard(ward ?? "", y)
+                ? routes.searchByYear("tag", theme.id, y)
+                : routes.searchByYear("ward", ward ?? "", y)
             }
           />
         )}

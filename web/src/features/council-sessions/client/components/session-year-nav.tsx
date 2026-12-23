@@ -1,6 +1,6 @@
 import { Landmark } from "lucide-react";
 import Link from "next/link";
-import { FoldMark } from "@/components/fold-mark";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
@@ -17,9 +17,6 @@ interface SessionYearNavProps {
   /** 見出しの文言 */
   heading?: string;
 }
-
-const SUMMARY_CLASS =
-  "flex min-h-12 cursor-pointer list-none items-center justify-between text-base font-bold text-black [&::-webkit-details-marker]:hidden";
 
 function SessionButtons({
   group,
@@ -85,7 +82,7 @@ export function SessionYearNav({
           className="border-t border-mirai-border"
           open={currentPastYear !== undefined}
         >
-          <summary className={SUMMARY_CLASS}>
+          <summary className={FOLD_SUMMARY_CLASS}>
             <span>過去の年</span>
             <FoldMark />
           </summary>
@@ -93,7 +90,7 @@ export function SessionYearNav({
             {past.map((group) => (
               <li key={group.year} className="border-t border-mirai-border">
                 <details open={group.year === currentPastYear}>
-                  <summary className={SUMMARY_CLASS}>
+                  <summary className={FOLD_SUMMARY_CLASS}>
                     <span>{withWesternYear(group.year)}</span>
                     <FoldMark />
                   </summary>

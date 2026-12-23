@@ -1,5 +1,9 @@
 import { ChevronDown } from "lucide-react";
 
+/** FoldMark を右端に置く、1 行の <summary>。行のどこを押しても開く */
+export const FOLD_SUMMARY_CLASS =
+  "flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-black [&::-webkit-details-marker]:hidden";
+
 /**
  * 折りたたみ（<details>）の <summary> の右端に置く印。
  * 矢印だけでは押せると気づきにくいので、「開く」「閉じる」の文字を添える。

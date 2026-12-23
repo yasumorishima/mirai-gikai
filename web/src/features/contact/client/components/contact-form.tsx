@@ -141,7 +141,7 @@ export function ContactForm() {
           {...invalidProps(CONTACT_FIELD_IDS.category)}
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="h-10 w-full rounded-md border border-mirai-border bg-white px-3 text-base"
+          className="h-12 w-full rounded-md border border-mirai-border bg-white px-3 text-base"
         >
           <option value="" disabled>
             選んでください
@@ -160,7 +160,7 @@ export function ContactForm() {
         </label>
         <Input
           id={CONTACT_FIELD_IDS.subject}
-          className="bg-white"
+          className="h-12 bg-white"
           required
           {...invalidProps(CONTACT_FIELD_IDS.subject)}
           maxLength={CONTACT_LIMITS.subject}
@@ -195,7 +195,7 @@ export function ContactForm() {
         </label>
         <Input
           id="contact-email"
-          className="bg-white"
+          className="h-12 bg-white"
           type="email"
           autoComplete="email"
           maxLength={CONTACT_LIMITS.email}

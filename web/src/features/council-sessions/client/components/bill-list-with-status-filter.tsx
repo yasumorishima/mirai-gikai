@@ -39,6 +39,15 @@ type Props = {
   picks?: SessionPick[];
 };
 
+/** 絞り込みのボタン。選んでいないものも、枠と白地で押せると分かるようにする */
+function filterButtonClass(active: boolean) {
+  return `h-auto min-h-11 rounded-full border px-4 py-1.5 text-sm font-bold whitespace-normal transition-colors ${
+    active
+      ? "border-primary-accent bg-mirai-gradient text-black hover:bg-mirai-gradient"
+      : "border-mirai-text-muted bg-white text-mirai-text hover:bg-mirai-surface-muted"
+  }`;
+}
+
 const NO_PICKS: SessionPick[] = [];
 
 function filterByTag<T extends { tags: BillTag[] }>(
@@ -179,7 +188,14 @@ export function BillListWithStatusFilter({
         議案の一覧
       </h2>
       {/* ステータスフィルターボタン */}
-      <div className="flex flex-wrap gap-3">
+      <div
+        role="group"
+        aria-labelledby="filter-by-result"
+        className="flex flex-wrap gap-2 print:hidden"
+      >
+        <p id="filter-by-result" className="w-full text-sm font-bold">
+          結果でしぼる
+        </p>
         {activePick && (
           <Button
             // 言葉が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
@@ -187,7 +203,7 @@ export function BillListWithStatusFilter({
             variant="ghost"
             aria-pressed
             onClick={() => selectStatus("all")}
-            className="h-auto min-h-[29px] rounded-full bg-mirai-gradient px-4 py-1 text-sm font-bold text-black hover:bg-mirai-gradient"
+            className={filterButtonClass(true)}
           >
             <span>{activePick.label}</span>
             <X aria-hidden className="size-4" />
@@ -199,11 +215,9 @@ export function BillListWithStatusFilter({
             variant="ghost"
             aria-pressed={!activePick && activeStatusFilter === filter.key}
             onClick={() => selectStatus(filter.key)}
-            className={`h-[29px] px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${
+            className={filterButtonClass(
               !activePick && activeStatusFilter === filter.key
-                ? "bg-mirai-gradient text-black hover:bg-mirai-gradient"
-                : "bg-mirai-surface-grouped text-mirai-text-muted hover:bg-mirai-surface-muted"
-            }`}
+            )}
           >
             {filter.label}
           </Button>
@@ -212,16 +226,19 @@ export function BillListWithStatusFilter({
 
       {/* タグフィルターボタン */}
       {uniqueTags.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div
+          role="group"
+          aria-labelledby="filter-by-theme"
+          className="flex flex-wrap gap-2 print:hidden"
+        >
+          <p id="filter-by-theme" className="w-full text-sm font-bold">
+            テーマでしぼる
+          </p>
           <Button
             variant="ghost"
             aria-pressed={activeTagId === null}
             onClick={() => setActiveTagId(null)}
-            className={`h-[29px] px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
-              activeTagId === null
-                ? "bg-mirai-gradient text-black hover:bg-mirai-gradient"
-                : "bg-mirai-surface-grouped text-mirai-text-muted hover:bg-mirai-surface-muted"
-            }`}
+            className={filterButtonClass(activeTagId === null)}
           >
             すべてのテーマ
           </Button>
@@ -231,11 +248,7 @@ export function BillListWithStatusFilter({
               variant="ghost"
               aria-pressed={activeTagId === tag.id}
               onClick={() => setActiveTagId(tag.id)}
-              className={`h-[29px] px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
-                activeTagId === tag.id
-                  ? "bg-mirai-gradient text-black hover:bg-mirai-gradient"
-                  : "bg-mirai-surface-grouped text-mirai-text-muted hover:bg-mirai-surface-muted"
-              }`}
+              className={filterButtonClass(activeTagId === tag.id)}
             >
               <ThemeLabelText label={tag.label} />
             </Button>

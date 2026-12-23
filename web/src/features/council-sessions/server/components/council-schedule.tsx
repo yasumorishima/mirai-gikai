@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
-import { FoldMark } from "@/components/fold-mark";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -271,11 +271,12 @@ export async function CouncilSchedule({
 
       {fallbackSlug && <EndedSessionFallback slug={fallbackSlug} />}
 
-      <details className="rounded-2xl bg-white px-4 py-3 text-sm leading-relaxed text-black">
-        <summary className="cursor-pointer select-none py-1 font-bold text-primary-accent">
-          ことばの説明
+      <details className="rounded-2xl bg-white px-4 py-1 text-sm leading-relaxed text-black">
+        <summary className={FOLD_SUMMARY_CLASS}>
+          <span>ことばの説明</span>
+          <FoldMark />
         </summary>
-        <dl className="mt-2 flex flex-col gap-2">
+        <dl className="mt-2 mb-3 flex flex-col gap-2">
           {GLOSSARY.map((g) => (
             <div key={g.term}>
               <dt className="font-bold">{g.term}</dt>

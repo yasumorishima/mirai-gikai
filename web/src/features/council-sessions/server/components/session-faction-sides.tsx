@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { SessionResultLink } from "../../client/components/session-result-link";
@@ -37,11 +38,14 @@ export function SessionFactionSides({
     isResultListed({ bills: f.otherSide }, listedIds)
   );
   return (
-    <details className="group rounded-2xl bg-white px-4 py-3 text-black md:px-6">
-      <summary className="cursor-pointer select-none py-1 text-sm font-bold text-primary-accent">
-        結果と違う側だった議案を、会派ごとに見る
+    <details className="rounded-2xl bg-white px-4 py-1 text-black md:px-6">
+      <summary className={FOLD_SUMMARY_CLASS}>
+        <span>
+          <Phrased text="決まった結果と違う側だった会派と議案" />
+        </span>
+        <FoldMark />
       </summary>
-      <div className="mt-2 flex flex-col gap-2 text-sm leading-relaxed text-mirai-text">
+      <div className="mt-2 mb-3 flex flex-col gap-2 text-sm leading-relaxed text-mirai-text">
         <p>
           <Phrased text="本会議の採決で、会派が、決まった結果と違う側だった議案です。可決した議案に反対した、不採択になった請願の採択を求めた、などです。印1つが議案1件です。" />
         </p>

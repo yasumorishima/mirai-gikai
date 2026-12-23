@@ -1,6 +1,6 @@
-import { ChevronDown } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -88,13 +88,10 @@ export function BillOrdinanceHistory({
         ))}
       </ul>
       {folded.length > 0 && (
-        <details className="group mt-3">
-          <summary className="flex h-12 cursor-pointer list-none items-center gap-1 font-bold [&::-webkit-details-marker]:hidden">
-            あと{folded.length}件の議案を見る
-            <ChevronDown
-              className="h-4 w-4 transition-transform group-open:rotate-180"
-              aria-hidden
-            />
+        <details className="mt-3">
+          <summary className={FOLD_SUMMARY_CLASS}>
+            <span>あと{folded.length}件の議案</span>
+            <FoldMark />
           </summary>
           <ul className="flex flex-col gap-3">
             {folded.map((item) => (

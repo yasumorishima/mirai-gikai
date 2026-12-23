@@ -1,4 +1,5 @@
-import { CalendarDays, ChevronDown } from "lucide-react";
+import { CalendarDays } from "lucide-react";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillStatusEnum } from "../../../shared/types";
 import type { BillStart } from "../../../shared/types/bill-start";
@@ -45,13 +46,10 @@ export function BillStartDates({ starts, status }: BillStartDatesProps) {
         )}
         <StartLines lines={shown} />
         {folded.length > 0 && (
-          <details className="group mt-1">
-            <summary className="flex cursor-pointer list-none items-center gap-1 py-1 font-bold text-primary-accent [&::-webkit-details-marker]:hidden">
-              あと{folded.length}件の日を見る
-              <ChevronDown
-                className="h-4 w-4 transition-transform group-open:rotate-180"
-                aria-hidden
-              />
+          <details className="mt-1">
+            <summary className={FOLD_SUMMARY_CLASS}>
+              <span>あと{folded.length}件の日</span>
+              <FoldMark />
             </summary>
             <StartLines lines={folded} />
           </details>
