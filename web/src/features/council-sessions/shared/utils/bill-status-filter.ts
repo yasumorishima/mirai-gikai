@@ -36,6 +36,15 @@ export function filterBillsByStatus(
   }
 }
 
+/** 結果の言葉（可決・認定・不採択など）が同じ議案だけにする */
+export function filterByResult<T extends { id: string }>(
+  bills: readonly T[],
+  resultLabels: Readonly<Record<string, string>>,
+  label: string
+): T[] {
+  return bills.filter((b) => resultLabels[b.id] === label);
+}
+
 export function filterComingSoonByStatus(
   bills: ComingSoonBill[],
   filter: StatusFilterType

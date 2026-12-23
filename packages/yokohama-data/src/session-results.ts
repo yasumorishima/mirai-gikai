@@ -21,11 +21,20 @@ import { type BillVote, buildBillVotes, readVoteFiles } from "./bill-votes";
 import { readSessions, resolveBillRows, uuidV5 } from "./build-sync";
 import type { ScrapedBill, ScrapedSession, VoteFile } from "./types";
 
+export type ResultRow = {
+  label: string;
+  count: number;
+  /** count のうち、全会一致でなかった議案の数（賛否が分からない議案は入らない） */
+  split: number;
+  /** 議案の id（会期のページに出た順） */
+  bills: string[];
+};
+
 export type SessionResult = {
   /** その回の議案の数（Neon の行と同じ数え方） */
   total: number;
   /** 結果の言葉と件数（多い順・同じ数なら会期のページに先に出た順） */
-  results: { label: string; count: number }[];
+  results: ResultRow[];
   /** 会期のページの議案のうち、本会議の採決の賛否が分かる議案の数（継続審査・結果待ちは数えない） */
   voted: number;
   /** そのうち全会一致でなかった（反対が 1 人でもいた）議案の数 */
@@ -55,32 +64,30 @@ function lastMainVote(votes: readonly BillVote[]): BillVote | null {
 /** その回の議案（継続したものは最後の結果）から、まとめを作る */
 export function buildSessionResult(
   bills: readonly ScrapedBill[],
-  votesOf: (bill: ScrapedBill) => readonly BillVote[]
+  votesOf: (bill: ScrapedBill) => readonly BillVote[],
+  idOf: (bill: ScrapedBill) => string
 ): SessionResult {
-  const counts = new Map<string, number>();
-  for (const bill of bills) {
-    const label = normalizeResultLabel(bill.result);
-    counts.set(label, (counts.get(label) ?? 0) + 1);
-  }
-  const order = [...counts.keys()];
-  const results = [...counts.entries()]
-    .map(([label, count]) => ({ label, count }))
-    .sort(
-      (a, b) =>
-        b.count - a.count || order.indexOf(a.label) - order.indexOf(b.label)
-    );
-
+  const rows = new Map<string, ResultRow>();
   let voted = 0;
   let split = 0;
   for (const bill of bills) {
     const label = normalizeResultLabel(bill.result);
+    const row = rows.get(label) ?? { label, count: 0, split: 0, bills: [] };
+    rows.set(label, row);
+    row.count += 1;
+    row.bills.push(idOf(bill));
     // まだ決まっていない議案は数えない
     if (label === PENDING_LABEL || label.includes("継続")) continue;
     const last = lastMainVote(votesOf(bill));
     if (!last) continue;
     voted += 1;
-    if (last.factions.some((f) => f.against > 0)) split += 1;
+    if (last.factions.some((f) => f.against > 0)) {
+      split += 1;
+      row.split += 1;
+    }
   }
+  // 同じ数なら先に出た順のまま（並べ替えは順を保つ）
+  const results = [...rows.values()].sort((a, b) => b.count - a.count);
 
   return { total: bills.length, results, voted, split };
 }
@@ -104,13 +111,11 @@ export function buildSessionResults(
     const slug = rowKey.slice(0, rowKey.indexOf(":"));
     billsBySlug.set(slug, [...(billsBySlug.get(slug) ?? []), bill]);
   }
-  const votesOf = (bill: ScrapedBill) => {
-    const key = rowKeyOf.get(bill);
-    return key ? (votes[uuidV5(`bill:${key}`)] ?? []) : [];
-  };
+  const idOf = (bill: ScrapedBill) => uuidV5(`bill:${rowKeyOf.get(bill)}`);
+  const votesOf = (bill: ScrapedBill) => votes[idOf(bill)] ?? [];
   const out: SessionResultsFile = {};
   for (const slug of [...billsBySlug.keys()].sort()) {
-    out[slug] = buildSessionResult(billsBySlug.get(slug) ?? [], votesOf);
+    out[slug] = buildSessionResult(billsBySlug.get(slug) ?? [], votesOf, idOf);
   }
   return out;
 }

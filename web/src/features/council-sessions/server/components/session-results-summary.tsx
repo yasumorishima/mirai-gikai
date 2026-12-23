@@ -1,23 +1,36 @@
+import { ChevronRight } from "lucide-react";
 import { Phrased } from "@/lib/phrase/phrased";
+import { SessionResultLink } from "../../client/components/session-result-link";
 import type { SessionResult } from "../../shared/types/session-result";
 import {
-  resultBarWidth,
+  isResultListed,
+  resultMarks,
+  sessionResultsHint,
   sessionResultsLead,
   sessionVotesNote,
 } from "../../shared/utils/session-results";
 
 type Props = {
+  slug: string;
   results: SessionResult;
   /** 要約がまだの議案がある回か */
   hasUnsummarized: boolean;
+  /** 下の一覧に出ている議案の id（1 件も出ていない結果の行は押せなくする） */
+  listedIds: ReadonlySet<string>;
 };
 
 /**
- * 終わった定例会の結果のまとめ（結果ごとの議案の数・全会一致でなかった議案の数）。
- * 評価の言葉は書かず、数だけを出す。帯の長さは数を目で見るためのもので、読み上げでは数を読む
+ * 終わった定例会の結果のまとめ。議案 1 件を 1 つの印にし、結果ごとに並べる。
+ * 行を押すと、下の一覧がその結果の議案だけになる。
+ * 評価の言葉は書かず、印の形（丸・四角）は全会一致でなかった議案かどうかだけを表す
  */
-export function SessionResultsSummary({ results, hasUnsummarized }: Props) {
-  const max = Math.max(...results.results.map((row) => row.count), 1);
+export function SessionResultsSummary({
+  slug,
+  results,
+  hasUnsummarized,
+  listedIds,
+}: Props) {
+  const hint = sessionResultsHint(results, listedIds);
   const votesNote = sessionVotesNote(results);
   return (
     <section
@@ -30,41 +43,94 @@ export function SessionResultsSummary({ results, hasUnsummarized }: Props) {
       >
         この定例会に出された議案の結果
       </h2>
-      <p className="mb-4 text-sm text-mirai-text">
+      <p className="mb-2 text-sm text-mirai-text">
         <Phrased text={sessionResultsLead(results, hasUnsummarized)} />
       </p>
-      <table className="w-full border-collapse text-base">
-        <caption className="sr-only">結果ごとの議案の数</caption>
-        <tbody>
-          {results.results.map((row) => (
-            <tr key={row.label}>
-              <th
-                scope="row"
-                className="w-24 whitespace-nowrap py-1 pr-3 text-left font-bold text-black"
+      <p className="mb-2 text-sm text-mirai-text">
+        <Phrased text="印1つが議案1件です。" />
+        {hint && (
+          <span className="print:hidden">
+            <Phrased text={hint} />
+          </span>
+        )}
+      </p>
+      {/* <li> の中はふりがなを付けると丸ごと書き換わり、リンクがページの読み直しになって
+          一覧まで動かない。リンクそのものに付くように、<li> を使わずに並びを伝える */}
+      <div role="list" className="flex flex-col">
+        {results.results.map((row) => (
+          <div
+            role="listitem"
+            key={row.label}
+            className="break-inside-avoid border-b border-mirai-border last:border-b-0"
+          >
+            {isResultListed(row, listedIds) ? (
+              <SessionResultLink
+                slug={slug}
+                result={row.label}
+                className="-mx-2 flex min-h-12 items-center gap-2 rounded-lg px-2 py-2.5 transition-colors hover:bg-mirai-surface-muted"
               >
-                {row.label}
-              </th>
-              <td className="py-1">
-                <div className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="h-3 rounded-full bg-primary"
-                    style={{ width: `${resultBarWidth(row.count, max)}%` }}
-                  />
-                  <span className="whitespace-nowrap text-mirai-text">
-                    {row.count}件
-                  </span>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {votesNote && (
-        <p className="mt-4 text-sm text-mirai-text">
+                <RowBody row={row} />
+                <ChevronRight
+                  aria-hidden
+                  className="size-5 shrink-0 text-primary-accent print:hidden"
+                />
+              </SessionResultLink>
+            ) : (
+              <div className="flex min-h-12 items-center py-2.5">
+                <RowBody row={row} />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex flex-col gap-1.5 text-sm text-mirai-text">
+        {results.split > 0 && (
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            <li className="flex items-center gap-1.5">
+              <Mark split />
+              <span>全会一致でなかった議案</span>
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Mark split={false} />
+              <span>そのほかの議案</span>
+            </li>
+          </ul>
+        )}
+        <p>
           <Phrased text={votesNote} />
         </p>
-      )}
+      </div>
     </section>
+  );
+}
+
+function RowBody({ row }: { row: SessionResult["results"][number] }) {
+  return (
+    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <span className="flex flex-wrap items-baseline gap-x-3 text-base">
+        <span className="font-bold text-black">{row.label}</span>
+        <span className="text-mirai-text">{`${row.count}件`}</span>
+        {row.split > 0 && (
+          <span className="sr-only">{`うち全会一致でなかった議案${row.split}件`}</span>
+        )}
+      </span>
+      <span aria-hidden="true" className="flex flex-wrap gap-1">
+        {resultMarks(row).map((mark) => (
+          <Mark key={mark.key} split={mark.split} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/** 議案 1 件の印。白い四角は全会一致でなかった議案（枠の線で描くので、刷っても残る） */
+function Mark({ split }: { split: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`size-3 shrink-0 border-2 border-primary ${
+        split ? "rounded-[2px]" : "rounded-full border-[6px]"
+      }`}
+    />
   );
 }

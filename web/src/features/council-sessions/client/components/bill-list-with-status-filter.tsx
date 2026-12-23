@@ -1,8 +1,9 @@
 "use client";
 
+import { X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
@@ -15,11 +16,13 @@ import type {
 import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
 import {
   filterBillsByStatus,
+  filterByResult,
   filterComingSoonByStatus,
   hasOpposedBills,
   type StatusFilterType,
 } from "../../shared/utils/bill-status-filter";
 import { filterResultMessage } from "../../shared/utils/filter-result-message";
+import { SESSION_RESULT_SELECT } from "../../shared/utils/session-result-event";
 
 type Props = {
   bills: BillWithContent[];
@@ -28,7 +31,11 @@ type Props = {
   tagOrder?: string[];
   /** 議案 ID ごとの、文節に分けた題名（サーバーで作る） */
   cardTitles?: Record<string, ReactNode>;
+  /** 議案 ID → 結果の言葉（結果のまとめの行を押したときの絞り込み。終わった回だけ） */
+  resultLabels?: Record<string, string>;
 };
+
+const NO_RESULT_LABELS: Record<string, string> = {};
 
 function filterByTag<T extends { tags: BillTag[] }>(
   items: T[],
@@ -65,13 +72,44 @@ export function BillListWithStatusFilter({
   comingSoonBills = [],
   tagOrder = [],
   cardTitles,
+  resultLabels = NO_RESULT_LABELS,
 }: Props) {
   const searchParams = useSearchParams();
   const initialTagId = searchParams.get("tag");
 
+  // 結果のまとめの行から来たとき（住所の result）。この回に無い言葉は見ない
+  const resultParam = searchParams.get("result");
+  const activeResult =
+    resultParam && Object.values(resultLabels).includes(resultParam)
+      ? resultParam
+      : null;
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const shownResult = useRef(activeResult);
+  useEffect(() => {
+    // 「結果：…」のボタンを押すとボタンごと消えるので、キーボードの位置を一覧へ移す
+    const lost = document.activeElement === document.body;
+    if (activeResult !== shownResult.current && lost) {
+      headingRef.current?.focus({ preventScroll: true });
+    }
+    shownResult.current = activeResult;
+  }, [activeResult]);
+
   const [activeStatusFilter, setActiveStatusFilter] =
     useState<StatusFilterType>("all");
   const [activeTagId, setActiveTagId] = useState<string | null>(initialTagId);
+
+  // まとめの行を押したら（同じ行の押し直しも）、件数が合うようにテーマを外し、
+  // 画面・キーボード・読み上げの位置を一覧へ移す
+  useEffect(() => {
+    const showList = () => {
+      setActiveTagId(null);
+      headingRef.current?.scrollIntoView({ block: "start" });
+      headingRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener(SESSION_RESULT_SELECT, showList);
+    return () => window.removeEventListener(SESSION_RESULT_SELECT, showList);
+  }, []);
 
   const uniqueTags = useMemo(
     () => sortTagsByOrder(getUniqueTags(bills, comingSoonBills), tagOrder),
@@ -79,17 +117,34 @@ export function BillListWithStatusFilter({
   );
 
   const filteredBills = useMemo(() => {
-    const byStatus = filterBillsByStatus(bills, activeStatusFilter);
+    const byStatus = activeResult
+      ? filterByResult(bills, resultLabels, activeResult)
+      : filterBillsByStatus(bills, activeStatusFilter);
     return filterByTag(byStatus, activeTagId);
-  }, [bills, activeStatusFilter, activeTagId]);
+  }, [bills, activeStatusFilter, activeTagId, activeResult, resultLabels]);
 
   const filteredComingSoon = useMemo(() => {
-    const byStatus = filterComingSoonByStatus(
-      comingSoonBills,
-      activeStatusFilter
-    );
+    const byStatus = activeResult
+      ? filterByResult(comingSoonBills, resultLabels, activeResult)
+      : filterComingSoonByStatus(comingSoonBills, activeStatusFilter);
     return filterByTag(byStatus, activeTagId);
-  }, [comingSoonBills, activeStatusFilter, activeTagId]);
+  }, [
+    comingSoonBills,
+    activeStatusFilter,
+    activeTagId,
+    activeResult,
+    resultLabels,
+  ]);
+
+  const selectStatus = (key: StatusFilterType) => {
+    setActiveStatusFilter(key);
+    if (!resultParam) return;
+    // 結果での絞り込みをやめる（住所からも外す）
+    const url = new URL(window.location.href);
+    url.searchParams.delete("result");
+    url.hash = "";
+    window.history.replaceState(null, "", url);
+  };
 
   // 反対があった議案が 1 件も無い回（賛否の一覧がまだ無い回など）はボタンを出さない
   const hasOpposed = hasOpposedBills(bills);
@@ -111,16 +166,37 @@ export function BillListWithStatusFilter({
 
   return (
     <div className="flex flex-col gap-4">
+      <h2
+        id="session-bills"
+        ref={headingRef}
+        tabIndex={-1}
+        className="scroll-mt-44 text-lg font-bold text-black outline-hidden md:scroll-mt-24"
+      >
+        議案の一覧
+      </h2>
       {/* ステータスフィルターボタン */}
       <div className="flex flex-wrap gap-3">
+        {activeResult && (
+          <Button
+            // 言葉が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
+            key={`result-${activeResult}`}
+            variant="ghost"
+            aria-pressed
+            onClick={() => selectStatus("all")}
+            className="h-auto min-h-[29px] rounded-full bg-mirai-gradient px-4 py-1 text-sm font-bold text-black hover:bg-mirai-gradient"
+          >
+            <span>{`結果：${activeResult}`}</span>
+            <X aria-hidden className="size-4" />
+          </Button>
+        )}
         {statusFilters.map((filter) => (
           <Button
             key={filter.key}
             variant="ghost"
-            aria-pressed={activeStatusFilter === filter.key}
-            onClick={() => setActiveStatusFilter(filter.key)}
+            aria-pressed={!activeResult && activeStatusFilter === filter.key}
+            onClick={() => selectStatus(filter.key)}
             className={`h-[29px] px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${
-              activeStatusFilter === filter.key
+              !activeResult && activeStatusFilter === filter.key
                 ? "bg-mirai-gradient text-black hover:bg-mirai-gradient"
                 : "bg-mirai-surface-grouped text-mirai-text-muted hover:bg-mirai-surface-muted"
             }`}

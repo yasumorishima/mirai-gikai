@@ -5,6 +5,7 @@ import type {
 } from "@/features/bills/shared/types";
 import {
   filterBillsByStatus,
+  filterByResult,
   filterComingSoonByStatus,
   hasOpposedBills,
 } from "./bill-status-filter";
@@ -23,6 +24,16 @@ const bills = [
   bill("c", "rejected", "採択を求めた会派：日本共産党"),
   bill("d", "reported"),
 ];
+
+describe("filterByResult", () => {
+  it("結果の言葉が同じ議案だけにする（まとめに無い議案は入れない）", () => {
+    const labels = { a: "可決", b: "同意", c: "不採択" };
+    expect(filterByResult(bills, labels, "可決").map((b) => b.id)).toEqual([
+      "a",
+    ]);
+    expect(filterByResult(bills, labels, "認定")).toEqual([]);
+  });
+});
 
 describe("filterBillsByStatus", () => {
   it("賛否が分かれた議案は、一行が付いた議案だけ（可決も不採択も）", () => {

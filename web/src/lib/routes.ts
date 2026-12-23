@@ -49,6 +49,9 @@ export const routes = {
 
   // ── 定例会セッション ────────────────────────────────
   sessionBills: (slug: string) => `/sessions/${slug}/bills` as const,
+  /** その回の議案のうち、結果の言葉（可決・不採択など）が同じものだけ（一覧の先頭へ飛ぶ） */
+  sessionBillsByResult: (slug: string, result: string) =>
+    `/sessions/${slug}/bills?result=${encodeURIComponent(result)}#session-bills` as const,
   schedule: () => "/schedule" as const,
   /** 日程のページの、その定例会の欄（終わった回は畳んでいるので、session で開いて出す） */
   scheduleOfSession: (slug: string) =>
