@@ -167,7 +167,7 @@ function SessionSchedule({
       <details
         id={scheduleSessionAnchor(session.slug)}
         open={open}
-        className={`rounded-2xl bg-white ${ANCHOR_CLASS}`}
+        className={`rounded-2xl border border-mirai-panel bg-white ${ANCHOR_CLASS}`}
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
           {title}
@@ -184,7 +184,7 @@ function SessionSchedule({
   return (
     <section
       id={scheduleSessionAnchor(session.slug)}
-      className={`flex flex-col gap-4 rounded-2xl bg-white p-5 ${ANCHOR_CLASS}`}
+      className={`flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-5 ${ANCHOR_CLASS}`}
     >
       <div className="flex flex-col gap-1">
         {title}
@@ -216,7 +216,7 @@ async function EndedSessionFallback({ slug }: { slug: string }) {
   return (
     <section
       id={scheduleSessionAnchor(slug)}
-      className={`flex flex-col gap-3 rounded-2xl bg-white p-5 ${ANCHOR_CLASS}`}
+      className={`flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-5 ${ANCHOR_CLASS}`}
     >
       <div className="flex flex-col gap-1">
         <SessionTitle name={session.name} status="closed" />
@@ -256,7 +256,7 @@ export async function CouncilSchedule({
       </div>
 
       {sessions.length === 0 ? (
-        <p className="rounded-2xl bg-white p-5 text-mirai-text">
+        <p className="rounded-2xl border border-mirai-panel bg-white p-5 text-mirai-text">
           <Phrased text="次の定例会の日程は、このサイトにはまだ載っていません。最新の予定は、下の市のサイトのページで見られます。" />
         </p>
       ) : (
@@ -271,7 +271,7 @@ export async function CouncilSchedule({
 
       {fallbackSlug && <EndedSessionFallback slug={fallbackSlug} />}
 
-      <details className="rounded-2xl bg-white px-4 py-1 text-sm leading-relaxed text-black">
+      <details className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 text-sm leading-relaxed text-black">
         <summary className={FOLD_SUMMARY_CLASS}>
           <span>ことばの説明</span>
           <FoldMark />

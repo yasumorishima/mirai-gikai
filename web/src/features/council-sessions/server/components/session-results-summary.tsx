@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { SessionResultLink } from "../../client/components/session-result-link";
@@ -36,7 +37,7 @@ export function SessionResultsSummary({
   return (
     <section
       aria-labelledby="session-results-heading"
-      className="rounded-2xl bg-white p-4 md:p-6"
+      className="rounded-2xl border border-mirai-panel bg-white p-4 md:p-6"
     >
       <h2
         id="session-results-heading"
@@ -57,17 +58,13 @@ export function SessionResultsSummary({
       </p>
       {/* <li> の中はふりがなを付けると丸ごと書き換わり、リンクがページの読み直しになって
           一覧まで動かない。リンクそのものに付くように、<li> を使わずに並びを伝える */}
-      <div role="list" className="flex flex-col">
+      <div role="list" className="flex flex-col gap-2">
         {results.results.map((row) => (
-          <div
-            role="listitem"
-            key={row.label}
-            className="break-inside-avoid border-b border-mirai-border last:border-b-0"
-          >
+          <div role="listitem" key={row.label} className="break-inside-avoid">
             {isResultListed(row, listedIds) ? (
               <SessionResultLink
                 href={routes.sessionBillsByResult(slug, row.label)}
-                className="-mx-2 flex min-h-12 items-center gap-2 rounded-lg px-2 py-2.5 transition-colors hover:bg-mirai-surface-muted"
+                className={`flex min-h-12 items-center gap-2 rounded-xl px-3 py-2.5 ${PRESS_CLASS}`}
               >
                 <ResultRow row={row} />
                 <ChevronRight
@@ -76,7 +73,7 @@ export function SessionResultsSummary({
                 />
               </SessionResultLink>
             ) : (
-              <div className="flex min-h-12 items-center py-2.5">
+              <div className="flex min-h-12 items-center rounded-xl border border-mirai-border px-3 py-2.5">
                 <ResultRow row={row} />
               </div>
             )}
@@ -135,10 +132,10 @@ export function Mark({ split }: { split: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`size-3 shrink-0 border-2 border-primary ${
+      className={`size-3 shrink-0 border-2 border-mirai-mark ${
         split
           ? "rounded-[2px]"
-          : "rounded-full bg-primary [print-color-adjust:exact]"
+          : "rounded-full bg-mirai-mark [print-color-adjust:exact]"
       }`}
     />
   );

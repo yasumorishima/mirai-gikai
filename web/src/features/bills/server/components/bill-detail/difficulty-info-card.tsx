@@ -7,7 +7,7 @@ export async function DifficultyInfoCard() {
   return (
     <div
       data-read-aloud-skip
-      className="relative overflow-hidden rounded-xl bg-white p-6 my-10 h-38 flex flex-col justify-center print:hidden"
+      className="relative overflow-hidden rounded-xl border border-mirai-panel bg-white p-6 my-10 h-38 flex flex-col justify-center print:hidden"
     >
       <div className="relative z-1 flex flex-col gap-0">
         <p className="text-base font-medium leading-[1.875em] text-gray-800">

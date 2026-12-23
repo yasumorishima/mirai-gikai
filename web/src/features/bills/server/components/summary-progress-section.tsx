@@ -26,7 +26,7 @@ export function SummaryProgressSection({
   return (
     <section
       aria-labelledby="summary-progress-heading"
-      className="flex flex-col gap-3 rounded-2xl border border-mirai-border bg-white p-5"
+      className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-5"
     >
       <h2
         id="summary-progress-heading"

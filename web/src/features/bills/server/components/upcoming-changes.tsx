@@ -44,7 +44,7 @@ export function UpcomingChangesView({
       )}
 
       {months.length === 0 ? (
-        <p className="rounded-2xl bg-white p-4">
+        <p className="rounded-2xl border border-mirai-panel bg-white p-4">
           今は、これから始まる予定の議案はありません。
         </p>
       ) : (
@@ -74,7 +74,7 @@ export function UpcomingChangesView({
                       role="listitem"
                       key={`${item.billId}-${item.what ?? ""}`}
                       data-difficulty-content
-                      className="rounded-2xl bg-white p-4"
+                      className="rounded-2xl border border-mirai-panel bg-white p-4"
                     >
                       <Link
                         href={routes.billDetail(item.billId) as Route}

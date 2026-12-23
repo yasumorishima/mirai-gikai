@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
+import { PRESS_CLASS } from "@/components/press-style";
 import { About } from "@/components/top/about";
 import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
@@ -136,7 +137,7 @@ export default async function Home() {
           <div className="pt-4">
             <a
               href={`#${CURRENT_SESSION_BILLS_ID}`}
-              className="flex min-h-12 items-center justify-between gap-2 rounded-2xl border border-primary-accent bg-white px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
+              className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
             >
               <span className="flex flex-col">
                 <span>最新の議案を見る</span>
@@ -156,7 +157,7 @@ export default async function Home() {
       {/* 言葉・テーマで探す・年ごとに各回の議案一覧へ（下まで読まなくても選べるよう上に置く） */}
       <Container>
         <div className="pt-4">
-          <div className="flex flex-col gap-5 rounded-2xl bg-white p-4">
+          <div className="flex flex-col gap-5 rounded-2xl border border-mirai-panel bg-white p-4">
             <div className="flex flex-col gap-2">
               <h2 className="text-base font-bold">
                 <IconLabel icon={Search}>言葉で探す</IconLabel>
@@ -169,10 +170,13 @@ export default async function Home() {
             {/* 決まったことがいつから始まるかの一覧へ */}
             <Link
               href={routes.upcomingChanges()}
-              className="flex h-12 items-center justify-between border-t border-mirai-border pt-3 text-base font-bold"
+              className={`flex min-h-12 items-center justify-between rounded-2xl px-4 py-2 text-base font-bold ${PRESS_CLASS}`}
             >
               <IconLabel icon={CalendarDays}>これから変わること</IconLabel>
-              <ChevronRight className="size-5" aria-hidden />
+              <ChevronRight
+                className="size-5 text-primary-accent"
+                aria-hidden
+              />
             </Link>
           </div>
         </div>

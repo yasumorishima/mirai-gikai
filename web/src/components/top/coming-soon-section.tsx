@@ -64,10 +64,10 @@ function ComingSoonBillCard({ bill }: { bill: ComingSoonBill }) {
 
   const content = (
     <Card
-      className={`border border-black ${
+      className={`border ${
         bill.council_url
-          ? "hover:bg-gray-50 transition-colors cursor-pointer"
-          : ""
+          ? "border-mirai-press-border transition-colors hover:bg-mirai-press"
+          : "border-mirai-panel"
       }`}
     >
       <CardContent className="flex items-center justify-between py-4 px-5">

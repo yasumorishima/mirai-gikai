@@ -9,7 +9,7 @@ import { routes } from "@/lib/routes";
  */
 export function AboutCouncilSessions() {
   return (
-    <details className="rounded-2xl bg-white px-4 py-1 text-sm leading-relaxed text-black">
+    <details className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 text-sm leading-relaxed text-black">
       <summary className={FOLD_SUMMARY_CLASS}>
         <span>定例会とは</span>
         <FoldMark />

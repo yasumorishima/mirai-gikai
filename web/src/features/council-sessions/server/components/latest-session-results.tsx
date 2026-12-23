@@ -3,6 +3,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
@@ -39,7 +40,7 @@ export function LatestSessionResults({ sessions, today }: Props) {
   return (
     <section
       aria-labelledby="latest-results-heading"
-      className="rounded-2xl bg-white"
+      className="rounded-2xl border border-mirai-panel bg-white"
     >
       <details>
         <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-4 [&::-webkit-details-marker]:hidden">
@@ -83,7 +84,7 @@ export function LatestSessionResults({ sessions, today }: Props) {
           </div>
           <Link
             href={routes.sessionBills(slug) as Route}
-            className="flex min-h-12 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-2 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
+            className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-2 text-base font-bold ${PRESS_CLASS}`}
           >
             <span>
               <Phrased text={`くわしい図と、${results.total}件の議案を見る`} />

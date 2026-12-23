@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { SELECTED_FILL_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import type { DayWeather } from "../../shared/types/weather";
 import { DAY_NAMES, shortDayLabel } from "../../shared/utils/station-weather";
@@ -22,19 +23,19 @@ function DayCard({
 }) {
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       onClick={onSelect}
       aria-pressed={selected}
       aria-controls={hoursId}
       // Button の既定（丸い・1 行・高さ固定）を、カードの形に置き換える
-      className={`h-auto min-w-0 flex-col gap-1 whitespace-normal rounded-xl border-2 p-2 font-normal hover:text-mirai-text sm:p-4 ${
+      className={`h-auto min-w-0 flex-col justify-start gap-1 whitespace-normal rounded-xl p-2 font-normal sm:p-4 ${
         selected
-          ? "border-primary bg-primary/10 hover:bg-primary/15 dark:hover:bg-primary/15"
-          : "border-transparent bg-mirai-surface-muted hover:bg-mirai-surface-muted/70 dark:hover:bg-mirai-surface-muted/70"
+          ? "border-primary-accent bg-white ring-2 ring-primary-accent ring-inset hover:bg-white"
+          : ""
       }`}
     >
       <span
-        className={`text-base font-bold sm:text-lg ${selected ? "text-primary-accent" : ""}`}
+        className={`w-full rounded-md py-0.5 text-base font-bold sm:text-lg ${selected ? SELECTED_FILL_CLASS : ""}`}
       >
         {DAY_NAMES[index]}
       </span>
@@ -63,7 +64,7 @@ function DayCard({
         <span className="mt-1 block w-full">
           <span className="block h-2 overflow-hidden rounded-full bg-mirai-progress-track">
             <span
-              className="block h-full rounded-full bg-primary"
+              className="block h-full rounded-full bg-mirai-mark"
               style={{ width: `${day.rain}%` }}
             />
           </span>

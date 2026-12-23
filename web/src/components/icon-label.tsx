@@ -9,17 +9,14 @@ import type { ReactNode } from "react";
 export function IconLabel({
   icon: Icon,
   children,
-  textClassName,
 }: {
   icon: LucideIcon;
   children: ReactNode;
-  /** 文字の span に付ける class（下線は inline-flex の中に引き継がれないので、group-hover:underline などはここに） */
-  textClassName?: string;
 }) {
   return (
     <span className="inline-flex items-center gap-2">
       <Icon className="size-5 shrink-0 text-primary-accent" aria-hidden />
-      <span className={textClassName}>{children}</span>
+      <span>{children}</span>
     </span>
   );
 }

@@ -42,7 +42,7 @@ export function CompactBillCard({
   return (
     <Card
       data-difficulty-content
-      className={`border-[0.5px] border-mirai-text-placeholder rounded-2xl shadow-none hover:bg-muted/50 transition-colors overflow-hidden ${className ?? ""}`}
+      className={`border-mirai-press-border rounded-2xl shadow-none hover:bg-mirai-press transition-colors overflow-hidden ${className ?? ""}`}
     >
       <div className="flex">
         {/* コンテンツエリア */}

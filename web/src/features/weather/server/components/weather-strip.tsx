@@ -55,7 +55,7 @@ function Ticker({ weather }: { weather: StationWeather }) {
 function Detail({ weather }: { weather: StationWeather }) {
   return (
     <Container>
-      <div className="flex flex-col gap-4 rounded-2xl bg-white p-4">
+      <div className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4">
         <div className="flex items-center gap-3">
           <KindIcon
             kind={weather.now.kind}

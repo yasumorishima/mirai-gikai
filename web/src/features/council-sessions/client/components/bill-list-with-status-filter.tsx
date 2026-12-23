@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
@@ -39,12 +41,10 @@ type Props = {
   picks?: SessionPick[];
 };
 
-/** 絞り込みのボタン。選んでいないものも、枠と白地で押せると分かるようにする */
+/** 絞り込みのボタン。色は press-style.ts の決まり */
 function filterButtonClass(active: boolean) {
-  return `h-auto min-h-11 rounded-full border px-4 py-1.5 text-sm font-bold whitespace-normal transition-colors ${
-    active
-      ? "border-primary-accent bg-mirai-gradient text-black hover:bg-mirai-gradient"
-      : "border-mirai-text-muted bg-white text-mirai-text hover:bg-mirai-surface-muted"
+  return `h-auto min-h-11 rounded-full px-4 py-1.5 text-sm font-bold whitespace-normal ${
+    active ? PRESS_SELECTED_CLASS : PRESS_CLASS
   }`;
 }
 
@@ -146,6 +146,19 @@ export function BillListWithStatusFilter({
     return filterByTag(byStatus, activeTagId);
   }, [comingSoonBills, activeStatusFilter, activeTagId, activePick]);
 
+  const themeRef = useRef<HTMLDetailsElement>(null);
+  const activeTag = uniqueTags.find((tag) => tag.id === activeTagId);
+  const selectTag = (id: string | null) => {
+    setActiveTagId(id);
+    const details = themeRef.current;
+    if (!details) return;
+    details.open = false;
+    // 押したボタンは隠れるので、キーボードの位置を折りたたみの行へ移す
+    const summary = details.querySelector("summary");
+    summary?.focus({ preventScroll: true });
+    details.scrollIntoView({ block: "nearest" });
+  };
+
   const selectStatus = (key: StatusFilterType) => {
     setActiveStatusFilter(key);
     // 図の行での絞り込みをやめる（住所からも外す）
@@ -226,34 +239,50 @@ export function BillListWithStatusFilter({
 
       {/* タグフィルターボタン */}
       {uniqueTags.length > 0 && (
-        <div
-          role="group"
-          aria-labelledby="filter-by-theme"
-          className="flex flex-wrap gap-2 print:hidden"
+        // 数が多いので畳む。選んだら閉じて、結果がすぐ下に見えるようにする
+        <details
+          ref={themeRef}
+          className="scroll-mt-44 rounded-2xl border border-mirai-panel bg-white px-4 py-1 md:scroll-mt-24 print:hidden"
         >
-          <p id="filter-by-theme" className="w-full text-sm font-bold">
-            テーマでしぼる
-          </p>
-          <Button
-            variant="ghost"
-            aria-pressed={activeTagId === null}
-            onClick={() => setActiveTagId(null)}
-            className={filterButtonClass(activeTagId === null)}
+          <summary className={FOLD_SUMMARY_CLASS}>
+            {/* 言葉が変わったら外側ごと作り直す。ふりがなは外側の中身を書き換えるので、中だけ出し入れするとページが落ちる */}
+            <span key={activeTag?.id ?? "none"}>
+              テーマでしぼる
+              {activeTag && (
+                <span className="block text-sm">
+                  いま：
+                  <ThemeLabelText label={activeTag.label} />
+                </span>
+              )}
+            </span>
+            <FoldMark />
+          </summary>
+          <div
+            role="group"
+            aria-label="テーマでしぼる"
+            className="flex flex-wrap gap-2 pt-1 pb-3"
           >
-            すべてのテーマ
-          </Button>
-          {uniqueTags.map((tag) => (
             <Button
-              key={tag.id}
-              variant="ghost"
-              aria-pressed={activeTagId === tag.id}
-              onClick={() => setActiveTagId(tag.id)}
-              className={filterButtonClass(activeTagId === tag.id)}
+              variant="outline"
+              aria-pressed={activeTagId === null}
+              onClick={() => selectTag(null)}
+              className={filterButtonClass(activeTagId === null)}
             >
-              <ThemeLabelText label={tag.label} />
+              すべてのテーマ
             </Button>
-          ))}
-        </div>
+            {uniqueTags.map((tag) => (
+              <Button
+                key={tag.id}
+                variant="outline"
+                aria-pressed={activeTagId === tag.id}
+                onClick={() => selectTag(tag.id)}
+                className={filterButtonClass(activeTagId === tag.id)}
+              >
+                <ThemeLabelText label={tag.label} />
+              </Button>
+            ))}
+          </div>
+        </details>
       )}
 
       {/* 絞り込んだ結果の件数。変わったら画面読み上げでも伝える */}
@@ -306,7 +335,7 @@ export function BillListWithStatusFilter({
               </div>
               <div className="flex flex-col gap-3">
                 {filteredComingSoon.map((bill) => (
-                  <Card key={bill.id} className="border border-black">
+                  <Card key={bill.id} className="border border-mirai-panel">
                     <CardContent className="flex items-center justify-between py-4 px-5">
                       <div className="flex flex-col gap-1 min-w-0">
                         <h4 className="font-bold text-base text-black leading-tight">

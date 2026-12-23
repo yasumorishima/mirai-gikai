@@ -1,5 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import type {
   CalendarMonth,
@@ -19,7 +20,7 @@ export function UpcomingCalendar({ years }: { years: CalendarYear[] }) {
   return (
     <section
       aria-labelledby="upcoming-calendar-heading"
-      className="flex flex-col gap-4 rounded-2xl bg-white p-4"
+      className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
     >
       <div className="flex flex-col gap-1">
         <h2 id="upcoming-calendar-heading" className="text-lg font-bold">
@@ -83,7 +84,7 @@ function MonthCell({ month }: { month: CalendarMonth }) {
     <div role="listitem" className="flex">
       <a
         href={`#${upcomingMonthId(month.key)}`}
-        className="flex min-h-14 w-full flex-col gap-1.5 rounded-xl border border-primary-accent px-2 py-1.5 transition-colors hover:bg-mirai-surface-muted"
+        className={`flex min-h-14 w-full flex-col gap-1.5 rounded-xl px-2 py-1.5 ${PRESS_CLASS}`}
       >
         <span className="flex flex-wrap items-baseline justify-between gap-x-1">
           <span className="text-base font-bold">{month.month}月</span>
@@ -107,8 +108,8 @@ function StartMark({ beforeVote }: { beforeVote: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`size-3 shrink-0 rounded-full border-2 border-primary ${
-        beforeVote ? "" : "bg-primary [print-color-adjust:exact]"
+      className={`size-3 shrink-0 rounded-full border-2 border-mirai-mark ${
+        beforeVote ? "" : "bg-mirai-mark [print-color-adjust:exact]"
       }`}
     />
   );

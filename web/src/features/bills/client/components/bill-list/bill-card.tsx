@@ -33,7 +33,7 @@ export function BillCard({ bill }: BillCardProps) {
   return (
     <Card
       data-difficulty-content
-      className="border border-black hover:bg-muted/50 transition-colors relative overflow-hidden max-w-[634px]"
+      className="border border-mirai-press-border hover:bg-mirai-press transition-colors relative overflow-hidden max-w-[634px]"
     >
       <div className="flex flex-col">
         {/* 注目バッジエリア */}

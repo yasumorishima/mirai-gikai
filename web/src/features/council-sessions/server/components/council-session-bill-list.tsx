@@ -119,7 +119,7 @@ export function CouncilSessionBillList({
       <AboutCouncilSessions />
 
       {/* ほかの回・ほかの年へ */}
-      <div className="rounded-2xl bg-white p-4">
+      <div className="rounded-2xl border border-mirai-panel bg-white p-4">
         <SessionYearNav
           sessions={allSessions}
           currentSlug={session.slug ?? undefined}

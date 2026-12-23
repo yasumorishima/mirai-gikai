@@ -51,11 +51,7 @@ export function FontSizeToggle() {
   const label = fontSizeButtonLabel(size);
 
   return (
-    <Button
-      variant="ghost"
-      onClick={toggle}
-      className="h-11 gap-1 rounded-lg px-2 text-black"
-    >
+    <Button variant="outline" onClick={toggle} className="h-11 gap-1 px-3">
       <span className="flex items-baseline gap-0.5 font-bold" aria-hidden>
         <span className="text-xs leading-none">A</span>
         <span className="text-lg leading-none">A</span>

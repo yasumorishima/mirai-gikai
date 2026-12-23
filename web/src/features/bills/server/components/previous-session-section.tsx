@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { FoldMark } from "@/components/fold-mark";
+import { PRESS_CLASS } from "@/components/press-style";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -35,7 +36,7 @@ export function PreviousSessionSection({
 
   return (
     <section>
-      <details className="rounded-2xl bg-white">
+      <details className="rounded-2xl border border-mirai-panel bg-white">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
           <h2 className="text-lg font-bold text-black">
             <Phrased text={`前回 ${withWesternYear(session.name)}の議案`} />
@@ -52,10 +53,13 @@ export function PreviousSessionSection({
           ))}
           <Link
             href={sessionBillsUrl as Route}
-            className="flex items-center justify-between rounded-2xl border border-black px-5 py-4 text-base font-bold text-black hover:bg-gray-50"
+            className={`flex items-center justify-between rounded-2xl px-5 py-4 text-base font-bold ${PRESS_CLASS}`}
           >
             <span>{totalBillCount}件をすべて見る</span>
-            <ChevronRight className="h-5 w-5 text-gray-500" aria-hidden />
+            <ChevronRight
+              className="h-5 w-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
           </Link>
         </div>
       </details>

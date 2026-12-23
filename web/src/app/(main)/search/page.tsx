@@ -168,7 +168,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {heading || "議案を探す"}
         </h1>
 
-        <div className="flex flex-col gap-5 rounded-2xl bg-white p-4">
+        <div className="flex flex-col gap-5 rounded-2xl border border-mirai-panel bg-white p-4">
           <div className="flex flex-col gap-2">
             <h2 className="text-base font-bold">
               <IconLabel icon={Search}>言葉で探す</IconLabel>

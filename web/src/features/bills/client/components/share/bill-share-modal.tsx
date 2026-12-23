@@ -1,7 +1,9 @@
 "use client";
 
-import type { MouseEvent, KeyboardEvent } from "react";
 import Image from "next/image";
+
+import type { KeyboardEvent, MouseEvent } from "react";
+import { PRESS_CLASS } from "@/components/press-style";
 import {
   shareNative,
   shareOnFacebook,
@@ -133,7 +135,7 @@ export function BillShareModal({
         <button
           type="button"
           onClick={onClose}
-          className="w-[287px] max-w-full rounded-full px-6 py-3 font-bold text-base bg-mirai-gradient text-gray-800 border border-gray-800"
+          className={`w-[287px] max-w-full rounded-full px-6 py-3 font-bold text-base ${PRESS_CLASS}`}
         >
           このまま閉じる
         </button>

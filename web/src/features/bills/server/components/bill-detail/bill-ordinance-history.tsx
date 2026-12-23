@@ -42,18 +42,18 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
       </span>
     </>
   );
-  const box = "flex flex-col gap-1 rounded-xl border bg-white px-4 py-3";
+  const box = "flex flex-col gap-1 rounded-xl border px-4 py-3";
   return (
     <li>
       {item.published ? (
         <Link
           href={routes.billDetail(item.id) as Route}
-          className={`${box} transition-colors hover:bg-mirai-surface-muted`}
+          className={`${box} border-mirai-press-border bg-white transition-colors hover:bg-mirai-press`}
         >
           {body}
         </Link>
       ) : (
-        <div className={box}>{body}</div>
+        <div className={`${box} border-mirai-panel bg-white`}>{body}</div>
       )}
     </li>
   );
