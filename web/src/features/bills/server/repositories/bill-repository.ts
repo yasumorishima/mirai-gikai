@@ -1,6 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
+import { readAllPages } from "@/lib/supabase/read-all-pages";
 import type { MiraiStance } from "../../shared/types";
 import { isRowNotFound } from "../../shared/utils/is-row-not-found";
 
@@ -37,10 +38,10 @@ export async function findLatestPublishedBillsForFeed(limit: number) {
  */
 export async function findPublishedBillsForSitemap() {
   const supabase = createAdminClient();
-  return readAllPages((from, to) =>
+  return readAllPages((from, to, count) =>
     supabase
       .from("bills")
-      .select("id, updated_at, council_session_id")
+      .select("id, updated_at, council_session_id", { count })
       .eq("publish_status", "published")
       .order("id", { ascending: true })
       .range(from, to)
@@ -509,60 +510,30 @@ export async function findBillIdsWithPublicInterview(
 // ============================================================
 
 /**
- * 全議案の会期と公開状態（要約の進み具合を数えるため）。1000 行ずつ、空になるまで読む（Data API の行数上限が小さくても数え落とさない）。
+ * 全議案の会期と公開状態（要約の進み具合を数えるため）。
  * 読めなかったときは null（途中までの数で表示しない）
  */
 export async function findAllBillPublishStatuses(): Promise<
   { council_session_id: string | null; publish_status: string }[] | null
 > {
   const supabase = createAdminClient();
-  const PAGE = 1000;
-  const rows: { council_session_id: string | null; publish_status: string }[] =
-    [];
-  // 返ってきた行数だけ進める（行数上限が PAGE より小さくても飛ばさない）
-  for (let from = 0; ; ) {
-    const { data, error } = await supabase
-      .from("bills")
-      .select("council_session_id, publish_status")
-      .order("id", { ascending: true })
-      .range(from, from + PAGE - 1);
-    if (error) {
-      console.error("Failed to fetch bill publish statuses:", error);
-      return null;
-    }
-    rows.push(...(data ?? []));
-    if (!data || data.length === 0) break;
-    from += data.length;
+  try {
+    return await readAllPages((from, to, count) =>
+      supabase
+        .from("bills")
+        .select("council_session_id, publish_status", { count })
+        .order("id", { ascending: true })
+        .range(from, to)
+    );
+  } catch (e) {
+    console.error("Failed to fetch bill publish statuses:", e);
+    return null;
   }
-  return rows;
 }
 
 // ============================================================
 // 言葉で探す
 // ============================================================
-
-/** Data API の行数上限が小さくても数え落とさないよう、この行数ずつ読む */
-const SEARCH_PAGE = 1000;
-
-/** 返ってきた行数だけ進めて、空になるまで読む（findAllBillPublishStatuses と同じ読み方） */
-async function readAllPages<T>(
-  fetchPage: (
-    from: number,
-    to: number
-  ) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>
-): Promise<T[]> {
-  const rows: T[] = [];
-  for (let from = 0; ; ) {
-    const { data, error } = await fetchPage(from, from + SEARCH_PAGE - 1);
-    if (error) {
-      throw new Error(`Failed to read rows: ${error.message}`);
-    }
-    if (!data || data.length === 0) break;
-    rows.push(...data);
-    from += data.length;
-  }
-  return rows;
-}
 
 type CandidateRow = {
   id: string;
@@ -589,10 +560,12 @@ export async function findPublishedBillCandidatesByTerm(
 ): Promise<CandidateRow[]> {
   const supabase = createAdminClient();
   const byContent = (column: "title_search" | "summary_search") =>
-    readAllPages((from, to) =>
+    readAllPages((from, to, count) =>
       supabase
         .from("bill_contents")
-        .select("id, bills!inner(id, name, council_session_id)")
+        .select("id, bills!inner(id, name, council_session_id)", {
+          count,
+        })
         .eq("difficulty_level", difficultyLevel)
         .eq("bills.publish_status", "published")
         .ilike(column, pattern)
@@ -601,10 +574,12 @@ export async function findPublishedBillCandidatesByTerm(
     );
 
   const [byName, byTitle, bySummary] = await Promise.all([
-    readAllPages((from, to) =>
+    readAllPages((from, to, count) =>
       supabase
         .from("bills")
-        .select("id, name, council_session_id, bill_contents!inner(id)")
+        .select("id, name, council_session_id, bill_contents!inner(id)", {
+          count,
+        })
         .eq("publish_status", "published")
         .eq("bill_contents.difficulty_level", difficultyLevel)
         .ilike("name_search", pattern)
@@ -676,10 +651,10 @@ export async function findPublishedBillTagLinks(): Promise<
   { tag_id: string }[]
 > {
   const supabase = createAdminClient();
-  const rows = await readAllPages((from, to) =>
+  const rows = await readAllPages((from, to, count) =>
     supabase
       .from("bills_tags")
-      .select("bill_id, tag_id, bills!inner(id)")
+      .select("bill_id, tag_id, bills!inner(id)", { count })
       .eq("bills.publish_status", "published")
       .order("bill_id", { ascending: true })
       .order("tag_id", { ascending: true })
@@ -694,11 +669,12 @@ export async function findPublishedBillTagLinks(): Promise<
  */
 export async function findBillsByNamePattern(pattern: string) {
   const supabase = createAdminClient();
-  return readAllPages((from, to) =>
+  return readAllPages((from, to, count) =>
     supabase
       .from("bills")
       .select(
-        "id, name, bill_number, status, status_note, council_session_id, publish_status"
+        "id, name, bill_number, status, status_note, council_session_id, publish_status",
+        { count }
       )
       .ilike("name_search", pattern)
       .order("id", { ascending: true })
@@ -746,11 +722,12 @@ export async function findPublishedBillCandidatesByTag(
   difficultyLevel: DifficultyLevelEnum
 ): Promise<CandidateRow[]> {
   const supabase = createAdminClient();
-  const rows = await readAllPages((from, to) =>
+  const rows = await readAllPages((from, to, count) =>
     supabase
       .from("bills_tags")
       .select(
-        "bill_id, bills!inner(id, name, council_session_id, bill_contents!inner(id))"
+        "bill_id, bills!inner(id, name, council_session_id, bill_contents!inner(id))",
+        { count }
       )
       .eq("tag_id", tagId)
       .eq("bills.publish_status", "published")
