@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDetailLayout } from "@/features/bills/server/components/bill-detail/bill-detail-layout";
-import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
+import {
+  getBillById,
+  getBillByIdInPlainWords,
+} from "@/features/bills/server/loaders/get-bill-by-id";
+import { billPageTexts } from "@/features/bills/shared/utils/bill-page-texts";
+import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
 import { FEED_ALTERNATES } from "@/lib/seo/page-metadata";
@@ -18,7 +23,11 @@ export async function generateMetadata({
   params,
 }: BillDetailPageProps): Promise<Metadata> {
   const { id } = await params;
-  const bill = await getBillById(id);
+  const [bill, sessions] = await Promise.all([
+    getBillByIdInPlainWords(id),
+    // 定例会の名前は添えるだけなので、読めなくてもページは出す
+    getAllCouncilSessions().catch(() => []),
+  ]);
 
   if (!bill) {
     return {
@@ -26,8 +35,11 @@ export async function generateMetadata({
     };
   }
 
-  // bill_contentのsummaryがあればそれを使用、なければデフォルト値を使用
-  const description = bill.bill_content?.summary || "議案の詳細情報";
+  const { shareTitle, pageTitle, shareDescription, pageDescription } =
+    billPageTexts(
+      bill,
+      sessions.find((s) => s.id === bill.council_session_id)?.name
+    );
   const defaultOgpUrl = new URL("/ogp.jpg", env.webUrl).toString();
 
   // シェア用OGP画像（share_thumbnail_url > thumbnail_url > デフォルト）
@@ -36,8 +48,8 @@ export async function generateMetadata({
     bill.share_thumbnail_url || bill.thumbnail_url || defaultOgpUrl;
 
   return {
-    title: `${bill.name} | ${siteConfig.siteName}`,
-    description: description,
+    title: `${pageTitle} | ${siteConfig.siteName}`,
+    description: pageDescription,
     alternates: {
       canonical: routes.billDetail(bill.id),
       types: FEED_ALTERNATES,
@@ -45,22 +57,22 @@ export async function generateMetadata({
     openGraph: {
       siteName: siteConfig.siteName,
       url: routes.billDetail(bill.id),
-      title: bill.name,
-      description: description,
+      title: shareTitle,
+      description: shareDescription,
       type: "article",
       publishedTime: bill.published_at ?? undefined,
       modifiedTime: bill.updated_at,
       images: [
         {
           url: shareImageUrl,
-          alt: `${bill.name} のOGPイメージ`,
+          alt: `${shareTitle} のOGPイメージ`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: bill.name,
-      description: description,
+      title: shareTitle,
+      description: shareDescription,
       images: [shareImageUrl],
     },
   };

@@ -22,6 +22,16 @@ export async function getBillById(id: string): Promise<BillWithContent | null> {
   return _getCachedBillById(id, difficultyLevel);
 }
 
+/**
+ * 「詳しく」の設定に関わらず、やさしい題・要約の議案を返す（検索の結果や共有の札に出す用）。
+ * 詳しい説明の題は正式名と同じものが多く、題だけでは中身が分からないため
+ */
+export async function getBillByIdInPlainWords(
+  id: string
+): Promise<BillWithContent | null> {
+  return isUuid(id) ? _getCachedBillById(id, "normal") : null;
+}
+
 const _getCachedBillById = unstable_cache(
   async (
     id: string,

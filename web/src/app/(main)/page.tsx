@@ -37,9 +37,29 @@ import {
   WeatherStripSkeleton,
 } from "@/features/weather/server/components/weather-strip";
 import { routes } from "@/lib/routes";
-import { FEED_ALTERNATES } from "@/lib/seo/page-metadata";
+import { FEED_ALTERNATES, OG_IMAGE } from "@/lib/seo/page-metadata";
+
+const TOP_TITLE = `${siteConfig.siteName} | 横浜市会の議案をやさしい言葉で`;
+// 「市議会」で探す人もいるので、説明には両方の呼び方を入れる
+const TOP_DESCRIPTION =
+  "横浜市会（横浜市議会）に出された議案を、やさしい言葉で説明しています。令和元年からの議案を、言葉・テーマ・区で探せます。可決・否決などの結果も分かります。";
 
 export const metadata: Metadata = {
+  title: TOP_TITLE,
+  description: TOP_DESCRIPTION,
+  openGraph: {
+    title: TOP_TITLE,
+    description: TOP_DESCRIPTION,
+    url: routes.home(),
+    siteName: siteConfig.siteName,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TOP_TITLE,
+    description: TOP_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
   alternates: { canonical: routes.home(), types: FEED_ALTERNATES },
 };
 
