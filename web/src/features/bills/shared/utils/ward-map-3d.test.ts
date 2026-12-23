@@ -11,6 +11,7 @@ import {
   toHeights,
   topWard,
   type WardShape,
+  wardAtPoint,
   wardLabelSize,
   wardLevel,
 } from "./ward-map-3d";
@@ -141,6 +142,62 @@ describe("placeWardLabels", () => {
       placeWardLabels(blocks, counts, 400, selected).map((l) => l.name);
     expect(names()).toEqual(["南"]);
     expect(names("北区")).toEqual(["北"]);
+  });
+});
+
+describe("wardAtPoint", () => {
+  const labels = [
+    { ward: "西区", name: "西", x: 0, y: 0, count: 5 },
+    { ward: "中区", name: "中", x: 60, y: 0 },
+  ];
+  const at = (x: number, y: number, under?: string) =>
+    wardAtPoint(labels, 10, { x, y }, under, { shape: 12, outside: 24 });
+
+  it("字の上と、すぐ近くは、下に別の区の形があっても字の区", () => {
+    expect(at(0, 0, "中区")).toBe("西区");
+    expect(at(0, 20, "中区")).toBe("西区");
+  });
+
+  it("字が出ていない区の形の上では、字の真上のほかはその区", () => {
+    expect(at(0, 0, "南区")).toBe("西区");
+    expect(at(0, 15, "南区")).toBe("南区");
+  });
+
+  it("字から離れた所は、下にある形の区", () => {
+    expect(at(0, 40, "中区")).toBe("中区");
+  });
+
+  it("形の外は少し遠くまで拾い、もっと遠ければ選ばない", () => {
+    expect(at(0, 33)).toBe("西区");
+    expect(at(0, 60)).toBeUndefined();
+  });
+
+  it("2 つの字の間では、近い方の区", () => {
+    expect(at(25, 0)).toBe("西区");
+    expect(at(40, 0)).toBe("中区");
+  });
+
+  it("どの向き・高さでも、字の出ている区は字を押せばその区になる", () => {
+    const same = Object.fromEntries(SHAPES.map((s) => [s.ward, 50]));
+    const uneven = Object.fromEntries(
+      SHAPES.map((s, i) => [s.ward, (i * 37) % 90])
+    );
+    for (const counts of [same, uneven]) {
+      for (const degrees of [0, 90, 180, 270]) {
+        const { blocks, viewBox } = buildWardMap3d(
+          SHAPES,
+          toHeights(counts, 90),
+          degrees
+        );
+        const size = wardLabelSize(viewBox);
+        const placed = placeWardLabels(blocks, counts, size);
+        const reach = { shape: size / 2, outside: size * 2 };
+        for (const label of placed) {
+          const picked = wardAtPoint(placed, size, label, "中区", reach);
+          expect(picked).toBe(label.ward);
+        }
+      }
+    }
   });
 });
 

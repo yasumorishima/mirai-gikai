@@ -654,6 +654,28 @@ html[data-difficulty-changed] [data-difficulty-content] {
   fill: color-mix(in oklab, var(--ward) 68%, black);
   stroke: color-mix(in oklab, var(--ward) 68%, black);
 }
+/* 地図の区を押せることを知らせる手の絵（一度押すと消える） */
+.ward-hint {
+  fill: var(--color-white);
+  stroke: var(--mirai-text);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ward-hint {
+    /* 動き続けると読む邪魔になるので、5 秒たつ前に止める */
+    animation: ward-hint 1.6s ease-in-out 3;
+  }
+}
+@keyframes ward-hint {
+  0%,
+  100% {
+    transform: translateY(6%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
 .ward-label {
   fill: var(--mirai-text);
   stroke: var(--color-white);

@@ -56,9 +56,27 @@ export function pickMainResults(
   };
 }
 
+/** 請願だけに使う結果の言葉 */
+const PETITION_LABEL = /^(不|一部)?採択$/;
+
 /** 採択・不採択がある回に添える説明（議案の否決と読み違えないように） */
 export function petitionNote(results: SessionResult["results"]): string | null {
-  return results.some((r) => /^(不|一部)?採択$/.test(r.label))
+  return results.some((r) => PETITION_LABEL.test(r.label))
     ? "採択・不採択は、市民などが市会に出した請願の結果です。"
     : null;
+}
+
+/** 畳んだままで見せる一行：「70件のうち、可決57件、請願の不採択6件、了承4件など」 */
+export function foldedResultsLine(
+  { total, results }: Pick<SessionResult, "total" | "results">,
+  limit: number
+): string {
+  const main = results.slice(0, limit).map((r) =>
+    // 畳んだままでは説明が見えないので、議案の否決と読み違えないようにその場で書く
+    PETITION_LABEL.test(r.label)
+      ? `請願の${r.label}${r.count}件`
+      : `${r.label}${r.count}件`
+  );
+  const more = results.length > limit ? "など" : "";
+  return `${total}件のうち、${main.join("、")}${more}`;
 }

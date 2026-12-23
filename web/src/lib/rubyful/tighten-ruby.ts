@@ -11,6 +11,7 @@
  *    はみ出させる（<rt> の左右を詰める）
  */
 
+import { fixRubyReadings } from "./fix-ruby-reading";
 import {
   addsRubyResult,
   rememberFinishedContents,
@@ -246,6 +247,8 @@ export function observeRubyTightening(targetSelector: string): void {
     const measure = createBrowserRubyMeasure();
     try {
       for (const main of document.querySelectorAll("main")) {
+        // 読みの長さで詰め方が変わるので、先に読みを直す
+        fixRubyReadings(main);
         tightenRuby(main, measure);
       }
     } finally {

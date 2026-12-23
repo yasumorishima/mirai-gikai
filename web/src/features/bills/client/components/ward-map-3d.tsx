@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Map as MapIcon,
   Play,
+  Pointer,
   RotateCcw,
   RotateCw,
   Square,
@@ -12,6 +13,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import {
   type CSSProperties,
+  type MouseEvent,
   type PointerEvent,
   useCallback,
   useEffect,
@@ -36,6 +38,7 @@ import {
   WARD_LEVELS,
   type WardHeights,
   type WardShape,
+  wardAtPoint,
   wardLabelSize,
 } from "../../shared/utils/ward-map-3d";
 import { eraYear, type WardYear } from "../../shared/utils/ward-years";
@@ -54,6 +57,9 @@ const PLAY_MS = 1800;
 const DRAG_DEGREES = 0.5;
 /** これより動いたら、押したのではなく回したとみなす（px） */
 const DRAG_THRESHOLD = 6;
+
+/** 区の名前の字から、この距離までを押したら、その区とみなす（px。別の区の形の上／海など） */
+const LABEL_REACH = { shape: 7, outside: 28 };
 
 const levelColor = (level: number) => `var(--mirai-ward-${level + 1})`;
 
@@ -139,6 +145,8 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
   /** 選んだ年。無しは全部の年 */
   const [year, setYear] = useState<number>();
   const [playing, setPlaying] = useState(false);
+  /** まだ区を選んでいない（押せることを手の絵で知らせる） */
+  const [untouched, setUntouched] = useState(true);
   const [degrees, setDegrees] = useState(0);
   const [heights, setHeights] = useState(totalHeights);
   // 読み上げに伝える文。選んだときだけ入れる（ふりがなの対象にならない div に置く）
@@ -161,6 +169,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
   >(undefined);
   // なぞって回したあとの click では、区を選ばない
   const dragged = useRef(false);
+  const pressedAt = useRef<{ x: number; y: number } | undefined>(undefined);
 
   const show = useCallback((next: WardHeights) => {
     shown.current = next;
@@ -270,6 +279,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
   const { viewBox } = map;
   const labelSize = wardLabelSize(viewBox, frameSize?.width, frameSize?.rem);
   const labels = placeWardLabels(map.blocks, counts, labelSize, selected);
+  const hintAt = labels.find((label) => label.ward === selected);
   const selectedCount = counts[selected] ?? 0;
 
   const pickYear = (next: number | undefined) => {
@@ -298,9 +308,35 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
 
   const select = (ward: string) => {
     setSelected(ward);
+    setUntouched(false);
     setAnnouncement(
       `${yearName && `${yearName}の`}${ward}、${counts[ward] ?? 0}件`
     );
+  };
+
+  // 形だけで決めると、小さな区は指で押しにくいので、名前の近くも拾う
+  const onMapClick = (e: MouseEvent<SVGSVGElement>) => {
+    // 押してから離すまでに動いていたら、区を選ぶつもりではない
+    const from = pressedAt.current;
+    const moved = from && Math.hypot(e.clientX - from.x, e.clientY - from.y);
+    if (dragged.current || (moved ?? 0) > DRAG_THRESHOLD * 2) return;
+    const matrix = e.currentTarget.getScreenCTM();
+    if (!matrix) return;
+    const under =
+      e.target instanceof Element
+        ? e.target.closest<SVGGElement>("[data-ward]")?.dataset.ward
+        : undefined;
+    const ward = wardAtPoint(
+      labels,
+      labelSize,
+      new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse()),
+      under,
+      {
+        shape: LABEL_REACH.shape / matrix.a,
+        outside: LABEL_REACH.outside / matrix.a,
+      }
+    );
+    if (ward) select(ward);
   };
 
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
@@ -312,6 +348,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
     stopTurn.current?.();
     target.current = degrees;
     dragged.current = false;
+    pressedAt.current = { x: e.clientX, y: e.clientY };
     drag.current = {
       id: e.pointerId,
       x: e.clientX,
@@ -355,7 +392,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
         <IconLabel icon={MapIcon}>立体地図で見る、区ごとの議案</IconLabel>
       </h2>
       <p className="text-base">
-        高い区ほど、その区の場所が出てくる議案が多くあります。区を押すと件数が出ます。
+        高い区ほど、その区の場所が出てくる議案が多くあります。
       </p>
 
       {years.length > 1 && (
@@ -400,7 +437,16 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
         {year === undefined ? "令和元年からの全部" : `${yearName}（${year}年）`}
       </p>
 
+      <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-lg font-bold">
+        <Pointer className="size-6 shrink-0 text-primary-accent" aria-hidden />
+        <span>
+          <span className="inline-block">知りたい区を</span>
+          <span className="inline-block">押してください</span>
+        </span>
+      </p>
+
       <div ref={frameRef} className="mx-auto w-full max-w-[34rem]">
+        {/* biome-ignore lint/a11y/useKeyWithClickEvents: キーボードと読み上げでは、下の「区の名前で選ぶ」を使う（地図は 1 枚の絵として読む） */}
         <svg
           role="img"
           aria-label={`横浜市の18区を、${yearName || "令和元年から"}の議案の数だけ高くした立体の地図。${
@@ -409,15 +455,16 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
           // 回しても下の文が動かないよう、枠の形は変えない
           className="aspect-square w-full touch-pan-y touch-pinch-zoom select-none"
+          onClick={onMapClick}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         >
           {map.blocks.map((block) => (
-            // biome-ignore lint/a11y/noStaticElementInteractions: キーボードと読み上げでは「住んでいる区で探す」のボタンを使う（地図は 1 枚の絵として読む）
             <g
               key={block.ward}
+              data-ward={block.ward}
               className="ward-block"
               style={
                 {
@@ -427,9 +474,6 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
                       : levelColor(block.level),
                 } as CSSProperties
               }
-              onClick={() => {
-                if (!dragged.current) select(block.ward);
-              }}
             >
               <path className="ward-block-light" d={block.sides.light} />
               <path className="ward-block-dark" d={block.sides.dark} />
@@ -454,7 +498,65 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
               )}
             </text>
           ))}
+          {/* 平らなまま立ち上がるのを待つ間は出さない（画面に入ってから動くように） */}
+          {untouched && heights !== FLAT && hintAt && (
+            <Pointer
+              aria-hidden
+              className="ward-hint"
+              x={hintAt.x - labelSize * 0.4}
+              y={hintAt.y + labelSize * 1.1}
+              width={labelSize * 2.4}
+              height={labelSize * 2.4}
+            />
+          )}
         </svg>
+      </div>
+
+      {/* 押した結果は、押した指のすぐ下で見えるように、地図の次に置く */}
+      {/* 区や年を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように） */}
+      {selectedCount > 0 ? (
+        <Link
+          key={`${selected}-${year}`}
+          href={routes.searchByWard(selected, year) as Route}
+          className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
+        >
+          <span>
+            <span className="inline-block">
+              {yearName && `${yearName}の`}
+              {selected}の議案
+            </span>{" "}
+            <span className="inline-block">{selectedCount}件を見る</span>
+          </span>
+          <ChevronRight
+            className="size-5 shrink-0 text-primary-accent"
+            aria-hidden
+          />
+        </Link>
+      ) : (
+        <p
+          key={`${selected}-${year}`}
+          className="flex min-h-14 items-center rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold"
+        >
+          {`${yearName && `${yearName}の`}${selected}の議案はありません`}
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <label htmlFor="ward-map-select" className="shrink-0 text-base">
+          <span>区の名前で選ぶ</span>
+        </label>
+        <select
+          id="ward-map-select"
+          value={selected}
+          onChange={(e) => select(e.target.value)}
+          className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-mirai-border bg-white px-3 text-base"
+        >
+          {SHAPES.map(({ ward }) => (
+            <option key={ward} value={ward}>
+              {`${ward}（${counts[ward] ?? 0}件）`}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -484,33 +586,6 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
         </p>
       </div>
 
-      {/* 区や年を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように） */}
-      {selectedCount > 0 ? (
-        <Link
-          key={`${selected}-${year}`}
-          href={routes.searchByWard(selected, year) as Route}
-          className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
-        >
-          <span>
-            <span className="inline-block">
-              {yearName && `${yearName}の`}
-              {selected}の議案
-            </span>{" "}
-            <span className="inline-block">{selectedCount}件を見る</span>
-          </span>
-          <ChevronRight
-            className="size-5 shrink-0 text-primary-accent"
-            aria-hidden
-          />
-        </Link>
-      ) : (
-        <p
-          key={`${selected}-${year}`}
-          className="flex min-h-14 items-center rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold"
-        >
-          {`${yearName && `${yearName}の`}${selected}の議案はありません`}
-        </p>
-      )}
       <div role="status" className="sr-only">
         {announcement}
       </div>
