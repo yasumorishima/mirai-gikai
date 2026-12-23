@@ -14,8 +14,9 @@ type WeatherBandProps = {
 };
 
 /**
- * 天気の帯。いつもは横に流し、「止める」を押すと帯を止めて、
- * 日ごとのカードと、押して選んだ日の 3 時間ごとを見やすく出す。止めたことは覚えない
+ * 天気の帯。いつもは横に流し、帯のどこか（右のボタンを含む）を押すと止めて、
+ * 日ごとのカードと、押して選んだ日の 3 時間ごとを見やすく出す。
+ * もう一度押すと畳んで、また流す。止めたことは覚えない
  * （サイトに入り直すと、いつも流れる帯・畳んだ状態から始める）。
  * 流れる帯と止めたときの並びは両方ともサーバーで描いておき、どちらを見せるかは
  * globals.css が data-paused と「視差効果を減らす」の設定で決める
@@ -38,7 +39,7 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
       className="weather-band mb-4 print:hidden"
       data-paused={paused ? "" : undefined}
     >
-      <div className="flex min-h-12 items-center gap-2 border-t-2 border-mirai-ticker-line bg-mirai-ticker pr-2 pl-4 text-base text-mirai-on-ticker sm:pl-6 md:text-lg">
+      <div className="relative flex min-h-12 items-center gap-2 border-t-2 border-mirai-ticker-line bg-mirai-ticker pr-2 pl-4 text-base text-mirai-on-ticker sm:pl-6 md:text-lg">
         <h2 className="weather-band-title min-w-0 flex-1 py-1.5 font-bold">
           横浜駅のあたりの天気
         </h2>
@@ -61,14 +62,15 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
             aria-controls={detailId}
             // 帯の白い字を受け継がない（白い地のボタンで字が消えないように）。
             // 動きを減らす設定の人には、はじめから止めた並びを出すのでボタンは要らない
-            className="shrink-0 text-mirai-text motion-reduce:hidden"
+            // after: で押せる範囲を帯の全体に広げる（流れている字を押しても効くように）
+            className="shrink-0 text-mirai-text after:absolute after:inset-0 after:content-[''] motion-reduce:hidden"
           >
             {paused ? (
               <Play className="size-4" aria-hidden />
             ) : (
               <Pause className="size-4" aria-hidden />
             )}
-            {paused ? "流す" : "止めて詳しく見る"}
+            {paused ? "閉じて流す" : "止めて詳しく見る"}
           </Button>
         )}
       </div>

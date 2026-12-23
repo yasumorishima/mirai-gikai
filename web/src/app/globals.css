@@ -603,7 +603,8 @@ html[data-difficulty-changed] [data-difficulty-content] {
 
 /*
  * トップの天気の帯（weather-band.tsx）。同じ中身を 2 つ並べ、半分ずらすと
- * 最初に戻るので切れ目なく回る。指やマウスを乗せている間は止まる。
+ * 最初に戻るので切れ目なく回る。乗せている間だけ止める作りにはしない
+ * （スマホでは押すと乗せたままの扱いになり、止まったきりになる）。止めるのは帯を押したとき。
  * 「視差効果を減らす」を選んでいる人には流さず、止めた形を出す（JS を待たない）
  */
 @keyframes weather-marquee {
@@ -618,9 +619,6 @@ html[data-difficulty-changed] [data-difficulty-content] {
   display: flex;
   width: max-content;
   animation: weather-marquee 40s linear infinite;
-}
-.weather-marquee-track:hover {
-  animation-play-state: paused;
 }
 .weather-marquee-copy {
   display: flex;
