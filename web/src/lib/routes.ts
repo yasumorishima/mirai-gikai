@@ -56,8 +56,11 @@ export const routes = {
 
   // ── 言葉・テーマ・区で探す ────────────────────────────────
   search: () => "/search" as const,
-  searchByTag: (tagId: string) =>
-    `/search?tag=${encodeURIComponent(tagId)}` as const,
+  /** テーマの議案。year（西暦）を付けると、その年の分だけ */
+  searchByTag: (tagId: string, year?: number) =>
+    `/search?tag=${encodeURIComponent(tagId)}${
+      year ? `&year=${year}` : ""
+    }` as const,
   /** 区の議案。year（西暦）を付けると、その年の分だけ */
   searchByWard: (ward: string, year?: number) =>
     `/search?ward=${encodeURIComponent(ward)}${

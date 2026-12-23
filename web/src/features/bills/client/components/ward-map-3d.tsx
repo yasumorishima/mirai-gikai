@@ -114,7 +114,7 @@ interface WardMap3dProps {
  * 区ごとの議案の数を高さにした横浜市の立体地図。
  * 横になぞるかボタンで回り、区を押すと下に件数と一覧へのリンクが出る。
  * 年を選ぶと、その年の件数の高さに変わる。
- * 同じ件数は文字でも出している（全部の年は「住んでいる区で探す」、年ごとは区の一覧の WardYearNav）。
+ * 同じ件数は文字でも出している（全部の年は「住んでいる区で探す」、年ごとは区の一覧の YearBarsNav）。
  */
 export function WardMap3d({ chips, years }: WardMap3dProps) {
   const total = useMemo(

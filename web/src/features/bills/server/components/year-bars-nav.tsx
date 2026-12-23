@@ -1,0 +1,112 @@
+import { CalendarDays } from "lucide-react";
+import type { Route } from "next";
+import Link from "next/link";
+import { IconLabel } from "@/components/icon-label";
+import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
+import { Phrased } from "@/lib/phrase/phrased";
+import { eraYear } from "../../shared/utils/ward-years";
+import {
+  partialYearNote,
+  type YearCount,
+  yearBarHeight,
+} from "../../shared/utils/year-counts";
+
+interface YearBarsNavProps {
+  years: YearCount[];
+  /** いま絞っている年（西暦）。無しは全部の年 */
+  current?: number;
+  /** その年に絞った一覧の住所（年を渡さなければ全部の年） */
+  hrefOf: (year?: number) => string;
+}
+
+/**
+ * テーマ・区の議案の数を年ごとの棒で見せ、棒を押すとその年に絞る。
+ * 議案のある年が 1 つだけなら、絞っても同じなので出さない。
+ */
+export function YearBarsNav({ years, current, hrefOf }: YearBarsNavProps) {
+  if (years.filter((y) => y.count > 0).length < 2) return null;
+  const max = Math.max(...years.map((y) => y.count));
+  const note = partialYearNote(years, Number(todayInJapan().slice(0, 4)));
+  return (
+    <nav
+      // 別の年・別のテーマへ移ったら作り直す（ふりがなが付いた文字を React が書き換えないように）
+      key={hrefOf(current)}
+      aria-labelledby="year-bars-heading"
+      className="flex flex-col gap-2 rounded-2xl bg-white p-4 print:hidden"
+    >
+      <h2 id="year-bars-heading" className="text-base font-bold">
+        <IconLabel icon={CalendarDays}>年ごとの議案の数</IconLabel>
+      </h2>
+      <p className="text-sm text-mirai-text">
+        <Phrased text="棒を押すと、その年の議案だけを出します。" />
+      </p>
+      {/* 狭い画面でブラウザの文字をとても大きくしたときは、重ならないよう横に送る */}
+      <ol className="flex items-stretch gap-0.5 overflow-x-auto md:gap-2">
+        {years.map((y) => (
+          <li key={y.year} className="flex min-w-[1.6rem] flex-1">
+            {y.count > 0 ? (
+              <Link
+                href={hrefOf(y.year) as Route}
+                aria-current={y.year === current ? "page" : undefined}
+                className={`flex w-full flex-col rounded-lg pt-1 pb-1.5 transition-colors hover:bg-mirai-surface-muted ${
+                  y.year === current
+                    ? "bg-mirai-surface-grouped ring-2 ring-primary-accent ring-inset"
+                    : ""
+                }`}
+              >
+                <Bar {...y} max={max} />
+              </Link>
+            ) : (
+              <span className="flex w-full flex-col pt-1 pb-1.5">
+                <Bar {...y} max={max} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {current && (
+        <Link
+          href={hrefOf() as Route}
+          className="flex min-h-12 items-center self-start text-base font-bold text-primary-accent underline"
+        >
+          <span>全部の年を見る</span>
+        </Link>
+      )}
+      {note && (
+        <p className="text-xs text-mirai-text-secondary">
+          <Phrased text={note} />
+        </p>
+      )}
+    </nav>
+  );
+}
+
+/** 上から数・棒・年。読み上げは「令和8年 99件」の順になるよう、並びを逆に書く */
+function Bar({ year, count, max }: YearCount & { max: number }) {
+  const [, era, rest] = eraYear(year).match(/^(令和)(.+)$/) ?? [];
+  return (
+    <span className="flex flex-col-reverse items-center gap-1">
+      <span className="flex w-full flex-col items-center border-t border-mirai-border pt-1 whitespace-nowrap text-xs leading-tight">
+        {era ? (
+          <>
+            <span>{era}</span>
+            <span className="font-bold">{rest}</span>
+          </>
+        ) : (
+          <span>{year}</span>
+        )}
+      </span>
+      <span className="flex h-28 w-full flex-col items-center justify-end">
+        <span className="text-xs font-bold tabular-nums">
+          {count}
+          <span className="sr-only">件</span>
+        </span>
+        <span
+          aria-hidden="true"
+          className="w-3/5 max-w-10 rounded-t-sm bg-primary"
+          style={{ height: `${yearBarHeight(count, max) * 0.8}%` }}
+        />
+      </span>
+    </span>
+  );
+}

@@ -122,7 +122,12 @@ describe("routes", () => {
     expect(routes.searchPage("tag", "abc", 1)).toBe("/search?tag=abc#results");
   });
 
-  it("区で探すときは年でも絞れる", () => {
+  it("区・テーマで探すときは年でも絞れる", () => {
+    expect(routes.searchByTag("t")).toBe("/search?tag=t");
+    expect(routes.searchByTag("t", 2026)).toBe("/search?tag=t&year=2026");
+    expect(routes.searchPage("tag", "t", 2, 2026)).toBe(
+      "/search?tag=t&year=2026&page=2#results"
+    );
     expect(routes.searchByWard("a", 2026)).toBe("/search?ward=a&year=2026");
     expect(routes.searchPage("ward", "a", 2, 2026)).toBe(
       "/search?ward=a&year=2026&page=2#results"

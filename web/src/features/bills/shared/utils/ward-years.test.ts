@@ -4,7 +4,6 @@ import {
   billYearsOf,
   countWardsByYear,
   eraYear,
-  findYear,
 } from "./ward-years";
 
 const billWards = {
@@ -43,16 +42,6 @@ describe("eraYear", () => {
       "令和2年",
       "令和8年",
     ]);
-  });
-});
-
-describe("findYear", () => {
-  it("議案のある年だけを受け付ける", () => {
-    const years = [{ year: 2026, counts: {} }];
-    expect(findYear(years, "2026")).toBe(2026);
-    for (const value of ["9999", "0000", "2026a", "", undefined]) {
-      expect(findYear(years, value)).toBeUndefined();
-    }
   });
 });
 
