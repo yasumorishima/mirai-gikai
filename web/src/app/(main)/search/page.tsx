@@ -8,6 +8,7 @@ import { BillSearchForm } from "@/features/bills/client/components/bill-search-f
 import { SearchPageNav } from "@/features/bills/client/components/search-page-nav";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
+import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
 import {
   getAllBillWards,
@@ -168,6 +169,9 @@ export default async function SearchPage({ searchParams }: Props) {
             heading={ward ? "ほかの区で探す" : "住んでいる区で探す"}
           />
         </div>
+
+        {/* 何も選んでいないときだけ（結果を出しているときは結果を先に見せる） */}
+        {!result && <WardMap3d chips={getWardChips()} />}
 
         {result && result.total === 0 && (
           <p className="py-6 text-base">

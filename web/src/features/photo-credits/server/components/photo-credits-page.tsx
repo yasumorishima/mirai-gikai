@@ -81,6 +81,33 @@ export function PhotoCreditsPage() {
           </LegalParagraph>
           <Gallery items={themeItems} />
         </section>
+
+        <section className="space-y-4">
+          <LegalSectionTitle>区の立体地図</LegalSectionTitle>
+          <LegalParagraph>
+            区の形は、国土交通省の「国土数値情報（行政区域データ・2024年1月1日時点）」を、このサイトで加工して使っています（形を簡単にし、小さな島を省いています）。もとのデータは
+            <a
+              href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2024.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              国土数値情報のページ
+              <span className="sr-only">（新しいタブで開きます）</span>
+            </a>
+            、使ってよい条件は
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/deed.ja"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              CC BY 4.0
+              <span className="sr-only">（新しいタブで開きます）</span>
+            </a>
+            です。
+          </LegalParagraph>
+        </section>
       </Container>
     </LegalPageLayout>
   );

@@ -12,6 +12,7 @@ import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/b
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
+import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import {
   CURRENT_SESSION_BILLS_ID,
   CurrentSessionBillsSection,
@@ -82,6 +83,7 @@ export default async function Home() {
       getAllCouncilSessions(),
     ]);
 
+  const wardChips = getWardChips();
   const featuredBillIds = new Set(featuredBills.map((b) => b.id));
   // 下の定例会の議案の欄が出るときだけ、上に飛ぶリンクを出す（注目の議案に出たものは下では出さない）
   const showCurrentSessionBills =
@@ -153,7 +155,7 @@ export default async function Home() {
               <BillSearchForm />
             </div>
             <ThemeChipNav chips={themeChips} />
-            <WardChipNav chips={getWardChips()} />
+            <WardChipNav chips={wardChips} />
             <SessionYearNav sessions={allSessions} />
             {/* 決まったことがいつから始まるかの一覧へ */}
             <Link
@@ -164,6 +166,13 @@ export default async function Home() {
               <ChevronRight className="size-5" aria-hidden />
             </Link>
           </div>
+        </div>
+      </Container>
+
+      {/* 文字だけでなく、目で見て分かるように（区ごとの議案の数） */}
+      <Container>
+        <div className="pt-4">
+          <WardMap3d chips={wardChips} />
         </div>
       </Container>
 
