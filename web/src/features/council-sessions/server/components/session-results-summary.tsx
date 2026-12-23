@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Phrased } from "@/lib/phrase/phrased";
+import { routes } from "@/lib/routes";
 import { SessionResultLink } from "../../client/components/session-result-link";
 import type { SessionResult } from "../../shared/types/session-result";
 import {
@@ -65,8 +66,7 @@ export function SessionResultsSummary({
           >
             {isResultListed(row, listedIds) ? (
               <SessionResultLink
-                slug={slug}
-                result={row.label}
+                href={routes.sessionBillsByResult(slug, row.label)}
                 className="-mx-2 flex min-h-12 items-center gap-2 rounded-lg px-2 py-2.5 transition-colors hover:bg-mirai-surface-muted"
               >
                 <RowBody row={row} />
@@ -123,8 +123,8 @@ function RowBody({ row }: { row: SessionResult["results"][number] }) {
   );
 }
 
-/** 議案 1 件の印。白い四角は全会一致でなかった議案（枠の線で描くので、刷っても残る） */
-function Mark({ split }: { split: boolean }) {
+/** 議案 1 件の印（会派の図でも使う）。白い四角は全会一致でなかった議案（枠の線で描くので、刷っても残る） */
+export function Mark({ split }: { split: boolean }) {
   return (
     <span
       aria-hidden="true"

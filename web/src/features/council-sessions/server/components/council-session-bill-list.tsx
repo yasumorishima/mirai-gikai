@@ -2,6 +2,10 @@ import { ExternalLink } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
+import {
+  getBillVotes,
+  hiddenFactionNote,
+} from "@/features/bills/server/loaders/get-bill-votes";
 import { buildPhrasedBillTitles } from "@/features/bills/server/utils/phrased-bill-titles";
 import type {
   BillWithContent,
@@ -12,15 +16,17 @@ import { Phrased } from "@/lib/phrase/phrased";
 import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
 import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
+import { buildFactionSides } from "../../shared/utils/faction-sides";
 import { buildSessionBreadcrumb } from "../../shared/utils/session-breadcrumb";
 import {
   describeSession,
   sessionStatus,
   todayInJapan,
 } from "../../shared/utils/session-period";
-import { resultLabelsOf } from "../../shared/utils/session-results";
+import { buildSessionPicks } from "../../shared/utils/session-pick";
 import { getSessionResult } from "../loaders/get-session-results";
 import { AboutCouncilSessions } from "./about-council-sessions";
+import { SessionFactionSides } from "./session-faction-sides";
 import { SessionResultsSummary } from "./session-results-summary";
 
 type Props = {
@@ -56,6 +62,10 @@ export function CouncilSessionBillList({
     sessionStatus(session.start_date, session.end_date, today) === "closed"
       ? getSessionResult(session.slug)
       : null;
+  const factions = results
+    ? buildFactionSides(results.results, getBillVotes)
+    : [];
+  const listedIds = new Set([...bills, ...comingSoonBills].map((b) => b.id));
 
   return (
     <div className="flex flex-col gap-8">
@@ -93,7 +103,16 @@ export function CouncilSessionBillList({
           slug={session.slug}
           results={results}
           hasUnsummarized={unsummarized > 0}
-          listedIds={new Set([...bills, ...comingSoonBills].map((b) => b.id))}
+          listedIds={listedIds}
+        />
+      )}
+
+      {session.slug && (
+        <SessionFactionSides
+          slug={session.slug}
+          factions={factions}
+          totalVotes={results?.voted ?? 0}
+          listedIds={listedIds}
         />
       )}
 
@@ -124,7 +143,11 @@ export function CouncilSessionBillList({
           bills={bills}
           comingSoonBills={comingSoonBills}
           tagOrder={tagOrder}
-          resultLabels={results ? resultLabelsOf(results) : undefined}
+          picks={
+            results
+              ? buildSessionPicks(results.results, factions, hiddenFactionNote)
+              : undefined
+          }
           cardTitles={buildPhrasedBillTitles(bills)}
         />
       )}

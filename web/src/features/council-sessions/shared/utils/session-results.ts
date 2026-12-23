@@ -1,12 +1,5 @@
 import type { SessionResult } from "../types/session-result";
 
-/** 議案の id → 結果の言葉（一覧を結果で絞るため） */
-export function resultLabelsOf(result: SessionResult): Record<string, string> {
-  return Object.fromEntries(
-    result.results.flatMap((row) => row.bills.map((id) => [id, row.label]))
-  );
-}
-
 /** 議案 1 件を 1 つの印にした並び（全会一致でなかった議案は後ろにまとめる） */
 export function resultMarks(row: {
   count: number;
