@@ -18,6 +18,7 @@ import {
   sessionStatus,
   todayInJapan,
 } from "../../shared/utils/session-period";
+import { resultLabelsOf } from "../../shared/utils/session-results";
 import { getSessionResult } from "../loaders/get-session-results";
 import { AboutCouncilSessions } from "./about-council-sessions";
 import { SessionResultsSummary } from "./session-results-summary";
@@ -87,10 +88,12 @@ export function CouncilSessionBillList({
       </div>
 
       {/* 終わった回は、結果ごとの議案の数（評価は書かない） */}
-      {results && results.total > 0 && (
+      {results && results.total > 0 && session.slug && (
         <SessionResultsSummary
+          slug={session.slug}
           results={results}
           hasUnsummarized={unsummarized > 0}
+          listedIds={new Set([...bills, ...comingSoonBills].map((b) => b.id))}
         />
       )}
 
@@ -121,6 +124,7 @@ export function CouncilSessionBillList({
           bills={bills}
           comingSoonBills={comingSoonBills}
           tagOrder={tagOrder}
+          resultLabels={results ? resultLabelsOf(results) : undefined}
           cardTitles={buildPhrasedBillTitles(bills)}
         />
       )}

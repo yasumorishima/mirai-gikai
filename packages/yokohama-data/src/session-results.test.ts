@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BillVote } from "./bill-votes";
+import { uuidV5 } from "./build-sync";
 import {
   buildSessionResult,
   buildSessionResults,
@@ -29,6 +30,8 @@ const bill = (
   amendments: [],
   ...extra,
 });
+
+const idOf = (b: ScrapedBill) => b.billNumber;
 
 const session = (slug: string, bills: ScrapedBill[]): ScrapedSession => ({
   slug,
@@ -82,14 +85,20 @@ describe("buildSessionResult", () => {
         bill("決算市第1号", "認定"),
         bill("市第3号議案", null),
       ],
-      () => []
+      () => [],
+      idOf
     );
     expect(r.total).toBe(5);
     expect(r.results).toEqual([
-      { label: "可決", count: 2 },
-      { label: "不採択", count: 1 },
-      { label: "認定", count: 1 },
-      { label: "結果待ち", count: 1 },
+      {
+        label: "可決",
+        count: 2,
+        split: 0,
+        bills: ["市第1号議案", "市第2号議案"],
+      },
+      { label: "不採択", count: 1, split: 0, bills: ["請願第1号"] },
+      { label: "認定", count: 1, split: 0, bills: ["決算市第1号"] },
+      { label: "結果待ち", count: 1, split: 0, bills: ["市第3号議案"] },
     ]);
     expect(r).toMatchObject({ voted: 0, split: 0 });
   });
@@ -111,10 +120,17 @@ describe("buildSessionResult", () => {
         bill("請願第4号", "継続審査"),
         bill("市報第1号", "了承"),
       ],
-      (b) => votes[b.billNumber] ?? []
+      (b) => votes[b.billNumber] ?? [],
+      idOf
     );
     expect(r.voted).toBe(3);
     expect(r.split).toBe(1);
+    expect(r.results.map((x) => [x.label, x.split])).toEqual([
+      ["可決", 1],
+      ["不採択", 0],
+      ["継続審査", 0],
+      ["了承", 0],
+    ]);
   });
 });
 
@@ -139,11 +155,15 @@ describe("buildSessionResults", () => {
     );
     expect(r["r03-3"]).toMatchObject({
       total: 1,
-      results: [{ label: "不採択", count: 1 }],
+      results: [
+        { label: "不採択", count: 1, bills: [uuidV5("bill:r03-3:請願第8号")] },
+      ],
     });
     expect(r["r03-4"]).toMatchObject({
       total: 1,
-      results: [{ label: "可決", count: 1 }],
+      results: [
+        { label: "可決", count: 1, bills: [uuidV5("bill:r03-4:市第1号議案")] },
+      ],
     });
   });
 });

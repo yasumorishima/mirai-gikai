@@ -122,6 +122,12 @@ describe("routes", () => {
     expect(routes.searchPage("tag", "abc", 1)).toBe("/search?tag=abc#results");
   });
 
+  it("定例会の議案を結果で絞る", () => {
+    expect(routes.sessionBillsByResult("r08-4", "不採択")).toBe(
+      `/sessions/r08-4/bills?result=${encodeURIComponent("不採択")}#session-bills`
+    );
+  });
+
   it("区・テーマで探すときは年でも絞れる", () => {
     expect(routes.searchByTag("t")).toBe("/search?tag=t");
     expect(routes.searchByTag("t", 2026)).toBe("/search?tag=t&year=2026");
