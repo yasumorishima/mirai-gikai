@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { OctagonAlert, Share } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site.config";
@@ -42,13 +42,7 @@ export function BillShareButtonsClient({
           onClick={handleShare}
           className="rounded-full px-6 py-3 h-auto whitespace-normal text-center font-bold text-base bg-mirai-gradient text-gray-800 hover:opacity-90 border border-gray-800"
         >
-          <Image
-            src="/icons/ios-share.svg"
-            alt=""
-            width={28}
-            height={28}
-            className="shrink-0"
-          />
+          <Share className="size-6 shrink-0" aria-hidden="true" />
           <span>
             <span className="inline-block">このページを人に教える</span>
             <span className="inline-block">（LINE・X など）</span>
@@ -60,13 +54,7 @@ export function BillShareButtonsClient({
             onClick={handleReport}
             className="rounded-full px-6 py-3 h-auto whitespace-normal text-center font-bold text-base bg-white text-gray-800 hover:bg-gray-50 border-gray-800"
           >
-            <Image
-              src="/icons/report-error.svg"
-              alt=""
-              width={26}
-              height={26}
-              className="shrink-0"
-            />
+            <OctagonAlert className="size-6 shrink-0" aria-hidden="true" />
             <span>
               <span className="inline-block">このサイトの誤りを</span>
               <span className="inline-block">運営者に知らせる</span>

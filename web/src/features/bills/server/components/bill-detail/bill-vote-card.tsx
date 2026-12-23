@@ -1,5 +1,6 @@
 import "server-only";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillVote } from "../../../shared/types/bill-vote";
@@ -114,13 +115,10 @@ function VoteBlock({ vote }: { vote: BillVote }) {
             ))}
           </ul>
           <p className="mt-2 text-sm text-mirai-text-secondary">{othersNote}</p>
-          <details className="group mt-3 text-sm">
-            <summary className="flex cursor-pointer list-none items-center gap-1 py-1 font-bold text-primary-accent [&::-webkit-details-marker]:hidden">
-              すべての会派を見る
-              <ChevronDown
-                className="h-4 w-4 transition-transform group-open:rotate-180"
-                aria-hidden
-              />
+          <details className="mt-3 text-sm">
+            <summary className={FOLD_SUMMARY_CLASS}>
+              <span>すべての会派の賛否</span>
+              <FoldMark />
             </summary>
             <ul className="mt-2 flex flex-col gap-2">
               {factions.map((f, i) => (

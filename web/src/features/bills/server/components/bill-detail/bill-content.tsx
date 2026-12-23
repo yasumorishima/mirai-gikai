@@ -31,7 +31,7 @@ export async function BillContent({ bill }: BillContentProps) {
             [&_a]:!underline [&_a]:!underline-offset-[3px]
             [&_a:hover]:opacity-70
             [&_a.glossary-term-link]:!decoration-dotted [&_a.glossary-term-link]:decoration-2
-            [&_a.glossary-back-link]:text-sm [&_a.glossary-back-link]:inline-block
+            [&_a.glossary-back-link]:text-sm [&_a.glossary-back-link]:inline-block [&_a.glossary-back-link]:py-2
             [&_[id^=term-]]:scroll-mt-40 md:[&_[id^=term-]]:scroll-mt-24
             [&_:target]:bg-mirai-highlight [&_:target]:ring-4 [&_:target]:ring-mirai-highlight [&_:target]:rounded-sm
             [&_blockquote]:border-l-4 [&_blockquote]:border-gray-300

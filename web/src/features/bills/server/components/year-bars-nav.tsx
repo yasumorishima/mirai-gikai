@@ -1,9 +1,9 @@
-import { CalendarDays } from "lucide-react";
-import type { Route } from "next";
-import Link from "next/link";
+import { CalendarDays, Pointer } from "lucide-react";
 import { IconLabel } from "@/components/icon-label";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
+import { YEAR_BARS_ANCHOR } from "@/lib/routes";
+import { YearFocus, YearLink } from "../../client/components/year-link";
 import { eraYear } from "../../shared/utils/ward-years";
 import {
   partialYearNote,
@@ -15,15 +15,22 @@ interface YearBarsNavProps {
   years: YearCount[];
   /** いま絞っている年（西暦）。無しは全部の年 */
   current?: number;
-  /** その年に絞った一覧の住所（年を渡さなければ全部の年） */
+  /** その年に絞った一覧の住所（年を渡さなければ全部の年）。押したあと、棒とその下の一覧が一緒に見える所へ動く */
   hrefOf: (year?: number) => string;
+  /** 結果の件数の id */
+  resultsId: string;
 }
 
 /**
  * テーマ・区の議案の数を年ごとの棒で見せ、棒を押すとその年に絞る。
  * 議案のある年が 1 つだけなら、絞っても同じなので出さない。
  */
-export function YearBarsNav({ years, current, hrefOf }: YearBarsNavProps) {
+export function YearBarsNav({
+  years,
+  current,
+  hrefOf,
+  resultsId,
+}: YearBarsNavProps) {
   if (years.filter((y) => y.count > 0).length < 2) return null;
   const max = Math.max(...years.map((y) => y.count));
   const note = partialYearNote(years, Number(todayInJapan().slice(0, 4)));
@@ -31,47 +38,69 @@ export function YearBarsNav({ years, current, hrefOf }: YearBarsNavProps) {
     <nav
       // 別の年・別のテーマへ移ったら作り直す（ふりがなが付いた文字を React が書き換えないように）
       key={hrefOf(current)}
+      id={YEAR_BARS_ANCHOR}
       aria-labelledby="year-bars-heading"
-      className="flex flex-col gap-2 rounded-2xl bg-white p-4 print:hidden"
+      className="flex flex-col gap-2 scroll-mt-40 rounded-2xl bg-white p-4 md:scroll-mt-24 print:hidden"
     >
+      <YearFocus
+        href={hrefOf(current)}
+        navId={YEAR_BARS_ANCHOR}
+        resultsId={resultsId}
+      />
       <h2 id="year-bars-heading" className="text-base font-bold">
         <IconLabel icon={CalendarDays}>年ごとの議案の数</IconLabel>
       </h2>
-      <p className="text-sm text-mirai-text">
-        <Phrased text="棒を押すと、その年の議案だけを出します。" />
-      </p>
+      {/* 絞ったあとは案内を出さず、結果が近くに見えるようにする */}
+      {current ? (
+        <YearLink
+          href={hrefOf()}
+          className="flex min-h-12 items-center self-start text-base font-bold text-primary-accent underline"
+        >
+          <span>全部の年を見る</span>
+        </YearLink>
+      ) : (
+        <p className="flex items-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold">
+          <Pointer
+            className="size-5 shrink-0 text-primary-accent"
+            aria-hidden="true"
+          />
+          <span>
+            <Phrased text="年を押すと、その年の議案だけを下に出します" />
+          </span>
+        </p>
+      )}
       {/* 狭い画面でブラウザの文字をとても大きくしたときは、重ならないよう横に送る */}
-      <ol className="flex items-stretch gap-0.5 overflow-x-auto md:gap-2">
+      {/* <li> を使わない：ふりがなが <li> の中身を書き換え、押したあとの動きが効かなくなる */}
+      <div
+        role="list"
+        className="flex items-stretch gap-0.5 overflow-x-auto min-[360px]:gap-1 md:gap-2"
+      >
         {years.map((y) => (
-          <li key={y.year} className="flex min-w-[1.6rem] flex-1">
+          <div
+            role="listitem"
+            key={y.year}
+            className="flex min-w-[1.6rem] flex-1"
+          >
             {y.count > 0 ? (
-              <Link
-                href={hrefOf(y.year) as Route}
-                aria-current={y.year === current ? "page" : undefined}
-                className={`flex w-full flex-col rounded-lg pt-1 pb-1.5 transition-colors hover:bg-mirai-surface-muted ${
+              <YearLink
+                href={hrefOf(y.year)}
+                current={y.year === current}
+                className={`flex w-full flex-col rounded-lg border border-primary-accent pt-1 pb-1.5 transition-colors hover:bg-mirai-surface-muted ${
                   y.year === current
                     ? "bg-mirai-surface-grouped ring-2 ring-primary-accent ring-inset"
                     : ""
                 }`}
               >
                 <Bar {...y} max={max} />
-              </Link>
+              </YearLink>
             ) : (
-              <span className="flex w-full flex-col pt-1 pb-1.5">
+              <span className="flex w-full flex-col rounded-lg border border-dashed border-mirai-border pt-1 pb-1.5">
                 <Bar {...y} max={max} />
               </span>
             )}
-          </li>
+          </div>
         ))}
-      </ol>
-      {current && (
-        <Link
-          href={hrefOf() as Route}
-          className="flex min-h-12 items-center self-start text-base font-bold text-primary-accent underline"
-        >
-          <span>全部の年を見る</span>
-        </Link>
-      )}
+      </div>
       {note && (
         <p className="text-xs text-mirai-text-secondary">
           <Phrased text={note} />

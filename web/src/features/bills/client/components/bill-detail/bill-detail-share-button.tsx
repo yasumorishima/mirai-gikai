@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Share } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { BillShareModal } from "../share/bill-share-modal";
@@ -24,15 +24,9 @@ export function BillDetailShareButton({
         variant="outline"
         size="sm"
         onClick={() => setIsModalOpen(true)}
-        className="text-xs gap-1"
+        className="min-h-11 gap-1 text-sm"
       >
-        <Image
-          src="/icons/ios-share.svg"
-          alt=""
-          width={20}
-          height={20}
-          className="shrink-0"
-        />
+        <Share className="size-4" aria-hidden="true" />
         人に教える
       </Button>
 

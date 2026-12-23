@@ -1,4 +1,5 @@
 import { ListChecks } from "lucide-react";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -53,9 +54,10 @@ export function SummaryProgressSection({
         />
       </div>
       {/* 説明は畳んでおき、知りたい人だけ開く */}
-      <details className="group text-sm leading-relaxed text-black">
-        <summary className="cursor-pointer select-none font-bold text-primary-accent py-1">
-          くわしく見る
+      <details className="text-sm leading-relaxed text-black">
+        <summary className={FOLD_SUMMARY_CLASS}>
+          <span>要約と件数の説明</span>
+          <FoldMark />
         </summary>
         <div className="mt-2 flex flex-col gap-2">
           <p>
