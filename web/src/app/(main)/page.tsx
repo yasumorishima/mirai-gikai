@@ -31,6 +31,7 @@ import { getAllCouncilSessions } from "@/features/council-sessions/server/loader
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
+import { LanguageLinks } from "@/features/languages/server/components/language-links";
 import {
   WeatherStrip,
   WeatherStripSkeleton,
@@ -87,9 +88,14 @@ export default async function Home() {
       <CurrentCouncilSession
         session={currentSession}
         above={
-          <Suspense fallback={<WeatherStripSkeleton />}>
-            <WeatherStrip />
-          </Suspense>
+          <>
+            <Container>
+              <LanguageLinks />
+            </Container>
+            <Suspense fallback={<WeatherStripSkeleton />}>
+              <WeatherStrip />
+            </Suspense>
+          </>
         }
       />
 
