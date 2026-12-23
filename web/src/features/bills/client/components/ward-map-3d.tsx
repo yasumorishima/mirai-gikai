@@ -306,7 +306,10 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
     );
   };
 
-  const select = (ward: string) => {
+  const select = (name: string | undefined) => {
+    // 画面から読んだ名前はそのまま使わず、18 区の中にあるものだけを受け付ける
+    const ward = SHAPES.find((shape) => shape.ward === name)?.ward;
+    if (!ward) return;
     setSelected(ward);
     setUntouched(false);
     setAnnouncement(
@@ -326,17 +329,18 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
       e.target instanceof Element
         ? e.target.closest<SVGGElement>("[data-ward]")?.dataset.ward
         : undefined;
-    const ward = wardAtPoint(
-      labels,
-      labelSize,
-      new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse()),
-      under,
-      {
-        shape: LABEL_REACH.shape / matrix.a,
-        outside: LABEL_REACH.outside / matrix.a,
-      }
+    select(
+      wardAtPoint(
+        labels,
+        labelSize,
+        new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse()),
+        under,
+        {
+          shape: LABEL_REACH.shape / matrix.a,
+          outside: LABEL_REACH.outside / matrix.a,
+        }
+      )
     );
-    if (ward) select(ward);
   };
 
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
