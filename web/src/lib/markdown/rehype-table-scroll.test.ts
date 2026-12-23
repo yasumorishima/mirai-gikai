@@ -86,6 +86,9 @@ describe("splitNumbers", () => {
     "20番地の1",
     "22番10号",
     "第72条の3",
+    "836番の1",
+    "令和７年７月31日",
+    "９番28号",
   ])("%s は 1 つのかたまり", (text) => {
     expect(numbers(text)).toEqual([text]);
   });
