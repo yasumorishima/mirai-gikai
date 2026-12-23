@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import wards from "../../../../../../data/yokohama/wards.json";
 import wardShapes from "../data/ward-shapes.json";
 import {
+  blendHeights,
   buildWardMap3d,
   easeOut,
+  highest,
   nextTurn,
   placeWardLabels,
+  toHeights,
   topWard,
   type WardShape,
   wardLabelSize,
@@ -37,12 +40,11 @@ const south: WardShape = {
     ],
   ],
 };
-const counts = new Map([
-  ["北区", 10],
-  ["南区", 20],
-]);
+const counts = { 北区: 10, 南区: 20 };
+const heights = toHeights(counts, 20);
+const flat = toHeights(counts, 0);
 const order = (degrees: number) =>
-  buildWardMap3d([south, north], counts, degrees).blocks.map((b) => b.ward);
+  buildWardMap3d([south, north], heights, degrees).blocks.map((b) => b.ward);
 
 describe("ward-shapes.json", () => {
   it("横浜市の 18 区が、市の並びの順で全部ある", () => {
@@ -59,13 +61,13 @@ describe("buildWardMap3d", () => {
   it.each([
     0, 45, 100, 180, 315,
   ])("%i 度でも 18 区が 1 回ずつ出る", (degrees) => {
-    const { blocks } = buildWardMap3d(SHAPES, counts, degrees);
+    const { blocks } = buildWardMap3d(SHAPES, heights, degrees);
     expect(blocks.map((b) => b.ward).sort()).toEqual([...wards].sort());
   });
 
   it("北の青葉区と南の金沢区の前後が、半分回すと入れ替わる", () => {
     const aobaFirst = (degrees: number) => {
-      const names = buildWardMap3d(SHAPES, counts, degrees).blocks.map(
+      const names = buildWardMap3d(SHAPES, heights, degrees).blocks.map(
         (b) => b.ward
       );
       return names.indexOf("青葉区") < names.indexOf("金沢区");
@@ -75,25 +77,25 @@ describe("buildWardMap3d", () => {
   });
 
   it("高さは件数に比例する", () => {
-    const heightOf = (ward: string) => {
-      const at = (grow: number) =>
-        buildWardMap3d([north, south], counts, 0, grow).blocks.find(
-          (b) => b.ward === ward
-        )?.label.y ?? 0;
-      return at(0) - at(1);
-    };
+    const labelY = (h: typeof heights, ward: string) =>
+      buildWardMap3d([north, south], h, 0).blocks.find((b) => b.ward === ward)
+        ?.label.y ?? 0;
+    const heightOf = (ward: string) =>
+      labelY(flat, ward) - labelY(heights, ward);
+    expect(heightOf("北区")).toBeGreaterThan(0);
     expect(heightOf("南区")).toBe(heightOf("北区") * 2);
   });
 
   it("平らなときは横の面を描かない", () => {
-    const { blocks } = buildWardMap3d([north, south], counts, 0, 0);
-    for (const b of blocks) expect(b.sides).toEqual({ light: "", dark: "" });
+    for (const b of buildWardMap3d([north, south], flat, 0).blocks) {
+      expect(b.sides).toEqual({ light: "", dark: "" });
+    }
   });
 
-  it("立ち上がる途中でも絵の枠は変わらない", () => {
-    expect(buildWardMap3d(SHAPES, counts, 30, 0).viewBox).toEqual(
-      buildWardMap3d(SHAPES, counts, 30, 1).viewBox
-    );
+  it("枠の高さをそろえれば、低い年でも絵の枠は変わらない", () => {
+    const viewBox = (h: typeof heights) =>
+      buildWardMap3d([north, south], h, 30, heights).viewBox;
+    expect(viewBox(flat)).toEqual(viewBox(heights));
   });
 
   it("1 件も無いときや、数の無い区があっても数字が壊れない", () => {
@@ -104,27 +106,39 @@ describe("buildWardMap3d", () => {
 });
 
 describe("wardLevel", () => {
-  it("いちばん少ない区が 0、いちばん多い区が 4", () => {
-    expect(wardLevel(31, 31, 90)).toBe(0);
-    expect(wardLevel(90, 31, 90)).toBe(4);
-    expect(wardLevel(5, 5, 5)).toBe(0);
+  it("平らが 0、いちばん高い区が 4", () => {
+    expect([0, 0.19, 0.5, 1].map(wardLevel)).toEqual([0, 0, 2, 4]);
+  });
+});
+
+describe("blendHeights・highest", () => {
+  const low = new Map([["北区", 0.2]]);
+  const high = new Map([["北区", 0.6]]);
+
+  it("間の高さを出す", () => {
+    expect(blendHeights(low, high, 0.5).get("北区")).toBeCloseTo(0.4);
+    expect(blendHeights(new Map(), high, 0).get("北区")).toBe(0);
+  });
+
+  it("区ごとのいちばん高いときを選ぶ", () => {
+    expect(highest([low, high, low]).get("北区")).toBe(0.6);
   });
 });
 
 describe("placeWardLabels", () => {
-  const same = new Map(SHAPES.map((s) => [s.ward, 50]));
+  const same = Object.fromEntries(SHAPES.map((s) => [s.ward, 50]));
 
   it("北を上にした最初の向きでは、18 区の名前が全部出る", () => {
-    const { blocks, viewBox } = buildWardMap3d(SHAPES, same, 0);
-    const labels = placeWardLabels(blocks, wardLabelSize(viewBox));
+    const { blocks, viewBox } = buildWardMap3d(SHAPES, toHeights(same, 90), 0);
+    const labels = placeWardLabels(blocks, same, wardLabelSize(viewBox));
     expect(labels).toHaveLength(18);
     expect(labels.map((l) => l.name)).toContain("保土ケ谷");
   });
 
   it("重なるときは名前を省くが、選んだ区は出す", () => {
-    const { blocks } = buildWardMap3d([north, south], counts, 0);
+    const { blocks } = buildWardMap3d([north, south], heights, 0);
     const names = (selected?: string) =>
-      placeWardLabels(blocks, 400, selected).map((l) => l.name);
+      placeWardLabels(blocks, counts, 400, selected).map((l) => l.name);
     expect(names()).toEqual(["南"]);
     expect(names("北区")).toEqual(["北"]);
   });
@@ -132,15 +146,8 @@ describe("placeWardLabels", () => {
 
 describe("topWard", () => {
   it("いちばん多い区。同じ数なら先の区、全部 0 件なら無し", () => {
-    expect(topWard([{ count: 1 }, { count: 3 }, { count: 3 }])).toEqual({
-      count: 3,
-    });
-    const chips = [
-      { ward: "a", count: 3 },
-      { ward: "b", count: 3 },
-    ];
-    expect(topWard(chips)?.ward).toBe("a");
-    expect(topWard([{ count: 0 }])).toBeUndefined();
+    expect(topWard({ 西区: 1, 中区: 3, 南区: 3 })).toBe("中区");
+    expect(topWard({ 西区: 0 })).toBeUndefined();
   });
 });
 
