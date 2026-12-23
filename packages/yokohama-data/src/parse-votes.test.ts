@@ -265,6 +265,30 @@ describe("parseVotePage", () => {
     expect(rows.map((r) => r.billNumber)).toEqual(["市第47号議案"]);
   });
 
+  it("線で引かれた「／」を欠席に数える（2 本重なっていても 1 人・字の印がある欄と表の外は数えない）", () => {
+    const items = page([row({ marks: ["○", "○", "", "×", "×", "○"] })]);
+    const x = ROW_X(0) + 1;
+    const slashes = [
+      { x, y: COLUMN_Y(2) + 4 },
+      { x, y: COLUMN_Y(2) + 4 },
+      { x, y: COLUMN_Y(0) },
+      { x, y: 100 },
+      { x: 700, y: COLUMN_Y(2) },
+    ];
+    const [r] = parseVotePage(items, legend, null, { slashes }).rows;
+    expect(r.factions[0]).toMatchObject({ for: 2, against: 0, absent: 1 });
+    expect(r.factions[1].absent).toBe(0);
+  });
+
+  it("議長の列の斜線は数えない。議長の列が見つからなければ止める", () => {
+    const items = page([row({ marks: ["○", "", "○", "×", "×", "○"] })]);
+    const slashes = [{ x: ROW_X(0), y: COLUMN_Y(1) }];
+    const read = (chair: string) =>
+      parseVotePage(items, legend, null, { slashes, chair }).rows;
+    expect(read("青木")[0].factions[0].absent).toBe(0);
+    expect(() => read("山田")).toThrow("議長");
+  });
+
   it("見出しも会派の略称も議員の名前も無い続きのページは、前のページの表の形で読む", () => {
     expect(findColumnHeadings(page([row({})]))).toEqual({
       resultY: 209,

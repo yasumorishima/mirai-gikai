@@ -13,6 +13,7 @@ import {
   voteDateLabel,
   voteHeadline,
 } from "../../../shared/utils/bill-vote-summary";
+import { FactionSeats, VoteArc } from "./vote-seats";
 
 /** 市会の「会派別態度一覧」のページ（令和2年第2回定例会より前の分もここから見られる） */
 const VOTE_INDEX_URL =
@@ -98,6 +99,7 @@ function VoteBlock({ vote }: { vote: BillVote }) {
 
       {!unanimous && (
         <>
+          <VoteArc vote={vote} />
           <ul className="mt-4 flex flex-col gap-2 text-sm">
             {listed.map((f) => (
               <li
@@ -121,13 +123,14 @@ function VoteBlock({ vote }: { vote: BillVote }) {
               />
             </summary>
             <ul className="mt-2 flex flex-col gap-2">
-              {factions.map((f) => (
+              {factions.map((f, i) => (
                 <li
                   key={f.name}
                   className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-mirai-border pb-2 last:border-0"
                 >
                   <Phrased text={f.name} />
                   <span className="text-mirai-text-secondary">{f.label}</span>
+                  <FactionSeats faction={vote.factions[i]} />
                 </li>
               ))}
             </ul>
