@@ -7,11 +7,14 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
+import { routes } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  title: `プライバシーポリシー | ${siteConfig.siteName}`,
+export const metadata: Metadata = pageMetadata({
+  title: "プライバシーポリシー",
   description: `${siteConfig.siteName}のプライバシーポリシー`,
-};
+  path: routes.privacy(),
+});
 
 /**
  * 本文中で繰り返し使う定義語。

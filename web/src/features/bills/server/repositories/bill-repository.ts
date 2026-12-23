@@ -9,9 +9,6 @@ import { isRowNotFound } from "../../shared/utils/is-row-not-found";
 // ============================================================
 
 /**
- * 公開済み議案を難易度コンテンツ付きで取得
- */
-/**
  * RSS に載せる議案（公開中で、出された日のあるもの。出された日の新しい順に limit 件。やさしい要約の題と要旨だけ）。
  * 出された日の無い議案（古い請願など）は並びの先頭に来てしまうので入れない。
  */
@@ -33,36 +30,21 @@ export async function findLatestPublishedBillsForFeed(limit: number) {
   return data;
 }
 
-export async function findPublishedBillsWithContents(
-  difficultyLevel: DifficultyLevelEnum
-) {
+/**
+ * 公開中の議案すべての id と更新日（サイトマップ用）。
+ * 一覧用の読み方（id を並べてテーマなどを足す）は、議案が 200 件を超えると
+ * アドレスが長すぎて断られる（414）ので、要る列だけを分けて読む
+ */
+export async function findPublishedBillsForSitemap() {
   const supabase = createAdminClient();
-  const { data, error } = await supabase
-    .from("bills")
-    .select(
-      `
-      *,
-      bill_contents!inner (
-        id,
-        bill_id,
-        title,
-        summary,
-        content,
-        difficulty_level,
-        created_at,
-        updated_at
-      )
-    `
-    )
-    .eq("publish_status", "published")
-    .eq("bill_contents.difficulty_level", difficultyLevel)
-    .order("published_at", { ascending: false });
-
-  if (error) {
-    throw new Error(`Failed to fetch bills: ${error.message}`);
-  }
-
-  return data;
+  return readAllPages((from, to) =>
+    supabase
+      .from("bills")
+      .select("id, updated_at, council_session_id")
+      .eq("publish_status", "published")
+      .order("id", { ascending: true })
+      .range(from, to)
+  );
 }
 
 /**

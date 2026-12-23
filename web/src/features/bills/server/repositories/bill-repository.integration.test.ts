@@ -1,4 +1,5 @@
 import {
+  adminClient,
   cleanupTestBill,
   cleanupTestDietSession,
   cleanupTestTag,
@@ -29,7 +30,7 @@ import {
   findPublishedBillCandidatesByTag,
   findPublishedBillCandidatesByTerm,
   findPublishedBillsByDietSession,
-  findPublishedBillsWithContents,
+  findPublishedBillsForSitemap,
   findPublishedBillTagLinks,
   findTagsByBillId,
   findTagsByBillIds,
@@ -56,53 +57,52 @@ describe("bill-repository 統合テスト", () => {
   });
 
   // ============================================================
-  // findPublishedBillsWithContents
+  // findPublishedBillsForSitemap
   // ============================================================
 
-  describe("findPublishedBillsWithContents", () => {
-    it("公開済み議案を難易度コンテンツ付きで取得できる", async () => {
-      const bill = await createTestBill({
-        publish_status: "published",
-        published_at: new Date().toISOString(),
-      });
-      billIds.push(bill.id);
-      await createTestBillContent(bill.id, {
-        difficulty_level: "normal",
-        title: "テストタイトル",
-      });
+  describe("findPublishedBillsForSitemap", () => {
+    it("公開済み議案の id・更新日・会期だけを返し、下書きは含めない", async () => {
+      const published = await createTestBill({ publish_status: "published" });
+      const draft = await createTestBill({ publish_status: "draft" });
+      billIds.push(published.id, draft.id);
 
-      const result = await findPublishedBillsWithContents("normal");
+      const result = await findPublishedBillsForSitemap();
 
-      const found = result.find((b) => b.id === bill.id);
-      expect(found).toBeDefined();
-      expect(found?.bill_contents).toHaveLength(1);
-      expect(found?.bill_contents[0].title).toBe("テストタイトル");
-      expect(found?.bill_contents[0].difficulty_level).toBe("normal");
+      const found = result.find((b) => b.id === published.id);
+      expect(Object.keys(found ?? {}).sort()).toEqual([
+        "council_session_id",
+        "id",
+        "updated_at",
+      ]);
+      expect(result.some((b) => b.id === draft.id)).toBe(false);
     });
 
-    it("下書き議案は含まれない", async () => {
-      const bill = await createTestBill({ publish_status: "draft" });
-      billIds.push(bill.id);
-      await createTestBillContent(bill.id, { difficulty_level: "normal" });
-
-      const result = await findPublishedBillsWithContents("normal");
-
-      const found = result.find((b) => b.id === bill.id);
-      expect(found).toBeUndefined();
-    });
-
-    it("指定した難易度のコンテンツがない議案は含まれない", async () => {
-      const bill = await createTestBill({
-        publish_status: "published",
-        published_at: new Date().toISOString(),
-      });
-      billIds.push(bill.id);
-      await createTestBillContent(bill.id, { difficulty_level: "hard" });
-
-      const result = await findPublishedBillsWithContents("normal");
-
-      const found = result.find((b) => b.id === bill.id);
-      expect(found).toBeUndefined();
+    it("1 回に読める行数より多くても、全部を 1 度ずつ返す", async () => {
+      const COUNT = 1001;
+      const { data: bills, error } = await adminClient
+        .from("bills")
+        .insert(
+          Array.from({ length: COUNT }, (_, i) => ({
+            name: `サイトマップのテスト議案${i}`,
+            status: "submitted" as const,
+            publish_status: "published" as const,
+          }))
+        )
+        .select("id");
+      expect(error).toBeNull();
+      expect(bills?.length).toBeGreaterThan(0);
+      try {
+        const result = await findPublishedBillsForSitemap();
+        const ids = new Set(result.map((b) => b.id));
+        expect(result.length).toBeGreaterThanOrEqual(COUNT);
+        expect(ids.size).toBe(result.length);
+      } finally {
+        const { error: cleanupError } = await adminClient
+          .from("bills")
+          .delete()
+          .like("name", "サイトマップのテスト議案%");
+        expect(cleanupError).toBeNull();
+      }
     });
   });
 

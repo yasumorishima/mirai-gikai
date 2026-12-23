@@ -31,6 +31,7 @@ import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Props = {
   searchParams: Promise<{
@@ -79,20 +80,38 @@ export async function generateMetadata({
   // 2 ページ目からは、題でも何ページ目かが分かるようにする
   const shownPage = read.page > 1 ? (await findBills(read))?.range.page : 1;
   const pageNote = shownPage && shownPage > 1 ? `（${shownPage}ページ目）` : "";
+  const pageQuery = shownPage && shownPage > 1 ? `&page=${shownPage}` : "";
   if (q) {
     return {
-      title: `「${q}」の議案${pageNote} | ${siteConfig.siteName}`,
+      ...pageMetadata({
+        title: `「${q}」の議案${pageNote}`,
+        description: `${siteConfig.councilName}に出された議案を「${q}」で探した結果です。`,
+        path: `${routes.search()}?q=${encodeURIComponent(q)}${pageQuery}`,
+      }),
       // 検索結果のページは検索エンジンに載せない
       robots: { index: false },
     };
   }
-  return {
-    title: theme
-      ? `テーマ「${splitThemeLabel(theme.label).text}」の議案${pageNote} | ${siteConfig.siteName}`
-      : ward
-        ? `${ward}の議案${pageNote} | ${siteConfig.siteName}`
-        : `議案を探す | ${siteConfig.siteName}`,
-  };
+  if (theme) {
+    const label = splitThemeLabel(theme.label).text;
+    return pageMetadata({
+      title: `テーマ「${label}」の議案${pageNote}`,
+      description: `${siteConfig.councilName}に出された議案のうち、「${label}」に関わるものの一覧です。やさしい言葉の説明つき。`,
+      path: `${routes.searchByTag(theme.id)}${pageQuery}`,
+    });
+  }
+  if (ward) {
+    return pageMetadata({
+      title: `${ward}の議案${pageNote}`,
+      description: `${siteConfig.councilName}に出された議案のうち、${siteConfig.cityName}${ward}に関わるものの一覧です。やさしい言葉の説明つき。`,
+      path: `${routes.searchByWard(ward)}${pageQuery}`,
+    });
+  }
+  return pageMetadata({
+    title: "議案を探す",
+    description: `${siteConfig.councilName}に出された議案を、言葉・テーマ・区で探せます。`,
+    path: routes.search(),
+  });
 }
 
 export default async function SearchPage({ searchParams }: Props) {

@@ -11,11 +11,13 @@ import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { feedPath, routes } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  title: `よくあるご質問 | ${siteConfig.siteName}`,
+export const metadata: Metadata = pageMetadata({
+  title: "よくあるご質問",
   description: `${siteConfig.siteName}に関するよくあるご質問`,
-};
+  path: routes.faq(),
+});
 
 type FaqItem = {
   question: string;

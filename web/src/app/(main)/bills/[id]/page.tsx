@@ -6,6 +6,7 @@ import { BillDetailLayout } from "@/features/bills/server/components/bill-detail
 import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
+import { FEED_ALTERNATES } from "@/lib/seo/page-metadata";
 
 interface BillDetailPageProps {
   params: Promise<{
@@ -39,8 +40,11 @@ export async function generateMetadata({
     description: description,
     alternates: {
       canonical: routes.billDetail(bill.id),
+      types: FEED_ALTERNATES,
     },
     openGraph: {
+      siteName: siteConfig.siteName,
+      url: routes.billDetail(bill.id),
       title: bill.name,
       description: description,
       type: "article",

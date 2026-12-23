@@ -22,8 +22,16 @@ type SitemapSession = {
  */
 export function buildSitemapEntries(
   baseUrl: string,
-  bills: SitemapBill[],
-  sessions: SitemapSession[],
+  {
+    bills,
+    sessions,
+    pages = [],
+  }: {
+    bills: SitemapBill[];
+    sessions: SitemapSession[];
+    /** そのほかに載せるページ（/ から始まるアドレス） */
+    pages?: string[];
+  },
   now: Date
 ): MetadataRoute.Sitemap {
   const base = baseUrl.replace(/\/+$/, "");
@@ -64,6 +72,11 @@ export function buildSitemapEntries(
       changeFrequency: "daily" as const,
       priority: 1,
     },
+    ...pages.map((path) => ({
+      url: `${base}${path}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     ...sessionUrls,
     ...billUrls,
   ];

@@ -21,15 +21,9 @@ import {
 } from "@/lib/color-scheme/color-scheme";
 import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
-import { feedPath } from "@/lib/routes";
+import { FEED_ALTERNATES, OG_IMAGE } from "@/lib/seo/page-metadata";
 
 const isDev = process.env.NODE_ENV === "development";
-const ogImage = {
-  url: "/ogp.jpg",
-  width: 1200,
-  height: 630,
-  alt: `${siteConfig.siteName}のOGPイメージ`,
-};
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.webUrl),
@@ -43,28 +37,18 @@ export const metadata: Metadata = {
     apple: "/icons/pwa/icon_ios.png",
   },
   manifest: "/manifest.json",
-  // RSS リーダーがページから見つけられるように
-  alternates: {
-    types: {
-      "application/rss+xml": [
-        {
-          url: feedPath(),
-          title: `${siteConfig.siteName}（新しく要約を載せた議案）`,
-        },
-      ],
-    },
-  },
+  alternates: { types: FEED_ALTERNATES },
   openGraph: {
     title: siteConfig.siteName,
     description: siteConfig.siteDescription,
-    images: [ogImage],
+    images: [OG_IMAGE],
     siteName: siteConfig.siteName,
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.siteName,
     description: siteConfig.siteDescription,
-    images: [ogImage.url],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
