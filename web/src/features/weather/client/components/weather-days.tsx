@@ -120,11 +120,11 @@ export function WeatherDays({ days }: { days: DayWeather[] }) {
           {DAY_NAMES[days.indexOf(day)]}（{shortDayLabel(day.date)}）の3時間ごと
         </h3>
         {day.hours.length > 0 ? (
-          <div className="flex gap-3 overflow-x-auto pb-1 sm:justify-around">
+          <div className="grid grid-cols-4 gap-x-1 gap-y-3 pb-1 sm:flex sm:justify-around">
             {day.hours.map((h) => (
               <div
                 key={h.time}
-                className="flex min-w-13 shrink-0 flex-col items-center gap-1"
+                className="relative flex min-w-13 flex-col items-center gap-1"
               >
                 <span className="text-sm text-mirai-text-muted tabular-nums">
                   {h.time}

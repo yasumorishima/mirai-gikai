@@ -401,6 +401,32 @@
 }
 
 @layer components {
+  /* 横に送る表の左の列。下を通る文字が透けないよう、行と同じ色で塗る */
+  .markdown-content .table-sticky-cell {
+    position: sticky;
+    /* 0 だと、左端のすき間から下を通る文字が見える */
+    left: -1px;
+    z-index: 1;
+    background-color: var(--color-white);
+    box-shadow: inset -1px 0 0 var(--gray-300);
+  }
+  .markdown-content th.table-sticky-cell,
+  .markdown-content tr:nth-child(even) > .table-sticky-cell {
+    background-color: var(--color-gray-50);
+  }
+  /* 紙では横に送れないので、列の多い表は字を小さくして全部の列を入れる
+     （余白は bill-content.tsx の print: で小さくする） */
+  @media print {
+    .markdown-content .table-sticky-cell {
+      position: static;
+      box-shadow: none;
+    }
+    .markdown-content .table-wide :is(th, td) {
+      font-size: 0.625rem;
+      line-height: 1.4;
+    }
+  }
+
   .bg-mirai-gradient {
     background-image: linear-gradient(
       to bottom right,
