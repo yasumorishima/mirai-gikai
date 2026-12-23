@@ -1,5 +1,6 @@
 import { CalendarDays, Pointer } from "lucide-react";
 import { IconLabel } from "@/components/icon-label";
+import { SELECTED_FILL_CLASS } from "@/components/press-style";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
 import { YEAR_BARS_ANCHOR } from "@/lib/routes";
@@ -40,7 +41,7 @@ export function YearBarsNav({
       key={hrefOf(current)}
       id={YEAR_BARS_ANCHOR}
       aria-labelledby="year-bars-heading"
-      className="flex flex-col gap-2 scroll-mt-40 rounded-2xl bg-white p-4 md:scroll-mt-24 print:hidden"
+      className="flex flex-col gap-2 scroll-mt-40 rounded-2xl border border-mirai-panel bg-white p-4 md:scroll-mt-24 print:hidden"
     >
       <YearFocus
         href={hrefOf(current)}
@@ -85,16 +86,16 @@ export function YearBarsNav({
               <YearLink
                 href={hrefOf(y.year)}
                 current={y.year === current}
-                className={`flex w-full flex-col rounded-lg border border-primary-accent pt-1 pb-1.5 transition-colors hover:bg-mirai-surface-muted ${
+                className={`flex w-full flex-col rounded-lg border border-mirai-press-border overflow-hidden pt-1 transition-colors hover:bg-mirai-press-hover ${
                   y.year === current
-                    ? "bg-mirai-surface-grouped ring-2 ring-primary-accent ring-inset"
-                    : ""
+                    ? "bg-white ring-3 ring-primary-accent ring-inset"
+                    : "bg-mirai-press"
                 }`}
               >
-                <Bar {...y} max={max} />
+                <Bar {...y} max={max} selected={y.year === current} />
               </YearLink>
             ) : (
-              <span className="flex w-full flex-col rounded-lg border border-dashed border-mirai-border pt-1 pb-1.5">
+              <span className="flex w-full flex-col rounded-lg border border-dashed border-mirai-border pt-1">
                 <Bar {...y} max={max} />
               </span>
             )}
@@ -111,11 +112,20 @@ export function YearBarsNav({
 }
 
 /** 上から数・棒・年。読み上げは「令和8年 99件」の順になるよう、並びを逆に書く */
-function Bar({ year, count, max }: YearCount & { max: number }) {
+function Bar({
+  year,
+  count,
+  max,
+  selected = false,
+}: YearCount & { max: number; selected?: boolean }) {
   const [, era, rest] = eraYear(year).match(/^(令和)(.+)$/) ?? [];
   return (
     <span className="flex flex-col-reverse items-center gap-1">
-      <span className="flex w-full flex-col items-center border-t border-mirai-border pt-1 whitespace-nowrap text-xs leading-tight">
+      <span
+        className={`flex w-full flex-col items-center border-t border-mirai-border py-1 whitespace-nowrap text-xs leading-tight ${
+          selected ? SELECTED_FILL_CLASS : ""
+        }`}
+      >
         {era ? (
           <>
             <span>{era}</span>
@@ -132,7 +142,7 @@ function Bar({ year, count, max }: YearCount & { max: number }) {
         </span>
         <span
           aria-hidden="true"
-          className="w-3/5 max-w-10 rounded-t-sm bg-primary"
+          className="w-3/5 max-w-10 rounded-t-sm bg-mirai-mark"
           style={{ height: `${yearBarHeight(count, max) * 0.8}%` }}
         />
       </span>

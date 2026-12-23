@@ -141,7 +141,7 @@ export function ContactForm() {
           {...invalidProps(CONTACT_FIELD_IDS.category)}
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="h-12 w-full rounded-md border border-mirai-border bg-white px-3 text-base"
+          className="h-12 w-full rounded-md border border-input bg-white px-3 text-base"
         >
           <option value="" disabled>
             選んでください

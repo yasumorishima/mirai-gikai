@@ -2,6 +2,7 @@ import { Landmark } from "lucide-react";
 import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
 import {
@@ -35,10 +36,8 @@ function SessionButtons({
               href={routes.sessionBills(session.slug)}
               aria-label={`${session.label}（${withWesternYear(session.name)}）の議案一覧`}
               aria-current={isCurrent ? "page" : undefined}
-              className={`inline-flex h-11 min-w-[4.5em] items-center justify-center rounded-full border px-3 text-base font-bold ${
-                isCurrent
-                  ? "border-black bg-black text-white"
-                  : "border-mirai-border bg-white text-black hover:bg-mirai-surface-muted"
+              className={`inline-flex h-11 min-w-[4.5em] items-center justify-center rounded-full px-3 text-base font-bold ${
+                isCurrent ? PRESS_SELECTED_CLASS : PRESS_CLASS
               }`}
             >
               <span>{session.label}</span>

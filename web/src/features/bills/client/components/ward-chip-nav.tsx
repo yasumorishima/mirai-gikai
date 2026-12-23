@@ -3,6 +3,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 import type { WardChip } from "../../shared/utils/bill-wards";
 
@@ -42,7 +43,7 @@ export function WardChipNav({
               <li key={ward} className="flex">
                 {count === 0 ? (
                   <span
-                    className={`${box} bg-mirai-surface-grouped text-mirai-text-secondary`}
+                    className={`${box} border border-dashed border-mirai-border text-mirai-text-secondary`}
                   >
                     <span className="whitespace-nowrap">{ward}</span>
                     <span className="text-sm font-medium">まだありません</span>
@@ -51,16 +52,12 @@ export function WardChipNav({
                   <Link
                     href={routes.searchByWard(ward) as Route}
                     aria-current={active ? "page" : undefined}
-                    className={`${box} transition-colors ${
-                      active
-                        ? "bg-mirai-gradient text-black"
-                        : "bg-mirai-surface-grouped text-mirai-text hover:bg-mirai-surface-muted"
+                    className={`${box} ${
+                      active ? PRESS_SELECTED_CLASS : PRESS_CLASS
                     }`}
                   >
                     <span className="whitespace-nowrap">{ward}</span>
-                    <span className="text-sm font-medium text-mirai-text-secondary">
-                      {count}件
-                    </span>
+                    <span className="text-sm font-medium">{count}件</span>
                   </Link>
                 )}
               </li>

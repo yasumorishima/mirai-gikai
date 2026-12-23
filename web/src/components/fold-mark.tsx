@@ -14,7 +14,7 @@ export function FoldMark() {
   return (
     <span
       aria-hidden="true"
-      className="flex shrink-0 items-center gap-1 text-sm font-bold text-primary-accent print:hidden"
+      className="flex shrink-0 items-center gap-1 rounded-full border border-mirai-press-border bg-mirai-press py-1 pr-2 pl-3 text-sm font-bold text-primary-accent print:hidden"
     >
       <span className="fold-mark-open">開く</span>
       <span className="fold-mark-close">閉じる</span>

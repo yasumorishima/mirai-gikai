@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -28,6 +29,9 @@ interface HamburgerMenuProps {
   sessions: CouncilSession[];
 }
 
+/** メニューの行。押せると分かる色にする */
+const MENU_ROW_CLASS = `flex min-h-12 items-center rounded-xl px-3 py-2 text-base font-semibold ${PRESS_CLASS}`;
+
 export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
   const yearGroups = groupSessionsByYear(sessions);
   // 行き先を押したら閉じる（ページが変わってもヘッダーは残るので、開いたままになっていた）
@@ -38,9 +42,9 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="ghost"
+          variant="outline"
           size="icon"
-          className="h-10 w-10"
+          className="size-11"
           aria-label="メニューを開く"
         >
           <Menu className="h-5 w-5" />
@@ -51,43 +55,31 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
           <Link
             href={routes.search()}
             onClick={close}
-            className="group block text-base font-semibold py-2"
+            className={MENU_ROW_CLASS}
           >
-            <IconLabel icon={Search} textClassName="group-hover:underline">
-              議案を言葉で探す
-            </IconLabel>
+            <IconLabel icon={Search}>議案を言葉で探す</IconLabel>
           </Link>
           <Link
             href={routes.schedule()}
             onClick={close}
-            className="group block text-base font-semibold py-2"
+            className={MENU_ROW_CLASS}
           >
-            <IconLabel
-              icon={CalendarClock}
-              textClassName="group-hover:underline"
-            >
-              定例会の日程
-            </IconLabel>
+            <IconLabel icon={CalendarClock}>定例会の日程</IconLabel>
           </Link>
           <Link
             href={routes.upcomingChanges()}
             onClick={close}
-            className="group block text-base font-semibold py-2"
+            className={MENU_ROW_CLASS}
           >
-            <IconLabel
-              icon={CalendarDays}
-              textClassName="group-hover:underline"
-            >
-              これから変わること
-            </IconLabel>
+            <IconLabel icon={CalendarDays}>これから変わること</IconLabel>
           </Link>
           {/* 日本語が読みにくい人が見つけられるように、その言葉で書く */}
           <Link
             href={routes.languages()}
             onClick={close}
-            className="group block text-base font-semibold py-2"
+            className={MENU_ROW_CLASS}
           >
-            <IconLabel icon={Languages} textClassName="group-hover:underline">
+            <IconLabel icon={Languages}>
               <span translate="no" className="[word-break:keep-all]">
                 <span lang="en">English</span>・<span lang="zh-Hans">中文</span>
                 ・<span lang="ko">한국어</span>
@@ -108,7 +100,7 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
                       <Link
                         href={routes.sessionBills(latest.slug)}
                         onClick={close}
-                        className="block text-base py-2 hover:underline"
+                        className="flex min-h-11 items-center text-base underline underline-offset-4"
                       >
                         {withWesternYear(group.year)}
                       </Link>

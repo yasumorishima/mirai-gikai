@@ -80,6 +80,13 @@
   --color-mirai-border: var(--mirai-border);
   --color-mirai-border-light: var(--mirai-border-light);
   --color-mirai-border-muted: var(--mirai-border-muted);
+  /* 押せない欄の枠 */
+  --color-mirai-panel: var(--mirai-panel);
+  /* 押せる所の地と枠（components/press-style.ts） */
+  --color-mirai-press: var(--mirai-press);
+  --color-mirai-press-hover: var(--mirai-press-hover);
+  --color-mirai-press-border: var(--mirai-press-border);
+  --color-mirai-mark: var(--mirai-mark);
 
   /* Stance semantic colors */
   --color-stance-for-bg: var(--stance-for-bg);
@@ -153,12 +160,12 @@
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   /* 白い地で文字と背景の色の差 4.5 以上（日付など小さい字も読めるように）。元は #919191 で 3.2 */
-  --muted-foreground: #6b6b6b;
+  --muted-foreground: #5a5a5a;
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: #b3afa8;
+  --input: #7d838c;
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -188,14 +195,22 @@
   --mirai-text-note: #4c4c4c;
   --mirai-text-subtle: #666666;
   --mirai-text-close: #9f9b9b;
-  --mirai-surface: #f7f4f0;
+  --mirai-surface: #ece6dc;
   --mirai-surface-light: #eeeeee;
   --mirai-surface-grouped: #f2f2f7;
   --mirai-surface-muted: #e5e5ea;
   --mirai-surface-tag: #e8e8e8;
   --mirai-surface-warm: #eae6dd;
-  --mirai-border: #d2d2d2;
+  --mirai-border: #b8b8bd;
   --mirai-border-light: #b1b1b1;
+  /* 欄の枠：白い欄ともページの地とも 3:1 以上 */
+  --mirai-panel: #857d71;
+  /* 押せる所：枠は白い地にも薄い青の地にも 3:1 以上 */
+  --mirai-press: #e2eefa;
+  --mirai-press-hover: #cfe2f5;
+  --mirai-press-border: #2f6ca8;
+  /* 件数の印（●□）と棒：押せる所の地と 3:1 以上 */
+  --mirai-mark: var(--primary);
   --mirai-border-muted: #bebcbc;
   --stance-for-bg: #ecfcf1;
   --stance-for-badge-start: #e2f6f3;
@@ -250,8 +265,8 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: #505761;
+  --input: #79818c;
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -320,15 +335,20 @@
   --mirai-text-subtle: #aab0b8;
   --mirai-text-close: #8c9098;
 
-  --mirai-surface: #1a1d21;
-  --mirai-surface-light: #121417;
+  --mirai-surface: #0f1215;
+  --mirai-surface-light: #0b0d10;
   --mirai-surface-grouped: #262a30;
   --mirai-surface-muted: #2e3339;
   --mirai-surface-tag: #2e3339;
   --mirai-surface-warm: #2b2925;
 
-  --mirai-border: #3a3f45;
-  --mirai-border-light: #4a5057;
+  --mirai-border: #505761;
+  --mirai-border-light: #6b737d;
+  --mirai-panel: #6b737d;
+  --mirai-press: #1d3850;
+  --mirai-press-hover: #274a69;
+  --mirai-press-border: #6fa6da;
+  --mirai-mark: #8cbdec;
   --mirai-border-muted: #565c63;
 
   /* 暗い地では、多いほど明るくする */

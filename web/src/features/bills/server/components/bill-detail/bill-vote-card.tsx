@@ -43,7 +43,7 @@ export function BillVoteCard({
         <h2 className="mb-4 text-[1.375rem] font-bold">
           <span aria-hidden="true">🗳️</span>会派の賛否
         </h2>
-        <div className="rounded-2xl border bg-white px-6 py-5 text-sm leading-relaxed text-mirai-text">
+        <div className="rounded-2xl border border-mirai-panel bg-white px-6 py-5 text-sm leading-relaxed text-mirai-text">
           <p>
             <Phrased text="このころの会派ごとの賛否は、ここには載せていません。" />
           </p>
@@ -80,7 +80,7 @@ function VoteBlock({ vote }: { vote: BillVote }) {
   const { listed, othersNote } = minorityFactions(vote);
 
   return (
-    <div className="rounded-2xl border bg-white px-6 py-5 text-mirai-text">
+    <div className="rounded-2xl border border-mirai-panel bg-white px-6 py-5 text-mirai-text">
       <p className="text-sm text-mirai-text-secondary">
         {voteDateLabel(vote.date)}
         {motion && (

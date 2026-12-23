@@ -2,6 +2,7 @@ import { ChevronRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { LegalPageLayout } from "@/components/layouts/legal-page-layout";
+import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 import {
   CITY_LANGUAGE_PAGE_URL,
@@ -54,7 +55,7 @@ function GuideSection({ guide }: { guide: LanguageGuide }) {
       lang={guide.lang}
       translate="no"
       aria-labelledby={`${guide.id}-title`}
-      className="scroll-mt-40 space-y-4 rounded-2xl bg-white p-5 text-base leading-relaxed text-mirai-text md:scroll-mt-28 [&:is([lang=ko],[lang=ja])]:[word-break:keep-all] [overflow-wrap:anywhere]"
+      className="scroll-mt-40 space-y-4 rounded-2xl border border-mirai-panel bg-white p-5 text-base leading-relaxed text-mirai-text md:scroll-mt-28 [&:is([lang=ko],[lang=ja])]:[word-break:keep-all] [overflow-wrap:anywhere]"
     >
       <h2 id={`${guide.id}-title`} className="text-xl font-bold text-black">
         <WithReadings text={guide.name} />
@@ -127,7 +128,7 @@ export function LanguagesPage() {
               <li key={guide.id} lang={guide.lang} translate="no">
                 <a
                   href={`#${guide.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-primary-accent bg-white px-4 font-bold text-primary-accent"
+                  className={`inline-flex min-h-11 items-center rounded-full px-4 font-bold ${PRESS_CLASS}`}
                 >
                   <WithReadings text={guide.name} />
                 </a>

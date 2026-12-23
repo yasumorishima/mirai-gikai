@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Card, CardContent } from "@/components/ui/card";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
@@ -83,12 +84,12 @@ export function CurrentSessionBillsSection({
           href={routes.sessionBills(sessionSlug) as Route}
           className="block"
         >
-          <Card className="border border-black hover:bg-gray-50 transition-colors cursor-pointer">
+          <Card className={`${PRESS_CLASS} cursor-pointer`}>
             <CardContent className="flex items-center justify-between py-4 px-5">
               <span className="font-bold text-base text-black">
                 {withWesternYear(sessionName)}の議案をすべて見る
               </span>
-              <ChevronRight className="h-5 w-5 text-gray-400 flex-shrink-0" />
+              <ChevronRight className="h-5 w-5 text-primary-accent flex-shrink-0" />
             </CardContent>
           </Card>
         </Link>

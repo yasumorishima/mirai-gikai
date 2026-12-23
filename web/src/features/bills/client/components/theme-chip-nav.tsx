@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 import type { ThemeChip } from "../../shared/utils/theme-chips";
 import { splitThemeLabel } from "../../shared/utils/theme-label";
@@ -89,18 +90,14 @@ function ThemeChipList({
             <Link
               href={routes.searchByTag(chip.id) as Route}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug transition-colors ${
-                active
-                  ? "bg-mirai-gradient text-black"
-                  : "bg-mirai-surface-grouped text-mirai-text hover:bg-mirai-surface-muted"
+              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug ${
+                active ? PRESS_SELECTED_CLASS : PRESS_CLASS
               }`}
             >
               <span>
                 <ThemeLabel label={chip.label} />
               </span>
-              <span className="text-sm font-medium text-mirai-text-secondary">
-                {chip.count}件
-              </span>
+              <span className="text-sm font-medium">{chip.count}件</span>
             </Link>
           </li>
         );

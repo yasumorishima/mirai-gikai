@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { SessionResultLink } from "../../client/components/session-result-link";
@@ -38,7 +39,7 @@ export function SessionFactionSides({
     isResultListed({ bills: f.otherSide }, listedIds)
   );
   return (
-    <details className="rounded-2xl bg-white px-4 py-1 text-black md:px-6">
+    <details className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 text-black md:px-6">
       <summary className={FOLD_SUMMARY_CLASS}>
         <span>
           <Phrased text="決まった結果と違う側だった会派と議案" />
@@ -55,17 +56,13 @@ export function SessionFactionSides({
           </p>
         )}
         {/* <li> を使わない理由は session-results-summary.tsx と同じ（ふりがな） */}
-        <div role="list" className="flex flex-col">
+        <div role="list" className="flex flex-col gap-2">
           {others.map((f) => (
-            <div
-              role="listitem"
-              key={f.name}
-              className="break-inside-avoid border-b border-mirai-border"
-            >
+            <div role="listitem" key={f.name} className="break-inside-avoid">
               {isResultListed({ bills: f.otherSide }, listedIds) ? (
                 <SessionResultLink
                   href={routes.sessionBillsByFaction(slug, f.name)}
-                  className="-mx-2 flex min-h-12 items-center gap-2 rounded-lg px-2 py-2.5 transition-colors hover:bg-mirai-surface-muted"
+                  className={`flex min-h-12 items-center gap-2 rounded-xl px-3 py-2.5 ${PRESS_CLASS}`}
                 >
                   <RowBody faction={f} />
                   <ChevronRight
@@ -74,7 +71,7 @@ export function SessionFactionSides({
                   />
                 </SessionResultLink>
               ) : (
-                <div className="flex min-h-12 items-center py-2.5">
+                <div className="flex min-h-12 items-center rounded-xl border border-mirai-border px-3 py-2.5">
                   <RowBody faction={f} />
                 </div>
               )}

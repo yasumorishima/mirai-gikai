@@ -23,6 +23,7 @@ import {
 } from "react";
 import { FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import wardShapes from "../../shared/data/ward-shapes.json";
@@ -102,9 +103,7 @@ function YearButton({
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className={`h-11 px-0 text-base ${
-        pressed ? "bg-black text-white hover:bg-black" : "border-mirai-border"
-      }`}
+      className={`h-11 px-0 text-base ${pressed ? PRESS_SELECTED_CLASS : ""}`}
     >
       <span>{children}</span>
     </Button>
@@ -400,7 +399,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
   return (
     <section
       aria-labelledby="ward-map-heading"
-      className="rounded-2xl bg-white print:hidden"
+      className="rounded-2xl border border-mirai-panel bg-white print:hidden"
     >
       {/* トップを短く保つため畳んでおく。閉じたままでも、いちばん多い区は読めるようにする */}
       <details
@@ -561,7 +560,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
             <Link
               key={`${selected}-${year}`}
               href={routes.searchByWard(selected, year) as Route}
-              className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
+              className={`flex min-h-14 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
             >
               <span>
                 <span className="inline-block">
@@ -592,7 +591,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
               id="ward-map-select"
               value={selected}
               onChange={(e) => select(e.target.value)}
-              className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-mirai-border bg-white px-3 text-base"
+              className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
             >
               {SHAPES.map(({ ward }) => (
                 <option key={ward} value={ward}>
