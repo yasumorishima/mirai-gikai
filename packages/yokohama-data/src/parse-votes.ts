@@ -6,12 +6,15 @@ import { JSDOM } from "jsdom";
  * PDF は本会議の議決の日ごとに 1 本。表は議員ひとりずつの列（○賛成・×反対・空欄 投票なし・／欠席・除 除斥）で、
  * 列の上に会派の略称（その会派の列のまん中）、末尾に略称の凡例（自･･･自由民主党 など）がある。
  * ここで扱う座標は、x が行（議案・上の行ほど小さい）、y が列（議員・左の列ほど小さい）。
- * PDF のページの置き方の違いは votes-pdf.ts の readPdfItems でそろえる。
+ * PDF のページの置き方の違いは votes-pdf.ts の readPdfPages でそろえる。
  * 取り込むのは事実（番号・結果・誰が○×か）だけで、件名などの文は持たない。
  */
 
 /** PDF の 1 つの文字列と、その位置（x＝行の向き・y＝列の向き） */
 export type PdfTextItem = { s: string; x: number; y: number };
+
+/** 斜めの線のまん中の位置。欠席の「／」が、字ではなく線で引かれた PDF がある */
+export type PdfSlash = { x: number; y: number };
 
 export type FactionVote = {
   /** 略称（PDF の列の見出し） */
@@ -184,6 +187,8 @@ export type PageLayout = {
   headings: ColumnHeadings;
   headers: { abbr: string; y: number }[];
   columns: number[];
+  /** 列ごとの議員の名前（議長の列を見分けるため。データには出さない） */
+  members: string[];
   factionOf: number[];
 };
 
@@ -234,6 +239,15 @@ function readLayout(
     headings,
     headers: headers.map((h) => ({ abbr: h.s.trim(), y: h.y })),
     columns,
+    members: columns.map((y) =>
+      normalizeText(
+        nameItems
+          .filter((it) => Math.abs(it.y - y) <= 3)
+          .sort((a, b) => a.x - b.x)
+          .map((it) => it.s)
+          .join("")
+      )
+    ),
     factionOf,
   };
 }
@@ -241,11 +255,13 @@ function readLayout(
 /**
  * 1 ページを読む。legend は PDF 全体の凡例（凡例は最後のページにだけあることがある）。
  * previous は前のページの表の形。続きのページには見出しも会派の略称も議員の名前も無いことがあるので、そのときに使う。
+ * lines は線で引かれた「／」と、その日の議長の名前（議長の列の斜線は欠席ではないので数えない）。
  */
 export function parseVotePage(
   items: PdfTextItem[],
   legend: Map<string, string>,
-  previous: PageLayout | null = null
+  previous: PageLayout | null = null,
+  lines: { slashes: PdfSlash[]; chair?: string } = { slashes: [] }
 ): { rows: VoteRow[]; layout: PageLayout | null } {
   const marks = items.filter((it) => markOf(it.s) !== null);
   if (marks.length === 0) return { rows: [], layout: previous };
@@ -271,8 +287,8 @@ export function parseVotePage(
 
   const layout = readLayout(items, legend, firstColumn, firstRow, headings);
   if (layout === "old-format") return { rows: [], layout: previous };
-  const { headers, columns, factionOf } = layout ?? previous ?? {};
-  if (!headers || !columns || !factionOf) {
+  const { headers, columns, members, factionOf } = layout ?? previous ?? {};
+  if (!headers || !columns || !members || !factionOf) {
     throw new Error("会派の略称と議員の列が見つからない（前のページにも無い）");
   }
 
@@ -280,9 +296,30 @@ export function parseVotePage(
     marks.map((m) => m.x),
     2
   );
+  const chairColumn = lines.chair ? members.indexOf(lines.chair) : -1;
+  if (lines.chair && chairColumn < 0) {
+    throw new Error(`議長（${lines.chair}）の列が見つからない`);
+  }
+  // 斜線のある欄（行ごとの列の番号）。1 つの欄に線が 2 本重なっていることがある
+  const slashed = rows.map(() => new Set<number>());
+  // 列の位置は字の左端なので、欄のまん中を通る斜線とは少しずれる。列の幅の半分までは同じ欄とみなす
+  const halfColumn =
+    ((columns.at(-1) as number) - columns[0]) / (columns.length - 1) / 2;
+  for (const { x, y } of lines.slashes) {
+    const r = nearestIndex(rows, x);
+    const c = nearestIndex(columns, y);
+    // 表の外の線は読まない
+    if (
+      Math.abs(rows[r] - x) > rowReach ||
+      Math.abs(columns[c] - y) > halfColumn
+    ) {
+      continue;
+    }
+    if (c !== chairColumn) slashed[r].add(c);
+  }
 
   const out: VoteRow[] = [];
-  for (const rowX of rows) {
+  for (const [rowIndex, rowX] of rows.entries()) {
     // 行の左側の文字（番号と件名）
     const left = items.filter(
       (it) =>
@@ -292,7 +329,7 @@ export function parseVotePage(
     );
     // 番号は「市第 128 号議案」と空白が入ったり「請願第」「５」「号」と分かれたりするので、
     // 同じ高さの文字を左からつないでから読む
-    const lines = cluster(
+    const textLines = cluster(
       left.map((it) => it.x),
       1.5
     )
@@ -308,7 +345,7 @@ export function parseVotePage(
       }))
       .sort((a, b) => a.x - b.x);
     // 番号は印の行と同じ高さ（ずれは 3 ほど）。行の間隔が狭い表で隣の行の番号を取らないよう、近くだけを見る
-    const numberLine = lines
+    const numberLine = textLines
       .filter(
         (l) =>
           Math.abs(l.x - rowX) <= wrapReach &&
@@ -318,7 +355,7 @@ export function parseVotePage(
     if (!numberLine) {
       // 議長の辞職の許可・市長の退職の同意・議員派遣など、番号の欄が「―」か空の行は議案ではないので読まない。
       // それ以外で番号が読めないときは、読み違いなので止める
-      const nearby = lines.filter((l) => Math.abs(l.x - rowX) <= wrapReach);
+      const nearby = textLines.filter((l) => Math.abs(l.x - rowX) <= wrapReach);
       const nearbyText = nearby.map((l) => l.text).join("");
       const dashInNumberColumn = /^[-‐‑–—―－ー]/.test(
         normalizeText(
@@ -340,7 +377,7 @@ export function parseVotePage(
       numberLine.text.match(LINE_STARTS_WITH_NUMBER)?.[0] as string
     ).replace(/第(\d+)議案$/, "第$1号議案");
     // 件名は番号の行とその上下の折り返しだけ（隣の議案の件名を混ぜない）
-    const text = lines
+    const text = textLines
       .filter((l) => Math.abs(l.x - numberLine.x) <= wrapReach)
       .map((l) => l.text)
       .join("");
@@ -386,7 +423,9 @@ export function parseVotePage(
       else if (mark === "×") f.against++;
       else if (mark === "／") f.absent++;
       else if (mark === "除") f.excluded++;
+      slashed[rowIndex].delete(c);
     }
+    for (const c of slashed[rowIndex]) factions[factionOf[c]].absent++;
 
     out.push({
       billNumber,
@@ -399,7 +438,10 @@ export function parseVotePage(
       factions,
     });
   }
-  return { rows: out, layout: { headings, headers, columns, factionOf } };
+  return {
+    rows: out,
+    layout: { headings, headers, columns, members, factionOf },
+  };
 }
 
 /** 件名から、議案そのものか動議か。知らない種類の動議は、取り違えないよう止める */

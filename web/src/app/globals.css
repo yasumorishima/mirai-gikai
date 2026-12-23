@@ -92,6 +92,8 @@
   --color-stance-against-bg: var(--stance-against-bg);
   --color-stance-against-badge-bg: var(--stance-against-badge-bg);
   --color-stance-neutral: var(--stance-neutral);
+  --color-vote-for: var(--vote-for);
+  --color-vote-against: var(--vote-against);
   --color-stance-neutral-badge-bg: var(--stance-neutral-badge-bg);
 
   /* Reaction */
@@ -207,6 +209,9 @@
   --stance-against-bg: #fff1f1;
   --stance-against-badge-bg: #ffeaea;
   --stance-neutral: #805f34;
+  /* 本会議の賛成・反対の印。よい・悪いに見えないよう、緑と赤は使わない */
+  --vote-for: #1d5a94;
+  --vote-against: #c2570c;
   --stance-neutral-badge-bg: #f7e8db;
   --mirai-reaction-active: #dd425f;
   --mirai-star: #ff9500;
@@ -354,6 +359,8 @@
   --stance-against-bg: #331a1b;
   --stance-against-badge-bg: #3d1e1f;
   --stance-neutral: #d2ad7c;
+  --vote-for: #7db0de;
+  --vote-against: #f0a04b;
   --stance-neutral-badge-bg: #3a2d20;
 }
 
