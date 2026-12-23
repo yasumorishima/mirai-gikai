@@ -7,6 +7,7 @@ import {
   shortFactionName,
 } from "@/features/bills/shared/utils/bill-vote-summary";
 import type { SessionResult } from "../types/session-result";
+import { PENDING_LABEL } from "./session-results";
 
 /** ある定例会での、会派ひとつの賛否のまとめ */
 export type FactionSides = {
@@ -63,7 +64,7 @@ export function buildFactionSides(
   const sides = new Map<string, FactionSides>();
   for (const row of results) {
     // まだ決まっていない議案は数えない（session-results.json の voted と同じ）
-    if (row.label === "結果待ち" || row.label.includes("継続")) continue;
+    if (row.label === PENDING_LABEL || row.label.includes("継続")) continue;
     for (const id of row.bills) {
       const main = votesOf(id).filter((v) => v.motion === "main");
       if (main.length === 0) continue;

@@ -1,5 +1,8 @@
 import type { SessionResult } from "../types/session-result";
 
+/** 会期のページにまだ結果が載っていない議案（packages/yokohama-data の PENDING_LABEL と同じ言葉） */
+export const PENDING_LABEL = "結果待ち";
+
 /** 議案 1 件を 1 つの印にした並び（全会一致でなかった議案は後ろにまとめる） */
 export function resultMarks(row: {
   count: number;
