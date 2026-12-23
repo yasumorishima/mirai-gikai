@@ -3,6 +3,7 @@ import { cache } from "react";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
+import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
 import { billIdsInWard } from "../../shared/utils/bill-wards";
@@ -15,7 +16,8 @@ import {
   splitSearchTerms,
   toIlikePattern,
 } from "../../shared/utils/search-query";
-import { billWardsInYear } from "../../shared/utils/ward-years";
+import { billWardsInYear, billYearsOf } from "../../shared/utils/ward-years";
+import { countYears, type YearCount } from "../../shared/utils/year-counts";
 import {
   findBillIdsWithPublicInterview,
   findPublishedBillCandidatesByIds,
@@ -89,30 +91,63 @@ const _getCachedSearchIds = unstable_cache(
  * テーマが付いた公開議案（言葉で探すときと同じく、新しい定例会から）。
  *
  * @param tagId 形を確かめた（UUID の）テーマの id
+ * @param year 西暦。渡すと、その年の定例会の議案だけ
  */
 export const listPublishedBillsByTag = cache(
-  async (tagId: string, page: number): Promise<BillSearchResult> => {
+  async (
+    tagId: string,
+    page: number,
+    year?: number
+  ): Promise<BillSearchResult> => {
     const difficultyLevel = await getDifficultyLevel();
-    const ids = await _getCachedTagIds(tagId, difficultyLevel);
+    const bills = await _getCachedTagBills(tagId, difficultyLevel);
+    const ids = bills.filter((b) => !year || b.year === year).map((b) => b.id);
     return toSearchResult(ids, difficultyLevel, page);
   }
 );
 
-const _getCachedTagIds = unstable_cache(
+/** そのテーマの、年ごとの議案の数（古い年が先・始まった定例会のある年は 0 件でも入れる） */
+export const getThemeYears = cache(
+  async (tagId: string): Promise<YearCount[]> => {
+    const [bills, sessions] = await Promise.all([
+      _getCachedTagBills(tagId, await getDifficultyLevel()),
+      getAllCouncilSessions(),
+    ]);
+    const today = todayInJapan();
+    return countYears(
+      bills.flatMap((b) => b.year ?? []),
+      sessions
+        .filter((s) => s.start_date <= today)
+        .map((s) => Number(s.start_date.slice(0, 4)))
+    );
+  }
+);
+
+/** テーマの議案（新しい定例会から）と、定例会が始まった年（分からなければ null） */
+const _getCachedTagBills = unstable_cache(
   async (
     tagId: string,
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<string[]> => {
+  ): Promise<{ id: string; year: number | null }[]> => {
     const candidates = await findPublishedBillCandidatesByTag(
       tagId,
       difficultyLevel
     );
-    return toRankedIds(candidates);
+    const [ids, sessions] = await Promise.all([
+      toRankedIds(candidates),
+      getAllCouncilSessions(),
+    ]);
+    const years = billYearsOf(candidates, sessions);
+    return ids.map((id) => ({ id, year: years[id] ?? null }));
   },
-  ["published-bill-ids-by-tag"],
+  ["published-bills-by-tag"],
   {
     revalidate: 600, // 10分
-    tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
+    tags: [
+      CACHE_TAGS.BILLS,
+      CACHE_TAGS.INTERVIEW_CONFIGS,
+      CACHE_TAGS.COUNCIL_SESSIONS,
+    ],
   }
 );
 

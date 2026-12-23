@@ -50,12 +50,6 @@ export function countWardsByYear(
     }));
 }
 
-/** URL の year。議案のある年だけを受け付ける */
-export const findYear = (
-  years: readonly WardYear[],
-  value: string | undefined
-): number | undefined => years.find((y) => String(y.year) === value)?.year;
-
 /** 議案の id → 定例会が始まった年。定例会の分からない議案は入れない */
 export function billYearsOf(
   bills: readonly { id: string; council_session_id: string | null }[],

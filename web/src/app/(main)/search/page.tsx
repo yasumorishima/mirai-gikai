@@ -10,7 +10,7 @@ import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav"
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
-import { WardYearNav } from "@/features/bills/server/components/ward-year-nav";
+import { YearBarsNav } from "@/features/bills/server/components/year-bars-nav";
 import {
   getAllBillWards,
   getWardChips,
@@ -19,6 +19,7 @@ import {
 import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
 import {
+  getThemeYears,
   listPublishedBillsByTag,
   listPublishedBillsByWard,
   searchPublishedBills,
@@ -31,7 +32,8 @@ import { groupConsecutiveBySession } from "@/features/bills/shared/utils/group-b
 import { parseSearchPage } from "@/features/bills/shared/utils/search-page";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
-import { eraYear, findYear } from "@/features/bills/shared/utils/ward-years";
+import { eraYear } from "@/features/bills/shared/utils/ward-years";
+import { findYear } from "@/features/bills/shared/utils/year-counts";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
@@ -62,12 +64,17 @@ async function readParams(searchParams: Props["searchParams"]) {
   const theme = q ? undefined : chips.find((c) => c.id === tagId);
   const ward =
     q || theme ? undefined : findWard(getWards(), first(params.ward));
-  // 年で絞れるのは区だけ（立体地図で年を選んだとき）
-  const year = ward
-    ? findYear(await getWardYears(), first(params.year))
-    : undefined;
+  // 年で絞れるのはテーマと区だけ
+  const years = theme
+    ? await getThemeYears(theme.id)
+    : ward
+      ? (await getWardYears())
+          .map((y) => ({ year: y.year, count: y.counts[ward] }))
+          .reverse()
+      : [];
+  const year = findYear(years, first(params.year));
   const page = parseSearchPage(first(params.page));
-  return { q, theme, ward, year, chips, page };
+  return { q, theme, ward, year, years, chips, page };
 }
 
 function findBills({
@@ -78,7 +85,7 @@ function findBills({
   page,
 }: Awaited<ReturnType<typeof readParams>>) {
   if (q) return searchPublishedBills(q, page);
-  if (theme) return listPublishedBillsByTag(theme.id, page);
+  if (theme) return listPublishedBillsByTag(theme.id, page, year);
   if (ward) return listPublishedBillsByWard(ward, page, year);
   return null;
 }
@@ -106,9 +113,9 @@ export async function generateMetadata({
   if (theme) {
     const label = splitThemeLabel(theme.label).text;
     return pageMetadata({
-      title: `テーマ「${label}」の議案${pageNote}`,
-      description: `${siteConfig.councilName}に出された議案のうち、「${label}」に関わるものの一覧です。やさしい言葉の説明つき。`,
-      path: `${routes.searchByTag(theme.id)}${pageQuery}`,
+      title: `テーマ「${label}」の議案${year ? `（${eraYear(year)}）` : ""}${pageNote}`,
+      description: `${siteConfig.councilName}に${year ? `${withWesternYear(eraYear(year))}に` : ""}出された議案のうち、「${label}」に関わるものの一覧です。やさしい言葉の説明つき。`,
+      path: `${routes.searchByTag(theme.id, year)}${pageQuery}`,
     });
   }
   if (ward) {
@@ -127,18 +134,18 @@ export async function generateMetadata({
 
 export default async function SearchPage({ searchParams }: Props) {
   const read = await readParams(searchParams);
-  const { q, theme, ward, year, chips } = read;
+  const { q, theme, ward, year, years, chips } = read;
   const [result, sessions] = await Promise.all([
     findBills(read),
     getAllCouncilSessions(),
   ]);
-  // 使うのは、何も選んでいないときの地図と、区の一覧の年のボタン
-  const wardYears = result && !ward ? [] : await getWardYears();
+  // 使うのは、何も選んでいないときの地図だけ
+  const wardYears = result ? [] : await getWardYears();
   const hrefOf = (page: number) =>
     q
       ? routes.searchPage("q", q, page)
       : theme
-        ? routes.searchPage("tag", theme.id, page)
+        ? routes.searchPage("tag", theme.id, page, year)
         : routes.searchPage("ward", ward ?? "", page, year);
   const billWards = getAllBillWards();
   const sessionNameById = new Map(
@@ -147,7 +154,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const heading = q
     ? `「${q}」の議案`
     : theme
-      ? `テーマ「${splitThemeLabel(theme.label).text}」の議案`
+      ? `テーマ「${splitThemeLabel(theme.label).text}」の議案${year ? `（${eraYear(year)}）` : ""}`
       : ward
         ? `${ward}の議案${year ? `（${eraYear(year)}）` : ""}`
         : "";
@@ -195,7 +202,17 @@ export default async function SearchPage({ searchParams }: Props) {
           </p>
         )}
 
-        {ward && <WardYearNav ward={ward} years={wardYears} current={year} />}
+        {(theme || ward) && (
+          <YearBarsNav
+            years={years}
+            current={year}
+            hrefOf={(y) =>
+              theme
+                ? routes.searchByTag(theme.id, y)
+                : routes.searchByWard(ward ?? "", y)
+            }
+          />
+        )}
 
         {result && result.total > 0 && (
           <div className="flex flex-col gap-4">
