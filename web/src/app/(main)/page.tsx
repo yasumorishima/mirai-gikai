@@ -29,6 +29,7 @@ import { excludeFeaturedBills } from "@/features/bills/shared/utils/exclude-feat
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
+import { LatestSessionResults } from "@/features/council-sessions/server/components/latest-session-results";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
@@ -75,6 +76,7 @@ export default async function Home() {
     activeSessionBills,
   } = await loadHomeData();
 
+  const today = todayInJapan();
   // ゆくゆくタグ機能がマージされたらBFFに統合する
   const [
     currentSession,
@@ -83,7 +85,7 @@ export default async function Home() {
     allSessions,
     wardYears,
   ] = await Promise.all([
-    getCurrentCouncilSession(todayInJapan()),
+    getCurrentCouncilSession(today),
     getDifficultyLevel(),
     getSummaryProgress(),
     getAllCouncilSessions(),
@@ -173,6 +175,13 @@ export default async function Home() {
               <ChevronRight className="size-5" aria-hidden />
             </Link>
           </div>
+        </div>
+      </Container>
+
+      {/* いちばん新しい定例会の結果（くわしい図のある定例会のページへの入口） */}
+      <Container>
+        <div className="pt-4">
+          <LatestSessionResults sessions={allSessions} today={today} />
         </div>
       </Container>
 

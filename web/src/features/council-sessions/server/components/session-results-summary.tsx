@@ -69,7 +69,7 @@ export function SessionResultsSummary({
                 href={routes.sessionBillsByResult(slug, row.label)}
                 className="-mx-2 flex min-h-12 items-center gap-2 rounded-lg px-2 py-2.5 transition-colors hover:bg-mirai-surface-muted"
               >
-                <RowBody row={row} />
+                <ResultRow row={row} />
                 <ChevronRight
                   aria-hidden
                   className="size-5 shrink-0 text-primary-accent print:hidden"
@@ -77,25 +77,14 @@ export function SessionResultsSummary({
               </SessionResultLink>
             ) : (
               <div className="flex min-h-12 items-center py-2.5">
-                <RowBody row={row} />
+                <ResultRow row={row} />
               </div>
             )}
           </div>
         ))}
       </div>
       <div className="mt-3 flex flex-col gap-1.5 text-sm text-mirai-text">
-        {results.split > 0 && (
-          <ul className="flex flex-wrap gap-x-4 gap-y-1">
-            <li className="flex items-center gap-1.5">
-              <Mark split />
-              <span>全会一致でなかった議案</span>
-            </li>
-            <li className="flex items-center gap-1.5">
-              <Mark split={false} />
-              <span>そのほかの議案</span>
-            </li>
-          </ul>
-        )}
+        {results.split > 0 && <MarkLegend />}
         <p>
           <Phrased text={votesNote} />
         </p>
@@ -104,7 +93,8 @@ export function SessionResultsSummary({
   );
 }
 
-function RowBody({ row }: { row: SessionResult["results"][number] }) {
+/** 結果の言葉・件数・議案の印の 1 行（トップの小さな図でも使う） */
+export function ResultRow({ row }: { row: SessionResult["results"][number] }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-1.5">
       <span className="flex flex-wrap items-baseline gap-x-3 text-base">
@@ -123,13 +113,32 @@ function RowBody({ row }: { row: SessionResult["results"][number] }) {
   );
 }
 
-/** 議案 1 件の印（会派の図でも使う）。白い四角は全会一致でなかった議案（枠の線で描くので、刷っても残る） */
+/** 丸と四角の印の説明（全会一致でなかった議案がある回だけ出す） */
+export function MarkLegend() {
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-1">
+      <li className="flex items-center gap-1.5">
+        <Mark split />
+        <span>全会一致でなかった議案</span>
+      </li>
+      <li className="flex items-center gap-1.5">
+        <Mark split={false} />
+        <span>そのほかの議案</span>
+      </li>
+    </ul>
+  );
+}
+
+/** 議案 1 件の印（会派の図でも使う）。白い四角は全会一致でなかった議案。
+ * 丸は塗りつぶし、刷るときも塗りを残す（線を太くして埋めると、太さが整数に丸められて真ん中に穴が空く） */
 export function Mark({ split }: { split: boolean }) {
   return (
     <span
       aria-hidden="true"
       className={`size-3 shrink-0 border-2 border-primary ${
-        split ? "rounded-[2px]" : "rounded-full border-[6px]"
+        split
+          ? "rounded-[2px]"
+          : "rounded-full bg-primary [print-color-adjust:exact]"
       }`}
     />
   );
