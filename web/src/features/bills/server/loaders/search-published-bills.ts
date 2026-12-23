@@ -15,6 +15,7 @@ import {
   splitSearchTerms,
   toIlikePattern,
 } from "../../shared/utils/search-query";
+import { billWardsInYear } from "../../shared/utils/ward-years";
 import {
   findBillIdsWithPublicInterview,
   findPublishedBillCandidatesByIds,
@@ -25,6 +26,7 @@ import {
 } from "../repositories/bill-repository";
 import { withVoteFacts } from "./get-bill-votes";
 import { getAllBillWards } from "./get-bill-wards";
+import { getWardBillYears } from "./get-ward-years";
 
 export type BillSearchResult = {
   bills: BillWithContent[];
@@ -118,10 +120,18 @@ const _getCachedTagIds = unstable_cache(
  * 場所がその区にある公開議案（要約の wards: から・新しい定例会から）。
  *
  * @param ward 区の一覧にあることを確かめた名前
+ * @param year 西暦。渡すと、その年の定例会の議案だけ
  */
 export const listPublishedBillsByWard = cache(
-  async (ward: string, page: number): Promise<BillSearchResult> => {
-    const wardIds = billIdsInWard(getAllBillWards(), ward);
+  async (
+    ward: string,
+    page: number,
+    year?: number
+  ): Promise<BillSearchResult> => {
+    const billWards = year
+      ? billWardsInYear(getAllBillWards(), await getWardBillYears(), year)
+      : getAllBillWards();
+    const wardIds = billIdsInWard(billWards, ward);
     if (wardIds.length === 0) return EMPTY_RESULT;
     const difficultyLevel = await getDifficultyLevel();
     // id の並びもキャッシュの鍵に入れる（区の JSON を merge したら、古い結果を使わない）

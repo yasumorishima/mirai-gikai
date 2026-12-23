@@ -58,11 +58,19 @@ export const routes = {
   search: () => "/search" as const,
   searchByTag: (tagId: string) =>
     `/search?tag=${encodeURIComponent(tagId)}` as const,
-  searchByWard: (ward: string) =>
-    `/search?ward=${encodeURIComponent(ward)}` as const,
+  /** 区の議案。year（西暦）を付けると、その年の分だけ */
+  searchByWard: (ward: string, year?: number) =>
+    `/search?ward=${encodeURIComponent(ward)}${
+      year ? `&year=${year}` : ""
+    }` as const,
   /** 探した結果のそのページ（結果の先頭へ飛ぶ） */
-  searchPage: (key: "q" | "tag" | "ward", value: string, page: number) =>
-    `/search?${key}=${encodeURIComponent(value)}${
+  searchPage: (
+    key: "q" | "tag" | "ward",
+    value: string,
+    page: number,
+    year?: number
+  ) =>
+    `/search?${key}=${encodeURIComponent(value)}${year ? `&year=${year}` : ""}${
       page > 1 ? `&page=${page}` : ""
     }#results` as const,
 

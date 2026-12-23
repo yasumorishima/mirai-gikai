@@ -9,7 +9,6 @@ export type WardShape = {
 
 export type WardBlock = {
   ward: string;
-  count: number;
   /** 色の濃さ（0 がいちばん薄い） */
   level: number;
   /** 横の面（明るい側・暗い側） */
@@ -65,12 +64,9 @@ function centroid(ring: readonly Point[]): Point {
   return { x: x / (6 * area), y: y / (6 * area) };
 }
 
-/** 少ない区から多い区までを同じ幅で分けた段 */
-export function wardLevel(count: number, min: number, max: number): number {
-  if (max <= min) return 0;
-  const ratio = (count - min) / (max - min);
-  return Math.min(WARD_LEVELS - 1, Math.floor(ratio * WARD_LEVELS));
-}
+/** 高さの割合（0〜1）を同じ幅で分けた段 */
+export const wardLevel = (ratio: number): number =>
+  Math.min(WARD_LEVELS - 1, Math.floor(ratio * WARD_LEVELS));
 
 const edgeKey = (a: readonly number[], b: readonly number[]) =>
   [a.join(","), b.join(",")].sort().join("|");
@@ -134,28 +130,60 @@ const toScreen = (p: Point): Point => ({
   y: Math.round(p.y * TILT),
 });
 
+/** 区の名前 → 高さの割合（0 で平ら・1 でいちばん高い） */
+export type WardHeights = ReadonlyMap<string, number>;
+
+/** 件数を、max 件を 1 とした高さの割合にする。件数に比例させ、差を大げさに見せない */
+export const toHeights = (
+  counts: Readonly<Record<string, number>>,
+  max: number
+): WardHeights =>
+  new Map(
+    Object.entries(counts).map(([ward, n]) => [ward, max > 0 ? n / max : 0])
+  );
+
+/** 2 つの高さの間（ratio が 0 で from・1 で to） */
+export const blendHeights = (
+  from: WardHeights,
+  to: WardHeights,
+  ratio: number
+): WardHeights =>
+  new Map(
+    [...to].map(([ward, end]) => {
+      const start = from.get(ward) ?? 0;
+      return [ward, start + (end - start) * ratio];
+    })
+  );
+
+/** 区ごとの、いちばん高くなるときの高さ */
+export const highest = (all: readonly WardHeights[]): WardHeights => {
+  const result = new Map<string, number>();
+  for (const heights of all) {
+    for (const [ward, h] of heights) {
+      result.set(ward, Math.max(h, result.get(ward) ?? 0));
+    }
+  }
+  return result;
+};
+
 /**
  * @param degrees 地図を回す角度
- * @param grow 高さの割合（0 で平ら・1 で件数どおり）。立ち上がる動きに使う
+ * @param reach 絵の枠を取る高さ。年を変えても絵の大きさが変わらないよう、いちばん高いときを渡す
  */
 export function buildWardMap3d(
   shapes: readonly WardShape[],
-  counts: ReadonlyMap<string, number>,
+  heights: WardHeights,
   degrees: number,
-  grow = 1
+  reach: WardHeights = heights
 ): WardMap3d {
-  const values = shapes.map((s) => counts.get(s.ward) ?? 0);
-  const max = Math.max(...values, 0);
-  const min = Math.min(...values);
   const xs: number[] = [];
   const ys: number[] = [];
 
   const blocks = paintOrder(shapes, degrees).map((index) => {
     const { ward, rings } = shapes[index];
-    const count = values[index];
-    // 高さは件数に比例させる（0 件は平ら）。差を大げさに見せない
-    const full = max > 0 ? (count / max) * MAX_HEIGHT : 0;
-    const height = Math.round(full * grow);
+    const ratio = heights.get(ward) ?? 0;
+    const height = Math.round(ratio * MAX_HEIGHT);
+    const full = (reach.get(ward) ?? 0) * MAX_HEIGHT;
     const sides = { light: "", dark: "" };
     let top = "";
     for (const ring of rings) {
@@ -181,8 +209,7 @@ export function buildWardMap3d(
     const center = centroid(rings[0].map((p) => rotate(p, degrees)));
     return {
       ward,
-      count,
-      level: wardLevel(count, min, max),
+      level: wardLevel(ratio),
       sides,
       top,
       label: { x: center.x, y: center.y * TILT - height },
@@ -249,6 +276,7 @@ const overlaps = (a: Box, b: Box) =>
  */
 export function placeWardLabels(
   blocks: readonly WardBlock[],
+  counts: Readonly<Record<string, number>>,
   size: number,
   selected?: string
 ): WardLabel[] {
@@ -289,7 +317,7 @@ export function placeWardLabels(
     const box = boxOf(label, label.name, 2);
     if (taken.some((b, j) => j !== i && overlaps(b, box))) return;
     taken[i] = box;
-    label.count = blocks.find((b) => b.ward === label.ward)?.count;
+    label.count = counts[label.ward] ?? 0;
   });
   return labels;
 }
@@ -298,13 +326,13 @@ export function placeWardLabels(
 export const easeOut = (ratio: number) =>
   1 - (1 - Math.min(1, Math.max(0, ratio))) ** 3;
 
-/** いちばん多い区（同じ数なら先に並ぶ区） */
-export function topWard<T extends { count: number }>(
-  chips: readonly T[]
-): T | undefined {
-  return chips.reduce<T | undefined>(
-    (best, chip) =>
-      chip.count > 0 && (!best || chip.count > best.count) ? chip : best,
-    undefined
-  );
+/** いちばん多い区（同じ数なら先に並ぶ区）。全部 0 件なら無し */
+export function topWard(
+  counts: Readonly<Record<string, number>>
+): string | undefined {
+  let best: string | undefined;
+  for (const [ward, n] of Object.entries(counts)) {
+    if (n > (best === undefined ? 0 : counts[best])) best = ward;
+  }
+  return best;
 }

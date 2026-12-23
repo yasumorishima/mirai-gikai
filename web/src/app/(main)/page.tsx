@@ -22,6 +22,7 @@ import { PreviousSessionSection } from "@/features/bills/server/components/previ
 import { SummaryProgressSection } from "@/features/bills/server/components/summary-progress-section";
 import { getWardChips } from "@/features/bills/server/loaders/get-bill-wards";
 import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
+import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import { excludeFeaturedBills } from "@/features/bills/shared/utils/exclude-featured-bills";
@@ -75,13 +76,19 @@ export default async function Home() {
   } = await loadHomeData();
 
   // ゆくゆくタグ機能がマージされたらBFFに統合する
-  const [currentSession, currentDifficulty, summaryProgress, allSessions] =
-    await Promise.all([
-      getCurrentCouncilSession(todayInJapan()),
-      getDifficultyLevel(),
-      getSummaryProgress(),
-      getAllCouncilSessions(),
-    ]);
+  const [
+    currentSession,
+    currentDifficulty,
+    summaryProgress,
+    allSessions,
+    wardYears,
+  ] = await Promise.all([
+    getCurrentCouncilSession(todayInJapan()),
+    getDifficultyLevel(),
+    getSummaryProgress(),
+    getAllCouncilSessions(),
+    getWardYears(),
+  ]);
 
   const wardChips = getWardChips();
   const featuredBillIds = new Set(featuredBills.map((b) => b.id));
@@ -172,7 +179,7 @@ export default async function Home() {
       {/* 文字だけでなく、目で見て分かるように（区ごとの議案の数） */}
       <Container>
         <div className="pt-4">
-          <WardMap3d chips={wardChips} />
+          <WardMap3d chips={wardChips} years={wardYears} />
         </div>
       </Container>
 

@@ -3,14 +3,17 @@
 import {
   ChevronRight,
   Map as MapIcon,
+  Play,
   RotateCcw,
   RotateCw,
+  Square,
 } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import {
   type CSSProperties,
   type PointerEvent,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -22,21 +25,31 @@ import { routes } from "@/lib/routes";
 import wardShapes from "../../shared/data/ward-shapes.json";
 import type { WardChip } from "../../shared/utils/bill-wards";
 import {
+  blendHeights,
   buildWardMap3d,
   easeOut,
+  highest,
   nextTurn,
   placeWardLabels,
+  toHeights,
   topWard,
   WARD_LEVELS,
+  type WardHeights,
   type WardShape,
   wardLabelSize,
 } from "../../shared/utils/ward-map-3d";
+import { eraYear, type WardYear } from "../../shared/utils/ward-years";
 
 const SHAPES = wardShapes as WardShape[];
+const FLAT: WardHeights = new Map();
 /** ボタンを 1 回押して回す角度 */
 const TURN_STEP = 45;
 const TURN_MS = 500;
 const RISE_MS = 1100;
+/** 年を変えたとき、高さが変わる時間 */
+const CHANGE_MS = 600;
+/** 「古い年から順に見る」で 1 年を見せる時間 */
+const PLAY_MS = 1800;
 /** 横へなぞったとき、1px で回す角度 */
 const DRAG_DEGREES = 0.5;
 /** これより動いたら、押したのではなく回したとみなす（px） */
@@ -46,6 +59,9 @@ const levelColor = (level: number) => `var(--mirai-ward-${level + 1})`;
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const mostOf = (counts: Record<string, number>) =>
+  Math.max(0, ...Object.values(counts));
 
 /** ms かけて 0→1 を渡す。返した関数で止める */
 function animate(ms: number, onFrame: (ratio: number) => void): () => void {
@@ -61,24 +77,81 @@ function animate(ms: number, onFrame: (ratio: number) => void): () => void {
   return () => cancelAnimationFrame(frame);
 }
 
+/** 年のボタン。label は読み上げ用の名前（見えている字だけでは何の年か分からないとき） */
+function YearButton({
+  label,
+  pressed,
+  onClick,
+  children,
+}: {
+  label?: string;
+  pressed: boolean;
+  onClick: () => void;
+  children: string;
+}) {
+  return (
+    <Button
+      variant="outline"
+      aria-label={label}
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={`h-11 px-0 text-base ${
+        pressed ? "bg-black text-white hover:bg-black" : "border-mirai-border"
+      }`}
+    >
+      <span>{children}</span>
+    </Button>
+  );
+}
+
 interface WardMap3dProps {
   chips: WardChip[];
+  /** 年ごとの件数（新しい年が先） */
+  years: WardYear[];
 }
 
 /**
  * 区ごとの議案の数を高さにした横浜市の立体地図。
  * 横になぞるかボタンで回り、区を押すと下に件数と一覧へのリンクが出る。
- * 同じ件数は「住んでいる区で探す」に文字のボタンでも並んでいる。
+ * 年を選ぶと、その年の件数の高さに変わる。
+ * 同じ件数は文字でも出している（全部の年は「住んでいる区で探す」、年ごとは区の一覧の WardYearNav）。
  */
-export function WardMap3d({ chips }: WardMap3dProps) {
-  const top = topWard(chips);
-  const [selected, setSelected] = useState(top?.ward);
+export function WardMap3d({ chips, years }: WardMap3dProps) {
+  const total = useMemo(
+    () => Object.fromEntries(chips.map((c) => [c.ward, c.count])),
+    [chips]
+  );
+  // 年どうしは比べられるように、どの年も同じ物差しにする（いちばん多い年のいちばん多い区が 1）
+  const { totalHeights, yearHeights, reach } = useMemo(() => {
+    const yearMax = Math.max(0, ...years.map((y) => mostOf(y.counts)));
+    const totalHeights = toHeights(total, mostOf(total));
+    const yearHeights = new Map(
+      years.map((y) => [y.year, toHeights(y.counts, yearMax)])
+    );
+    return {
+      totalHeights,
+      yearHeights,
+      reach: highest([totalHeights, ...yearHeights.values()]),
+    };
+  }, [total, years]);
+
+  const [selected, setSelected] = useState(() => topWard(total));
+  /** 選んだ年。無しは全部の年 */
+  const [year, setYear] = useState<number>();
+  const [playing, setPlaying] = useState(false);
   const [degrees, setDegrees] = useState(0);
-  const [grow, setGrow] = useState(1);
+  const [heights, setHeights] = useState(totalHeights);
   // 読み上げに伝える文。選んだときだけ入れる（ふりがなの対象にならない div に置く）
   const [announcement, setAnnouncement] = useState("");
   const [frameSize, setFrameSize] = useState<{ width: number; rem: number }>();
   const frameRef = useRef<HTMLDivElement>(null);
+  /** いま画面に出ている高さ（動いている途中で年を変えても、そこから動かす） */
+  const shown = useRef(heights);
+  /** 向かう高さ（選んだ年の高さ） */
+  const latestGoal = useRef(heights);
+  /** 画面に入って立ち上がるのを待っているあいだ true */
+  const waiting = useRef(false);
+  const stopChange = useRef<(() => void) | undefined>(undefined);
   const stopTurn = useRef<(() => void) | undefined>(undefined);
   /** 回し終わったときの角度 */
   const target = useRef(0);
@@ -89,29 +162,88 @@ export function WardMap3d({ chips }: WardMap3dProps) {
   // なぞって回したあとの click では、区を選ばない
   const dragged = useRef(false);
 
-  // 画面に入ったら、平らな地図から立ち上がる（動きを減らす設定の人には初めから立てておく）
+  const show = useCallback((next: WardHeights) => {
+    shown.current = next;
+    setHeights(next);
+  }, []);
+
+  const changeTo = useCallback(
+    (to: WardHeights, ms: number) => {
+      stopChange.current?.();
+      if (prefersReducedMotion()) {
+        show(to);
+        return;
+      }
+      const from = shown.current;
+      stopChange.current = animate(ms, (ratio) =>
+        show(blendHeights(from, to, ratio))
+      );
+    },
+    [show]
+  );
+
+  // 画面に入ったら、平らな地図から立ち上がる（動きを減らす設定の人には初めから立てておく）。
+  // 最初の 1 回だけ。ページの中身が読み直されても、平らに戻さない
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame || prefersReducedMotion()) return;
     if (frame.getBoundingClientRect().top < window.innerHeight) return;
-    setGrow(0);
-    let stop: (() => void) | undefined;
+    show(FLAT);
+    waiting.current = true;
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         observer.disconnect();
-        stop = animate(RISE_MS, setGrow);
+        waiting.current = false;
+        changeTo(latestGoal.current, RISE_MS);
       },
       { threshold: 0.35 }
     );
     observer.observe(frame);
-    return () => {
-      observer.disconnect();
-      stop?.();
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [show, changeTo]);
 
-  useEffect(() => () => stopTurn.current?.(), []);
+  // 選んだ年の高さにする。まだ立ち上がっていなければ、立ち上がるときにその年の高さになる
+  const goal =
+    (year === undefined ? undefined : yearHeights.get(year)) ?? totalHeights;
+  useEffect(() => {
+    latestGoal.current = goal;
+    if (waiting.current || shown.current === goal) return;
+    changeTo(goal, CHANGE_MS);
+  }, [goal, changeTo]);
+
+  const chooseYear = useCallback(
+    (next: number | undefined) => {
+      setYear(next);
+      const counts = years.find((y) => y.year === next)?.counts ?? total;
+      const top = topWard(counts);
+      setAnnouncement(
+        `${next === undefined ? "全部の年" : eraYear(next)}、${
+          top ? `いちばん多いのは${top}の${counts[top]}件` : "議案はありません"
+        }`
+      );
+    },
+    [years, total]
+  );
+
+  // 「古い年から順に見る」：1 年ずつ進み、いちばん新しい年で止まる
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(() => {
+      const index = years.findIndex((y) => y.year === year);
+      if (index > 0) chooseYear(years[index - 1].year);
+      if (index <= 1) setPlaying(false);
+    }, PLAY_MS);
+    return () => clearTimeout(timer);
+  }, [playing, year, years, chooseYear]);
+
+  useEffect(
+    () => () => {
+      stopChange.current?.();
+      stopTurn.current?.();
+    },
+    []
+  );
 
   // 欄の幅と「文字を大きく」に合わせて、地図の上の字の大きさを決める
   useEffect(() => {
@@ -125,21 +257,30 @@ export function WardMap3d({ chips }: WardMap3dProps) {
     return () => observer.disconnect();
   }, []);
 
-  const counts = useMemo(
-    () => new Map(chips.map((c) => [c.ward, c.count])),
-    [chips]
-  );
   const map = useMemo(
-    () => buildWardMap3d(SHAPES, counts, degrees, grow),
-    [counts, degrees, grow]
+    () => buildWardMap3d(SHAPES, heights, degrees, reach),
+    [heights, degrees, reach]
   );
 
-  if (!top) return null;
+  if (!selected) return null;
 
+  const counts = years.find((y) => y.year === year)?.counts ?? total;
+  const yearName = year === undefined ? "" : eraYear(year);
+  const top = topWard(counts);
   const { viewBox } = map;
   const labelSize = wardLabelSize(viewBox, frameSize?.width, frameSize?.rem);
-  const labels = placeWardLabels(map.blocks, labelSize, selected);
-  const selectedChip = chips.find((c) => c.ward === selected) ?? top;
+  const labels = placeWardLabels(map.blocks, counts, labelSize, selected);
+  const selectedCount = counts[selected] ?? 0;
+
+  const pickYear = (next: number | undefined) => {
+    setPlaying(false);
+    chooseYear(next);
+  };
+
+  const togglePlay = () => {
+    if (!playing) chooseYear(years.at(-1)?.year);
+    setPlaying(!playing);
+  };
 
   // 角度を増やすと、手前の側が左へ動く（なぞったときと同じ向き）
   const turn = (step: number) => {
@@ -157,7 +298,9 @@ export function WardMap3d({ chips }: WardMap3dProps) {
 
   const select = (ward: string) => {
     setSelected(ward);
-    setAnnouncement(`${ward}、${counts.get(ward) ?? 0}件`);
+    setAnnouncement(
+      `${yearName && `${yearName}の`}${ward}、${counts[ward] ?? 0}件`
+    );
   };
 
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
@@ -215,10 +358,54 @@ export function WardMap3d({ chips }: WardMap3dProps) {
         高い区ほど、その区の場所が出てくる議案が多くあります。区を押すと件数が出ます。
       </p>
 
+      {years.length > 1 && (
+        <fieldset>
+          <legend className="mb-2 text-base font-bold">
+            年をえらぶ（令和）
+          </legend>
+          <div className="grid grid-cols-5 gap-2">
+            <YearButton
+              pressed={year === undefined}
+              onClick={() => pickYear(undefined)}
+            >
+              全部
+            </YearButton>
+            {years.map((y) => (
+              <YearButton
+                key={y.year}
+                label={`${eraYear(y.year)}（${y.year}年）`}
+                pressed={year === y.year}
+                onClick={() => pickYear(y.year)}
+              >
+                {eraYear(y.year).replace("令和", "")}
+              </YearButton>
+            ))}
+          </div>
+          <Button
+            variant="outline"
+            className="mt-2 h-11 w-full"
+            onClick={togglePlay}
+          >
+            {playing ? <Square aria-hidden /> : <Play aria-hidden />}
+            {/* 文が変わるときは作り直す（ふりがなが付いた文字を書き換えないように） */}
+            <span key={playing ? "stop" : "play"}>
+              {playing ? "止める" : "古い年から順に見る"}
+            </span>
+          </Button>
+        </fieldset>
+      )}
+
+      {/* 順に見ているあいだ、地図のすぐ上でどの年かが分かるように */}
+      <p key={`year-${year}`} className="text-center text-lg font-bold">
+        {year === undefined ? "令和元年からの全部" : `${yearName}（${year}年）`}
+      </p>
+
       <div ref={frameRef} className="mx-auto w-full max-w-[34rem]">
         <svg
           role="img"
-          aria-label={`横浜市の18区を、議案の数だけ高くした立体の地図。いちばん多いのは${top.ward}の${top.count}件です。区ごとの件数は「住んでいる区で探す」に並んでいます。`}
+          aria-label={`横浜市の18区を、${yearName || "令和元年から"}の議案の数だけ高くした立体の地図。${
+            top ? `いちばん多いのは${top}の${counts[top]}件です。` : ""
+          }区ごとの件数は「住んでいる区で探す」に並び、区を選ぶと年ごとの件数も出ます。`}
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
           // 回しても下の文が動かないよう、枠の形は変えない
           className="aspect-square w-full touch-pan-y touch-pinch-zoom select-none"
@@ -235,7 +422,7 @@ export function WardMap3d({ chips }: WardMap3dProps) {
               style={
                 {
                   "--ward":
-                    block.ward === selectedChip.ward
+                    block.ward === selected
                       ? "var(--mirai-star)"
                       : levelColor(block.level),
                 } as CSSProperties
@@ -297,26 +484,38 @@ export function WardMap3d({ chips }: WardMap3dProps) {
         </p>
       </div>
 
-      {/* 区を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように） */}
-      <Link
-        key={selectedChip.ward}
-        href={routes.searchByWard(selectedChip.ward) as Route}
-        className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
-      >
-        <span>
-          <span className="inline-block">{selectedChip.ward}の議案</span>{" "}
-          <span className="inline-block">{selectedChip.count}件を見る</span>
-        </span>
-        <ChevronRight
-          className="size-5 shrink-0 text-primary-accent"
-          aria-hidden
-        />
-      </Link>
+      {/* 区や年を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように） */}
+      {selectedCount > 0 ? (
+        <Link
+          key={`${selected}-${year}`}
+          href={routes.searchByWard(selected, year) as Route}
+          className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-primary-accent px-4 py-3 text-base font-bold transition-colors hover:bg-mirai-surface-muted"
+        >
+          <span>
+            <span className="inline-block">
+              {yearName && `${yearName}の`}
+              {selected}の議案
+            </span>{" "}
+            <span className="inline-block">{selectedCount}件を見る</span>
+          </span>
+          <ChevronRight
+            className="size-5 shrink-0 text-primary-accent"
+            aria-hidden
+          />
+        </Link>
+      ) : (
+        <p
+          key={`${selected}-${year}`}
+          className="flex min-h-14 items-center rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold"
+        >
+          {`${yearName && `${yearName}の`}${selected}の議案はありません`}
+        </p>
+      )}
       <div role="status" className="sr-only">
         {announcement}
       </div>
       <p className="text-sm text-mirai-text-secondary">
-        令和元年からの議案のうち、要約に場所（施設・工事・道路など）の区が書かれたものだけです。市の全体にかかる議案は入っていません。区の形は
+        要約に場所（施設・工事・道路など）の区が書かれた議案だけを数えています。市の全体にかかる議案は入っていません。年ごとの高さは、どの年も同じ物差しです（「全部」とはちがいます）。区の形は
         <Link href={routes.photoCredits()} className="underline">
           国のデータを加工
         </Link>
