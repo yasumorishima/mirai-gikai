@@ -128,6 +128,12 @@ describe("routes", () => {
     );
   });
 
+  it("定例会の議案を、会派が結果と違う側だったもので絞る", () => {
+    expect(routes.sessionBillsByFaction("r08-4", "日本共産党")).toBe(
+      `/sessions/r08-4/bills?faction=${encodeURIComponent("日本共産党")}#session-bills`
+    );
+  });
+
   it("区・テーマで探すときは年でも絞れる", () => {
     expect(routes.searchByTag("t")).toBe("/search?tag=t");
     expect(routes.searchByTag("t", 2026)).toBe("/search?tag=t&year=2026");

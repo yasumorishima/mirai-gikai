@@ -36,13 +36,13 @@ export function filterBillsByStatus(
   }
 }
 
-/** 結果の言葉（可決・認定・不採択など）が同じ議案だけにする */
-export function filterByResult<T extends { id: string }>(
+/** 図の行を押したときの議案だけにする */
+export function filterByIds<T extends { id: string }>(
   bills: readonly T[],
-  resultLabels: Readonly<Record<string, string>>,
-  label: string
+  ids: readonly string[]
 ): T[] {
-  return bills.filter((b) => resultLabels[b.id] === label);
+  const wanted = new Set(ids);
+  return bills.filter((b) => wanted.has(b.id));
 }
 
 export function filterComingSoonByStatus(

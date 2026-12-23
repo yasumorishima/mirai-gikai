@@ -15,6 +15,20 @@ export function getBillVotes(billId: string): BillVote[] {
   return votes ? orderVotes(votes) : [];
 }
 
+/** その会派の名前が、カードの賛否の一行で「ほか◯」に隠れる議案なら、先頭に出した一行 */
+export function hiddenFactionNote(
+  billId: string,
+  faction: string
+): string | null {
+  const votes = getBillVotes(billId);
+  const plain = oppositionNote(votes);
+  const first = oppositionNote(votes, faction);
+  // 先頭 3 つに入っていれば、並べ替えても「ほか」の外の顔ぶれは同じ
+  const shown = (note: string | null) =>
+    [...(note?.replace(/^[^：]*：/, "").split("、") ?? [])].sort().join("、");
+  return shown(plain) === shown(first) ? null : first;
+}
+
 /** 一覧のカード用に、賛否の記録から分かること（反対した会派の一行・委員会にかけたか）を付ける */
 export function withVoteFacts<T extends BillWithContent>(bills: T[]): T[] {
   return bills.map((bill) => {

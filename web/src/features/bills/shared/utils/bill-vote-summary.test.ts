@@ -195,6 +195,22 @@ describe("oppositionNote", () => {
     expect(oppositionNote([v])).toBe("反対した会派：A会派、B会派、C会派");
   });
 
+  it("会派を指定すると、「ほか◯」に隠れる会派も先頭に出す", () => {
+    const v = vote({
+      factions: [
+        faction("A", 0, 1),
+        faction("B", 0, 1),
+        faction("C", 0, 1),
+        faction("D", 1, 1),
+        faction("F", 30, 0),
+      ],
+    });
+    expect(oppositionNote([v], "D会派")).toBe(
+      "反対した会派：D会派（一部）、A会派、B会派、ほか1"
+    );
+    expect(oppositionNote([v], "F会派")).toBe(oppositionNote([v]));
+  });
+
   it("4 会派以上は 3 つまでにして「ほか◯」", () => {
     const v = vote({
       factions: [

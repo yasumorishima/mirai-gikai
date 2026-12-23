@@ -5,7 +5,7 @@ import type {
 } from "@/features/bills/shared/types";
 import {
   filterBillsByStatus,
-  filterByResult,
+  filterByIds,
   filterComingSoonByStatus,
   hasOpposedBills,
 } from "./bill-status-filter";
@@ -25,13 +25,12 @@ const bills = [
   bill("d", "reported"),
 ];
 
-describe("filterByResult", () => {
-  it("結果の言葉が同じ議案だけにする（まとめに無い議案は入れない）", () => {
-    const labels = { a: "可決", b: "同意", c: "不採択" };
-    expect(filterByResult(bills, labels, "可決").map((b) => b.id)).toEqual([
+describe("filterByIds", () => {
+  it("id の合う議案だけを、元の順で返す", () => {
+    expect(filterByIds(bills, ["c", "a", "無い"]).map((b) => b.id)).toEqual([
       "a",
+      "c",
     ]);
-    expect(filterByResult(bills, labels, "認定")).toEqual([]);
   });
 });
 

@@ -147,8 +147,8 @@ export function decidedWithoutCommittee(votes: BillVote[]): boolean {
 /** カードに並べる会派の数の上限（残りは「ほか◯」） */
 const CARD_FACTION_LIMIT = 3;
 
-/** カードでは会派名の末尾の「横浜市会議員団」を省く（議案ページの賛否は省かない） */
-function shortFactionName(name: string): string {
+/** カードと定例会のまとめでは会派名の末尾の「横浜市会議員団」を省く（議案ページの賛否は省かない） */
+export function shortFactionName(name: string): string {
   return name.replace(/横浜市会議員団$/, "") || name;
 }
 
@@ -159,8 +159,12 @@ function shortFactionName(name: string): string {
  * - 委員会の報告が「不採択」「否決」のときの賛成・反対はその報告に対するものなので、
  *   報告に反対した側は「採択を求めた会派」「可決を求めた会派」と書く
  * - 会派の中で分かれたら「（一部）」。同じ名前（無所属など）は 1 つにまとめる
+ * - first の会派（短い名前）は先頭に出す（会派で絞った一覧で「ほか◯」に隠れないように）
  */
-export function oppositionNote(votes: BillVote[]): string | null {
+export function oppositionNote(
+  votes: BillVote[],
+  first?: string
+): string | null {
   const main = votes.filter((v) => v.motion === "main");
   if (main.length === 0) return null;
   // 継続した議案で採決が 2 回あれば新しい方
@@ -181,6 +185,10 @@ export function oppositionNote(votes: BillVote[]): string | null {
     ),
   ];
   if (names.length === 0) return null;
+  if (first) {
+    const isFirst = (n: string) => n === first || n === `${first}（一部）`;
+    names.sort((a, b) => Number(isFirst(b)) - Number(isFirst(a)));
+  }
   const shown = names.slice(0, CARD_FACTION_LIMIT).join("、");
   const rest = names.length - CARD_FACTION_LIMIT;
   const report = negativeReportOf(vote);

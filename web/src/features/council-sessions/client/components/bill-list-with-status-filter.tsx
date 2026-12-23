@@ -16,12 +16,16 @@ import type {
 import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
 import {
   filterBillsByStatus,
-  filterByResult,
+  filterByIds,
   filterComingSoonByStatus,
   hasOpposedBills,
   type StatusFilterType,
 } from "../../shared/utils/bill-status-filter";
 import { filterResultMessage } from "../../shared/utils/filter-result-message";
+import {
+  findSessionPick,
+  type SessionPick,
+} from "../../shared/utils/session-pick";
 import { SESSION_RESULT_SELECT } from "../../shared/utils/session-result-event";
 
 type Props = {
@@ -31,11 +35,11 @@ type Props = {
   tagOrder?: string[];
   /** 議案 ID ごとの、文節に分けた題名（サーバーで作る） */
   cardTitles?: Record<string, ReactNode>;
-  /** 議案 ID → 結果の言葉（結果のまとめの行を押したときの絞り込み。終わった回だけ） */
-  resultLabels?: Record<string, string>;
+  /** 上の図の行を押したときの絞り込み（終わった回だけ） */
+  picks?: SessionPick[];
 };
 
-const NO_RESULT_LABELS: Record<string, string> = {};
+const NO_PICKS: SessionPick[] = [];
 
 function filterByTag<T extends { tags: BillTag[] }>(
   items: T[],
@@ -72,28 +76,25 @@ export function BillListWithStatusFilter({
   comingSoonBills = [],
   tagOrder = [],
   cardTitles,
-  resultLabels = NO_RESULT_LABELS,
+  picks = NO_PICKS,
 }: Props) {
   const searchParams = useSearchParams();
   const initialTagId = searchParams.get("tag");
 
-  // 結果のまとめの行から来たとき（住所の result）。この回に無い言葉は見ない
-  const resultParam = searchParams.get("result");
-  const activeResult =
-    resultParam && Object.values(resultLabels).includes(resultParam)
-      ? resultParam
-      : null;
+  // 上の図の行から来たとき（住所の result・faction）
+  const activePick = findSessionPick(picks, searchParams);
+  const activeKey = activePick ? `${activePick.param}:${activePick.value}` : "";
 
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const shownResult = useRef(activeResult);
+  const shownKey = useRef(activeKey);
   useEffect(() => {
-    // 「結果：…」のボタンを押すとボタンごと消えるので、キーボードの位置を一覧へ移す
+    // 絞り込み中のボタンを押すとボタンごと消えるので、キーボードの位置を一覧へ移す
     const lost = document.activeElement === document.body;
-    if (activeResult !== shownResult.current && lost) {
+    if (activeKey !== shownKey.current && lost) {
       headingRef.current?.focus({ preventScroll: true });
     }
-    shownResult.current = activeResult;
-  }, [activeResult]);
+    shownKey.current = activeKey;
+  }, [activeKey]);
 
   const [activeStatusFilter, setActiveStatusFilter] =
     useState<StatusFilterType>("all");
@@ -108,7 +109,13 @@ export function BillListWithStatusFilter({
       headingRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener(SESSION_RESULT_SELECT, showList);
-    return () => window.removeEventListener(SESSION_RESULT_SELECT, showList);
+    // 戻る・進むで前の絞り込みに戻ったときも、テーマは外す（重なって 0 件にならないように）
+    const clearTag = () => setActiveTagId(null);
+    window.addEventListener("popstate", clearTag);
+    return () => {
+      window.removeEventListener(SESSION_RESULT_SELECT, showList);
+      window.removeEventListener("popstate", clearTag);
+    };
   }, []);
 
   const uniqueTags = useMemo(
@@ -117,31 +124,28 @@ export function BillListWithStatusFilter({
   );
 
   const filteredBills = useMemo(() => {
-    const byStatus = activeResult
-      ? filterByResult(bills, resultLabels, activeResult)
+    const byStatus = activePick
+      ? filterByIds(bills, activePick.bills)
       : filterBillsByStatus(bills, activeStatusFilter);
     return filterByTag(byStatus, activeTagId);
-  }, [bills, activeStatusFilter, activeTagId, activeResult, resultLabels]);
+  }, [bills, activeStatusFilter, activeTagId, activePick]);
 
   const filteredComingSoon = useMemo(() => {
-    const byStatus = activeResult
-      ? filterByResult(comingSoonBills, resultLabels, activeResult)
+    const byStatus = activePick
+      ? filterByIds(comingSoonBills, activePick.bills)
       : filterComingSoonByStatus(comingSoonBills, activeStatusFilter);
     return filterByTag(byStatus, activeTagId);
-  }, [
-    comingSoonBills,
-    activeStatusFilter,
-    activeTagId,
-    activeResult,
-    resultLabels,
-  ]);
+  }, [comingSoonBills, activeStatusFilter, activeTagId, activePick]);
 
   const selectStatus = (key: StatusFilterType) => {
     setActiveStatusFilter(key);
-    if (!resultParam) return;
-    // 結果での絞り込みをやめる（住所からも外す）
+    // 図の行での絞り込みをやめる（住所からも外す）
     const url = new URL(window.location.href);
+    if (!url.searchParams.has("result") && !url.searchParams.has("faction")) {
+      return;
+    }
     url.searchParams.delete("result");
+    url.searchParams.delete("faction");
     url.hash = "";
     window.history.replaceState(null, "", url);
   };
@@ -176,16 +180,16 @@ export function BillListWithStatusFilter({
       </h2>
       {/* ステータスフィルターボタン */}
       <div className="flex flex-wrap gap-3">
-        {activeResult && (
+        {activePick && (
           <Button
             // 言葉が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
-            key={`result-${activeResult}`}
+            key={activeKey}
             variant="ghost"
             aria-pressed
             onClick={() => selectStatus("all")}
             className="h-auto min-h-[29px] rounded-full bg-mirai-gradient px-4 py-1 text-sm font-bold text-black hover:bg-mirai-gradient"
           >
-            <span>{`結果：${activeResult}`}</span>
+            <span>{activePick.label}</span>
             <X aria-hidden className="size-4" />
           </Button>
         )}
@@ -193,10 +197,10 @@ export function BillListWithStatusFilter({
           <Button
             key={filter.key}
             variant="ghost"
-            aria-pressed={!activeResult && activeStatusFilter === filter.key}
+            aria-pressed={!activePick && activeStatusFilter === filter.key}
             onClick={() => selectStatus(filter.key)}
             className={`h-[29px] px-4 py-1.5 rounded-full text-sm font-bold transition-colors ${
-              !activeResult && activeStatusFilter === filter.key
+              !activePick && activeStatusFilter === filter.key
                 ? "bg-mirai-gradient text-black hover:bg-mirai-gradient"
                 : "bg-mirai-surface-grouped text-mirai-text-muted hover:bg-mirai-surface-muted"
             }`}
@@ -258,7 +262,19 @@ export function BillListWithStatusFilter({
             <div className="flex flex-col gap-3">
               {filteredBills.map((bill) => (
                 <Link key={bill.id} href={`/bills/${bill.id}`}>
-                  <CompactBillCard bill={bill} title={cardTitles?.[bill.id]} />
+                  <CompactBillCard
+                    // 一行が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
+                    key={activePick?.notes?.[bill.id] ?? ""}
+                    bill={
+                      activePick?.notes?.[bill.id]
+                        ? {
+                            ...bill,
+                            opposition_note: activePick.notes[bill.id],
+                          }
+                        : bill
+                    }
+                    title={cardTitles?.[bill.id]}
+                  />
                 </Link>
               ))}
             </div>
