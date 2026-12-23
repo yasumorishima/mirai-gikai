@@ -3,8 +3,8 @@ import type { BillStart } from "../types/bill-start";
 
 const REIWA_START = "2019-05-01";
 
-/** 「2027-04-01」→「令和9年（2027年）」。和暦だけだと西暦の年が分からない人がいるので、西暦を添える */
-function formatEraYear(date: string, year: number): string {
+/** 「2027-04-01」, 2027 →「令和9年（2027年）」。和暦だけだと西暦の年が分からない人がいるので、西暦を添える */
+export function formatEraYear(date: string, year: number): string {
   const era =
     date >= REIWA_START
       ? `令和${year - 2018 === 1 ? "元" : year - 2018}年`

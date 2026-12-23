@@ -21,11 +21,16 @@ describe("upcomingBillIds", () => {
 
 describe("buildUpcomingChanges", () => {
   const bills = [
-    { id: "a", status: "approved" as const, title: "給料のきまり" },
-    { id: "b", status: "in_committee" as const, title: "使用料" },
-    { id: "c", status: "approved" as const, title: "あいさつ" },
-    { id: "d", status: "rejected" as const, title: "否決" },
-    { id: "old", status: "approved" as const, title: "昔" },
+    { id: "a", status: "approved" as const, title: "給料のきまり", themes: [] },
+    {
+      id: "b",
+      status: "in_committee" as const,
+      title: "使用料",
+      themes: ["交通🚌"],
+    },
+    { id: "c", status: "approved" as const, title: "あいさつ", themes: [] },
+    { id: "d", status: "rejected" as const, title: "否決", themes: [] },
+    { id: "old", status: "approved" as const, title: "昔", themes: [] },
   ];
 
   it("月・日ごとにまとめ、日付の順（同じ日は題の順）に並べ、過ぎた日と否決は出さない", () => {
@@ -44,6 +49,7 @@ describe("buildUpcomingChanges", () => {
                 title: "あいさつ",
                 what: null,
                 beforeVote: false,
+                themes: [],
               },
               {
                 billId: "a",
@@ -51,6 +57,7 @@ describe("buildUpcomingChanges", () => {
                 title: "給料のきまり",
                 what: "教員に足す額",
                 beforeVote: false,
+                themes: [],
               },
             ],
           },
@@ -70,6 +77,7 @@ describe("buildUpcomingChanges", () => {
                 title: "使用料",
                 what: null,
                 beforeVote: true,
+                themes: ["交通🚌"],
               },
             ],
           },

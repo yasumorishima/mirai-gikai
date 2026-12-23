@@ -6,7 +6,10 @@ import {
   type UpcomingChangeMonth,
   upcomingBillIds,
 } from "../../shared/utils/upcoming-changes";
-import { findPublishedBillsByIds } from "../repositories/bill-repository";
+import {
+  findPublishedBillsByIds,
+  findTagsByBillIds,
+} from "../repositories/bill-repository";
 import { getAllBillStarts } from "./get-bill-starts";
 
 /**
@@ -20,13 +23,17 @@ export async function getUpcomingChanges(): Promise<UpcomingChangeMonth[]> {
   if (ids.length === 0) return [];
 
   const difficultyLevel = await getDifficultyLevel();
-  const rows = await findPublishedBillsByIds(ids, difficultyLevel);
+  const [rows, tags] = await Promise.all([
+    findPublishedBillsByIds(ids, difficultyLevel),
+    findTagsByBillIds(ids),
+  ]);
   const bills = rows.map((row) => ({
     id: row.id,
     status: row.status,
     title:
       (Array.isArray(row.bill_contents) && row.bill_contents[0]?.title) ||
       row.name,
+    themes: (tags.get(row.id) ?? []).map((tag) => tag.label),
   }));
   return buildUpcomingChanges(starts, bills, today);
 }

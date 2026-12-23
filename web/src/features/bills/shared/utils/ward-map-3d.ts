@@ -270,6 +270,53 @@ type Box = { left: number; right: number; top: number; bottom: number };
 const overlaps = (a: Box, b: Box) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
+/** 名前（と件数）の字が入る四角 */
+function labelBox(at: Point, name: string, lines: number, size: number): Box {
+  const half = (Math.max(name.length, 1.2) * size) / 2;
+  return {
+    left: at.x - half,
+    right: at.x + half,
+    top: at.y - size * 0.85,
+    bottom: at.y + size * (lines - 0.85),
+  };
+}
+
+/**
+ * 地図を押した所の区。小さな区や、高い区に隠れた区も押せるように、
+ * 字の上とすぐ近くなら、下の形によらず、いちばん近い字の区とみなす。
+ * 字が出ていない区（重なって省いた区）の形の上では、字の真上のほかは、その形の区にする
+ * （そうしないと、見えているのに選べない区ができる）。
+ * @param under 押した所に見えている区の形（無ければ undefined）
+ * @param reach 字の四角から、どこまでを字の近くとみなすか（viewBox の単位）。
+ *   shape は別の区の形の上（広いと、大きな区の中を押しても隣の区になる）、outside は形の外（海など）
+ */
+export function wardAtPoint(
+  labels: readonly WardLabel[],
+  size: number,
+  point: Point,
+  under: string | undefined,
+  reach: { shape: number; outside: number }
+): string | undefined {
+  let best: { ward: string; distance: number } | undefined;
+  for (const label of labels) {
+    const lines = label.count === undefined ? 1 : 2;
+    const box = labelBox(label, label.name, lines, size);
+    const distance = Math.hypot(
+      Math.max(box.left - point.x, 0, point.x - box.right),
+      Math.max(box.top - point.y, 0, point.y - box.bottom)
+    );
+    if (!best || distance < best.distance) {
+      best = { ward: label.ward, distance };
+    }
+  }
+  if (!best) return under;
+  let limit = reach.outside;
+  if (under !== undefined) {
+    limit = labels.some((l) => l.ward === under) ? reach.shape : 0;
+  }
+  return best.distance <= limit ? best.ward : under;
+}
+
 /**
  * 字が重ならないように置く。手前の区から決め、重なるときは件数を、それでも重なるときは名前も省く。
  * 選んだ区はいつも出す。
@@ -287,15 +334,8 @@ export function placeWardLabels(
     ...frontFirst.filter((b) => b.ward === selected),
     ...frontFirst.filter((b) => b.ward !== selected),
   ];
-  const boxOf = (at: Point, name: string, lines: number): Box => {
-    const half = (Math.max(name.length, 1.2) * size) / 2;
-    return {
-      left: at.x - half,
-      right: at.x + half,
-      top: at.y - size * 0.85,
-      bottom: at.y + size * (lines - 0.85),
-    };
-  };
+  const boxOf = (at: Point, name: string, lines: number) =>
+    labelBox(at, name, lines, size);
   // 先に名前だけを全部の区で決めてから、空いている所に件数を足す
   for (const block of ordered) {
     const name = block.ward.replace(/区$/, "");

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { SessionResult } from "../types/session-result";
 import {
   findLatestResults,
+  foldedResultsLine,
   petitionNote,
   pickMainResults,
 } from "./latest-results";
@@ -97,6 +98,19 @@ describe("pickMainResults", () => {
     const rest = { ...row("採択", 1), split: 1 };
     expect(pickMainResults([...rows, rest], 3).restNote).toBe(
       "ほかに、採択1件（うち全会一致でなかった議案は1件）"
+    );
+  });
+});
+
+describe("foldedResultsLine", () => {
+  const rows = result(row("可決", 5), row("不採択", 2), row("了承", 1));
+
+  it("多い結果だけを並べ、残りがあれば「など」を付ける", () => {
+    expect(foldedResultsLine(rows, 2)).toBe(
+      "8件のうち、可決5件、請願の不採択2件など"
+    );
+    expect(foldedResultsLine(rows, 3)).toBe(
+      "8件のうち、可決5件、請願の不採択2件、了承1件"
     );
   });
 });

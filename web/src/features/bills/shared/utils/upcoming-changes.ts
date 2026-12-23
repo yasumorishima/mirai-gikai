@@ -15,6 +15,8 @@ export type UpcomingChangeItem = {
   what: string | null;
   /** 採決の前（可決されたときの予定） */
   beforeVote: boolean;
+  /** テーマの名前（data の言葉のまま。末尾に絵文字が付く） */
+  themes: string[];
 };
 
 export type UpcomingChangeDay = {
@@ -50,7 +52,12 @@ export function upcomingBillIds(
  */
 export function buildUpcomingChanges(
   starts: Record<string, BillStart[]>,
-  bills: { id: string; status: BillStatusEnum; title: string }[],
+  bills: {
+    id: string;
+    status: BillStatusEnum;
+    title: string;
+    themes: string[];
+  }[],
   today: string
 ): UpcomingChangeMonth[] {
   const items: UpcomingChangeItem[] = [];
@@ -64,6 +71,7 @@ export function buildUpcomingChanges(
         title: bill.title,
         what: start.what ?? null,
         beforeVote: isBeforeVote(bill.status),
+        themes: bill.themes,
       });
     }
   }
