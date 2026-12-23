@@ -26,3 +26,21 @@ describe("parseMarkdown の文節の切れ目", () => {
     expect(html.replaceAll("<wbr/>", "")).toContain(text);
   });
 });
+
+describe("parseMarkdown の表", () => {
+  it("列の多い表は横に送れる入れ物に入り、数は途中で分かれない", async () => {
+    const html = renderToStaticMarkup(
+      await parseMarkdown(
+        [
+          "| 項目 | 予算現額と決算額 | 期間 | 説明 |",
+          "|---|--:|---|---|",
+          "| 工事 | 約1億2,000万円（税込み） | 令和11年3月31日まで | 市が払うお金 |",
+        ].join("\n")
+      )
+    );
+    expect(html).toContain("overflow-x-auto");
+    expect(html).toContain("table-sticky-cell");
+    expect(html).toMatch(/whitespace-nowrap[^>]*>約1億2,000万円<\/span>/);
+    expect(html).toMatch(/whitespace-nowrap[^>]*>令和11年3月31日<\/span>/);
+  });
+});

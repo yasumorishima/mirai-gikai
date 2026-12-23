@@ -23,12 +23,22 @@ function visit(node: Root | Element): void {
       next.push(...splitText(child));
       continue;
     }
-    if (child.type === "element" && !SKIP_TAGS.has(child.tagName)) {
+    if (
+      child.type === "element" &&
+      !SKIP_TAGS.has(child.tagName) &&
+      !isUnbreakable(child)
+    ) {
       visit(child);
     }
     next.push(child);
   }
   node.children = next as typeof node.children;
+}
+
+/** 表の中の折らない数・短い語（rehype-table-scroll が印を付ける） */
+function isUnbreakable(element: Element): boolean {
+  const className = element.properties.className;
+  return Array.isArray(className) && className.includes("whitespace-nowrap");
 }
 
 function splitText(text: Text): ElementContent[] {

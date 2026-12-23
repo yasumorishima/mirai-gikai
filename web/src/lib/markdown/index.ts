@@ -9,6 +9,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { LongPressSection } from "@/features/bills/client/components/bill-detail/long-press-section";
+import { TableScroll } from "@/features/bills/client/components/bill-detail/table-scroll";
 import { DifficultyInfoCard } from "@/features/bills/server/components/bill-detail/difficulty-info-card";
 import { rehypeDropLeadingH1 } from "./rehype-drop-leading-h1";
 import { rehypeEmbedYouTube } from "./rehype-embed-youtube";
@@ -16,6 +17,7 @@ import { rehypeExternalLinks } from "./rehype-external-links";
 import { rehypeGlossaryLinks } from "./rehype-glossary-links";
 import { rehypeInjectElement } from "./rehype-inject-element";
 import { rehypePhraseBreaks } from "./rehype-phrase-breaks";
+import { rehypeTableScroll } from "./rehype-table-scroll";
 import { rehypeWrapSections } from "./rehype-wrap-sections";
 import { remarkFallbackBold } from "./remark-fallback-bold";
 
@@ -80,6 +82,9 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     .use(rehypeEmbedYouTube)
     // 「ことばの説明」の語を本文からリンクする（id を消されないよう sanitize の後）
     .use(rehypeGlossaryLinks)
+    // 表を横に送れるようにする（class を消されないよう sanitize の後、
+    // 数の途中に <wbr> が入らないよう文節に分ける前）
+    .use(rehypeTableScroll)
     // <wbr> を消さないよう sanitize の後で文節に分ける
     .use(rehypePhraseBreaks)
     .run(mdast);
@@ -92,6 +97,7 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     components: {
       LongPressSection, // Client Componentとして水和
       DifficultyInfoCard, // Client Componentとして水和
+      TableScroll, // Client Componentとして水和
     },
   });
 }
