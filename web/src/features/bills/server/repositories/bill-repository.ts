@@ -608,6 +608,33 @@ export async function findPublishedBillCandidatesByTerm(
 }
 
 /**
+ * 説明の本文に語が入っている公開議案の候補。
+ *
+ * 本文には、その議案の中心ではない言葉も多く出てくるので、
+ * 題と短い説明で見つからなかったときだけ使う（findPublishedBillCandidatesByTerm）。
+ * 本文には NFKC でそろえた写しの列が無いので、書かれた文字のまま比べる。
+ */
+export async function findPublishedBillCandidatesByBody(
+  pattern: string,
+  difficultyLevel: DifficultyLevelEnum
+): Promise<CandidateRow[]> {
+  const supabase = createAdminClient();
+  const rows = await readAllPages((from, to, count) =>
+    supabase
+      .from("bill_contents")
+      .select("id, bills!inner(id, name, council_session_id)", { count })
+      .eq("difficulty_level", difficultyLevel)
+      .eq("bills.publish_status", "published")
+      .ilike("content", pattern)
+      .order("id", { ascending: true })
+      .range(from, to)
+  );
+  return rows.flatMap((row) =>
+    Array.isArray(row.bills) ? row.bills.slice(0, 1) : row.bills
+  );
+}
+
+/**
  * 公開議案を ID で取得（説明つき）。並びは呼び出し側で決める。
  * 結果のカードは題と状態だけを出すので、本文（content）は取らない。
  */
