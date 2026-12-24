@@ -9,6 +9,7 @@ import {
   CONTACT_LIMITS,
   HONEYPOT_FIELD,
 } from "../../shared/contact-categories";
+import type { ContactInitial } from "../../shared/utils/bill-contact";
 import {
   CONTACT_FIELD_IDS,
   missingContactFields,
@@ -22,9 +23,14 @@ type Status =
 
 const labelClass = "block text-sm font-bold text-mirai-text";
 
-export function ContactForm() {
-  const [category, setCategory] = useState("");
-  const [subject, setSubject] = useState("");
+export function ContactForm({
+  initial,
+}: {
+  /** 議案ページから来たときに、初めから入れておく種類と件名 */
+  initial?: ContactInitial | null;
+}) {
+  const [category, setCategory] = useState<string>(initial?.category ?? "");
+  const [subject, setSubject] = useState(initial?.subject ?? "");
   const [detail, setDetail] = useState("");
   const [replyEmail, setReplyEmail] = useState("");
   const [consent, setConsent] = useState(false);

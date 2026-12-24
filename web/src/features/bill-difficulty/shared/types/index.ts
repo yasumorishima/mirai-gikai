@@ -12,7 +12,7 @@ export const DIFFICULTY_LABELS: Record<DifficultyLevelEnum, string> = {
 
 // 難易度の説明
 export const DIFFICULTY_DESCRIPTIONS: Record<DifficultyLevelEnum, string> = {
-  normal: "中学生レベルの内容",
+  normal: "やさしい言葉の内容",
   hard: "専門用語を含む詳細な内容",
 };
 

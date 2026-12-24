@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { CalendarDays, ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { NewTabNote } from "@/components/ui/new-tab-note";
@@ -9,6 +9,8 @@ import { CITY_SCHEDULE_URL } from "../../shared/constants";
 import {
   buildScheduleView,
   type DayState,
+  findNextPlenary,
+  type NextPlenary,
   type ScheduleSessionView,
   slugToLookUp,
 } from "../../shared/utils/council-schedule";
@@ -19,6 +21,7 @@ import {
 } from "../../shared/utils/session-period";
 import { getUpcomingSessions } from "../loaders/get-council-schedule";
 import { getCouncilSessionBySlug } from "../loaders/get-council-session-by-slug";
+import { WatchCouncil } from "./watch-council";
 
 const STATUS_LABEL: Record<ScheduleSessionView["status"], string> = {
   upcoming: "これから",
@@ -229,6 +232,24 @@ async function EndedSessionFallback({ slug }: { slug: string }) {
   );
 }
 
+/** いちばん近い本会議まで、あと何日か（数字を大きく見せる） */
+function NextPlenaryNote({ next }: { next: NextPlenary }) {
+  return (
+    <div className="flex items-center gap-4 rounded-2xl border border-mirai-panel bg-white p-5 text-black">
+      <CalendarDays
+        className="size-10 shrink-0 text-primary-accent"
+        aria-hidden
+      />
+      <p className="flex flex-col">
+        <span className="text-sm">{`次の本会議は ${next.dateLabel}`}</span>
+        <span className="text-2xl font-bold">
+          {next.daysLeft === 0 ? "今日です" : `あと${next.daysLeft}日`}
+        </span>
+      </p>
+    </div>
+  );
+}
+
 /** 市のページに載っている回の本会議の日程（市会のページから毎日取り込んだもの）。今の回・次の回を先に、終わった回は畳んで最後に */
 export async function CouncilSchedule({
   focusSlug,
@@ -236,10 +257,9 @@ export async function CouncilSchedule({
   /** トップの「◯◯定例会の議案」から来たときの回（終わった回でも開いて出す） */
   focusSlug?: string;
 }) {
-  const sessions = buildScheduleView(
-    await getUpcomingSessions(),
-    todayInJapan()
-  );
+  const today = todayInJapan();
+  const sessions = buildScheduleView(await getUpcomingSessions(), today);
+  const next = findNextPlenary(sessions, today);
   const fallbackSlug = slugToLookUp(focusSlug, sessions);
 
   return (
@@ -252,6 +272,8 @@ export async function CouncilSchedule({
           <Phrased text="市のサイトに載っている定例会の、本会議の日付です。委員会の日程は載せていません。" />
         </p>
       </div>
+
+      {next && <NextPlenaryNote next={next} />}
 
       {sessions.length === 0 ? (
         <p className="rounded-2xl border border-mirai-panel bg-white p-5 text-mirai-text">
@@ -268,6 +290,8 @@ export async function CouncilSchedule({
       )}
 
       {fallbackSlug && <EndedSessionFallback slug={fallbackSlug} />}
+
+      <WatchCouncil />
 
       <details className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 text-sm leading-relaxed text-black">
         <summary className={FOLD_SUMMARY_CLASS}>

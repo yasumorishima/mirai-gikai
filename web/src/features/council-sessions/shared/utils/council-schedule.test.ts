@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildScheduleView,
+  findNextPlenary,
   formatDayLabel,
   slugToLookUp,
   type UpcomingSession,
@@ -36,6 +37,29 @@ const r091: UpcomingSession = {
     { date: "2027-03-16", time: "午後2時", label: "本会議（第5日）予算議決" },
   ],
 };
+
+describe("findNextPlenary", () => {
+  const next = (today: string) =>
+    findNextPlenary(buildScheduleView([r084, r091], today), today);
+
+  it("いちばん近い本会議の日と、あと何日かを返す", () => {
+    expect(next("2026-12-24")).toEqual({
+      dateLabel: "1月27日（水）",
+      daysLeft: 34,
+    });
+  });
+
+  it("今日が本会議の日なら 0 日", () => {
+    expect(next("2026-12-15")).toEqual({
+      dateLabel: "12月15日（火）",
+      daysLeft: 0,
+    });
+  });
+
+  it("これからの本会議が無ければ null", () => {
+    expect(next("2027-03-17")).toBeNull();
+  });
+});
 
 describe("formatDayLabel", () => {
   it("月日と曜日", () => {
