@@ -26,6 +26,16 @@ declare global {
 }
 
 let initialized = false;
+let loadFailed = false;
+
+/** スクリプトを読み込めなかった（待っていても届かない） */
+export function markRubyfulLoadFailed(): void {
+  loadFailed = true;
+}
+
+export function hasRubyfulLoadFailed(): boolean {
+  return loadFailed;
+}
 
 /** 起動できたら true。スクリプトがまだ無いときは false */
 export function initRubyful(): boolean {

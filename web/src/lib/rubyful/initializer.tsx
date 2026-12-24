@@ -9,7 +9,7 @@ import {
   watchPageTranslation,
 } from "@/lib/translation/page-translation";
 import { rubyfulClient } from "./index";
-import { initRubyful } from "./init-rubyful";
+import { initRubyful, markRubyfulLoadFailed } from "./init-rubyful";
 import { addsRubyResult, requestRubyRescan } from "./rubyful-rescan";
 import "./styles.css";
 
@@ -57,6 +57,7 @@ export function RubyfulInitializer() {
       src="https://rubyful-v2.s3.ap-northeast-1.amazonaws.com/v2/rubyful.js?t=20250507022654"
       strategy="afterInteractive"
       onLoad={startRubyful}
+      onError={markRubyfulLoadFailed}
     />
   );
 }

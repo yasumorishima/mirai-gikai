@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { rubyfulClient } from "./index";
-import { initRubyful } from "./init-rubyful";
+import { hasRubyfulLoadFailed, initRubyful } from "./init-rubyful";
 
 const RUBY_CHANGE_EVENT = "rubyful-change";
 
@@ -100,12 +100,15 @@ export function useRubyToggle() {
       rubyfulClient.show();
       // スクリプトが読み込み済みなら、読み直さずにその場でふりがなを付ける
       if (initRubyful()) return;
+      // まだ届いていないだけなら、届いたときに付く（RubyfulInitializer の onLoad）。
+      // 読み直すと、読んでいた所や開いた折りたたみが元に戻ってしまう
+      if (!hasRubyfulLoadFailed()) return;
       sessionStorage.setItem(JUST_ENABLED_KEY, "1");
     } else {
       rubyfulClient.hide();
     }
     // オフにしたとき（自動でふりがなを付ける監視を止めるため）と、
-    // スクリプトがまだ無いときは読み直す
+    // スクリプトを読み込めなかったときは読み直す
     window.location.reload();
   };
 
