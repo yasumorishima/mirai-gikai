@@ -1,5 +1,8 @@
 import { Route } from "lucide-react";
+import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
+import type { NextPlenary } from "@/features/council-sessions/shared/utils/council-schedule";
+import { routes } from "@/lib/routes";
 import type { BillStatusEnum } from "../../../shared/types";
 import {
   calculateProgressWidth,
@@ -7,6 +10,7 @@ import {
   getOrderedSteps,
   getSkippedStages,
   isStepDone,
+  isUndecided,
   lastStepLabel,
   miniProgressLabel,
   NO_COMMITTEE_NOTE,
@@ -22,6 +26,8 @@ interface BillStatusProgressProps {
   billName: string;
   /** 賛否の記録に委員会の報告が無い（decidedWithoutCommittee） */
   noCommittee?: boolean;
+  /** まだ決まっていない議案で出す、次の本会議の日（分からなければ null） */
+  nextPlenary?: NextPlenary | null;
 }
 
 interface StatusBadgeProps {
@@ -47,7 +53,7 @@ const BASE_STEPS = [
 // ステータスラベル
 const STATUS_LABELS: Record<BillStatusEnum, string> = {
   preparing: "議案上程前",
-  submitted: "上程済み",
+  submitted: "結果待ち",
   in_committee: "委員会審査中",
   plenary_session: "本会議採決中",
   approved: "可決",
@@ -125,6 +131,7 @@ export function BillStatusProgress({
   resultLabel,
   billName,
   noCommittee,
+  nextPlenary,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
@@ -207,6 +214,28 @@ export function BillStatusProgress({
             <p className="text-sm text-gray-600 text-center">
               {NO_COMMITTEE_NOTE}
             </p>
+          )}
+
+          {isUndecided(status) && (
+            <div className="flex flex-col items-center gap-1 text-center text-sm text-mirai-text">
+              <p>結果は、市が公表したあとに載せます。</p>
+              {nextPlenary && (
+                // 中の Link が働くように p にしない（ふりがなが p の中身を書き換える）
+                <div className="flex flex-wrap items-center justify-center gap-x-2">
+                  <span>
+                    {nextPlenary.daysLeft === 0
+                      ? "今日は本会議の日です。"
+                      : `次の本会議は${nextPlenary.dateLabel}です。`}
+                  </span>
+                  <Link
+                    href={routes.schedule()}
+                    className="inline-flex min-h-11 items-center font-medium underline underline-offset-2"
+                  >
+                    日程を見る
+                  </Link>
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>

@@ -129,6 +129,11 @@ export default async function Home() {
       <CurrentCouncilSession
         scheduledSession={findOpenSession(schedule)}
         nextPlenary={findNextPlenary(schedule, today)}
+        hasSessionBills={
+          currentSession !== null &&
+          currentSession.slug === activeSessionSlug &&
+          activeSessionBills.length > 0
+        }
         session={currentSession}
         above={
           <>

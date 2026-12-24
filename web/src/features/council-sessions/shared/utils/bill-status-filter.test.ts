@@ -4,10 +4,10 @@ import type {
   ComingSoonBill,
 } from "@/features/bills/shared/types";
 import {
+  availableStatusFilters,
   filterBillsByStatus,
   filterByIds,
   filterComingSoonByStatus,
-  hasOpposedBills,
 } from "./bill-status-filter";
 
 function bill(
@@ -60,9 +60,58 @@ describe("filterComingSoonByStatus", () => {
   });
 });
 
-describe("hasOpposedBills", () => {
-  it("一行の付いた議案があれば true", () => {
-    expect(hasOpposedBills(bills)).toBe(true);
-    expect(hasOpposedBills([bill("a", "approved")])).toBe(false);
+describe("結果のまとまり", () => {
+  it("まだ決まっていない議案は「結果待ち」に入り、報告の了承には入らない", () => {
+    const list = [
+      bill("a", "submitted"),
+      bill("b", "in_committee"),
+      bill("c", "plenary_session"),
+      bill("d", "preparing"),
+      bill("e", "reported"),
+    ];
+    expect(filterBillsByStatus(list, "pending")).toHaveLength(4);
+    expect(filterBillsByStatus(list, "other").map((b) => b.id)).toEqual(["e"]);
+  });
+
+  it("請願の採択・趣旨採択は可決の側に入る", () => {
+    const list = [bill("a", "adopted"), bill("b", "partially_adopted")];
+    expect(filterBillsByStatus(list, "approved")).toHaveLength(2);
+    expect(filterBillsByStatus(list, "other")).toEqual([]);
+  });
+});
+
+describe("availableStatusFilters", () => {
+  const keys = (...args: Parameters<typeof availableStatusFilters>) =>
+    availableStatusFilters(...args).map((f) => f.key);
+
+  it("1 件も無いものは出さない", () => {
+    expect(keys(bills, [])).toEqual([
+      "all",
+      "approved",
+      "rejected",
+      "opposed",
+      "other",
+    ]);
+    expect(keys([bill("a", "approved"), bill("b", "submitted")], [])).toEqual([
+      "all",
+      "pending",
+      "approved",
+    ]);
+  });
+
+  it("全部が同じまとまりなら、ボタンを出さない", () => {
+    expect(keys([bill("a", "submitted"), bill("b", "submitted")], [])).toEqual(
+      []
+    );
+    expect(keys([], [])).toEqual([]);
+  });
+
+  it("要約がまだの議案も数える", () => {
+    const soon = [{ status: "submitted" }] as ComingSoonBill[];
+    expect(keys([bill("a", "approved")], soon)).toEqual([
+      "all",
+      "pending",
+      "approved",
+    ]);
   });
 });

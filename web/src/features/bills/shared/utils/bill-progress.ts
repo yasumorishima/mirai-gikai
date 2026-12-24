@@ -165,6 +165,25 @@ export function getCurrentStep(status: BillStatusEnum): number {
   return STATUS_TO_STEP[status] ?? 0;
 }
 
+/** まだ結果が決まっていないか（継続審査も含む） */
+export function isUndecided(status: BillStatusEnum): boolean {
+  return getCurrentStep(status) < 4;
+}
+
+/**
+ * まだ決まっていない議案に、日付を出してよい会期。議案が出た会期だけにする
+ * （結果の反映を待っている議案に、次の会期の日を出すと、その日に決まるように読めるため）。
+ * 継続審査の議案は、次の会期でも審査されるので絞らない。
+ */
+export function plenarySessionsForBill<T extends { slug: string }>(
+  sessions: readonly T[],
+  status: BillStatusEnum,
+  sessionSlug: string | null | undefined
+): T[] {
+  if (status === "in_committee") return [...sessions];
+  return sessions.filter((s) => s.slug === sessionSlug);
+}
+
 /**
  * 議案ページの進み具合の、最後の段の文字。結果の言葉を差し替えたとき（撤回・不採択など）は
  * その言葉。報告の「了承」は可決・否決のどちらでもないので「了承」と出す

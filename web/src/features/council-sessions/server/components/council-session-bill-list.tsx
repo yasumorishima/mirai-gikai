@@ -59,10 +59,9 @@ export function CouncilSessionBillList({
     today
   );
   // 終わった回だけ、結果ごとの議案の数を出す
-  const results =
-    sessionStatus(session.start_date, session.end_date, today) === "closed"
-      ? getSessionResult(session.slug)
-      : null;
+  const status = sessionStatus(session.start_date, session.end_date, today);
+  const isOpen = status === "open";
+  const results = status === "closed" ? getSessionResult(session.slug) : null;
   const factions = results
     ? buildFactionSides(results.results, getBillVotes)
     : [];
@@ -90,7 +89,9 @@ export function CouncilSessionBillList({
             <Phrased
               text={
                 bills.length === 0
-                  ? "まだ要約を作っていないため、議案を載せていません。新しい定例会から順に作っています。"
+                  ? isOpen
+                    ? "いま要約を作っています。できたものから順に載せます。"
+                    : "まだ要約を作っていないため、議案を載せていません。新しい定例会から順に作っています。"
                   : `要約ができた ${bills.length}件を載せています。残りの ${unsummarized}件は要約を作っている途中です。`
               }
             />

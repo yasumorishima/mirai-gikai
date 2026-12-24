@@ -3,6 +3,12 @@ import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
+import { getUpcomingSessions } from "@/features/council-sessions/server/loaders/get-council-schedule";
+import {
+  buildScheduleView,
+  findNextPlenary,
+} from "@/features/council-sessions/shared/utils/council-schedule";
+import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { BillInterviewOpinionsSection } from "@/features/interview-report/server/components/bill-interview-opinions-section";
@@ -14,6 +20,10 @@ import { BillDetailClient } from "../../../client/components/bill-detail/bill-de
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import type { BillWithContent } from "../../../shared/types";
+import {
+  isUndecided,
+  plenarySessionsForBill,
+} from "../../../shared/utils/bill-progress";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { listBillSections } from "../../../shared/utils/bill-sections";
 import {
@@ -93,6 +103,22 @@ export async function BillDetailLayout({
       neighborsPromise,
     ]);
 
+  // まだ決まっていない議案には、次の本会議の日を出す
+  const today = todayInJapan();
+  const nextPlenary = isUndecided(bill.status)
+    ? findNextPlenary(
+        buildScheduleView(
+          plenarySessionsForBill(
+            await getUpcomingSessions(),
+            bill.status,
+            session?.slug
+          ),
+          today
+        ),
+        today
+      )
+    : null;
+
   // 本文の見出しと、本文の下の欄（出ているものだけ）
   const sections = [
     ...listBillSections(bill.bill_content?.content ?? ""),
@@ -140,6 +166,7 @@ export async function BillDetailLayout({
               resultLabel={getResultLabel(bill)}
               billName={bill.name}
               noCommittee={decidedWithoutCommittee(votes)}
+              nextPlenary={nextPlenary}
             />
           </div>
 

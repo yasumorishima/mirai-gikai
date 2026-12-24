@@ -7,10 +7,12 @@ import {
   getStatusMessage,
   getStepState,
   isStepDone,
+  isUndecided,
   isWithdrawnResult,
   lastStepLabel,
   miniProgressLabel,
   miniResultLabel,
+  plenarySessionsForBill,
   progressNote,
   skipsDeliberation,
 } from "./bill-progress";
@@ -268,6 +270,35 @@ describe("miniProgressLabel", () => {
     );
     expect(miniProgressLabel(labels, 0, "none")).toBe(
       "審議の進み具合：上程の前"
+    );
+  });
+});
+
+describe("isUndecided", () => {
+  test("結果が出る前（継続審査も含む）だけ true", () => {
+    expect(isUndecided("submitted")).toBe(true);
+    expect(isUndecided("in_committee")).toBe(true);
+    expect(isUndecided("preparing")).toBe(true);
+    expect(isUndecided("plenary_session")).toBe(true);
+    expect(isUndecided("approved")).toBe(false);
+    expect(isUndecided("reported")).toBe(false);
+  });
+});
+
+describe("plenarySessionsForBill", () => {
+  const sessions = [{ slug: "r09-1" }, { slug: "r09-2" }];
+
+  test("結果待ちの議案は、出された会期の日だけ", () => {
+    expect(plenarySessionsForBill(sessions, "submitted", "r09-1")).toEqual([
+      { slug: "r09-1" },
+    ]);
+    expect(plenarySessionsForBill(sessions, "submitted", "r08-4")).toEqual([]);
+    expect(plenarySessionsForBill(sessions, "submitted", null)).toEqual([]);
+  });
+
+  test("継続審査の議案は、次の会期の日も出す", () => {
+    expect(plenarySessionsForBill(sessions, "in_committee", "r08-4")).toEqual(
+      sessions
     );
   });
 });

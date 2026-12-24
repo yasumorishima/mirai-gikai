@@ -11,7 +11,8 @@ interface BillStatusBadgeProps {
 function getCardStatusLabel(status: BillStatusEnum): string {
   switch (status) {
     case "submitted":
-      return "上程済み";
+      // 採決しない報告や、議決から市が結果を載せるまでの間にも合う言葉にする
+      return "結果待ち";
     case "in_committee":
       return "委員会審査中";
     case "plenary_session":
