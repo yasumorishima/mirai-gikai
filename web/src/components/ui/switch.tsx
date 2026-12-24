@@ -14,6 +14,8 @@ function Switch({
       data-slot="switch"
       className={cn(
         "peer data-[state=checked]:bg-green-500 data-[state=unchecked]:bg-input focus-visible:border-mirai-focus focus-visible:ring-mirai-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:data-[state=unchecked]:bg-input/80 inline-flex h-[1.5rem] w-10 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-hidden focus-visible:ring-[3px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
+        // OS が色を決める表示（強制カラー）では塗りが消えるので、つまみと塗りをその色で出す
+        "forced-colors:border-[ButtonText] forced-colors:data-[state=checked]:bg-[Highlight]",
         className
       )}
       {...props}
@@ -21,7 +23,7 @@ function Switch({
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "bg-white dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-5 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0"
+          "bg-white dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-5 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0 forced-colors:bg-[ButtonText] forced-colors:data-[state=checked]:bg-[HighlightText]"
         )}
       />
     </SwitchPrimitive.Root>

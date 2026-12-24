@@ -46,10 +46,10 @@ export function SummaryProgressSection({
         aria-valuemax={total}
         aria-valuenow={summarized}
         aria-valuetext={`${total}件中${summarized}件`}
-        className="h-2 w-full overflow-hidden rounded-full bg-mirai-progress-track"
+        className="h-2 w-full overflow-hidden rounded-full bg-mirai-progress-track forced-colors:border"
       >
         <div
-          className="h-full rounded-full bg-mirai-progress-fill"
+          className="h-full rounded-full bg-mirai-progress-fill forced-colors:bg-[CanvasText]"
           style={{ width: `${percent}%` }}
         />
       </div>

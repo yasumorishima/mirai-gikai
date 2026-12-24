@@ -25,7 +25,7 @@ export function BillSearchForm({
       <label htmlFor="bill-search-q" className="sr-only">
         議案を言葉で探す
       </label>
-      <div className="flex gap-2">
+      <div className="flex gap-2 big-text:flex-wrap">
         <input
           id="bill-search-q"
           type="search"
@@ -39,11 +39,11 @@ export function BillSearchForm({
           maxLength={SEARCH_QUERY_MAX_LENGTH}
           aria-describedby="bill-search-q-example"
           // 16px 未満だと iPhone が入力時に拡大する
-          className="h-12 min-w-0 flex-1 rounded-full border border-input bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
+          className="h-12 min-w-0 flex-1 big-text:basis-40 rounded-full border border-input bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
         />
         <button
           type="submit"
-          className="h-12 shrink-0 cursor-pointer rounded-full bg-black px-6 text-base font-bold text-white"
+          className="h-12 shrink-0 cursor-pointer rounded-full bg-black forced-colors:border px-6 text-base font-bold text-white"
         >
           探す
         </button>

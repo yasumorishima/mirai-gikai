@@ -50,7 +50,12 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
           <Menu className="h-5 w-5" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-60" align="end" aria-label="メニュー">
+      <PopoverContent
+        // 字を大きくしていても画面からはみ出さず、中を送って最後まで選べるように
+        className="w-60 max-w-[calc(100vw-1rem)] max-h-(--radix-popover-content-available-height) overflow-y-auto"
+        align="end"
+        aria-label="メニュー"
+      >
         <div className="flex flex-col gap-3">
           <Link
             href={routes.search()}
