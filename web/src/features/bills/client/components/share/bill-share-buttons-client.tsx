@@ -1,18 +1,23 @@
 "use client";
 
 import { OctagonAlert, Share } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
+import { routes } from "@/lib/routes";
 import { BillShareModal } from "./bill-share-modal";
 
 interface BillShareButtonsClientProps {
+  billId: string;
   shareMessage: string;
   shareUrl: string;
   thumbnailUrl?: string | null;
 }
 
 export function BillShareButtonsClient({
+  billId,
   shareMessage,
   shareUrl,
   thumbnailUrl,
@@ -28,11 +33,19 @@ export function BillShareButtonsClient({
   };
 
   // 報告フォームが未設定の場合はボタンを出さない（本家フォームへの誤誘導を防ぐ）
-  const reportUrl = siteConfig.externalLinks.report;
+  const reportUrl: string = siteConfig.externalLinks.report;
+  // このサイトのフォームなら、どの議案かを引き継ぐ（同じタブで開く。ブラウザの「戻る」で議案に戻れる）
+  const isOwnForm = reportUrl === routes.contact();
 
-  const handleReport = () => {
-    window.open(reportUrl, "_blank");
-  };
+  const reportLabel = (
+    <>
+      <OctagonAlert className="size-6 shrink-0" aria-hidden="true" />
+      <span>
+        <span className="inline-block">このサイトの誤りを</span>
+        <span className="inline-block">運営者に知らせる</span>
+      </span>
+    </>
+  );
 
   return (
     <>
@@ -51,14 +64,17 @@ export function BillShareButtonsClient({
         {reportUrl && (
           <Button
             variant="outline"
-            onClick={handleReport}
+            asChild
             className="rounded-full px-6 py-3 h-auto whitespace-normal text-center font-bold text-base"
           >
-            <OctagonAlert className="size-6 shrink-0" aria-hidden="true" />
-            <span>
-              <span className="inline-block">このサイトの誤りを</span>
-              <span className="inline-block">運営者に知らせる</span>
-            </span>
+            {isOwnForm ? (
+              <Link href={routes.contactAboutBill(billId)}>{reportLabel}</Link>
+            ) : (
+              <a href={reportUrl} target="_blank" rel="noopener noreferrer">
+                {reportLabel}
+                <NewTabNote />
+              </a>
+            )}
           </Button>
         )}
         {reportUrl && (

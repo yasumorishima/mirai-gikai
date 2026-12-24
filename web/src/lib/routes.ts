@@ -23,6 +23,8 @@ export const routes = {
   terms: () => "/terms" as const,
   privacy: () => "/privacy" as const,
   contact: () => "/contact" as const,
+  /** 議案の誤りを知らせる（種類と件名を、その議案のものにしておく） */
+  contactAboutBill: (billId: string) => `/contact?bill=${billId}` as const,
   featureUnavailable: () => "/unavailable" as const,
 
   // ── 議案 ──────────────────────────────────────────

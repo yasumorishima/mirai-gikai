@@ -1,4 +1,8 @@
-import { type SessionStatus, sessionStatus } from "./session-period";
+import {
+  daysUntilEnd,
+  type SessionStatus,
+  sessionStatus,
+} from "./session-period";
 
 /** data/yokohama/schedule.json の upcoming（市会「定例会・委員会の予定」の本会議） */
 export type UpcomingPlenary = {
@@ -56,6 +60,24 @@ export function slugToLookUp(
 ): string | null {
   if (!focusSlug || !SESSION_SLUG_PATTERN.test(focusSlug)) return null;
   return shown.some((s) => s.slug === focusSlug) ? null : focusSlug;
+}
+
+export type NextPlenary = { dateLabel: string; daysLeft: number };
+
+/** 今日か、今日より後で、いちばん近い本会議の日（無ければ null） */
+export function findNextPlenary(
+  sessions: ScheduleSessionView[],
+  today: string
+): NextPlenary | null {
+  const next = sessions
+    .flatMap((s) => s.days)
+    .filter((d) => d.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (!next) return null;
+  return {
+    dateLabel: next.dateLabel,
+    daysLeft: daysUntilEnd(next.date, today) ?? 0,
+  };
 }
 
 /** 並び：開会中 → これから → 終わった回（日程を見に来た人が知りたいのは、今と次の回） */
