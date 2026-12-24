@@ -45,6 +45,7 @@ export function ContactForm() {
     consent,
   });
   const missingIds = new Set(missing.map((f) => f.id));
+  const missingIdsKey = missing.map((f) => f.id).join(" ");
   const showMissing = triedSubmit && missing.length > 0;
   /** 押した後に足りない欄へ、足りないことと案内の文を結び付ける */
   const invalidProps = (id: string) =>
@@ -245,13 +246,16 @@ export function ContactForm() {
 
       {repeatNotice > 0 && showMissing && (
         // 同じ欄にいたまま押したときは、フォーカスが動かず読まれないので、ここで読み上げる
-        <p key={repeatNotice} role="alert" className="sr-only">
+        // （div なのは、ふりがなの対象から外すため）
+        <div key={repeatNotice} role="alert" className="sr-only">
           {`${missing.map((f) => f.label).join("・")}を入力してください。`}
-        </p>
+        </div>
       )}
 
       {missing.length > 0 && (
         <p
+          // 前の文に付けたふりがなが遅れて届き、新しい文を上書きしないように作り直す
+          key={missingIdsKey}
           id="contact-missing"
           // 押した後は赤く太く。読み上げでは、移った先の欄の説明としてこの文が読まれる
           className={`text-sm ${showMissing ? "font-bold text-mirai-error" : "text-mirai-text-subtle"}`}

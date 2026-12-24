@@ -111,10 +111,11 @@ export function WeatherDays({ days }: { days: DayWeather[] }) {
         日を押すと、その日の3時間ごとに変わります
       </p>
 
-      {/* 押して変わったことを画面読み上げに伝える（見出しはふりがなが入るので、読み上げ用の文を別に置く） */}
-      <p className="sr-only" aria-live="polite">
+      {/* 押して変わったことを画面読み上げに伝える（見出しはふりがなが入るので、読み上げ用の文を別に置く。
+          div なのは、ふりがなの対象から外すため） */}
+      <div className="sr-only" aria-live="polite">
         {`${DAY_NAMES[days.indexOf(day)]}の3時間ごとを表示しています`}
-      </p>
+      </div>
       {/* 日を変えたら作り直す（ふりがなで文字を置き換えた所を React が書き換えて、古い日のまま残らないように） */}
       <div id={hoursId} key={day.date}>
         <h3 className="mb-2 text-base font-bold">
