@@ -92,12 +92,14 @@ function ProgressStep({
       {/* ドット */}
       <div
         className={`w-3 h-3 rounded-full border transition-all duration-300 ${
-          isActive ? "bg-primary border-primary" : "bg-gray-300 border-gray-300"
+          isActive
+            ? "bg-primary border-primary forced-colors:bg-[CanvasText]"
+            : "bg-gray-300 border-gray-300"
         }`}
       >
         {/* 現在のステップを強調 */}
         {isCurrentStep && (
-          <div className="w-5 h-5 bg-primary rounded-full -mt-[5px] -ml-[5px]" />
+          <div className="w-5 h-5 bg-primary forced-colors:bg-[CanvasText] rounded-full -mt-[5px] -ml-[5px]" />
         )}
       </div>
 
@@ -170,7 +172,7 @@ export function BillStatusProgress({
             {/* アクティブライン */}
             {!isPreparing && currentStep > 0 && (
               <div
-                className="absolute top-[5px] left-0 h-0.5 bg-primary transition-all duration-300"
+                className="absolute top-[5px] left-0 h-0.5 bg-primary forced-colors:bg-[CanvasText] transition-all duration-300"
                 style={{ width: `${Math.min(progressWidth, 100)}%` }}
               />
             )}

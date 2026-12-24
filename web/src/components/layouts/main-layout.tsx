@@ -29,7 +29,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   return (
     <div
       className={cn(
-        "relative max-w-[700px] mx-auto md:mt-24 print:mt-0",
+        "relative max-w-[700px] mx-auto md:mt-24 print:mt-0 big-text:bg-mirai-surface",
         // インタビューページ以外ではshadowを表示
         !isInterview && "sm:shadow-lg print:shadow-none",
         // TOPページと議案詳細ページのみ、チャットサイドバー用のオフセット

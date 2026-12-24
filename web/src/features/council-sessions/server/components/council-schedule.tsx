@@ -28,8 +28,9 @@ const STATUS_LABEL: Record<ScheduleSessionView["status"], string> = {
 
 /** 日付の前の点（済んだ日は灰色・今日は塗り・これからは枠だけ） */
 const DOT_CLASS: Record<DayState, string> = {
-  past: "bg-gray-300",
-  today: "bg-primary-accent ring-4 ring-primary",
+  past: "bg-gray-300 forced-colors:bg-[GrayText]",
+  today:
+    "bg-primary-accent ring-4 ring-primary forced-colors:bg-[Highlight] forced-colors:border-2",
   future: "border-2 border-primary-accent bg-white",
 };
 

@@ -9,6 +9,24 @@
 @custom-variant dark (&:is(.dark *));
 /* 文字を「大きく」にしているとき（html[data-font-size="large"]） */
 @custom-variant large-font (&:is([data-font-size="large"] *));
+/* ブラウザの設定で字を大きくしていて、ヘッダーが並びきらない幅。em はその設定の字の大きさで
+   決まる（ふつうの 16px なら 320px と 700px がちょうど境目で、どちらも当たらない） */
+@custom-variant big-text {
+  @media screen and (width < 20em),
+    screen and (width >= 700px) and (width < 43.75em) {
+    @slot;
+  }
+
+  /* さらにサイトの「大きく」（1.125 倍）も重ねた人。px の下限は、ふつうの 16px の人に
+     当たらないようにするため（16px では「大きく」でも並びきる） */
+  @media screen and (width >= 500px) and (width < 22.5em),
+    screen and (width >= 840px) and (width < 50em),
+    screen and (width >= 1600px) and (width < 70em) {
+    &:is([data-font-size="large"] *) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
   --breakpoint-sm: 500px;
@@ -447,6 +465,11 @@
     /* ヘッダーが 1 行になる幅（header-client.tsx の md:） */
     @variant md {
       scroll-padding-top: 6rem;
+    }
+
+    /* ヘッダーを固定しないとき（header-client.tsx の big-text:） */
+    @variant big-text {
+      scroll-padding-top: 1rem;
     }
   }
 }

@@ -40,9 +40,11 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
   const showInterviewActions = isInterviewPage(pathname);
 
   return (
-    <header className="px-3 fixed top-4 left-0 right-0 z-40 max-w-[1440px] mx-auto print:hidden">
-      <div className="rounded-2xl border border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+    // 字をとても大きくしているとき（big-text）は、折り返して高くなるので固定しない。
+    // 本文は固定したヘッダーの分を空けてあるので、その分を負の余白で詰める
+    <header className="px-3 fixed top-4 left-0 right-0 z-40 max-w-[1440px] mx-auto print:hidden big-text:relative big-text:top-0 big-text:px-2 big-text:pt-4 big-text:-mb-36 big-text:md:-mt-20 big-text:md:mb-4">
+      <div className="rounded-2xl border border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 big-text:px-3 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16 big-text:h-auto big-text:min-h-16 big-text:flex-wrap big-text:gap-2 big-text:py-2">
           {/* Logo / Site Title */}
           <div className="flex items-center">
             <Link
@@ -68,11 +70,11 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
 
           {/* Navigation */}
           <nav
-            className="flex items-center space-x-2"
+            className="flex items-center gap-2 big-text:ml-auto big-text:flex-wrap big-text:justify-end"
             aria-label="補助ナビゲーション"
           >
             {/* 幅のある画面では 1 行に並べる */}
-            <div className="hidden md:flex items-center gap-4 mr-2">
+            <div className="hidden md:flex items-center gap-4 big-text:flex-wrap big-text:justify-end">
               <RubyToggle compact />
               <DifficultySelector currentLevel={difficultyLevel} />
               <ColorSchemeToggle />
@@ -88,7 +90,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
           文字を「大きく」していると 408px 未満）は、名前の下にスイッチを置いて
           幅を詰める（2 段になるぶん、行も高くする）。メニューの中に隠すと、スイッチが消えたように見える
         */}
-        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5">
+        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5 big-text:h-auto big-text:flex-wrap big-text:gap-x-2 big-text:gap-y-2 big-text:py-2 big-text:*:flex-col big-text:*:gap-0.5">
           <RubyToggle compact />
           <DifficultySelector currentLevel={difficultyLevel} />
           <ColorSchemeToggle />
