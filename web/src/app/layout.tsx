@@ -2,9 +2,9 @@
 // next/font/google はビルド中に Google Fonts から取得するため、取得に失敗するとビルドが止まる
 // （Noto Sans JP は文字の範囲ごとに100以上のファイルに分かれていて、失敗しやすい）。
 // CSS 変数 --font-noto-sans-jp / --font-lexend-giga は globals.css の :root で定義している。
-import "@fontsource/noto-sans-jp/400.css";
-import "@fontsource/noto-sans-jp/500.css";
-import "@fontsource/noto-sans-jp/700.css";
+// 日本語は、1 組で全部の太さを出せる版（Variable）を使う。太さごとに分けると、
+// 文字の範囲の指定（CSS）と文字のファイルを太さの数だけ読み込むことになる。
+import "@fontsource-variable/noto-sans-jp";
 import "@fontsource/lexend-giga/400.css";
 import "@fontsource/lexend-giga/500.css";
 import "@fontsource/lexend-giga/700.css";

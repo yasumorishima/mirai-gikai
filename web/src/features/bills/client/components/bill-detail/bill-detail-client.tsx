@@ -1,15 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
-import { useRef } from "react";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
-import { TextSelectionWrapper } from "@/features/bills/client/components/text-selection-tooltip/text-selection-wrapper";
-import {
-  ChatButton,
-  type ChatButtonRef,
-} from "@/features/chat/client/components/chat-button";
 import type { BillWithContent } from "../../../shared/types";
+
+// AI チャットの部品は大きい（圧縮して 370KB ほど）ので、使うときだけ読み込む
+const BillDetailChat = dynamic(() =>
+  import("./bill-detail-chat").then((m) => m.BillDetailChat)
+);
 
 interface BillDetailClientProps {
   bill: BillWithContent;
@@ -27,34 +27,12 @@ interface BillDetailClientProps {
  *   SSRを保持しつつクライアントサイド機能を実装
  */
 export function BillDetailClient({
-  bill,
-  currentDifficulty,
-  hasInterviewConfig,
   children,
+  ...chatProps
 }: BillDetailClientProps) {
-  const chatButtonRef = useRef<ChatButtonRef>(null);
-
-  const handleOpenChat = (selectedText: string) => {
-    chatButtonRef.current?.openWithText(selectedText);
-  };
-
   if (!siteConfig.features.aiChat) {
     return <>{children}</>;
   }
 
-  return (
-    <>
-      <TextSelectionWrapper onOpenChat={handleOpenChat}>
-        {children}
-      </TextSelectionWrapper>
-
-      {/* チャット機能 */}
-      <ChatButton
-        ref={chatButtonRef}
-        billContext={bill}
-        hasInterviewConfig={hasInterviewConfig}
-        difficultyLevel={currentDifficulty}
-      />
-    </>
-  );
+  return <BillDetailChat {...chatProps}>{children}</BillDetailChat>;
 }
