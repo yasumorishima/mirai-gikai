@@ -82,7 +82,7 @@ export async function BillDetailHeader({
             </div>
           </div>
           {(image.kindImage || image.themePhoto) && (
-            <figcaption className="px-4 pt-2 text-xs text-muted-foreground">
+            <figcaption className="px-4 sm:px-6 lg:px-8 pt-2 text-xs text-muted-foreground">
               {image.kindImage
                 ? `「${image.kindImage.label}」の議案を表す絵です。`
                 : `議案の内容とは関係のない、テーマ「${image.themePhoto?.theme}」のイメージの絵です。`}
@@ -101,13 +101,13 @@ export async function BillDetailHeader({
 
       <Breadcrumb
         items={buildSessionBreadcrumb(session, "bill")}
-        className="px-4 pt-6 print:hidden"
+        className="px-4 sm:px-6 lg:px-8 pt-6 print:hidden"
       />
 
       <div
         key={`title-${difficulty}`}
         data-difficulty-content
-        className="px-4 pt-4 mb-3"
+        className="px-4 sm:px-6 lg:px-8 pt-4 mb-3"
       >
         {displayTitle && (
           <h1 data-read-aloud className="text-2xl font-bold mb-3">
@@ -129,7 +129,7 @@ export async function BillDetailHeader({
       </div>
 
       {/* 始まる日と区は難易度で変わらないので、切り替えの対象（data-difficulty-content）の外に置く */}
-      <div className="px-4 mb-3 flex flex-col gap-3 empty:hidden">
+      <div className="px-4 sm:px-6 lg:px-8 mb-3 flex flex-col gap-3 empty:hidden">
         <BillStartDates starts={starts} status={bill.status} />
         <BillWards wards={wards} />
       </div>
@@ -137,7 +137,7 @@ export async function BillDetailHeader({
       <div
         key={`summary-${difficulty}`}
         data-difficulty-content
-        className="px-4 pb-8"
+        className="px-4 sm:px-6 lg:px-8 pb-8"
       >
         {displaySummary && (
           <p data-read-aloud className="mb-4 leading-relaxed">

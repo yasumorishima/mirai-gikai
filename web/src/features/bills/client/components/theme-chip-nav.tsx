@@ -82,8 +82,8 @@ function ThemeChipList({
 }: Pick<ThemeChipNavProps, "chips" | "activeTagId">) {
   return (
     // 列の数は決めず、ボタンが 8.5rem より狭くならない数だけ並べる
-    // （本文の幅は広い画面でも 600px ほどなので、5 列にすると字が枠からはみ出す）
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2">
+    // md からは絵を文字の上に置いて幅を詰める。標準の字なら 10 のテーマが 5 つずつ 2 段にそろう（大きい字では列が減る）
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] md:grid-cols-[repeat(auto-fill,minmax(6.9rem,1fr))] gap-2">
       {chips.map((chip) => {
         const active = chip.id === activeTagId;
         return (
@@ -91,7 +91,7 @@ function ThemeChipList({
             <Link
               href={routes.searchByTag(chip.id) as Route}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug ${
+              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 md:px-2 py-2 text-[0.9375rem] font-bold leading-snug md:[&_svg]:mb-1 md:[&_svg]:block ${
                 active ? PRESS_SELECTED_CLASS : PRESS_CLASS
               }`}
             >

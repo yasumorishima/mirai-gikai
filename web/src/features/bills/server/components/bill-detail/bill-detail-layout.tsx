@@ -1,7 +1,9 @@
 import { unstable_rethrow } from "next/navigation";
 import { Container } from "@/components/layouts/container";
+import { SideRail } from "@/components/layouts/side-rail";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
+import { BillContentsNav } from "@/features/bills/client/components/bill-detail/bill-contents-nav";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getUpcomingSessions } from "@/features/council-sessions/server/loaders/get-council-schedule";
 import {
@@ -38,7 +40,6 @@ import { getBillsByCouncilSession } from "../../loaders/get-bills-by-council-ses
 import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
-import { BillContentsNav } from "./bill-contents-nav";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
 import { BillOrdinanceHistory } from "./bill-ordinance-history";
@@ -155,9 +156,11 @@ export async function BillDetailLayout({
           difficulty={currentDifficulty}
         />
         <Container>
-          <div className="mt-8 empty:hidden">
-            <BillContentsNav sections={sections} />
-          </div>
+          {sections.length >= 2 && (
+            <SideRail className="mt-8">
+              <BillContentsNav sections={sections} />
+            </SideRail>
+          )}
           {/* 議案ステータス進捗 */}
           <div className="my-8">
             <BillStatusProgress

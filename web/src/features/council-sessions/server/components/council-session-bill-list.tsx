@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { SideRail } from "@/components/layouts/side-rail";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
@@ -126,13 +127,15 @@ export function CouncilSessionBillList({
       )}
 
       {/* ほかの回・ほかの年へ */}
-      <div className="rounded-2xl border border-mirai-panel bg-white p-4">
-        <SessionYearNav
-          sessions={allSessions}
-          currentSlug={session.slug ?? undefined}
-          heading="ほかの回を見る"
-        />
-      </div>
+      <SideRail>
+        <div className="rounded-2xl border border-mirai-panel bg-white p-4">
+          <SessionYearNav
+            sessions={allSessions}
+            currentSlug={session.slug ?? undefined}
+            heading="ほかの回を見る"
+          />
+        </div>
+      </SideRail>
 
       {/* フィルター付き議案リスト（coming soon含む） */}
       {bills.length === 0 && comingSoonBills.length === 0 ? (

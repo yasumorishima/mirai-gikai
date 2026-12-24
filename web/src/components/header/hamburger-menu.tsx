@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  CalendarClock,
-  CalendarDays,
-  Languages,
-  Library,
-  Mail,
-  Menu,
-  Search,
-} from "lucide-react";
+import { Languages, Library, Mail, Menu } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { IconLabel } from "@/components/icon-label";
@@ -25,6 +17,7 @@ import {
   withWesternYear,
 } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
+import { MAIN_LINKS } from "./main-links";
 
 interface HamburgerMenuProps {
   sessions: CouncilSession[];
@@ -58,27 +51,16 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
         aria-label="メニュー"
       >
         <div className="flex flex-col gap-3">
-          <Link
-            href={routes.search()}
-            onClick={close}
-            className={MENU_ROW_CLASS}
-          >
-            <IconLabel icon={Search}>議案を言葉で探す</IconLabel>
-          </Link>
-          <Link
-            href={routes.schedule()}
-            onClick={close}
-            className={MENU_ROW_CLASS}
-          >
-            <IconLabel icon={CalendarClock}>定例会の日程</IconLabel>
-          </Link>
-          <Link
-            href={routes.upcomingChanges()}
-            onClick={close}
-            className={MENU_ROW_CLASS}
-          >
-            <IconLabel icon={CalendarDays}>これから変わること</IconLabel>
-          </Link>
+          {MAIN_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={close}
+              className={MENU_ROW_CLASS}
+            >
+              <IconLabel icon={link.icon}>{link.label}</IconLabel>
+            </Link>
+          ))}
           {/* 日本語が読みにくい人が見つけられるように、その言葉で書く */}
           <Link
             href={routes.languages()}
