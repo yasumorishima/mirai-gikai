@@ -7,6 +7,8 @@ import type {
   CalendarYear,
 } from "../../shared/utils/upcoming-calendar";
 
+/** 図の id（一覧の終わりから戻る先） */
+export const UPCOMING_CALENDAR_ID = "upcoming-calendar";
 /** 月の一覧の見出しの id（ます目から移る先） */
 export const upcomingMonthId = (key: string) => `month-${key}`;
 
@@ -19,8 +21,10 @@ export function UpcomingCalendar({ years }: { years: CalendarYear[] }) {
   );
   return (
     <section
+      id={UPCOMING_CALENDAR_ID}
+      tabIndex={-1}
       aria-labelledby="upcoming-calendar-heading"
-      className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
+      className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden"
     >
       <div className="flex flex-col gap-1">
         <h2 id="upcoming-calendar-heading" className="text-lg font-bold">

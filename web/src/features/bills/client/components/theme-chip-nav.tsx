@@ -23,7 +23,7 @@ interface ThemeChipNavProps {
  * 「・」のあとでだけ折り返す（「道／路」のように語の途中で切れないように）。
  * 前に線の絵を添える（絵は読み上げない）
  */
-function ThemeLabel({ label }: { label: string }) {
+export function ThemeLabel({ label }: { label: string }) {
   const { text, emoji } = splitThemeLabel(label);
   const parts = text.split("・");
   return parts.map((part, i) => (
@@ -67,7 +67,8 @@ export function ThemeChipNav({
 
   return (
     <nav aria-label={heading} className="flex flex-col gap-2">
-      <h2 className="text-base font-bold">
+      {/* 言葉が変わったら作り直す（ふりがなの付いた字を書き換えないように） */}
+      <h2 key={heading} className="text-base font-bold">
         <IconLabel icon={Tags}>{heading}</IconLabel>
       </h2>
       <ThemeChipList chips={chips} activeTagId={activeTagId} />

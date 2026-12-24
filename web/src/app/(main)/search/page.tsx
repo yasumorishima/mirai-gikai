@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
@@ -38,6 +39,7 @@ import { eraYear } from "@/features/bills/shared/utils/ward-years";
 import { findYear } from "@/features/bills/shared/utils/year-counts";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -175,6 +177,40 @@ export default async function SearchPage({ searchParams }: Props) {
           {heading || "議案を探す"}
         </h1>
 
+        {/* 見つからなかったことを先に伝え、すぐ下の探す欄・テーマへつなげる */}
+        {result && result.total === 0 && (
+          <div
+            key={`empty-${heading}`}
+            className="flex items-center gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
+          >
+            <Image
+              src="/images/readingbook_woman_green.png"
+              alt=""
+              width={96}
+              height={96}
+              className="hidden h-24 w-auto shrink-0 min-[360px]:block big-text:hidden dark:rounded-2xl dark:bg-white"
+            />
+            <div className="flex min-w-0 flex-col gap-2 text-base [overflow-wrap:anywhere]">
+              <p className="font-bold">
+                <Phrased
+                  text={
+                    q
+                      ? `「${q}」が入った議案は、見つかりませんでした。`
+                      : ward
+                        ? `${year ? `${eraYear(year)}の` : ""}${ward}の議案は、ありません。`
+                        : "このテーマの議案は、まだありません。"
+                  }
+                />
+              </p>
+              {q && (
+                <p className="text-sm text-mirai-text">
+                  <Phrased text="短い言葉にすると、見つかることがあります（例：保育園の料金 → 保育）。下のテーマや区からも探せます。" />
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
         <div
           id="search-box"
           tabIndex={-1}
@@ -189,8 +225,8 @@ export default async function SearchPage({ searchParams }: Props) {
           <ThemeChipNav
             chips={chips}
             activeTagId={theme?.id}
-            // 結果を出しているときは畳み、結果を先に見せる
-            collapsed={Boolean(result)}
+            // 結果を出しているときは畳み、結果を先に見せる（0 件なら、次の探し方として開いておく）
+            collapsed={Boolean(result && result.total > 0)}
             heading={result ? "ほかのテーマで探す" : "テーマで探す"}
           />
           <WardChipNav
@@ -202,16 +238,6 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {/* 何も選んでいないときだけ（結果を出しているときは結果を先に見せる） */}
         {!result && <WardMap3d chips={getWardChips()} years={wardYears} />}
-
-        {result && result.total === 0 && (
-          <p key={`empty-${heading}`} className="py-6 text-base">
-            {q
-              ? `議案の題にも説明にも、「${q}」は見つかりませんでした。ほかの言葉でも探してみてください。`
-              : ward
-                ? `${year ? `${eraYear(year)}の` : ""}${ward}の議案は、ありません。`
-                : "このテーマの議案は、まだありません。"}
-          </p>
-        )}
 
         {(theme || ward) && (
           <YearBarsNav
