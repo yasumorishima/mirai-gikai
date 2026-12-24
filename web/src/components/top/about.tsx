@@ -18,14 +18,9 @@ export function About() {
         {/* コンテンツ */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            <h3 className="text-2xl font-bold leading-[2.7rem]">
-              議会での議論を
-              <br />
-              できる限りわかりやすく
-            </h3>
             <p className="text-[0.9375rem] leading-[1.75rem] text-black">
               <Phrased
-                text={`${siteConfig.siteName}は、${siteConfig.siteDescription}。皆さまの意見を政治に届けることを目指して、継続的にアップデートしていきます。`}
+                text={`${siteConfig.siteName}は、${siteConfig.siteDescription}。`}
               />
             </p>
           </div>
@@ -48,9 +43,25 @@ export function About() {
           {/* 非公式運営時: 帰属・免責表記 */}
           {!siteConfig.features.showTeamMiraiSection && (
             <div className="flex flex-col gap-4 pt-2 border-t border-gray-200">
-              <div className="flex flex-col gap-2 text-[0.8125rem] leading-relaxed text-mirai-text-secondary">
+              <div className="flex flex-col gap-3 text-sm leading-relaxed text-mirai-text">
                 <p>
-                  <Phrased text="このサイトは「チームみらい」開発の「みらい議会」をベースに作成しています。" />
+                  <Phrased text="政党「チームみらい」が作った「みらい議会」をもとに、個人が作っています。チームみらいの公式サイトではありません。" />
+                </p>
+                <p>
+                  <Phrased text="意見や誤りの知らせは、党ではなく、" />
+                  <a
+                    href={siteConfig.operator.contactUrl}
+                    {...(siteConfig.operator.contactUrl.startsWith("/")
+                      ? {}
+                      : { target: "_blank", rel: "noreferrer" })}
+                    className="font-bold underline underline-offset-2"
+                  >
+                    <Phrased text="このサイトの運営者" />
+                    {!siteConfig.operator.contactUrl.startsWith("/") && (
+                      <NewTabNote />
+                    )}
+                  </a>
+                  <Phrased text="に送ってください。" />
                 </p>
 
                 <div className="flex flex-col gap-4">
@@ -78,28 +89,6 @@ export function About() {
                     <span className="inline-block">（国会版）を見に行く</span>
                   </LinkButton>
                 </div>
-              </div>
-
-              <div className="flex flex-col gap-1 text-[0.8125rem] leading-relaxed text-mirai-text-secondary">
-                <p>
-                  <Phrased text="このサイトは「チームみらい」の公式ではない、非公式のサイトです。" />
-                </p>
-                <p>
-                  <Phrased text="ご意見や不具合等がございましたら党公式への連絡ではなく、開発者の" />
-                  <a
-                    href={siteConfig.operator.contactUrl}
-                    {...(siteConfig.operator.contactUrl.startsWith("/")
-                      ? {}
-                      : { target: "_blank", rel: "noreferrer" })}
-                    className="underline underline-offset-2 hover:opacity-70 transition-opacity"
-                  >
-                    {siteConfig.operator.name}
-                    {!siteConfig.operator.contactUrl.startsWith("/") && (
-                      <NewTabNote />
-                    )}
-                  </a>
-                  <Phrased text="にご連絡お願いします。" />
-                </p>
               </div>
             </div>
           )}

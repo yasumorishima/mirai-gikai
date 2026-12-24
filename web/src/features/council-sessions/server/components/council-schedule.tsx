@@ -1,10 +1,18 @@
-import { CalendarDays, ExternalLink } from "lucide-react";
+import { CalendarDays, CalendarPlus, ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS } from "@/components/press-style";
 import { NewTabNote } from "@/components/ui/new-tab-note";
+import { siteConfig } from "@/config/site.config";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
-import { scheduleSessionAnchor } from "@/lib/routes";
+import {
+  plenaryCalendarPath,
+  routes,
+  scheduleSessionAnchor,
+} from "@/lib/routes";
 import { CITY_SCHEDULE_URL } from "../../shared/constants";
 import {
   buildScheduleView,
@@ -14,6 +22,10 @@ import {
   type ScheduleSessionView,
   slugToLookUp,
 } from "../../shared/utils/council-schedule";
+import {
+  googleCalendarUrl,
+  hasComingDays,
+} from "../../shared/utils/plenary-calendar";
 import {
   formatSessionPeriod,
   sessionStatus,
@@ -145,6 +157,71 @@ function DayList({ session }: { session: ScheduleSessionView }) {
   );
 }
 
+/** これからの本会議の日を、カレンダーのアプリに入れる */
+function AddToCalendar({ session }: { session: ScheduleSessionView }) {
+  const scheduleUrl = new URL(routes.schedule(), env.webUrl).href;
+  return (
+    <details className="border-t border-mirai-panel pt-1 text-sm leading-relaxed text-black">
+      <summary className={FOLD_SUMMARY_CLASS}>
+        <span>
+          <IconLabel icon={CalendarPlus}>カレンダーに入れる</IconLabel>
+        </span>
+        <FoldMark />
+      </summary>
+      <div className="mt-2 flex flex-col gap-5">
+        <div className="flex flex-col gap-2">
+          <h3 className="text-base font-bold">Googleカレンダー</h3>
+          <p>
+            <Phrased text="入れたい日を押すと、予定を足す画面が開きます。" />
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {session.days
+              .filter((d) => d.state !== "past")
+              .map((d) => (
+                <li key={d.date}>
+                  <a
+                    href={googleCalendarUrl(
+                      d,
+                      siteConfig.councilName,
+                      scheduleUrl
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex min-h-11 items-center rounded-full px-4 font-bold ${PRESS_CLASS}`}
+                  >
+                    <span>
+                      {d.dateLabel}
+                      <NewTabNote />
+                    </span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="text-base font-bold">
+            <Phrased text="ほかのカレンダー（iPhone・パソコンなど）" />
+          </h3>
+          {/* ファイルを受け取るだけで、ページは移らない（先読みもしない）ので <a>。
+              target が無いと、読み込み中の線（NextTopLoader）が出たまま消えない */}
+          <a
+            href={plenaryCalendarPath(session.slug)}
+            target="_self"
+            className={`flex min-h-12 items-center rounded-xl px-4 py-2 font-bold ${PRESS_CLASS}`}
+          >
+            <span>
+              <Phrased text="全部の日が入ったファイルを受け取る" />
+            </span>
+          </a>
+        </div>
+        <p>
+          <Phrased text="あとで日程が変わっても、入れた予定は変わりません。変わったときは、前の予定を消してから入れ直してください。" />
+        </p>
+      </div>
+    </details>
+  );
+}
+
 function SessionSchedule({
   session,
   open,
@@ -192,6 +269,7 @@ function SessionSchedule({
         {period}
       </div>
       <DayList session={session} />
+      {hasComingDays(session) && <AddToCalendar session={session} />}
     </section>
   );
 }
