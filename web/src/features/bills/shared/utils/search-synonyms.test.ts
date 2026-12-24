@@ -64,6 +64,13 @@ describe("searchVariants", () => {
     expect(searchVariants(term)).toEqual([]);
   });
 
+  it("ふだんの言い方を、議案での書き方でも探す", () => {
+    expect(searchVariants("横浜DeNAベイスターズ")).toEqual(["横浜スタジアム"]);
+    expect(searchVariants("防犯カメラ")).toEqual(["監視カメラ"]);
+    expect(searchVariants("放課後キッズクラブ")).toEqual(["放課後児童クラブ"]);
+    expect(searchVariants("非正規職員")).toEqual(["会計年度任用職員"]);
+  });
+
   it("打たれた語を含む書き方は足さない（同じ議案しか見つからない）", () => {
     expect(searchVariants("地下鉄")).toEqual(["高速鉄道"]);
     expect(searchVariants("公園")).toEqual([]);

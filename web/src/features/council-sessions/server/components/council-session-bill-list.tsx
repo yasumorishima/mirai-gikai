@@ -1,8 +1,8 @@
-import { ExternalLink } from "lucide-react";
+import { FileText } from "lucide-react";
+import { ExternalButton } from "@/components/external-button";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { SideRail } from "@/components/layouts/side-rail";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import {
   getBillVotes,
@@ -164,21 +164,13 @@ export function CouncilSessionBillList({
 
       <AboutCouncilSessions />
 
-      {/* 議会リンク */}
+      {/* 市のサイトの、もとの一覧 */}
       {session.council_url && (
-        <div className="flex items-center gap-1 text-[0.8125rem] font-medium text-mirai-text">
-          <span>{withWesternYear(session.name)}のすべての議案は</span>
-          <a
-            href={session.council_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1"
-          >
-            <span>{siteConfig.councilName}情報へ</span>
-            <ExternalLink className="h-3 w-3" />
-            <NewTabNote />
-          </a>
-        </div>
+        <ExternalButton
+          href={session.council_url}
+          icon={FileText}
+          label={`${siteConfig.councilName}のサイトで、この回の議案を見る`}
+        />
       )}
     </div>
   );

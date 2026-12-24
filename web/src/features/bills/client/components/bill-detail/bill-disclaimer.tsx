@@ -5,27 +5,18 @@ import { routes } from "@/lib/routes";
 
 export function BillDisclaimer() {
   return (
-    <div className="space-y-6 pt-4 pb-10">
-      {/* データの出典について */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-bold text-black">掲載コンテンツについて</h3>
+    <div className="space-y-4 pb-6">
+      <div className="space-y-2">
+        <h3 className="text-sm font-bold text-black">
+          このサイトの説明について
+        </h3>
         <p className="text-xs leading-relaxed text-mirai-text-note">
           <Phrased
-            text={`掲載されている議案情報は、${siteConfig.councilName}に上程された議案などの公開情報を基に、AIを活用しながら背景情報を整理したものです。`}
-          />
-        </p>
-      </div>
-
-      {/* 掲載コンテンツについての免責事項 */}
-      <div className="space-y-3">
-        <h3 className="text-sm font-bold text-black">免責事項</h3>
-        <p className="text-xs leading-relaxed text-mirai-text-note">
-          <Phrased
-            text={`本サイトで公開する情報は、可能な限り正確かつ最新の情報を反映するよう努めていますが、その正確性・完全性・即時性について保証するものではありません。${
+            text={`${siteConfig.councilName}に出された議案などの公開情報をもとに、AIを使ってまとめたものです。正しく新しい内容になるよう努めていますが、正確さや完全さ、すぐに反映されることは保証できません。${
               siteConfig.features.aiChat
-                ? "また、AIチャットは不正確または誤解を招く回答を生成する可能性があります。"
+                ? "AIチャットは、不正確な答えや誤解を招く答えを出すことがあります。"
                 : ""
-            }正確な情報は、公式文書や一次資料をご確認ください。`}
+            }正確な情報は、市の公式の文書で確かめてください。`}
           />
         </p>
       </div>

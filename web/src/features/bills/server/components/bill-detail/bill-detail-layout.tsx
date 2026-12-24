@@ -1,4 +1,5 @@
 import { unstable_rethrow } from "next/navigation";
+import { JumpBackLink } from "@/components/jump-back-link";
 import { Container } from "@/components/layouts/container";
 import { SideRail } from "@/components/layouts/side-rail";
 import { siteConfig } from "@/config/site.config";
@@ -27,12 +28,16 @@ import {
   plenarySessionsForBill,
 } from "../../../shared/utils/bill-progress";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
-import { listBillSections } from "../../../shared/utils/bill-sections";
+import {
+  BILL_CONTENTS_ID,
+  listBillSections,
+} from "../../../shared/utils/bill-sections";
 import {
   decidedWithoutCommittee,
   isBeforeVoteRecords,
 } from "../../../shared/utils/bill-vote-summary";
 import { findNeighborBills } from "../../../shared/utils/neighbor-bills";
+import { getBillSources } from "../../loaders/get-bill-sources";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
@@ -43,6 +48,7 @@ import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
 import { BillOrdinanceHistory } from "./bill-ordinance-history";
+import { BillSourcesCard } from "./bill-sources-card";
 import { BillVoteCard } from "./bill-vote-card";
 
 interface BillDetailLayoutProps {
@@ -89,20 +95,25 @@ export async function BillDetailLayout({
     : null;
 
   // インタビュー機能が無効なら読まない（無効のときはインタビューの表が無いデータベースもある）
-  const [[interviewConfig, publicReportsResult], ordinanceHistory, neighbors] =
-    await Promise.all([
-      siteConfig.features.aiInterview
-        ? Promise.all([
-            getInterviewConfig(bill.id),
-            getPublicReportsByBillId(bill.id),
-          ])
-        : Promise.resolve([
-            null,
-            { reports: [] as PublicInterviewReport[], totalCount: 0 },
-          ] as const),
-      ordinanceHistoryPromise,
-      neighborsPromise,
-    ]);
+  const [
+    [interviewConfig, publicReportsResult],
+    ordinanceHistory,
+    neighbors,
+    sources,
+  ] = await Promise.all([
+    siteConfig.features.aiInterview
+      ? Promise.all([
+          getInterviewConfig(bill.id),
+          getPublicReportsByBillId(bill.id),
+        ])
+      : Promise.resolve([
+          null,
+          { reports: [] as PublicInterviewReport[], totalCount: 0 },
+        ] as const),
+    ordinanceHistoryPromise,
+    neighborsPromise,
+    getBillSources(session?.slug, bill.bill_number),
+  ]);
 
   // まだ決まっていない議案には、次の本会議の日を出す
   const today = todayInJapan();
@@ -127,6 +138,7 @@ export async function BillDetailLayout({
     isBeforeVoteRecords(sessionStartDate, bill.bill_number)
       ? [{ id: "bill-votes", label: "会派の賛否" }]
       : []),
+    ...(sources ? [{ id: "bill-sources", label: "もとの資料" }] : []),
     ...(ordinanceHistory
       ? [{ id: "ordinance-history-heading", label: "同じ条例のほかの議案" }]
       : []),
@@ -174,6 +186,14 @@ export async function BillDetailLayout({
           </div>
 
           <BillContent bill={bill} difficulty={currentDifficulty} />
+          {/* 広い画面では目次が横に出たままなので要らない */}
+          {sections.length >= 2 && (
+            <div className="wide:hidden">
+              <JumpBackLink targetId={BILL_CONTENTS_ID}>
+                このページの中身へ戻る
+              </JumpBackLink>
+            </div>
+          )}
         </Container>
       </BillDetailClient>
 
@@ -200,6 +220,11 @@ export async function BillDetailLayout({
             sessionStartDate={sessionStartDate}
           />
         </div>
+        {sources && (
+          <div className="my-8">
+            <BillSourcesCard sources={sources} />
+          </div>
+        )}
         {ordinanceHistory && (
           <div className="my-8">
             <BillOrdinanceHistory

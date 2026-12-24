@@ -101,6 +101,7 @@ export async function BillDetailHeader({
 
       <Breadcrumb
         items={buildSessionBreadcrumb(session, "bill")}
+        currentName={displayTitle ?? bill.name}
         className="px-4 sm:px-6 lg:px-8 pt-6 print:hidden"
       />
 

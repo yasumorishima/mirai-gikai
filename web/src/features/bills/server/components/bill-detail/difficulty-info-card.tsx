@@ -7,28 +7,31 @@ export async function DifficultyInfoCard() {
   return (
     <div
       data-read-aloud-skip
-      className="relative overflow-hidden rounded-xl border border-mirai-panel bg-white p-6 my-10 h-38 flex flex-col justify-center print:hidden"
+      className="my-7 flex items-center justify-between gap-3 overflow-hidden rounded-xl border border-mirai-panel bg-white px-4 pt-3 print:hidden md:my-9 md:px-6"
     >
-      <div className="relative z-1 flex flex-col gap-0">
-        <p className="text-base font-medium leading-[1.875em] text-gray-800">
+      <div className="flex min-w-0 flex-col pb-3">
+        <p className="!mb-1 text-base font-medium !leading-normal text-gray-800">
           説明の詳しさを
           <br className="pc:hidden" />
-          いつでも切り替えられます
+          いつでも
+          {/* 狭い画面では、言葉の途中ではなくここで折る */}
+          <wbr />
+          切り
+          <wbr />
+          替えられます
         </p>
         <DifficultySelector
           currentLevel={level}
           labelStyle={{ fontSize: "1rem" }}
         />
       </div>
-      <div className="absolute right-6 top-6 w-[121px] h-[128px]">
-        <Image
-          src="/images/readingbook_woman_green.png"
-          alt=""
-          width={121}
-          height={128}
-          className="object-contain"
-        />
-      </div>
+      <Image
+        src="/images/readingbook_woman_green.png"
+        alt=""
+        width={121}
+        height={128}
+        className="h-24 w-auto shrink-0 self-end big-text:hidden"
+      />
     </div>
   );
 }

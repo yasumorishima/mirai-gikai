@@ -1,7 +1,7 @@
 const RATE_LIMIT = 5; // 1 時間あたり
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 
-// デプロイ単位の簡易な回数制限（南高 OB 会サイトの /api/feedback と同じ方式）。
+// デプロイ単位の簡易な回数制限。
 // サーバーレスのインスタンスごとに数えるため厳密ではないが、連続送信の歯止めにはなる。
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
