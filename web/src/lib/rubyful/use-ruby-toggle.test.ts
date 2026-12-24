@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { markRubyfulLoadFailed } from "./init-rubyful";
 import { useRubyToggle } from "./use-ruby-toggle";
 
 describe("useRubyToggle", () => {
@@ -32,9 +33,7 @@ describe("useRubyToggle", () => {
     expect(result.current.rubyEnabled).toBe(true);
   });
 
-  it("handleRubyToggle(true): rubyEnabledがtrueに変更されwindow.location.reloadが呼ばれる", () => {
-    document.body.innerHTML = '<rt class="rubyful-rt">テスト</rt>';
-
+  it("handleRubyToggle(true): スクリプトがまだ届いていないだけなら、読み直さずに待つ", () => {
     const { result } = renderHook(() => useRubyToggle());
 
     act(() => {
@@ -42,9 +41,8 @@ describe("useRubyToggle", () => {
     });
 
     expect(result.current.rubyEnabled).toBe(true);
-    expect(window.location.reload).toHaveBeenCalled();
-
-    document.body.innerHTML = "";
+    expect(result.current.applying).toBe(true);
+    expect(window.location.reload).not.toHaveBeenCalled();
   });
 
   it("handleRubyToggle(false): rubyEnabledがfalseに変更されwindow.location.reloadが呼ばれる", () => {
@@ -165,5 +163,18 @@ describe("useRubyToggle", () => {
       expect(result.current.applying).toBe(false);
       expect(result.current.notice).toBe(null);
     });
+  });
+
+  // 読み込みに失敗した印はページを読み直すまで残るので、最後に確かめる
+  it("handleRubyToggle(true): スクリプトを読み込めなかったときは読み直す", () => {
+    markRubyfulLoadFailed();
+    const { result } = renderHook(() => useRubyToggle());
+
+    act(() => {
+      result.current.handleRubyToggle(true);
+    });
+
+    expect(result.current.rubyEnabled).toBe(true);
+    expect(window.location.reload).toHaveBeenCalledTimes(1);
   });
 });
