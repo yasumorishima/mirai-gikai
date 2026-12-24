@@ -52,10 +52,10 @@ export function UpcomingChangesView({
       <div className="flex flex-col gap-3">
         <h1 className="text-2xl font-bold">これから変わること</h1>
         <p className="leading-relaxed">
-          市会で決まったきまりなどが、いつから始まるかを、日付の順に並べています。もう始まったものも、1年前までのものを見られます。
+          <Phrased text="市会で決まったきまりなどが、いつから始まるかを、日付の順に並べています。もう始まったものも、1年前までのものを見られます。" />
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          やさしい言葉の説明（要約）がある議案のうち、始まる日が分かるものだけを載せています。
+          <Phrased text="やさしい言葉の説明（要約）がある議案のうち、始まる日が分かるものだけを載せています。" />
         </p>
       </div>
 

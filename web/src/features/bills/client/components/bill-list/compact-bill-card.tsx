@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
-import { formatDateJST } from "@/lib/utils/date";
+import { formatDateJa } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { getCompactBillTitle } from "../../../shared/utils/compact-bill-title";
@@ -66,7 +66,7 @@ export function CompactBillCard({
             />
             {bill.published_at && (
               <span className="text-xs text-muted-foreground">
-                {formatDateJST(bill.published_at)} {statusLabel}
+                {formatDateJa(bill.published_at)} {statusLabel}
               </span>
             )}
           </div>

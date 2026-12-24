@@ -90,6 +90,7 @@
   --color-mirai-surface: var(--mirai-surface);
   --color-mirai-surface-light: var(--mirai-surface-light);
   --color-mirai-surface-grouped: var(--mirai-surface-grouped);
+  --color-mirai-picture: var(--mirai-picture);
   --color-mirai-surface-muted: var(--mirai-surface-muted);
   --color-mirai-surface-tag: var(--mirai-surface-tag);
   --color-mirai-surface-warm: var(--mirai-surface-warm);
@@ -216,6 +217,8 @@
   --mirai-surface: #ece6dc;
   --mirai-surface-light: #eeeeee;
   --mirai-surface-grouped: #f2f2f7;
+  /* 種別・テーマの絵の地の色（絵のまわりの余白を同じ色で塗る） */
+  --mirai-picture: #eff4fb;
   --mirai-surface-muted: #e5e5ea;
   --mirai-surface-tag: #e8e8e8;
   --mirai-surface-warm: #eae6dd;
@@ -356,6 +359,8 @@
   --mirai-surface: #0f1215;
   --mirai-surface-light: #0b0d10;
   --mirai-surface-grouped: #262a30;
+  /* 絵を dark:brightness-75 で暗くするので、地も同じだけ暗く */
+  --mirai-picture: #b3b7bc;
   --mirai-surface-muted: #2e3339;
   --mirai-surface-tag: #2e3339;
   --mirai-surface-warm: #2b2925;
@@ -449,6 +454,10 @@
 
   body {
     @apply bg-background text-foreground;
+
+    /* 語の途中で折り返さない（対応していない Safari では今までどおり。
+       長い文は、どのブラウザでも効くように <Phrased> で文節に分ける） */
+    word-break: auto-phrase;
   }
 
   /* 「大きく」：文字の基準を 16px → 18px に。Tailwind の rem の値がまとめて大きくなる */

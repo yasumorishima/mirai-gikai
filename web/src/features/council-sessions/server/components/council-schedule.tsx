@@ -162,7 +162,8 @@ function AddToCalendar({ session }: { session: ScheduleSessionView }) {
   const scheduleUrl = new URL(routes.schedule(), env.webUrl).href;
   return (
     <details className="border-t border-mirai-panel pt-1 text-sm leading-relaxed text-black">
-      <summary className={FOLD_SUMMARY_CLASS}>
+      {/* 狭い画面で字を大きくすると題と「閉じる」が並ばないので、下の段に送る */}
+      <summary className={`${FOLD_SUMMARY_CLASS} flex-wrap`}>
         <span>
           <IconLabel icon={CalendarPlus}>カレンダーに入れる</IconLabel>
         </span>
@@ -389,14 +390,14 @@ export async function CouncilSchedule({
       </details>
 
       <p className="text-sm text-mirai-text">
-        日程は変わることがあります。委員会の日程や最新の予定は、
+        <Phrased text="日程は変わることがあります。委員会の日程や最新の予定は、" />
         <a
           href={CITY_SCHEDULE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium underline"
         >
-          横浜市会の「定例会・委員会の予定」のページ（市のサイト）
+          <Phrased text="横浜市会の「定例会・委員会の予定」のページ（市のサイト）" />
           <ExternalLink className="ml-0.5 inline h-3 w-3 align-baseline" />
           <NewTabNote />
         </a>
