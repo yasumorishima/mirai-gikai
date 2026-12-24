@@ -72,14 +72,13 @@ export function CurrentSessionBillsSection({
         </p>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div role="list" className="flex flex-col gap-4">
         {visibleBills.map((bill) => (
-          <Link
-            key={billCardKey(bill)}
-            href={routes.billDetail(bill.id) as Route}
-          >
-            <BillCard bill={bill} />
-          </Link>
+          <div role="listitem" key={billCardKey(bill)}>
+            <Link href={routes.billDetail(bill.id) as Route} className="block">
+              <BillCard bill={bill} />
+            </Link>
+          </div>
         ))}
       </div>
 

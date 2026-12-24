@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -17,6 +18,7 @@ import type {
 } from "@/features/bills/shared/types";
 import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
+import { routes } from "@/lib/routes";
 import {
   filterBillsByStatus,
   filterByIds,
@@ -308,25 +310,30 @@ export function BillListWithStatusFilter({
       {!noResults && (
         <>
           {filteredBills.length > 0 && (
-            <div className="flex flex-col gap-3">
+            <div role="list" className="flex flex-col gap-3">
               {filteredBills.map((bill) => (
-                <Link
+                <div
+                  role="listitem"
                   // 会派の賛否の一行もカードの中の文なので、外側のこの key に足す
                   key={`${billCardKey(bill)}\n${activePick?.notes?.[bill.id] ?? ""}`}
-                  href={`/bills/${bill.id}`}
                 >
-                  <CompactBillCard
-                    bill={
-                      activePick?.notes?.[bill.id]
-                        ? {
-                            ...bill,
-                            opposition_note: activePick.notes[bill.id],
-                          }
-                        : bill
-                    }
-                    title={cardTitles?.[bill.id]}
-                  />
-                </Link>
+                  <Link
+                    href={routes.billDetail(bill.id) as Route}
+                    className="block"
+                  >
+                    <CompactBillCard
+                      bill={
+                        activePick?.notes?.[bill.id]
+                          ? {
+                              ...bill,
+                              opposition_note: activePick.notes[bill.id],
+                            }
+                          : bill
+                      }
+                      title={cardTitles?.[bill.id]}
+                    />
+                  </Link>
+                </div>
               ))}
             </div>
           )}
