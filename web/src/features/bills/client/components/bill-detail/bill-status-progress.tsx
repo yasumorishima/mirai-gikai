@@ -6,6 +6,7 @@ import {
   getSkippedStages,
   isStepDone,
   lastStepLabel,
+  miniProgressLabel,
   NO_COMMITTEE_NOTE,
   progressNote,
 } from "../../../shared/utils/bill-progress";
@@ -153,7 +154,16 @@ export function BillStatusProgress({
           )}
 
           {/* プログレスライン */}
-          <div className="relative w-full max-w-md">
+          {/* 段の名前が並んでいるだけでは、読み上げでどこまで進んだか分からないので、文にして渡す */}
+          <div
+            className="relative w-full max-w-md"
+            role="img"
+            aria-label={miniProgressLabel(
+              ["上程", "委員会", "本会議", statusMessage],
+              currentStep,
+              skipped
+            )}
+          >
             {/* 背景ライン */}
             <div className="absolute top-[5.5px] left-0 w-full h-[1px] bg-gray-300" />
 

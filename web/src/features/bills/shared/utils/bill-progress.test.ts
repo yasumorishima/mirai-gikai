@@ -255,7 +255,13 @@ describe("miniProgressLabel", () => {
       "審議の進み具合：上程、本会議、同意まで（委員会の審査はなし）"
     );
     expect(miniProgressLabel(labels, 2, "none")).toBe(
-      "審議の進み具合：上程、委員会まで"
+      "審議の進み具合：上程が済み、いまは委員会"
+    );
+    expect(miniProgressLabel(labels, 3, "none")).toBe(
+      "審議の進み具合：上程、委員会が済み、いまは本会議"
+    );
+    expect(miniProgressLabel(labels, 1, "none")).toBe(
+      "審議の進み具合：上程まで"
     );
     expect(miniProgressLabel(labels, 4, "deliberation")).toBe(
       "審議の進み具合：上程のあと、同意"

@@ -100,7 +100,9 @@ function FooterPolicies() {
               {policy.label}
               {policy.external && <NewTabNote />}
             </Link>
-            {index < policyLinks.length - 1 ? <span>｜</span> : null}
+            {index < policyLinks.length - 1 ? (
+              <span aria-hidden="true">｜</span>
+            ) : null}
           </li>
         ))}
       </ul>

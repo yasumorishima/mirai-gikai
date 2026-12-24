@@ -141,6 +141,10 @@ export function miniProgressLabel(
   }
   if (currentStep === 0) return `審議の進み具合：${labels[0]}の前`;
   const done = labels.filter((_, i) => isStepDone(i + 1, currentStep, skipped));
+  // 委員会・本会議の途中は、その段が済んだように聞こえない言い方にする
+  if (currentStep === 2 || currentStep === 3) {
+    return `審議の進み具合：${done.slice(0, -1).join("、")}が済み、いまは${done.at(-1)}`;
+  }
   const note = skipped === "committee" ? "（委員会の審査はなし）" : "";
   return `審議の進み具合：${done.join("、")}まで${note}`;
 }

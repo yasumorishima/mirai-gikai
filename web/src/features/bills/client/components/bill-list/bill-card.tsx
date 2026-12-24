@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { RubySafeLineClamp } from "@/components/ruby-safe-line-clamp";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui/card";
 import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
 import { formatDateJST } from "@/lib/utils/date";
@@ -70,9 +70,10 @@ export function BillCard({ bill }: BillCardProps) {
         <div className="flex-1">
           <CardHeader>
             <div className="flex flex-col gap-3">
-              <CardTitle className="text-2xl/8 tracking-normal">
+              {/* 読み上げソフトで、議案から議案へ見出しで飛べるようにする */}
+              <h3 className="text-2xl/8 font-semibold">
                 {displayTitle && <Phrased text={displayTitle} />}
-              </CardTitle>
+              </h3>
               <div className="flex flex-row gap-4">
                 <BillStatusBadge
                   status={bill.status}

@@ -47,14 +47,18 @@ export function PreviousSessionSection({
         </summary>
 
         <div className="flex flex-col gap-3 px-4 pb-4">
-          {visibleBills.map((bill) => (
-            <Link
-              key={billCardKey(bill)}
-              href={routes.billDetail(bill.id) as Route}
-            >
-              <PhrasedCompactBillCard bill={bill} />
-            </Link>
-          ))}
+          <div role="list" className="flex flex-col gap-3">
+            {visibleBills.map((bill) => (
+              <div role="listitem" key={billCardKey(bill)}>
+                <Link
+                  href={routes.billDetail(bill.id) as Route}
+                  className="block"
+                >
+                  <PhrasedCompactBillCard bill={bill} />
+                </Link>
+              </div>
+            ))}
+          </div>
           <Link
             href={sessionBillsUrl as Route}
             className={`flex items-center justify-between rounded-2xl px-5 py-4 text-base font-bold ${PRESS_CLASS}`}
