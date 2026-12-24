@@ -107,10 +107,7 @@ export async function BillDetailLayout({
             />
           </div>
 
-          {/* 詳しさを切り替えたら作り直す（ふりがなが付いた文字を React が消そうとすると、ページが落ちる） */}
-          <div key={currentDifficulty}>
-            <BillContent bill={bill} />
-          </div>
+          <BillContent bill={bill} difficulty={currentDifficulty} />
         </Container>
       </BillDetailClient>
 

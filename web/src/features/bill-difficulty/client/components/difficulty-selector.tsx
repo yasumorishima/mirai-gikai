@@ -59,6 +59,8 @@ export function DifficultySelector({
   const [notice, setNotice] = useState<string[] | null>(null);
   const waitingForRefresh = useRef(false);
   const readingPosition = useRef<ReadingPosition | null>(null);
+  // 押したときにスイッチにいたら、そのときのページ（いなければ null）
+  const focusedOn = useRef<string | null>(null);
   const noticeTimer = useRef<number | null>(null);
   const switchRef = useRef<HTMLButtonElement>(null);
   const noticeRef = useRef<HTMLDivElement>(null);
@@ -122,6 +124,17 @@ export function DifficultySelector({
     setSelectedLevel(currentLevel);
   }, [currentLevel]);
 
+  // 切り替えの間はスイッチが押せなくなり、キーボードの位置が外れる。終わったら戻す
+  // （そのあいだに、ほかの所へ移っていたら動かさない）
+  useEffect(() => {
+    if (isSaving || isPending || focusedOn.current === null) return;
+    const samePage = focusedOn.current === pathname;
+    focusedOn.current = null;
+    if (samePage && document.activeElement === document.body) {
+      switchRef.current?.focus({ preventScroll: true });
+    }
+  }, [isSaving, isPending, pathname]);
+
   // 新しい文章に入れ替わったら、描く前に、読んでいた所を同じ高さに戻す
   useLayoutEffect(() => {
     if (isPending || !readingPosition.current) return;
@@ -143,6 +156,8 @@ export function DifficultySelector({
 
   const handleToggle = async (checked: boolean) => {
     const newLevel: DifficultyLevelEnum = checked ? "hard" : "normal";
+    focusedOn.current =
+      document.activeElement === switchRef.current ? pathname : null;
     const root = document.documentElement;
     clearNoticeTimer();
     window.dispatchEvent(new CustomEvent(NOTICE_EVENT, { detail: uniqueId }));
@@ -162,7 +177,9 @@ export function DifficultySelector({
       if (scrollToTop) {
         window.scrollTo(0, 0);
       }
-      readingPosition.current = scrollToTop ? null : readReadingPosition();
+      readingPosition.current = scrollToTop
+        ? null
+        : readReadingPosition(switchRef.current);
       waitingForRefresh.current = true;
 
       // ページを読み直さず、文章だけ入れ替える（画面が上に飛ばない）
@@ -222,7 +239,9 @@ export function DifficultySelector({
           aria-label="説明をもっと詳しく"
         />
       </SwitchLabel>
-      {/* 何が起きたかを文字でも出す（読み上げにも届く）。文ごとに改行する */}
+      {/* 何が起きたかを文字でも出す（読み上げにも届く）。文ごとに改行する。
+          p や span にしないのは、ふりがなの対象から外すため（議案の本文の中に出たとき、
+          ふりがなが付いた文字を React が書き換えようとして、ページが落ちる） */}
       <div
         ref={noticeRef}
         className={
@@ -231,18 +250,16 @@ export function DifficultySelector({
             : "sr-only"
         }
       >
-        <p
+        <div
           role="status"
           aria-live="polite"
           aria-atomic="true"
           className="[word-break:auto-phrase]"
         >
           {notice?.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
+            <div key={line}>{line}</div>
           ))}
-        </p>
+        </div>
         {notice && (
           <Button
             variant="ghost"

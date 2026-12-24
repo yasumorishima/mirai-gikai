@@ -165,7 +165,12 @@ export default async function SearchPage({ searchParams }: Props) {
     <Container className="pt-40 pb-8 md:pt-12">
       <div className="flex flex-col gap-6">
         {/* 結果を出しているときは、何の議案かを大見出しにする */}
-        <h1 className="text-[1.375rem] font-bold text-black leading-[1.48]">
+        <h1
+          // 前の見出しに付けたふりがなが遅れて届き、新しい見出しを上書きしないように作り直す
+          // （0 件の文と並ぶので、key が重ならないように前に印を付ける）
+          key={`title-${heading}`}
+          className="text-[1.375rem] font-bold text-black leading-[1.48]"
+        >
           {heading || "議案を探す"}
         </h1>
 
@@ -194,7 +199,7 @@ export default async function SearchPage({ searchParams }: Props) {
         {!result && <WardMap3d chips={getWardChips()} years={wardYears} />}
 
         {result && result.total === 0 && (
-          <p className="py-6 text-base">
+          <p key={`empty-${heading}`} className="py-6 text-base">
             {q
               ? `「${q}」が入った議案はありませんでした。ほかの言葉でも探してみてください。`
               : ward

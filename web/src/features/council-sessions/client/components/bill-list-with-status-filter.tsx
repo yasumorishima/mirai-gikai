@@ -190,6 +190,10 @@ export function BillListWithStatusFilter({
 
   const noResults =
     filteredBills.length === 0 && filteredComingSoon.length === 0;
+  const resultMessage = filterResultMessage(
+    filteredBills.length,
+    filteredComingSoon.length
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -286,8 +290,10 @@ export function BillListWithStatusFilter({
         </details>
       )}
 
-      {/* 絞り込んだ結果の件数。変わったら画面読み上げでも伝える */}
-      <p
+      {/* 絞り込んだ結果の件数。変わったら画面読み上げでも伝える。
+          中の p は件数ごとに作り直す（続けて押すと、前の件数に付けたふりがなが
+          遅れて届き、新しい件数を上書きするため） */}
+      <div
         role="status"
         className={
           noResults
@@ -295,8 +301,8 @@ export function BillListWithStatusFilter({
             : "text-sm text-mirai-text-muted"
         }
       >
-        {filterResultMessage(filteredBills.length, filteredComingSoon.length)}
-      </p>
+        <p key={resultMessage}>{resultMessage}</p>
+      </div>
 
       {/* 議案リスト */}
       {!noResults && (

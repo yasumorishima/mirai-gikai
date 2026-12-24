@@ -2,7 +2,10 @@
 const ANCHOR_SELECTOR =
   "[data-difficulty-content], [data-difficulty-content] :is(h2, h3)";
 
-export type ReadingPosition = { index: number; count: number; top: number };
+export type ReadingPosition =
+  | { index: number; count: number; top: number }
+  /** 本文の中のスイッチを押したとき。押した物そのものを目印にする */
+  | { element: Element; top: number };
 
 /**
  * 上から順に並んだ位置から、読んでいる所に近い目印を選ぶ。
@@ -32,8 +35,16 @@ const anchors = () =>
     el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0
   );
 
-/** 切り替える前に、読んでいる所を覚える（ページの先頭にいるときは覚えない） */
-export function readReadingPosition(): ReadingPosition | null {
+/**
+ * 切り替える前に、読んでいる所を覚える（ページの先頭にいるときは覚えない）。
+ * 押したスイッチが本文の中にあれば、それを目印にする（ヘッダーのものは動かないので使えない）
+ */
+export function readReadingPosition(
+  pressed: Element | null
+): ReadingPosition | null {
+  if (pressed?.closest("main")) {
+    return { element: pressed, top: pressed.getBoundingClientRect().top };
+  }
   if (window.scrollY <= 0) return null;
   const els = anchors();
   const tops = els.map((el) => el.getBoundingClientRect().top);
@@ -50,9 +61,16 @@ export function readReadingPosition(): ReadingPosition | null {
  * 目印の数が変わったら、どれが同じ所か分からないので動かさない。
  */
 export function restoreReadingPosition(position: ReadingPosition) {
-  const els = anchors();
-  if (els.length !== position.count) return;
-  const moved = els[position.index].getBoundingClientRect().top - position.top;
+  let element: Element;
+  if ("element" in position) {
+    element = position.element;
+    if (!element.isConnected) return;
+  } else {
+    const els = anchors();
+    if (els.length !== position.count) return;
+    element = els[position.index];
+  }
+  const moved = element.getBoundingClientRect().top - position.top;
   if (Math.abs(moved) >= 1) {
     window.scrollBy({ top: moved, behavior: "instant" });
   }
