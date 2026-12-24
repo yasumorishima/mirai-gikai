@@ -15,6 +15,9 @@ const SAME_WORDS: readonly (readonly string[])[] = [
   ["トイレ", "便所"],
   ["ワクチン", "予防接種"],
   ["GREEN×EXPO", "園芸博"],
+  ["車いす", "車椅子"],
+  ["建て替え", "建替え"],
+  ["一人暮らし", "ひとり暮らし"],
 ];
 
 /**
@@ -75,10 +78,33 @@ const EVERYDAY_WORDS: Readonly<Record<string, readonly string[]>> = {
   シングルマザー: ["ひとり親"],
   クルーズ船: ["客船"],
   公営住宅: ["市営住宅"],
+  再エネ: ["再生可能エネルギー"],
+  健診: ["健康診査"],
+  病院代: ["医療費"],
+  クーラー: ["空調"],
+  お墓: ["墓地"],
+  公民館: ["地区センター"],
+  野球場: ["横浜スタジアム"],
+  訴訟: ["訴え"],
+  裁判: ["訴え"],
+  LGBT: ["性的少数者"],
+  はんこ: ["押印"],
+  ペット: ["動物愛護"],
+  犬: ["動物愛護"],
+  猫: ["動物愛護"],
+  路上喫煙: ["喫煙"],
 };
 
 /** 表の語が中に入っているだけの、別の言葉（「大学費用」の「学費」など） */
-const OTHER_WORDS = ["大学費", "全国保", "都市バス", "トイレット"];
+const OTHER_WORDS = [
+  "大学費",
+  "全国保",
+  "都市バス",
+  "トイレット",
+  "裁判所",
+  "裁判官",
+  "盲導犬",
+];
 
 const VARIANTS = new Map<string, readonly string[]>([
   ...SAME_WORDS.flatMap((words) =>
@@ -98,6 +124,24 @@ function indexOfWord(text: string, word: string): number {
   return /^[a-z]+$/.test(word)
     ? text.search(new RegExp(`(?<![a-z])${word}(?![a-z])`))
     : text.indexOf(word);
+}
+
+/** 対応表に出てくる言葉の全部（議案での書き方のほうも） */
+const ALL_WORDS = [
+  ...new Set([
+    ...WORDS,
+    ...[...VARIANTS.values()].flat().map((w) => w.toLowerCase()),
+  ]),
+].sort((a, b) => b.length - a.length);
+
+/** 文の中にある、対応表の言葉の場所（「敬老パス廃止」の「敬老パス」）。無ければ null */
+export function findKnownWord(
+  text: string
+): { at: number; length: number } | null {
+  const lower = text.toLowerCase();
+  if (OTHER_WORDS.some((w) => lower.includes(w))) return null;
+  const word = ALL_WORDS.find((w) => indexOfWord(lower, w) >= 0);
+  return word ? { at: indexOfWord(lower, word), length: word.length } : null;
 }
 
 /**

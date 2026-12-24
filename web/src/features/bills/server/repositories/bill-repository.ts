@@ -611,7 +611,7 @@ export async function findPublishedBillCandidatesByTerm(
  * 説明の本文に語が入っている公開議案の候補。
  *
  * 本文には、その議案の中心ではない言葉も多く出てくるので、
- * 題と短い説明で見つからなかったときだけ使う（findPublishedBillCandidatesByTerm）。
+ * 題と短い説明で少ししか見つからなかったときだけ使う（findSearchCandidates）。
  * 本文には NFKC でそろえた写しの列が無いので、書かれた文字のまま比べる。
  */
 export async function findPublishedBillCandidatesByBody(
