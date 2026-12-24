@@ -9,10 +9,10 @@ import type {
 
 /** 図の id（一覧の終わりから戻る先） */
 export const UPCOMING_CALENDAR_ID = "upcoming-calendar";
-/** 月の一覧の見出しの id（ます目から移る先） */
+/** 月の折りたたみの id（ます目から移る先） */
 export const upcomingMonthId = (key: string) => `month-${key}`;
 
-/** いつ何件始まるかの、年ごとの月のます目。押すとその月の一覧へ移る */
+/** いつ何件始まるかの、年ごとの月のます目。押すとその月の折りたたみが開く（FoldMemory） */
 export function UpcomingCalendar({ years }: { years: CalendarYear[] }) {
   const hasBeforeVote = years.some(
     (y) =>
@@ -31,7 +31,7 @@ export function UpcomingCalendar({ years }: { years: CalendarYear[] }) {
           <IconLabel icon={CalendarDays}>いつ始まるか</IconLabel>
         </h2>
         <p className="text-sm text-mirai-text">
-          <Phrased text="印1つが、始まるもの1件です。1つの議案が何回かに分けて始まるときは、それぞれ数えます。月を押すと、その月の一覧へ移ります。" />
+          <Phrased text="印1つが、始まるもの1件です。1つの議案が何回かに分けて始まるときは、それぞれ数えます。月を押すと、下のその月が開きます。" />
         </p>
       </div>
       {years.map((year) =>

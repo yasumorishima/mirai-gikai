@@ -4,6 +4,7 @@ import {
   buildUpcomingChanges,
   changeBillIds,
   countChanges,
+  describeMonth,
   oneYearBefore,
 } from "./upcoming-changes";
 
@@ -145,5 +146,43 @@ describe("buildUpcomingChanges", () => {
     expect(
       buildUpcomingChanges({ x: [{ date: "2027-01-01" }] }, [], "2026-12-17")
     ).toEqual([]);
+  });
+});
+
+describe("describeMonth", () => {
+  const month = (themes: string[][]) =>
+    buildUpcomingChanges(
+      Object.fromEntries(
+        themes.map((_, i) => [`b${i}`, [{ date: "2027-04-01" }]])
+      ),
+      themes.map((t, i) => ({
+        id: `b${i}`,
+        status: "approved" as const,
+        title: `議案${i}`,
+        themes: t,
+      })),
+      "2026-12-24"
+    )[0];
+
+  it("件数と、多いテーマを 2 つまで出す", () => {
+    expect(
+      describeMonth(
+        month([
+          ["交通🚌"],
+          ["予算・税・料金💴", "子育て・教育👶"],
+          ["予算・税・料金💴"],
+        ])
+      )
+    ).toBe("3件　予算・税・料金、交通など");
+  });
+
+  it("テーマが 2 つまでなら「など」を付けない", () => {
+    expect(describeMonth(month([["交通🚌", "防災・防犯☔"]]))).toBe(
+      "1件　交通、防災・防犯"
+    );
+  });
+
+  it("テーマが無ければ件数だけ", () => {
+    expect(describeMonth(month([[], []]))).toBe("2件");
   });
 });

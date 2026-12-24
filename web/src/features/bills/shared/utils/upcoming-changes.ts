@@ -5,6 +5,7 @@ import {
   formatStartMonth,
   isBeforeVote,
 } from "./bill-start-dates";
+import { splitThemeLabel } from "./theme-label";
 
 export type UpcomingChangeItem = {
   billId: string;
@@ -104,6 +105,22 @@ export function buildRecentChanges(
 /** 月・日の一覧に並ぶ数 */
 export function countChanges(month: UpcomingChangeMonth): number {
   return month.days.reduce((sum, day) => sum + day.items.length, 0);
+}
+
+/** 畳んだ月に出す一言。「12件　予算・税・料金、環境・ごみ・公園など」（多いテーマから 2 つまで） */
+export function describeMonth(month: UpcomingChangeMonth): string {
+  const counts = new Map<string, number>();
+  for (const item of month.days.flatMap((day) => day.items)) {
+    for (const theme of item.themes) {
+      const { text } = splitThemeLabel(theme);
+      counts.set(text, (counts.get(text) ?? 0) + 1);
+    }
+  }
+  // 数が同じなら、先に出てきたものから（sort は並びを保つ）
+  const names = [...counts].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+  const total = `${countChanges(month)}件`;
+  if (names.length === 0) return total;
+  return `${total}　${names.slice(0, 2).join("、")}${names.length > 2 ? "など" : ""}`;
 }
 
 function collectItems(

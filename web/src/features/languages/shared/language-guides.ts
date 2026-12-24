@@ -23,6 +23,9 @@ export interface LanguageGuide {
   cityLabel: string;
   /** 新しいタブで開くことを、読み上げで伝える文 */
   newTabNote: string;
+  /** 折りたたみの「開く」「閉じる」 */
+  openLabel: string;
+  closeLabel: string;
 }
 
 /** 市の、横浜に住む人のための外国語のページ */
@@ -59,6 +62,8 @@ export const LANGUAGE_GUIDES: readonly LanguageGuide[] = [
     contactLabel: "Contact form (in Japanese)",
     cityLabel: "City of Yokohama: information for residents in other languages",
     newTabNote: "(opens in a new tab)",
+    openLabel: "Open",
+    closeLabel: "Close",
   },
   {
     id: "chinese",
@@ -86,6 +91,8 @@ export const LANGUAGE_GUIDES: readonly LanguageGuide[] = [
     contactLabel: "联系表单（日语）",
     cityLabel: "横滨市政府：面向居民的多语言信息",
     newTabNote: "（在新标签页中打开）",
+    openLabel: "打开",
+    closeLabel: "收起",
   },
   {
     id: "korean",
@@ -113,6 +120,8 @@ export const LANGUAGE_GUIDES: readonly LanguageGuide[] = [
     contactLabel: "문의 양식(일본어)",
     cityLabel: "요코하마시: 주민을 위한 다국어 정보",
     newTabNote: "(새 탭에서 열림)",
+    openLabel: "열기",
+    closeLabel: "닫기",
   },
   {
     id: "easy-japanese",
@@ -139,6 +148,8 @@ export const LANGUAGE_GUIDES: readonly LanguageGuide[] = [
     contactLabel: "このサイトを つくった {人|ひと}に {連絡|れんらく}する",
     cityLabel: "{横浜市|よこはまし}：{外国語|がいこくご}の {案内|あんない}",
     newTabNote: "（{新|あたら}しいタブで {開|ひら}きます）",
+    openLabel: "{開|ひら}く",
+    closeLabel: "{閉|と}じる",
   },
 ];
 

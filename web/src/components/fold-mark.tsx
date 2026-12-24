@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
 
 /** FoldMark を右端に置く、1 行の <summary>。行のどこを押しても開く */
 export const FOLD_SUMMARY_CLASS =
@@ -14,14 +15,21 @@ export const FOLD_SUMMARY_GIST_CLASS =
  * 開いているかどうかは <summary> が読み上げに伝えるので、ここは読み上げない。
  * 開閉での切り替えは globals.css に書く（class に「>」があると、ふりがなの問い合わせで壊れる）。
  */
-export function FoldMark() {
+export function FoldMark({
+  openLabel = "開く",
+  closeLabel = "閉じる",
+}: {
+  /** 日本語でない案内では、その言葉で書く */
+  openLabel?: ReactNode;
+  closeLabel?: ReactNode;
+}) {
   return (
     <span
       aria-hidden="true"
       className="flex shrink-0 items-center gap-1 rounded-full border border-mirai-press-border bg-mirai-press py-1 pr-2 pl-3 text-sm font-bold text-primary-accent print:hidden"
     >
-      <span className="fold-mark-open">開く</span>
-      <span className="fold-mark-close">閉じる</span>
+      <span className="fold-mark-open">{openLabel}</span>
+      <span className="fold-mark-close">{closeLabel}</span>
       <ChevronDown className="fold-mark-arrow size-5 transition-transform" />
     </span>
   );
