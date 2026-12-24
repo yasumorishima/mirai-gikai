@@ -478,8 +478,8 @@
   /* 横に送る表の左の列。下を通る文字が透けないよう、行と同じ色で塗る */
   .markdown-content .table-sticky-cell {
     position: sticky;
-    /* 0 だと、左端のすき間から下を通る文字が見える */
-    left: -1px;
+    /* 0 だと、左端のすき間から下を通る文字が見える（画素の細かいスマホでは -1px でも残る） */
+    left: -3px;
     z-index: 1;
     background-color: var(--color-white);
     box-shadow: inset -1px 0 0 var(--gray-300);
