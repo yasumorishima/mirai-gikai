@@ -3,7 +3,7 @@ import { RubySafeLineClamp } from "@/components/ruby-safe-line-clamp";
 import { Card, CardHeader } from "@/components/ui/card";
 import { siteConfig } from "@/config/site.config";
 import { Phrased } from "@/lib/phrase/phrased";
-import { formatDateJST } from "@/lib/utils/date";
+import { formatDateJa } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import {
@@ -51,13 +51,14 @@ export function BillCard({ bill }: BillCardProps) {
         {image && (
           <div
             // 種別・テーマの絵は目印なので低くし、題名と要約が早く見えるようにする
-            className={`relative w-full ${imageLabel ? "h-32 md:h-52" : "h-52 md:h-65"}`}
+            className={`relative w-full bg-mirai-picture ${imageLabel ? "h-32 md:h-44" : "h-52 md:h-65"}`}
           >
             <Image
               src={image.src}
               alt={image.alt}
               fill
-              className="object-cover dark:brightness-75"
+              // 種別・テーマの絵は、上下を切らずに全体を見せる
+              className={`dark:brightness-75 ${imageLabel ? "object-contain" : "object-cover"}`}
               sizes="100vw"
             />
             {imageLabel && (
@@ -85,7 +86,7 @@ export function BillCard({ bill }: BillCardProps) {
                 />
                 <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   {bill.published_at && (
-                    <time>{formatDateJST(bill.published_at)} 提出</time>
+                    <time>{formatDateJa(bill.published_at)} 提出</time>
                   )}
                 </div>
               </div>

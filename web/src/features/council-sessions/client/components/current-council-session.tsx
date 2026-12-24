@@ -11,7 +11,7 @@ import type {
 } from "../../shared/utils/council-schedule";
 import {
   daysUntilEnd,
-  formatSessionPeriodWithDots,
+  formatSessionPeriod,
   todayInJapan,
 } from "../../shared/utils/session-period";
 
@@ -96,11 +96,8 @@ export function CurrentCouncilSession({
           {inSession && (
             <p className="text-base font-bold text-primary-accent">
               {withWesternYear(session.name)}
-              <span className="ml-2 whitespace-nowrap text-sm text-mirai-text-secondary">
-                {formatSessionPeriodWithDots(
-                  session.start_date,
-                  session.end_date
-                )}
+              <span className="ml-2 inline-block text-sm text-mirai-text-secondary">
+                {formatSessionPeriod(session.start_date, session.end_date)}
               </span>
             </p>
           )}

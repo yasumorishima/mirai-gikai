@@ -33,18 +33,6 @@ export function formatSessionPeriod(start: string, end: string | null): string {
   return `${head}〜${e.y === s.y ? "" : `${e.y}年`}${e.m}月${e.d}日`;
 }
 
-/** 「2026.10.29〜12.15」（トップのカード用） */
-export function formatSessionPeriodWithDots(
-  start: string,
-  end: string | null
-): string {
-  const s = parseYmd(start);
-  const head = `${s.y}.${s.m}.${s.d}`;
-  if (!end) return `${head}〜`;
-  const e = parseYmd(end);
-  return `${head}〜${e.y === s.y ? "" : `${e.y}.`}${e.m}.${e.d}`;
-}
-
 /** 今日から見た会期の状態 */
 export function sessionStatus(
   start: string,

@@ -294,8 +294,9 @@ export default async function SearchPage({ searchParams }: Props) {
             )}
             {ward && (
               <p className="text-sm text-mirai-text">
-                要約に{ward}
-                の場所（施設・工事・道路など）が書かれた議案だけを、新しい定例会から出しています。市の全体にかかる議案は入っていません。
+                <Phrased
+                  text={`要約に${ward}の場所（施設・工事・道路など）が書かれた議案だけを、新しい定例会から出しています。市の全体にかかる議案は入っていません。`}
+                />
               </p>
             )}
             {result.range.lastPage > 1 && (

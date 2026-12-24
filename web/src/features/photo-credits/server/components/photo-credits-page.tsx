@@ -6,6 +6,7 @@ import {
 } from "@/components/layouts/legal-page-layout";
 import { BILL_KIND_IMAGES } from "@/config/bill-kind-images";
 import { THEME_PHOTOS } from "@/config/theme-photos";
+import { Phrased } from "@/lib/phrase/phrased";
 
 type GalleryItem = { src: string; name: string; description: string };
 
@@ -39,7 +40,7 @@ function Gallery({ items }: { items: GalleryItem[] }) {
           <p className="text-xs leading-relaxed">
             <span className="font-bold">{item.name}</span>
             <br />
-            {item.description}
+            <Phrased text={item.description} />
           </p>
         </li>
       ))}

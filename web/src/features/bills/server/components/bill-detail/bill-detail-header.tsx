@@ -10,7 +10,7 @@ import { buildSessionBreadcrumb } from "@/features/council-sessions/shared/utils
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
-import { formatDateWithDots } from "@/lib/utils/date";
+import { formatDateJa } from "@/lib/utils/date";
 import { BillDetailShareButton } from "../../../client/components/bill-detail/bill-detail-share-button";
 import { ReadAloudButton } from "../../../client/components/bill-detail/read-aloud-button";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
@@ -49,6 +49,7 @@ export async function BillDetailHeader({
   const displaySummary = bill.bill_content?.summary;
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
+  const isPhoto = image != null && !image.kindImage && !image.themePhoto;
 
   const { shareUrl, shareMessage, thumbnailUrl } = await getBillShareData(bill);
 
@@ -56,15 +57,29 @@ export async function BillDetailHeader({
     <div className="mb-8 bg-white rounded-b-4xl">
       {image ? (
         <figure>
-          <div className="relative w-full h-72 md:h-80 print:h-40">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              className="object-cover dark:brightness-75"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              priority
-            />
+          {/* 種別・テーマの絵は目印なので低くし、題名が早く見えるようにする。
+              スマホでは上に固定したヘッダーが重なるので、その分を空けて絵の全体を見せる */}
+          <div
+            className={
+              isPhoto
+                ? "relative w-full h-72 md:h-80 print:h-40"
+                : "bg-mirai-picture pt-36 md:pt-0 print:pt-0"
+            }
+          >
+            <div
+              className={
+                isPhoto ? "contents" : "relative w-full h-28 md:h-52 print:h-40"
+              }
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className={`dark:brightness-75 ${isPhoto ? "object-cover" : "object-contain"}`}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                priority
+              />
+            </div>
           </div>
           {(image.kindImage || image.themePhoto) && (
             <figcaption className="px-4 pt-2 text-xs text-muted-foreground">
@@ -107,7 +122,7 @@ export async function BillDetailHeader({
           />
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
             {bill.published_at && (
-              <time>{formatDateWithDots(bill.published_at)} 提出</time>
+              <time>{formatDateJa(bill.published_at)} 提出</time>
             )}
           </div>
         </div>

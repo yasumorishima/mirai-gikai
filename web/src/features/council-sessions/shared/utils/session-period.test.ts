@@ -3,7 +3,6 @@ import {
   daysUntilEnd,
   describeSession,
   formatSessionPeriod,
-  formatSessionPeriodWithDots,
   sessionStatus,
   todayInJapan,
 } from "./session-period";
@@ -36,20 +35,6 @@ describe("formatSessionPeriod", () => {
 
   it("最終日が分からなければ「から」", () => {
     expect(formatSessionPeriod("2026-10-29", null)).toBe("2026年10月29日から");
-  });
-});
-
-describe("formatSessionPeriodWithDots", () => {
-  it("ドット区切りで、同じ年なら終わりの年を書かない", () => {
-    expect(formatSessionPeriodWithDots("2026-10-29", "2026-12-15")).toBe(
-      "2026.10.29〜12.15"
-    );
-    expect(formatSessionPeriodWithDots("2025-12-20", "2026-01-10")).toBe(
-      "2025.12.20〜2026.1.10"
-    );
-    expect(formatSessionPeriodWithDots("2026-10-29", null)).toBe(
-      "2026.10.29〜"
-    );
   });
 });
 
