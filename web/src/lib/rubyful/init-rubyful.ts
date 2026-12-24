@@ -41,8 +41,26 @@ export function hasRubyfulLoadFailed(): boolean {
   return loadFailed;
 }
 
-export function isRubyfulStarted(): boolean {
-  return initialized;
+/** スイッチでオン・オフを切り替えた知らせ（detail はオンなら true） */
+export const RUBY_CHANGE_EVENT = "rubyful-change";
+
+let turnedOff = false;
+
+/**
+ * オン・オフを切り替えて、ヘッダーのスイッチ（2 か所）と RubyfulInitializer に
+ * 知らせる。Rubyful には止める手段が無いので、オフのあいだは問い合わせに空を返し、
+ * 付いているふりがなは RubyfulInitializer が外す（ページは読み直さない）
+ */
+export function announceRubyChange(enabled: boolean): void {
+  turnedOff = !enabled;
+  window.dispatchEvent(
+    new CustomEvent<boolean>(RUBY_CHANGE_EVENT, { detail: enabled })
+  );
+}
+
+/** ふりがなを付けるのを止めているか（オフにした・ブラウザの翻訳で訳されている） */
+export function isRubySuspended(): boolean {
+  return turnedOff || isPageTranslated();
 }
 
 /** 起動できたら true。スクリプトがまだ無いときは false */
@@ -57,7 +75,7 @@ export function initRubyful(): boolean {
   window.fetch = createBatchRubyFetch(
     window.fetch.bind(window),
     isFinishedContent,
-    isPageTranslated
+    isRubySuspended
   );
   window.RubyfulV2.init({
     selector,

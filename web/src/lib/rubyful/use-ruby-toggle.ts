@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { rubyfulClient } from "./index";
 import {
+  announceRubyChange,
   hasRubyfulLoadFailed,
   initRubyful,
-  isRubyfulStarted,
+  RUBY_CHANGE_EVENT,
   RUBYFUL_LOAD_FAILED_EVENT,
 } from "./init-rubyful";
-
-const RUBY_CHANGE_EVENT = "rubyful-change";
+import { keepReadingPosition } from "./keep-reading-position";
 
 /**
  * ふりがなは外のサービスに問い合わせて付くので 1〜数秒かかる（サービスが
@@ -60,6 +60,7 @@ export function useRubyToggle() {
       // 付くのを待っている途中でオフにしたら、待つのをやめる
       if (!next) {
         setApplying(false);
+        setNotice(null);
         announceRef.current = false;
       }
     };
@@ -108,28 +109,26 @@ export function useRubyToggle() {
 
   const handleRubyToggle = (checked: boolean) => {
     setRubyEnabled(checked);
-    window.dispatchEvent(
-      new CustomEvent<boolean>(RUBY_CHANGE_EVENT, { detail: checked })
-    );
-
-    if (checked) {
-      announceRef.current = true;
-      setNotice(null);
-      setApplying(true);
-      rubyfulClient.show();
-      // スクリプトが読み込み済みなら、読み直さずにその場でふりがなを付ける
-      if (initRubyful()) return;
-      // まだ届いていないだけなら、届いたときに付く（RubyfulInitializer の onLoad）。
+    if (!checked) {
+      // ページは読み直さず、付いているふりがなをその場で外す（RubyfulInitializer）。
       // 読み直すと、読んでいた所や開いた折りたたみが元に戻ってしまう
-      if (!hasRubyfulLoadFailed()) return;
-      sessionStorage.setItem(JUST_ENABLED_KEY, "1");
-    } else {
-      rubyfulClient.hide();
-      // まだ付け始めていなければ、止める監視も外すふりがなも無い
-      if (!isRubyfulStarted()) return;
+      keepReadingPosition(() => {
+        rubyfulClient.hide();
+        announceRubyChange(false);
+      });
+      return;
     }
-    // オフにしたとき（自動でふりがなを付ける監視を止めるため）と、
-    // スクリプトを読み込めなかったときは読み直す
+
+    announceRef.current = true;
+    setNotice(null);
+    setApplying(true);
+    rubyfulClient.show();
+    announceRubyChange(true);
+    // スクリプトが読み込み済みなら、その場でふりがなを付ける。まだ届いていない
+    // だけなら、届いたときに付く（RubyfulInitializer の onLoad）
+    if (initRubyful() || !hasRubyfulLoadFailed()) return;
+    // スクリプトを読み込めなかったときだけ、読み直して取り直す
+    sessionStorage.setItem(JUST_ENABLED_KEY, "1");
     window.location.reload();
   };
 
