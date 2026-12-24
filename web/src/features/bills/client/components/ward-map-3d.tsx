@@ -534,7 +534,11 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
                 >
                   {label.name}
                   {label.count !== undefined && (
-                    <tspan x={label.x} dy={labelSize}>
+                    <tspan
+                      x={label.inline ? undefined : label.x}
+                      dx={label.inline ? labelSize * 0.25 : undefined}
+                      dy={label.inline ? undefined : labelSize}
+                    >
                       {label.count}
                     </tspan>
                   )}

@@ -18,6 +18,21 @@ describe("splitPhrases", () => {
     expect(splitPhrases(text).join("")).toBe(text);
   });
 
+  it("「：」などの記号を、行の頭に来る所で分けない", () => {
+    const text = "介護サービスの費用など（保険給付費）：約3,195億円";
+    const phrases = splitPhrases(text);
+    expect(phrases.join("")).toBe(text);
+    expect(phrases.filter((p) => /^[：、。）」]/.test(p))).toEqual([]);
+  });
+
+  it("記号が続くときも、記号で始まる文も、元の文に戻る", () => {
+    for (const text of ["保険料（介護）、使用料(下水)など", "）から始まる文"]) {
+      const phrases = splitPhrases(text);
+      expect(phrases.join("")).toBe(text);
+      expect(phrases.slice(1).filter((p) => /^[）)、]/.test(p))).toEqual([]);
+    }
+  });
+
   it("空の文は空の配列", () => {
     expect(splitPhrases("")).toEqual([]);
   });

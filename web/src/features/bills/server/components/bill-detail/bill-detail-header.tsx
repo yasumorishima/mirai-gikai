@@ -61,7 +61,7 @@ export async function BillDetailHeader({
               src={image.src}
               alt={image.alt}
               fill
-              className="object-cover"
+              className="object-cover dark:brightness-75"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               priority
             />

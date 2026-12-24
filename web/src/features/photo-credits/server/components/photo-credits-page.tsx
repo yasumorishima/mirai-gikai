@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Container } from "@/components/layouts/container";
 import {
   LegalPageLayout,
   LegalParagraph,
@@ -56,7 +55,7 @@ export function PhotoCreditsPage() {
       description="議案のカードと議案のページに出している絵の説明です。"
       className="pt-40 md:pt-12"
     >
-      <Container className="space-y-10">
+      <div className="space-y-10">
         <section className="space-y-4">
           <LegalParagraph>
             議案に写真が無いときは、議案の種類（予算・契約など）を表す絵を出しています。種類の絵が無い議案（条例など）は、その議案のテーマ（交通、福祉・医療など）のイメージの絵を出しています。
@@ -108,7 +107,7 @@ export function PhotoCreditsPage() {
             です。
           </LegalParagraph>
         </section>
-      </Container>
+      </div>
     </LegalPageLayout>
   );
 }

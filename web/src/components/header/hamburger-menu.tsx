@@ -5,6 +5,7 @@ import {
   CalendarDays,
   Languages,
   Library,
+  Mail,
   Menu,
   Search,
 } from "lucide-react";
@@ -93,11 +94,11 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
           </Link>
           {yearGroups.length > 0 && (
             <div>
-              <p className="text-sm font-semibold text-gray-600 mb-1">
+              <p className="mb-2 text-sm font-semibold text-gray-600">
                 <IconLabel icon={Library}>年ごとの議案</IconLabel>
               </p>
-              {/* 年だけ並べる。回はそれぞれのページで選ぶ（見出しの文字の下にそろえる） */}
-              <ul className="flex flex-col pl-7">
+              {/* 年だけ並べる。回はそれぞれのページで選ぶ（2 つずつ並べて、下の行き先まで見えるように） */}
+              <ul className="grid grid-cols-2 gap-2">
                 {yearGroups.map((group) => {
                   const latest = group.sessions[group.sessions.length - 1];
                   return (
@@ -105,9 +106,14 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
                       <Link
                         href={routes.sessionBills(latest.slug)}
                         onClick={close}
-                        className="flex min-h-11 items-center text-base underline underline-offset-4"
+                        className={`flex min-h-12 flex-col items-center justify-center rounded-xl px-1 py-1 text-center ${PRESS_CLASS}`}
                       >
-                        {withWesternYear(group.year)}
+                        <span className="text-base font-semibold leading-tight">
+                          {group.year}
+                        </span>
+                        <span className="text-sm leading-tight">
+                          {withWesternYear(group.year).slice(group.year.length)}
+                        </span>
                       </Link>
                     </li>
                   );
@@ -115,6 +121,13 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
               </ul>
             </div>
           )}
+          <Link
+            href={routes.contact()}
+            onClick={close}
+            className={MENU_ROW_CLASS}
+          >
+            <IconLabel icon={Mail}>お問い合わせ</IconLabel>
+          </Link>
         </div>
       </PopoverContent>
     </Popover>

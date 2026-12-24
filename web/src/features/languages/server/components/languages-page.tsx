@@ -1,6 +1,5 @@
 import { ChevronRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { Container } from "@/components/layouts/container";
 import { LegalPageLayout } from "@/components/layouts/legal-page-layout";
 import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
@@ -120,7 +119,7 @@ export function LanguagesPage() {
       description="このサイトの説明と、ブラウザの翻訳で読む方法を、英語・中国語・韓国語・やさしい日本語で書いています。"
       className="pt-40 md:pt-12"
     >
-      <Container className="space-y-6 px-0">
+      <div className="space-y-6">
         <nav aria-label="言葉を選ぶ">
           <ul className="flex flex-wrap gap-2">
             {LANGUAGE_GUIDES.map((guide) => (
@@ -139,7 +138,7 @@ export function LanguagesPage() {
         {LANGUAGE_GUIDES.map((guide) => (
           <GuideSection key={guide.id} guide={guide} />
         ))}
-      </Container>
+      </div>
     </LegalPageLayout>
   );
 }

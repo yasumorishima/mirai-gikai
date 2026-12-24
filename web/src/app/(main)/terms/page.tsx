@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import {
   LegalList,
   LegalPageLayout,
@@ -27,7 +26,7 @@ export default function TermsPage() {
       description={`${siteConfig.siteName}を使うときの基本的な決まりです。`}
       className="pt-40 md:pt-12"
     >
-      <Container className="space-y-10">
+      <div className="space-y-10">
         <p className="text-sm text-mirai-text-muted">
           最終更新日：2026年12月24日
         </p>
@@ -105,7 +104,7 @@ export default function TermsPage() {
             {`本規約は日本法に準拠し、本サービスに関連して生じる一切の紛争については、${siteConfig.operator.jurisdiction}を第一審の専属的合意管轄裁判所とします。`}
           </LegalParagraph>
         </section>
-      </Container>
+      </div>
     </LegalPageLayout>
   );
 }
