@@ -14,6 +14,32 @@ export function resultMarks(row: {
   }));
 }
 
+/** 半分の幅でも、名前・件数と印がだいたい 1 段ずつに収まる長さ */
+const HALF_WIDTH_LABEL_MAX = 4;
+const HALF_WIDTH_COUNT_MAX = 6;
+
+/**
+ * 結果の行を半分の幅で 2 つ並べるか（行ごとの true / false）。
+ * 短い行が 2 つ続くときだけ並べる（相手がいないと、横に空きができるため）
+ */
+export function halfWidthRows(
+  rows: readonly { label: string; count: number }[]
+): boolean[] {
+  const half = rows.map(() => false);
+  const isShort = (i: number) =>
+    i < rows.length &&
+    rows[i].label.length <= HALF_WIDTH_LABEL_MAX &&
+    rows[i].count <= HALF_WIDTH_COUNT_MAX;
+  for (let i = 0; i < rows.length; i++) {
+    if (isShort(i) && isShort(i + 1)) {
+      half[i] = true;
+      half[i + 1] = true;
+      i++;
+    }
+  }
+  return half;
+}
+
 /** まとめの最初の文（要約がまだの議案があるときだけ、それも数えていると書く） */
 export function sessionResultsLead(
   result: SessionResult,

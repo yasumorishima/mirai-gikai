@@ -14,7 +14,7 @@ interface BillOrdinanceHistoryProps {
 }
 
 /** 初めに出す件数（ほかは畳む） */
-const SHOWN = 3;
+const SHOWN = 2;
 
 function Item({ item }: { item: OrdinanceHistoryItem }) {
   const where = [
@@ -67,8 +67,10 @@ export function BillOrdinanceHistory({
   ordinances,
   items,
 }: BillOrdinanceHistoryProps) {
-  const shown = items.slice(0, SHOWN);
-  const folded = items.slice(SHOWN);
+  // 残りが 1 件だけなら、畳んでも短くならないので出しておく
+  const shownCount = items.length === SHOWN + 1 ? items.length : SHOWN;
+  const shown = items.slice(0, shownCount);
+  const folded = items.slice(shownCount);
   return (
     <section aria-labelledby="ordinance-history-heading">
       <h2

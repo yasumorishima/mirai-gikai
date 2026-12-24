@@ -25,7 +25,7 @@ interface CompactBillCardProps {
 
 /**
  * コンパクトな水平レイアウトの議案カード
- * 過去定例会セクションや過去定例会議案一覧ページで使用
+ * トップの定例会の議案・定例会の議案一覧・「探す」の結果で使う
  */
 export function CompactBillCard({
   bill,
