@@ -25,7 +25,25 @@ declare global {
   }
 }
 
+/** スクリプトを読み込めなかったことを、付くのを待っているスイッチに知らせる */
+export const RUBYFUL_LOAD_FAILED_EVENT = "rubyful-load-failed";
+
 let initialized = false;
+let loadFailed = false;
+
+/** スクリプトを読み込めなかった（待っていても届かない） */
+export function markRubyfulLoadFailed(): void {
+  loadFailed = true;
+  window.dispatchEvent(new Event(RUBYFUL_LOAD_FAILED_EVENT));
+}
+
+export function hasRubyfulLoadFailed(): boolean {
+  return loadFailed;
+}
+
+export function isRubyfulStarted(): boolean {
+  return initialized;
+}
 
 /** 起動できたら true。スクリプトがまだ無いときは false */
 export function initRubyful(): boolean {

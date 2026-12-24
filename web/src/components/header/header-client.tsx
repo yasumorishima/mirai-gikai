@@ -41,7 +41,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
 
   return (
     <header className="px-3 fixed top-4 left-0 right-0 z-40 max-w-[1440px] mx-auto print:hidden">
-      <div className="rounded-2xl border border-mirai-panel bg-white shadow-sm mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="rounded-2xl border border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo / Site Title */}
           <div className="flex items-center">
@@ -86,9 +86,9 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
         {/*
           3 つが横に並びきらないとき（360px 未満、
           文字を「大きく」していると 408px 未満）は、名前の下にスイッチを置いて
-          幅を詰める。メニューの中に隠すと、スイッチが消えたように見える
+          幅を詰める（2 段になるぶん、行も高くする）。メニューの中に隠すと、スイッチが消えたように見える
         */}
-        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5">
+        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5">
           <RubyToggle compact />
           <DifficultySelector currentLevel={difficultyLevel} />
           <ColorSchemeToggle />
