@@ -91,7 +91,7 @@ function ThemeChipList({
             <Link
               href={routes.searchByTag(chip.id) as Route}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 md:px-2 py-2 text-[0.9375rem] font-bold leading-snug md:[&_svg]:mb-1 md:[&_svg]:block ${
+              className={`flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-2.5 md:px-2 py-2 text-[0.9375rem] font-bold leading-snug md:[&_svg]:mb-1 md:[&_svg]:block ${
                 active ? PRESS_SELECTED_CLASS : PRESS_CLASS
               }`}
             >

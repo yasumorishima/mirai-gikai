@@ -1,4 +1,5 @@
 import { unstable_rethrow } from "next/navigation";
+import { FoldMemory } from "@/components/fold-memory";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { Container } from "@/components/layouts/container";
 import { SideRail } from "@/components/layouts/side-rail";
@@ -11,6 +12,7 @@ import {
   buildScheduleView,
   findNextPlenary,
 } from "@/features/council-sessions/shared/utils/council-schedule";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
@@ -43,12 +45,14 @@ import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
 import { getBillsByCouncilSession } from "../../loaders/get-bills-by-council-session";
 import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
+import { getThemeNeighbors } from "../../loaders/search-published-bills";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
 import { BillOrdinanceHistory } from "./bill-ordinance-history";
 import { BillSourcesCard } from "./bill-sources-card";
+import { BillThemeNeighbors, THEME_NEIGHBORS_ID } from "./bill-theme-neighbors";
 import { BillVoteCard } from "./bill-vote-card";
 
 interface BillDetailLayoutProps {
@@ -63,15 +67,13 @@ export async function BillDetailLayout({
   const votes = getBillVotes(bill.id);
   // 議案が出た定例会（パンくずと、賛否の欄で使う。ヘッダーと同じキャッシュ）
   // 読めなくてもページは出す（パンくずの定例会を省くだけ）
-  const session = bill.council_session_id
-    ? ((
-        await getAllCouncilSessions().catch((e) => {
-          unstable_rethrow(e);
-          console.error("定例会の一覧を読めませんでした", e);
-          return [];
-        })
-      ).find((s) => s.id === bill.council_session_id) ?? null)
-    : null;
+  const allSessions = await getAllCouncilSessions().catch((e) => {
+    unstable_rethrow(e);
+    console.error("定例会の一覧を読めませんでした", e);
+    return [];
+  });
+  const session =
+    allSessions.find((s) => s.id === bill.council_session_id) ?? null;
   // 賛否が無い議案だけ、会期の始まりの日で「一覧がまだ無い時期か」を見る
   const sessionStartDate =
     votes.length === 0 ? (session?.start_date ?? null) : null;
@@ -115,6 +117,23 @@ export async function BillDetailLayout({
     getBillSources(session?.slug, bill.bill_number),
   ]);
 
+  // 同じテーマの議案（ほかの欄に出ているものは除く。読めなくてもページは出す）
+  const theme = bill.tags?.[0];
+  const themeNeighbors = theme
+    ? await getThemeNeighbors(
+        theme.id,
+        bill.id,
+        new Set([
+          ...(ordinanceHistory?.items ?? []).map((item) => item.id),
+          ...[neighbors?.previous, neighbors?.next].flatMap((b) => b?.id ?? []),
+        ])
+      ).catch((e) => {
+        unstable_rethrow(e);
+        console.error("同じテーマの議案を読めませんでした", e);
+        return [];
+      })
+    : [];
+
   // まだ決まっていない議案には、次の本会議の日を出す
   const today = todayInJapan();
   const nextPlenary = isUndecided(bill.status)
@@ -142,11 +161,16 @@ export async function BillDetailLayout({
     ...(ordinanceHistory
       ? [{ id: "ordinance-history-heading", label: "同じ条例のほかの議案" }]
       : []),
+    ...(themeNeighbors.length > 0
+      ? [{ id: THEME_NEIGHBORS_ID, label: "同じテーマの議案" }]
+      : []),
     ...(neighbors ? [{ id: "neighbors-heading", label: "続けて読む" }] : []),
   ];
 
   return (
     <div className="container mx-auto pb-8 max-w-4xl">
+      {/* 目次から「同じテーマの議案」へ来たら開き、戻ったときも同じ形にする */}
+      <FoldMemory />
       {/*
         テキスト選択機能とチャット連携の実装パターン:
         - BillContentはServer Componentのまま保持（SSRによる高速な初期レンダリング）
@@ -230,6 +254,17 @@ export async function BillDetailLayout({
             <BillOrdinanceHistory
               ordinances={ordinanceHistory.ordinances}
               items={ordinanceHistory.items}
+            />
+          </div>
+        )}
+        {theme && themeNeighbors.length > 0 && (
+          <div className="my-8">
+            <BillThemeNeighbors
+              theme={theme}
+              bills={themeNeighbors}
+              sessionNameById={
+                new Map(allSessions.map((s) => [s.id, withWesternYear(s.name)]))
+              }
             />
           </div>
         )}

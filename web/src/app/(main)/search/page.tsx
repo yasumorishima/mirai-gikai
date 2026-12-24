@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { ArrowRight, Landmark, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,6 +41,7 @@ import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
 import { eraYear } from "@/features/bills/shared/utils/ward-years";
 import { findYear } from "@/features/bills/shared/utils/year-counts";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
+import { getNewestSessionWithBills } from "@/features/council-sessions/server/loaders/get-newest-session-with-bills";
 import { firstItemCount } from "@/features/council-sessions/shared/utils/first-items";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -161,6 +162,11 @@ export default async function SearchPage({ searchParams }: Props) {
     result?.bills.length ?? 0,
     (result?.range.page ?? 1) > 1
   );
+  // 1 件も無いときの、次の行き先（読めなければ出さない）
+  const newest =
+    result?.total === 0
+      ? await getNewestSessionWithBills().catch(() => null)
+      : null;
   // 使うのは、何も選んでいないときの地図だけ
   const wardYears = result ? [] : await getWardYears();
   const hrefOf = (page: number, all = false) =>
@@ -250,6 +256,26 @@ export default async function SearchPage({ searchParams }: Props) {
             </div>
           </div>
         )}
+        {newest && (
+          <Link
+            href={routes.sessionBills(newest.slug)}
+            className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+          >
+            <Landmark
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+            <span className="min-w-0 flex-1">
+              <Phrased
+                text={`いちばん新しい${withWesternYear(newest.session.name)}の議案を見る（${newest.count}件）`}
+              />
+            </span>
+            <ArrowRight
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+          </Link>
+        )}
 
         <div
           id="search-box"
@@ -267,7 +293,7 @@ export default async function SearchPage({ searchParams }: Props) {
             activeTagId={theme?.id}
             // 結果を出しているときは畳み、結果を先に見せる（0 件なら、次の探し方として開いておく）
             collapsed={Boolean(result && result.total > 0)}
-            heading={result ? "ほかのテーマで探す" : "テーマで探す"}
+            heading={theme ? "ほかのテーマで探す" : "テーマで探す"}
           />
           <WardChipNav
             chips={getWardChips()}

@@ -1,6 +1,7 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
+import { HashHistory } from "@/components/hash-history";
 import { Header } from "@/components/header";
 import { AuthGate } from "@/components/layouts/auth-gate";
 import { Footer } from "@/components/layouts/footer/footer";
@@ -23,6 +24,7 @@ export default function MainGroupLayout({
         <GoogleAnalytics gaId={env.analytics.gaTrackingId} />
       )}
       <RubyfulInitializer />
+      <HashHistory />
       {/* 匿名ログインは AI チャット・インタビューだけが使う */}
       {(siteConfig.features.aiChat || siteConfig.features.aiInterview) && (
         <AuthGate />

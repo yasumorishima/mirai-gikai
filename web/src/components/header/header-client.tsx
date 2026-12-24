@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
@@ -16,6 +17,7 @@ import { routes } from "@/lib/routes";
 import { RubyToggle } from "@/lib/rubyful";
 import { HamburgerMenu } from "./hamburger-menu";
 import { MAIN_LINKS } from "./main-links";
+import { useHeaderCompact } from "./use-header-compact";
 
 /** 「みらい議会」と「＠横浜市」の間だけで折る */
 function SiteName({ name }: { name: string }) {
@@ -39,12 +41,17 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
   const pathname = usePathname();
   // 「詳しく」はどのページでも同じ所に出す（ページで有ったり無かったりすると
   // 迷う）。議案の説明が無いページで切り替えたら、議案のページで変わると知らせる
+  const headerRef = useRef<HTMLElement>(null);
+  const compact = useHeaderCompact(headerRef);
   const showInterviewActions = isInterviewPage(pathname);
 
   return (
     // 字をとても大きくしているとき（big-text）は、折り返して高くなるので固定しない。
     // 本文は固定したヘッダーの分を空けてあるので、その分を負の余白で詰める
-    <header className="px-3 fixed top-4 left-0 right-0 z-40 max-w-[1440px] mx-auto print:hidden big-text:relative big-text:top-0 big-text:px-2 big-text:pt-4 big-text:-mb-36 big-text:md:-mt-20 big-text:md:mb-4">
+    <header
+      ref={headerRef}
+      className="px-3 fixed top-4 left-0 right-0 z-40 max-w-[1440px] mx-auto print:hidden big-text:relative big-text:top-0 big-text:px-2 big-text:pt-4 big-text:-mb-36 big-text:md:-mt-20 big-text:md:mb-4"
+    >
       <div className="@container rounded-2xl border border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 big-text:px-3 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 big-text:h-auto big-text:min-h-16 big-text:flex-wrap big-text:gap-2 big-text:py-2">
           {/* Logo / Site Title */}
@@ -116,10 +123,21 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
           文字を「大きく」していると 408px 未満）は、名前の下にスイッチを置いて
           幅を詰める（2 段になるぶん、行も高くする）。メニューの中に隠すと、スイッチが消えたように見える
         */}
-        <div className="flex md:hidden items-center justify-end gap-x-4 border-t border-mirai-border h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5 big-text:h-auto big-text:flex-wrap big-text:gap-x-2 big-text:gap-y-2 big-text:py-2 big-text:*:flex-col big-text:*:gap-0.5">
-          <RubyToggle compact />
-          <DifficultySelector currentLevel={difficultyLevel} />
-          <ColorSchemeToggle />
+        {/* 読み進めている間は 2 行目を畳む。中のスイッチは消さず、キーボードで来たら開く。
+            横は切らない（端のスイッチのフォーカスの枠が欠けないように） */}
+        <div
+          data-header-switches={compact ? "folded" : "open"}
+          className={`grid md:hidden transition-[grid-template-rows] duration-200 motion-reduce:transition-none big-text:grid-rows-[1fr] ${
+            compact ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
+          }`}
+        >
+          <div className="min-h-0 overflow-x-visible overflow-y-clip">
+            <div className="flex items-center justify-end gap-x-4 border-t border-mirai-border h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5 big-text:h-auto big-text:flex-wrap big-text:gap-x-2 big-text:gap-y-2 big-text:py-2 big-text:*:flex-col big-text:*:gap-0.5">
+              <RubyToggle compact />
+              <DifficultySelector currentLevel={difficultyLevel} />
+              <ColorSchemeToggle />
+            </div>
+          </div>
         </div>
       </div>
     </header>
