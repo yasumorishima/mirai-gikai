@@ -19,6 +19,12 @@ function startRubyful() {
   initRubyful();
 }
 
+/** 届いても中身が違う（広告よけなどで差し替えられた）ときは、失敗として扱う */
+function handleLoad() {
+  if (window.RubyfulV2) startRubyful();
+  else markRubyfulLoadFailed();
+}
+
 function stripMain() {
   const main = document.querySelector("main");
   if (main) stripRuby(main);
@@ -56,7 +62,7 @@ export function RubyfulInitializer() {
     <Script
       src="https://rubyful-v2.s3.ap-northeast-1.amazonaws.com/v2/rubyful.js?t=20250507022654"
       strategy="afterInteractive"
-      onLoad={startRubyful}
+      onLoad={handleLoad}
       onError={markRubyfulLoadFailed}
     />
   );

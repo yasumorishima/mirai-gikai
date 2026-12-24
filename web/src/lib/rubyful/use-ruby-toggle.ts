@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { rubyfulClient } from "./index";
-import { hasRubyfulLoadFailed, initRubyful } from "./init-rubyful";
+import {
+  hasRubyfulLoadFailed,
+  initRubyful,
+  isRubyfulStarted,
+  RUBYFUL_LOAD_FAILED_EVENT,
+} from "./init-rubyful";
 
 const RUBY_CHANGE_EVENT = "rubyful-change";
 
@@ -49,8 +54,15 @@ export function useRubyToggle() {
     }
     setReady(true);
     // ヘッダーの 2 か所（幅で出し分け）を揃える
-    const sync = (e: Event) =>
-      setRubyEnabled((e as CustomEvent<boolean>).detail);
+    const sync = (e: Event) => {
+      const next = (e as CustomEvent<boolean>).detail;
+      setRubyEnabled(next);
+      // 付くのを待っている途中でオフにしたら、待つのをやめる
+      if (!next) {
+        setApplying(false);
+        announceRef.current = false;
+      }
+    };
     window.addEventListener(RUBY_CHANGE_EVENT, sync);
     return () => window.removeEventListener(RUBY_CHANGE_EVENT, sync);
   }, []);
@@ -66,12 +78,19 @@ export function useRubyToggle() {
       finish("done");
       return;
     }
+    if (hasRubyfulLoadFailed()) {
+      finish("failed");
+      return;
+    }
+    const onLoadFailed = () => finish("failed");
+    window.addEventListener(RUBYFUL_LOAD_FAILED_EVENT, onLoadFailed);
     const observer = new MutationObserver(() => {
       if (hasAutoRuby()) finish("done");
     });
     observer.observe(document.body, { childList: true, subtree: true });
     const timer = window.setTimeout(() => finish("failed"), RUBY_WAIT_LIMIT_MS);
     return () => {
+      window.removeEventListener(RUBYFUL_LOAD_FAILED_EVENT, onLoadFailed);
       observer.disconnect();
       window.clearTimeout(timer);
     };
@@ -106,6 +125,8 @@ export function useRubyToggle() {
       sessionStorage.setItem(JUST_ENABLED_KEY, "1");
     } else {
       rubyfulClient.hide();
+      // まだ付け始めていなければ、止める監視も外すふりがなも無い
+      if (!isRubyfulStarted()) return;
     }
     // オフにしたとき（自動でふりがなを付ける監視を止めるため）と、
     // スクリプトを読み込めなかったときは読み直す

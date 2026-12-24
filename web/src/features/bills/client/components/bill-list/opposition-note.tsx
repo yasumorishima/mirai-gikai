@@ -7,8 +7,8 @@ import { Fragment } from "react";
 export function OppositionNote({ note }: { note?: string | null }) {
   if (!note) return null;
   return (
-    // 会派の名前の途中で折らない（区切りの「：」「、」の後ろだけで折る）
-    <p className="text-sm leading-relaxed text-mirai-text-secondary break-keep wrap-break-word">
+    // 会派の名前の途中で折らない（区切りの「：」「、」の後ろで折る。入りきらない長い名前だけは途中で折れる）
+    <p className="text-sm leading-relaxed text-mirai-text-secondary break-keep wrap-anywhere">
       {note.split(/(?<=[：、])/).map((part) => (
         <Fragment key={part}>
           {part}

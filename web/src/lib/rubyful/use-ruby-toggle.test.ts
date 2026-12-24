@@ -45,20 +45,20 @@ describe("useRubyToggle", () => {
     expect(window.location.reload).not.toHaveBeenCalled();
   });
 
-  it("handleRubyToggle(false): rubyEnabledがfalseに変更されwindow.location.reloadが呼ばれる", () => {
-    document.body.innerHTML = '<rt class="rubyful-rt">テスト</rt>';
-    localStorage.setItem("rubyful-enabled", "true");
-
+  it("届くのを待っている途中でオフにしたら、読み直さずに待つのをやめる", () => {
     const { result } = renderHook(() => useRubyToggle());
 
+    act(() => {
+      result.current.handleRubyToggle(true);
+    });
     act(() => {
       result.current.handleRubyToggle(false);
     });
 
     expect(result.current.rubyEnabled).toBe(false);
-    expect(window.location.reload).toHaveBeenCalled();
-
-    document.body.innerHTML = "";
+    expect(result.current.applying).toBe(false);
+    expect(localStorage.getItem("rubyful-enabled")).not.toBe("true");
+    expect(window.location.reload).not.toHaveBeenCalled();
   });
 
   it("toggle後のlocalStorage: handleRubyToggle(true)後にlocalStorageにtrueが保存される", () => {
@@ -88,6 +88,13 @@ describe("useRubyToggle", () => {
     expect(result.current.rubyEnabled).toBe(true);
     expect(init).toHaveBeenCalledTimes(1);
     expect(window.location.reload).not.toHaveBeenCalled();
+
+    // 付け始めたあとにオフにしたときは、読み直して監視を止める
+    act(() => {
+      result.current.handleRubyToggle(false);
+    });
+    expect(result.current.rubyEnabled).toBe(false);
+    expect(window.location.reload).toHaveBeenCalledTimes(1);
 
     window.RubyfulV2 = undefined;
   });
@@ -166,15 +173,23 @@ describe("useRubyToggle", () => {
   });
 
   // 読み込みに失敗した印はページを読み直すまで残るので、最後に確かめる
-  it("handleRubyToggle(true): スクリプトを読み込めなかったときは読み直す", () => {
-    markRubyfulLoadFailed();
+  it("スクリプトを読み込めなかったら、待つのをやめて知らせ、押し直したら読み直す", () => {
     const { result } = renderHook(() => useRubyToggle());
+    act(() => {
+      result.current.handleRubyToggle(true);
+    });
+    expect(result.current.applying).toBe(true);
+
+    act(() => {
+      markRubyfulLoadFailed();
+    });
+    expect(result.current.applying).toBe(false);
+    expect(result.current.notice).toBe("failed");
+    expect(window.location.reload).not.toHaveBeenCalled();
 
     act(() => {
       result.current.handleRubyToggle(true);
     });
-
-    expect(result.current.rubyEnabled).toBe(true);
     expect(window.location.reload).toHaveBeenCalledTimes(1);
   });
 });
