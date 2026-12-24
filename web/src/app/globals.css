@@ -9,6 +9,12 @@
 @custom-variant dark (&:is(.dark *));
 /* 文字を「大きく」にしているとき（html[data-font-size="large"]） */
 @custom-variant large-font (&:is([data-font-size="large"] *));
+/* 本文（700px）の右に、横の欄を置ける幅。ブラウザの設定で字を大きくしている人は、そのぶん広い幅から */
+@custom-variant wide {
+  @media screen and (width >= 1240px) and (width >= 77.5em) {
+    @slot;
+  }
+}
 /* ブラウザの設定で字を大きくしていて、ヘッダーが並びきらない幅。em はその設定の字の大きさで
    決まる（ふつうの 16px なら 320px と 700px がちょうど境目で、どちらも当たらない） */
 @custom-variant big-text {

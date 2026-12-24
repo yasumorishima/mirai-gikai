@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
@@ -14,6 +15,7 @@ import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
 import { RubyToggle } from "@/lib/rubyful";
 import { HamburgerMenu } from "./hamburger-menu";
+import { MAIN_LINKS } from "./main-links";
 
 /** 「みらい議会」と「＠横浜市」の間だけで折る */
 function SiteName({ name }: { name: string }) {
@@ -43,7 +45,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
     // 字をとても大きくしているとき（big-text）は、折り返して高くなるので固定しない。
     // 本文は固定したヘッダーの分を空けてあるので、その分を負の余白で詰める
     <header className="px-3 fixed top-4 left-0 right-0 z-40 max-w-[1440px] mx-auto print:hidden big-text:relative big-text:top-0 big-text:px-2 big-text:pt-4 big-text:-mb-36 big-text:md:-mt-20 big-text:md:mb-4">
-      <div className="rounded-2xl border border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 big-text:px-3 sm:px-6 lg:px-8">
+      <div className="@container rounded-2xl border border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 big-text:px-3 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 big-text:h-auto big-text:min-h-16 big-text:flex-wrap big-text:gap-2 big-text:py-2">
           {/* Logo / Site Title */}
           <div className="flex items-center">
@@ -67,6 +69,30 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
               </div>
             </Link>
           </div>
+
+          {/* 幅のある画面では、主なページへメニューを開かずに行けるように並べる */}
+          <nav
+            aria-label="主なページ"
+            // 画面の幅ではなくヘッダーの箱の幅で決める（箱は 1440px で止まるので、
+            // 字を大きくしている人には、どれだけ広い画面でも入らないことがある。メニューからは行ける）
+            className="hidden @min-[71.5rem]:flex items-center gap-2 mr-auto ml-6"
+          >
+            {MAIN_LINKS.map((link) => {
+              const current = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm font-bold ${
+                    current ? PRESS_SELECTED_CLASS : PRESS_CLASS
+                  }`}
+                >
+                  {link.shortLabel}
+                </Link>
+              );
+            })}
+          </nav>
 
           {/* Navigation */}
           <nav
