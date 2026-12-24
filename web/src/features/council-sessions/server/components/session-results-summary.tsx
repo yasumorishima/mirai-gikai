@@ -5,6 +5,7 @@ import { routes } from "@/lib/routes";
 import { SessionResultLink } from "../../client/components/session-result-link";
 import type { SessionResult } from "../../shared/types/session-result";
 import {
+  halfWidthRows,
   isResultListed,
   resultMarks,
   sessionResultsHint,
@@ -33,6 +34,7 @@ export function SessionResultsSummary({
   listedIds,
 }: Props) {
   const hint = sessionResultsHint(results, listedIds);
+  const half = halfWidthRows(results.results);
   const votesNote = sessionVotesNote(results);
   return (
     <section
@@ -58,9 +60,16 @@ export function SessionResultsSummary({
       </p>
       {/* <li> の中はふりがなを付けると丸ごと書き換わり、リンクがページの読み直しになって
           一覧まで動かない。リンクそのものに付くように、<li> を使わずに並びを伝える */}
-      <div role="list" className="flex flex-col gap-2">
-        {results.results.map((row) => (
-          <div role="listitem" key={row.label} className="break-inside-avoid">
+      <div
+        role="list"
+        className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 big-text:grid-cols-1 large-font:max-md:grid-cols-1"
+      >
+        {results.results.map((row, index) => (
+          <div
+            role="listitem"
+            key={row.label}
+            className={`break-inside-avoid *:h-full ${half[index] ? "" : "col-span-full"}`}
+          >
             {isResultListed(row, listedIds) ? (
               <SessionResultLink
                 href={routes.sessionBillsByResult(slug, row.label)}

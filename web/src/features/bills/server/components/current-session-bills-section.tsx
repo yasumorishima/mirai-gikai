@@ -6,9 +6,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
-import { BillCard } from "../../client/components/bill-list/bill-card";
 import type { BillWithContent } from "../../shared/types";
 import { excludeFeaturedBills } from "../../shared/utils/exclude-featured-bills";
+import { PhrasedCompactBillCard } from "./phrased-compact-bill-card";
 
 const VISIBLE_BILLS = 5;
 
@@ -76,7 +76,9 @@ export function CurrentSessionBillsSection({
         {visibleBills.map((bill) => (
           <div role="listitem" key={billCardKey(bill)}>
             <Link href={routes.billDetail(bill.id) as Route} className="block">
-              <BillCard bill={bill} />
+              {/* 5 件とも小さいカードにする（大きいとスマホで 3 画面ぶんになり、
+                  1 件だけ大きくすると、その議案を推しているように見える） */}
+              <PhrasedCompactBillCard bill={bill} />
             </Link>
           </div>
         ))}

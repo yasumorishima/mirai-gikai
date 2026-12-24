@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  halfWidthRows,
   isResultListed,
   resultMarks,
   sessionResultsHint,
@@ -20,6 +21,32 @@ describe("resultMarks", () => {
     expect(resultMarks({ count: 2, split: 2 }).every((m) => m.split)).toBe(
       true
     );
+  });
+});
+
+describe("halfWidthRows", () => {
+  const rows = (...items: [string, number][]) =>
+    items.map(([label, count]) => ({ label, count }));
+
+  it("短い結果が 2 つ続くときだけ、半分の幅で並べる", () => {
+    expect(
+      halfWidthRows(rows(["可決", 57], ["不採択", 6], ["了承", 4]))
+    ).toEqual([false, true, true]);
+  });
+
+  it("名前の長い結果は幅いっぱいにする", () => {
+    expect(
+      halfWidthRows(rows(["異議のない旨答申", 1], ["撤回", 1], ["採択", 1]))
+    ).toEqual([false, true, true]);
+  });
+
+  it("並ぶ相手がいない結果は幅いっぱいにする", () => {
+    expect(halfWidthRows(rows(["同意", 3], ["了承", 2], ["撤回", 1]))).toEqual([
+      true,
+      true,
+      false,
+    ]);
+    expect(halfWidthRows([])).toEqual([]);
   });
 });
 
