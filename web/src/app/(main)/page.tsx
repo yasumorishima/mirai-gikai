@@ -32,7 +32,13 @@ import { CurrentCouncilSession } from "@/features/council-sessions/client/compon
 import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
 import { LatestSessionResults } from "@/features/council-sessions/server/components/latest-session-results";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
+import { getUpcomingSessions } from "@/features/council-sessions/server/loaders/get-council-schedule";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
+import {
+  buildScheduleView,
+  findNextPlenary,
+  findOpenSession,
+} from "@/features/council-sessions/shared/utils/council-schedule";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { LanguageLinks } from "@/features/languages/server/components/language-links";
@@ -85,13 +91,16 @@ export default async function Home() {
     summaryProgress,
     allSessions,
     wardYears,
+    upcomingSessions,
   ] = await Promise.all([
     getCurrentCouncilSession(today),
     getDifficultyLevel(),
     getSummaryProgress(),
     getAllCouncilSessions(),
     getWardYears(),
+    getUpcomingSessions(),
   ]);
+  const schedule = buildScheduleView(upcomingSessions, today);
 
   const wardChips = getWardChips();
   const featuredBillIds = new Set(featuredBills.map((b) => b.id));
@@ -118,6 +127,8 @@ export default async function Home() {
       {/* 本日の定例会（本家と同じく、背景画像は置かずこのカードから始める） */}
       {/* 横浜駅のあたりの天気の帯（ページを待たせないよう後から出す。読めないときは出さない） */}
       <CurrentCouncilSession
+        scheduledSession={findOpenSession(schedule)}
+        nextPlenary={findNextPlenary(schedule, today)}
         session={currentSession}
         above={
           <>

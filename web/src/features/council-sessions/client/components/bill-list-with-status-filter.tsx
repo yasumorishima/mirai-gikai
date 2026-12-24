@@ -1,10 +1,11 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
@@ -29,6 +30,7 @@ import {
   type StatusFilterType,
 } from "../../shared/utils/bill-status-filter";
 import { filterResultMessage } from "../../shared/utils/filter-result-message";
+import { firstItemCount } from "../../shared/utils/first-items";
 import {
   findSessionPick,
   type SessionPick,
@@ -117,6 +119,7 @@ export function BillListWithStatusFilter({
   const [activeStatusFilter, setActiveStatusFilter] =
     useState<StatusFilterType>("all");
   const [activeTagId, setActiveTagId] = useState<string | null>(initialTagId);
+  const [opened, setOpened] = useState(searchParams.get("all") === "1");
 
   // まとめの行を押したら（同じ行の押し直しも）、件数が合うようにテーマを外し、
   // 画面・キーボード・読み上げの位置を一覧へ移す
@@ -216,6 +219,28 @@ export function BillListWithStatusFilter({
       : []),
     { key: "other", label: "その他" },
   ];
+
+  // 長い一覧は初めの分だけ見せる
+  const firstCount = firstItemCount(filteredBills.length, opened);
+  const restCount = filteredBills.length - firstCount;
+  const listRef = useRef<HTMLDivElement>(null);
+  const showRest = () => {
+    // ボタンは消えるので、キーボードと読み上げの位置を、続きの初めの議案へ移す
+    const next = listRef.current?.children[firstCount];
+    flushSync(() => setOpened(true));
+    next?.querySelector("a")?.focus({ preventScroll: true });
+  };
+
+  // 議案へ移る前に、いまの見え方を住所に残す（戻ったときに同じ所から読めるように）。
+  // 開いたことは ?all=1 に書き、# は外す（付いていると、戻ったときに一覧の先頭へ飛ぶ）
+  const rememberPlace = () => {
+    const url = new URL(window.location.href);
+    if (opened) url.searchParams.set("all", "1");
+    url.hash = "";
+    if (url.href !== window.location.href) {
+      window.history.replaceState(null, "", url);
+    }
+  };
 
   const noResults =
     filteredBills.length === 0 && filteredComingSoon.length === 0;
@@ -378,10 +403,17 @@ export function BillListWithStatusFilter({
       {!noResults && (
         <>
           {filteredBills.length > 0 && (
-            <div role="list" className="flex flex-col gap-3">
-              {filteredBills.map((bill) => (
+            <div
+              ref={listRef}
+              role="list"
+              onClickCapture={rememberPlace}
+              className="flex flex-col gap-3"
+            >
+              {filteredBills.map((bill, i) => (
                 <div
                   role="listitem"
+                  // 印刷では全部出す
+                  className={i < firstCount ? undefined : "hidden print:block"}
                   // 会派の賛否の一行もカードの中の文なので、外側のこの key に足す
                   key={`${billCardKey(bill)}\n${activePick?.notes?.[bill.id] ?? ""}`}
                 >
@@ -404,6 +436,19 @@ export function BillListWithStatusFilter({
                 </div>
               ))}
             </div>
+          )}
+
+          {restCount > 0 && (
+            <Button
+              // 件数が変わったら作り直す（ふりがなの付いた字を書き換えないように）
+              key={restCount}
+              variant="outline"
+              onClick={showRest}
+              className={`h-auto min-h-14 w-full rounded-xl px-4 py-3 text-base font-bold whitespace-normal print:hidden ${PRESS_CLASS}`}
+            >
+              <span>{`残りの${restCount}件も見る`}</span>
+              <ChevronDown aria-hidden className="size-5 shrink-0" />
+            </Button>
           )}
 
           {/* これから掲載される議案 */}

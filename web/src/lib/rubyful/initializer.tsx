@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   stripRuby,
   subscribePageTranslation,
@@ -35,6 +35,18 @@ function stripMain() {
 }
 
 export function RubyfulInitializer() {
+  // 部品は外のサービスから届くので、ふりがなを使う人だけが読み込む（/privacy に書いた約束）
+  const [wanted, setWanted] = useState(false);
+
+  useEffect(() => {
+    const want = () => {
+      if (rubyfulClient.getIsEnabledFromStorage()) setWanted(true);
+    };
+    want();
+    window.addEventListener(RUBY_CHANGE_EVENT, want);
+    return () => window.removeEventListener(RUBY_CHANGE_EVENT, want);
+  }, []);
+
   useEffect(() => {
     // 訳し始めた・オフにしたあとに遅れて付いたふりがなも外す
     const lateRuby = new MutationObserver((records) => {
@@ -65,6 +77,7 @@ export function RubyfulInitializer() {
     };
   }, []);
 
+  if (!wanted) return null;
   return (
     <Script
       src="https://rubyful-v2.s3.ap-northeast-1.amazonaws.com/v2/rubyful.js?t=20250507022654"

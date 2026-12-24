@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildScheduleView,
   findNextPlenary,
+  findOpenSession,
   formatDayLabel,
   slugToLookUp,
   type UpcomingSession,
@@ -58,6 +59,21 @@ describe("findNextPlenary", () => {
 
   it("これからの本会議が無ければ null", () => {
     expect(next("2027-03-17")).toBeNull();
+  });
+});
+
+describe("findOpenSession", () => {
+  const open = (today: string) =>
+    findOpenSession(buildScheduleView([r084, r091], today))?.slug ?? null;
+
+  it("初日から最後の本会議の日までは、その回を返す", () => {
+    expect(open("2026-10-29")).toBe("r08-4");
+    expect(open("2026-12-15")).toBe("r08-4");
+    expect(open("2027-01-27")).toBe("r09-1");
+  });
+
+  it("会期の外では null", () => {
+    expect(open("2026-12-24")).toBeNull();
   });
 });
 

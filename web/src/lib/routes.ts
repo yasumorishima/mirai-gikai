@@ -11,6 +11,9 @@ export function scheduleSessionAnchor(slug: string) {
   return `session-${slug}`;
 }
 
+/** 日程のページの「本会議を見るには」の見出しの id */
+export const WATCH_COUNCIL_ANCHOR = "watch-council-heading";
+
 /** 探すページの、年ごとの棒の欄の id */
 export const YEAR_BARS_ANCHOR = "year-bars";
 
@@ -61,6 +64,8 @@ export const routes = {
   sessionBillsByFaction: (slug: string, faction: string) =>
     `/sessions/${slug}/bills?faction=${encodeURIComponent(faction)}#session-bills` as const,
   schedule: () => "/schedule" as const,
+  /** 日程のページの「本会議を見るには」 */
+  watchCouncil: () => `/schedule#${WATCH_COUNCIL_ANCHOR}` as const,
   /** 日程のページの、その定例会の欄（終わった回は畳んでいるので、session で開いて出す） */
   scheduleOfSession: (slug: string) =>
     `/schedule?session=${encodeURIComponent(slug)}#${scheduleSessionAnchor(slug)}` as const,

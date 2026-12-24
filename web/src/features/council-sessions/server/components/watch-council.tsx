@@ -4,6 +4,7 @@ import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
+import { WATCH_COUNCIL_ANCHOR } from "@/lib/routes";
 import { CITY_VISIT_URL, COUNCIL_VIDEO_URL } from "../../shared/constants";
 
 /** 市会の「市会の傍聴」のページにある事実（2026年12月に確かめた） */
@@ -53,10 +54,10 @@ function OutLink({ href, label }: { href: string; label: string }) {
 export function WatchCouncil() {
   return (
     <section
-      aria-labelledby="watch-council-heading"
+      aria-labelledby={WATCH_COUNCIL_ANCHOR}
       className="flex flex-col gap-5 rounded-2xl border border-mirai-panel bg-white p-5 text-sm leading-relaxed text-black"
     >
-      <h2 id="watch-council-heading" className="text-lg font-bold">
+      <h2 id={WATCH_COUNCIL_ANCHOR} className="text-lg font-bold">
         <IconLabel icon={Tv}>本会議を見るには</IconLabel>
       </h2>
 

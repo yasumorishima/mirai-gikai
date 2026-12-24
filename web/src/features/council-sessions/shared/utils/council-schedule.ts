@@ -80,6 +80,13 @@ export function findNextPlenary(
   };
 }
 
+/** 市の予定で、今日が会期の中にある回（無ければ null） */
+export function findOpenSession(
+  sessions: ScheduleSessionView[]
+): ScheduleSessionView | null {
+  return sessions.find((s) => s.status === "open") ?? null;
+}
+
 /** 並び：開会中 → これから → 終わった回（日程を見に来た人が知りたいのは、今と次の回） */
 const STATUS_ORDER: Record<SessionStatus, number> = {
   open: 0,
