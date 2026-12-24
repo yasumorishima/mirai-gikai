@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  combineSearchTerms,
   normalizeSearchQuery,
   rankSearchCandidates,
   SEARCH_QUERY_MAX_LENGTH,
@@ -76,5 +77,47 @@ describe("rankSearchCandidates", () => {
     }));
     const ranked = rankSearchCandidates([...candidates].reverse(), starts);
     expect(ranked.map((c) => c.id)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("combineSearchTerms", () => {
+  const bills = (...ids: string[]) => ids.map((id) => ({ id }));
+
+  it("ほかの書き方で当たった議案も入れ、重なりは 1 件にする", () => {
+    const { candidates, alsoFound } = combineSearchTerms([
+      {
+        typed: bills("a", "b"),
+        others: [{ word: "保育所", bills: bills("b", "c") }],
+      },
+    ]);
+    expect(candidates.map((c) => c.id)).toEqual(["a", "b", "c"]);
+    expect(alsoFound).toEqual(["保育所"]);
+  });
+
+  it("語が複数なら、どの語も（どれかの書き方で）含む議案だけ", () => {
+    const { candidates, alsoFound } = combineSearchTerms([
+      { typed: [], others: [{ word: "ごみ", bills: bills("a", "b") }] },
+      { typed: bills("b", "c"), others: [] },
+    ]);
+    expect(candidates.map((c) => c.id)).toEqual(["b"]);
+    expect(alsoFound).toEqual(["ごみ"]);
+  });
+
+  it("結果を増やさなかった書き方は知らせない", () => {
+    const { alsoFound } = combineSearchTerms([
+      {
+        typed: bills("a"),
+        others: [
+          { word: "同じ議案だけ", bills: bills("a") },
+          { word: "もう一方の語で落ちる", bills: bills("z") },
+        ],
+      },
+      { typed: bills("a"), others: [] },
+    ]);
+    expect(alsoFound).toEqual([]);
+  });
+
+  it("語が無ければ空", () => {
+    expect(combineSearchTerms([])).toEqual({ candidates: [], alsoFound: [] });
   });
 });

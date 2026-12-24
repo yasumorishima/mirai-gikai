@@ -8,6 +8,10 @@ import { CACHE_TAGS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
 import { billIdsInWard } from "../../shared/utils/bill-wards";
 import {
+  describeSearch,
+  findSearchCandidates,
+} from "../../shared/utils/search-candidates";
+import {
   type SearchPageRange,
   searchPageRange,
 } from "../../shared/utils/search-page";
@@ -20,6 +24,7 @@ import { billWardsInYear, billYearsOf } from "../../shared/utils/ward-years";
 import { countYears, type YearCount } from "../../shared/utils/year-counts";
 import {
   findBillIdsWithPublicInterview,
+  findPublishedBillCandidatesByBody,
   findPublishedBillCandidatesByIds,
   findPublishedBillCandidatesByTag,
   findPublishedBillCandidatesByTerm,
@@ -36,6 +41,8 @@ export type BillSearchResult = {
   total: number;
   /** 出しているページと、何件目から何件目までか */
   range: SearchPageRange;
+  /** どう探して見つけたか（ほかの書き方や本文で見つけたとき） */
+  note?: string | null;
 };
 
 const EMPTY_RESULT: BillSearchResult = {
@@ -49,14 +56,16 @@ const EMPTY_RESULT: BillSearchResult = {
  *
  * 本家は議案が数十件なので全件を手元で絞るが、横浜は 2,000 件を超えるため
  * データベースで絞る。語が複数あるときは、どの語も含む議案だけを出す。
+ * 書き方の違い（「ゴミ」と「ごみ」）と、本文を見るときの決まりは findSearchCandidates に。
  *
  * @param query normalizeSearchQuery を通した文字列
  */
 export const searchPublishedBills = cache(
   async (query: string, page: number): Promise<BillSearchResult> => {
     const difficultyLevel = await getDifficultyLevel();
-    const ids = await _getCachedSearchIds(query, difficultyLevel);
-    return toSearchResult(ids, difficultyLevel, page);
+    const { ids, note } = await _getCachedSearchIds(query, difficultyLevel);
+    const result = await toSearchResult(ids, difficultyLevel, page);
+    return { ...result, note };
   }
 );
 
@@ -64,23 +73,26 @@ const _getCachedSearchIds = unstable_cache(
   async (
     query: string,
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<string[]> => {
-    const terms = splitSearchTerms(query);
-    if (terms.length === 0) return [];
-
-    const perTerm = await Promise.all(
-      terms.map((term) =>
-        findPublishedBillCandidatesByTerm(toIlikePattern(term), difficultyLevel)
-      )
-    );
-    let candidates = perTerm[0];
-    for (const next of perTerm.slice(1)) {
-      const ids = new Set(next.map((c) => c.id));
-      candidates = candidates.filter((c) => ids.has(c.id));
-    }
-    return toRankedIds(candidates);
+  ): Promise<{ ids: string[]; note: string | null }> => {
+    const found = await findSearchCandidates(splitSearchTerms(query), {
+      byTitle: (word) =>
+        findPublishedBillCandidatesByTerm(
+          toIlikePattern(word),
+          difficultyLevel
+        ),
+      byBody: (word) =>
+        findPublishedBillCandidatesByBody(
+          toIlikePattern(word),
+          difficultyLevel
+        ),
+    });
+    return {
+      ids: await toRankedIds(found.candidates),
+      note: describeSearch(query, found),
+    };
   },
-  ["search-published-bill-ids"],
+  // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
+  ["search-published-bill-ids-with-note"],
   {
     revalidate: 600, // 10分
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],

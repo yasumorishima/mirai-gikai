@@ -45,6 +45,44 @@ export function toIlikePattern(term: string): string {
   return `%${term.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
 }
 
+/** 1 語の候補：打たれた語で当たった議案と、ほかの書き方で当たった議案 */
+export type SearchTermHits<T> = {
+  typed: readonly T[];
+  others: readonly { word: string; bills: readonly T[] }[];
+};
+
+/**
+ * 語ごとの候補を合わせる。語の中では「どれかの書き方」、語どうしでは「どの語も」。
+ *
+ * alsoFound は、その書き方のおかげで結果に入った議案がある書き方だけ
+ * （打たれた語だけで見つかる議案しか無い書き方は、画面で知らせない）。
+ */
+export function combineSearchTerms<T extends { id: string }>(
+  perTerm: readonly SearchTermHits<T>[]
+): { candidates: T[]; alsoFound: string[] } {
+  if (perTerm.length === 0) return { candidates: [], alsoFound: [] };
+  const merged = perTerm.map(({ typed, others }) => {
+    const byId = new Map(typed.map((bill) => [bill.id, bill]));
+    for (const { bills } of others) {
+      for (const bill of bills) byId.set(bill.id, bill);
+    }
+    return byId;
+  });
+  const candidates = [...merged[0].values()].filter((bill) =>
+    merged.every((byId) => byId.has(bill.id))
+  );
+  const found = new Set(candidates.map((bill) => bill.id));
+  const alsoFound = perTerm.flatMap(({ typed, others }) => {
+    const typedIds = new Set(typed.map((bill) => bill.id));
+    return others
+      .filter(({ bills }) =>
+        bills.some(({ id }) => found.has(id) && !typedIds.has(id))
+      )
+      .map(({ word }) => word);
+  });
+  return { candidates, alsoFound: [...new Set(alsoFound)] };
+}
+
 export type SearchCandidate = {
   id: string;
   name: string;

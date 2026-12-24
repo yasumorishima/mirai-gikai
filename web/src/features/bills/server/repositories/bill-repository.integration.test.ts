@@ -27,6 +27,7 @@ import {
   findPreviewToken,
   findPreviousSessionBills,
   findPublishedBillById,
+  findPublishedBillCandidatesByBody,
   findPublishedBillCandidatesByTag,
   findPublishedBillCandidatesByTerm,
   findPublishedBillsByDietSession,
@@ -612,6 +613,39 @@ describe("bill-repository 統合テスト", () => {
         "normal"
       );
       expect(square.map((r) => r.id)).toContain(bySummary.id);
+    });
+  });
+
+  // ============================================================
+  // findPublishedBillCandidatesByBody
+  // ============================================================
+
+  describe("findPublishedBillCandidatesByBody", () => {
+    it("本文に語がある公開議案だけを返し、下書きと選んでいない説明は数えない", async () => {
+      const word = `本文だけの言葉${Date.now()}`;
+      const create = async (
+        publishStatus: "published" | "draft",
+        level: "normal" | "hard"
+      ) => {
+        const bill = await createTestBill({ publish_status: publishStatus });
+        billIds.push(bill.id);
+        await createTestBillContent(bill.id, {
+          difficulty_level: level,
+          content: `## くわしく\n\n${word}のことです。`,
+        });
+        return bill.id;
+      };
+      const published = await create("published", "normal");
+      await create("draft", "normal");
+      await create("published", "hard");
+
+      const pattern = toIlikePattern(word);
+      const result = await findPublishedBillCandidatesByBody(pattern, "normal");
+      expect(result.map((r) => r.id)).toEqual([published]);
+      // 題と短い説明だけを見る探し方では当たらない
+      expect(
+        await findPublishedBillCandidatesByTerm(pattern, "normal")
+      ).toEqual([]);
     });
   });
 

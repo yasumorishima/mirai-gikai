@@ -201,7 +201,7 @@ export default async function SearchPage({ searchParams }: Props) {
         {result && result.total === 0 && (
           <p key={`empty-${heading}`} className="py-6 text-base">
             {q
-              ? `「${q}」が入った議案はありませんでした。ほかの言葉でも探してみてください。`
+              ? `議案の題にも説明にも、「${q}」は見つかりませんでした。ほかの言葉でも探してみてください。`
               : ward
                 ? `${year ? `${eraYear(year)}の` : ""}${ward}の議案は、ありません。`
                 : "このテーマの議案は、まだありません。"}
@@ -236,6 +236,12 @@ export default async function SearchPage({ searchParams }: Props) {
               {/* 何の議案かは大見出しにあるので、ここは数だけ */}
               {`${result.total.toLocaleString()}件あります`}
             </p>
+            {result.note && (
+              // 「詳しく」を切り替えると文が変わることがある（ふりがなが付いた文字は React が書き換えられない）
+              <p key={result.note} className="text-sm text-mirai-text">
+                {result.note}
+              </p>
+            )}
             {theme && (
               <p className="text-sm text-mirai-text">
                 要約ができた議案だけを、新しい定例会から出しています。

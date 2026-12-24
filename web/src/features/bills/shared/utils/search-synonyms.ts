@@ -1,0 +1,123 @@
+/** 1 つの語について、打たれた語のほかに探す書き方の上限（問い合わせを増やしすぎない） */
+export const SEARCH_VARIANTS_MAX = 3;
+
+/** どれで打っても、ほかの書き方も探す（同じもの・同じ意味の書き方だけ） */
+const SAME_WORDS: readonly (readonly string[])[] = [
+  ["子ども", "こども", "子供"],
+  ["保育園", "保育所"],
+  ["駐輪場", "自転車駐車場"],
+  ["敬老パス", "敬老特別乗車証"],
+  ["空き家", "空家"],
+  ["マイナンバー", "個人番号"],
+  ["埠頭", "ふ頭"],
+  ["橋梁", "橋りょう"],
+  ["盛り土", "盛土"],
+  ["トイレ", "便所"],
+  ["ワクチン", "予防接種"],
+  ["GREEN×EXPO", "園芸博"],
+];
+
+/**
+ * ふだんの言い方 → 議案や要約での書き方。
+ *
+ * 右の語のほうが広いことがあるので（「地下鉄」と「高速鉄道」など）、逆向きには使わない。
+ * 足すときは、足した語だけで見つかる議案が、打った人の探すものかを実データで見る
+ * （「リサイクル」→「資源化」は、条例名に当たるだけで関係のない議案ばかりだった）。
+ */
+const EVERYDAY_WORDS: Readonly<Record<string, readonly string[]>> = {
+  ゴミ: ["ごみ"],
+  タバコ: ["たばこ"],
+  障がい: ["障害"],
+  障碍: ["障害"],
+  水道代: ["水道料金"],
+  下水道代: ["下水道使用料"],
+  国保: ["国民健康保険"],
+  特養: ["特別養護老人ホーム"],
+  花博: ["園芸博", "GREEN×EXPO"],
+  // 同じ意味ではないが、同じ話の議案（カジノは IR の施設の一部）
+  カジノ: ["統合型リゾート"],
+  統合型リゾート: ["カジノ"],
+  IR: ["統合型リゾート", "カジノ"],
+  ズーラシア: ["よこはま動物園"],
+  引きこもり: ["ひきこもり"],
+  スマホ: ["スマートフォン"],
+  癌: ["がん"],
+  崖: ["がけ"],
+  子ども医療費: ["小児医療費"],
+  こども医療費: ["小児医療費"],
+  子供医療費: ["小児医療費"],
+  ワクチン接種: ["予防接種"],
+  児相: ["児童相談所"],
+  育休: ["育児休業"],
+  養護学校: ["特別支援学校"],
+  立ち退き: ["明渡し", "明け渡し"],
+  焼却場: ["焼却工場"],
+  新庁舎: ["市庁舎"],
+  議員の給料: ["議員報酬"],
+  エアコン: ["空調"],
+  学童: ["放課後児童"],
+  学童保育: ["放課後児童"],
+  地下鉄: ["高速鉄道"],
+  市営地下鉄: ["高速鉄道"],
+  市バス: ["市営バス"],
+  お年寄り: ["高齢者"],
+  借金: ["市債"],
+  学費: ["授業料"],
+  先生: ["教員"],
+  教師: ["教員"],
+  火葬場: ["斎場"],
+  火事: ["火災"],
+  残業: ["時間外"],
+  ボーナス: ["期末手当"],
+  退職金: ["退職手当"],
+  住民税: ["市民税"],
+  母子家庭: ["ひとり親"],
+  シングルマザー: ["ひとり親"],
+  クルーズ船: ["客船"],
+  公営住宅: ["市営住宅"],
+};
+
+/** 表の語が中に入っているだけの、別の言葉（「大学費用」の「学費」など） */
+const OTHER_WORDS = ["大学費", "全国保", "都市バス", "トイレット"];
+
+const VARIANTS = new Map<string, readonly string[]>([
+  ...SAME_WORDS.flatMap((words) =>
+    words.map(
+      (word) => [word.toLowerCase(), words.filter((w) => w !== word)] as const
+    )
+  ),
+  ...Object.entries(EVERYDAY_WORDS).map(
+    ([word, others]) => [word.toLowerCase(), others] as const
+  ),
+]);
+
+/** 長い語から当てる（「学童保育」を「学童」より、「下水道代」を「水道代」より先に） */
+const WORDS = [...VARIANTS.keys()].sort((a, b) => b.length - a.length);
+
+function indexOfWord(text: string, word: string): number {
+  return /^[a-z]+$/.test(word)
+    ? text.search(new RegExp(`(?<![a-z])${word}(?![a-z])`))
+    : text.indexOf(word);
+}
+
+/**
+ * 打たれた語の、ほかの書き方（「粗大ゴミ」→「粗大ごみ」）。無ければ空。
+ *
+ * 英字だけの語（IR）は、前後が英字でないときだけ（「AIR」の中の IR を拾わない）。
+ *
+ * @param term splitSearchTerms で分けた 1 語
+ */
+export function searchVariants(term: string): string[] {
+  const lower = term.toLowerCase();
+  if (OTHER_WORDS.some((w) => lower.includes(w))) return [];
+  const word = WORDS.find((w) => indexOfWord(lower, w) >= 0);
+  if (!word) return [];
+  const at = indexOfWord(lower, word);
+  const variants = (VARIANTS.get(word) ?? []).map(
+    (other) => term.slice(0, at) + other + term.slice(at + word.length)
+  );
+  // 打たれた語を含む書き方は、打たれた語だけで見つかる
+  return variants
+    .filter((v) => !v.toLowerCase().includes(lower))
+    .slice(0, SEARCH_VARIANTS_MAX);
+}
