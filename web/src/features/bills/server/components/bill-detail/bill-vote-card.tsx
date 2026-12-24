@@ -1,6 +1,7 @@
 import "server-only";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Vote } from "lucide-react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { IconLabel } from "@/components/icon-label";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillVote } from "../../../shared/types/bill-vote";
@@ -41,7 +42,7 @@ export function BillVoteCard({
     return (
       <section>
         <h2 className="mb-4 text-[1.375rem] font-bold">
-          <span aria-hidden="true">🗳️</span>会派の賛否
+          <IconLabel icon={Vote}>会派の賛否</IconLabel>
         </h2>
         <div className="rounded-2xl border border-mirai-panel bg-white px-6 py-5 text-sm leading-relaxed text-mirai-text">
           <p>
@@ -59,7 +60,7 @@ export function BillVoteCard({
   return (
     <section>
       <h2 className="mb-4 text-[1.375rem] font-bold">
-        <span aria-hidden="true">🗳️</span>会派の賛否
+        <IconLabel icon={Vote}>会派の賛否</IconLabel>
       </h2>
       <div className="flex flex-col gap-4">
         {votes.map((vote, i) => (

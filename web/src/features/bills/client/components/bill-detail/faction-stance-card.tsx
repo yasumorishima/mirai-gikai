@@ -1,3 +1,5 @@
+import { Vote } from "lucide-react";
+import { IconLabel } from "@/components/icon-label";
 import type {
   BillStatusEnum,
   FactionStance,
@@ -73,7 +75,7 @@ export function FactionStanceCard({
   return (
     <>
       <h2 className="text-[1.375rem] font-bold mb-4">
-        <span aria-hidden="true">🗳️</span>会派の賛否
+        <IconLabel icon={Vote}>会派の賛否</IconLabel>
       </h2>
       <div className="rounded-2xl border bg-white px-6 py-2">
         {isPreparing && stances.length === 0 ? (

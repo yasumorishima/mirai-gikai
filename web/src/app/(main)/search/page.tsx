@@ -2,6 +2,7 @@ import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
+import { JumpBackLink } from "@/components/jump-back-link";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
@@ -174,7 +175,11 @@ export default async function SearchPage({ searchParams }: Props) {
           {heading || "議案を探す"}
         </h1>
 
-        <div className="flex flex-col gap-5 rounded-2xl border border-mirai-panel bg-white p-4">
+        <div
+          id="search-box"
+          tabIndex={-1}
+          className="flex flex-col gap-5 rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden"
+        >
           <div className="flex flex-col gap-2">
             <h2 className="text-base font-bold">
               <IconLabel icon={Search}>言葉で探す</IconLabel>
@@ -298,6 +303,9 @@ export default async function SearchPage({ searchParams }: Props) {
               nextHref={hrefOf(result.range.page + 1)}
               resultsId="results"
             />
+            {result.bills.length > 8 && (
+              <JumpBackLink targetId="search-box">探す欄へ戻る</JumpBackLink>
+            )}
           </div>
         )}
       </div>

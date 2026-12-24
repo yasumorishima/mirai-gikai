@@ -88,9 +88,9 @@ function FooterPrimaryLinks() {
 function FooterPolicies() {
   return (
     <div className="flex flex-col items-center text-[0.75rem] font-semibold text-slate-800 mb-5 print:hidden">
-      <ul className="flex flex-wrap justify-center gap-x-2">
-        {policyLinks.map((policy, index) => (
-          <li key={policy.label} className="flex items-center gap-2">
+      <ul className="flex flex-wrap justify-center gap-x-4">
+        {policyLinks.map((policy) => (
+          <li key={policy.label}>
             <Link
               href={policy.href as Route}
               target={policy.external ? "_blank" : undefined}
@@ -100,9 +100,6 @@ function FooterPolicies() {
               {policy.label}
               {policy.external && <NewTabNote />}
             </Link>
-            {index < policyLinks.length - 1 ? (
-              <span aria-hidden="true">｜</span>
-            ) : null}
           </li>
         ))}
       </ul>

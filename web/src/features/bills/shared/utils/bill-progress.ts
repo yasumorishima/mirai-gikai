@@ -20,6 +20,15 @@ const STATUS_TO_STEP: Record<BillStatusEnum, number> = {
   reported: 4,
 } as const;
 
+/** 結果が決まった議案の、最後の段に出す言葉 */
+export const RESULT_LABELS: Partial<Record<BillStatusEnum, string>> = {
+  approved: "可決",
+  rejected: "否決",
+  adopted: "採択",
+  partially_adopted: "趣旨採択",
+  reported: "了承",
+};
+
 // プログレス比率
 const PROGRESS_RATIOS = [0, 1 / 8, 3 / 8, 5 / 8, 1] as const;
 
@@ -168,8 +177,7 @@ export function lastStepLabel(
   // 長いので、ほかの段と同じ 2 行にする
   if (resultLabel === NO_OBJECTION_LABEL) return "異議なし\nと答申";
   if (resultLabel) return resultLabel;
-  if (status === "reported") return "了承";
-  return base;
+  return RESULT_LABELS[status] ?? base;
 }
 
 /**

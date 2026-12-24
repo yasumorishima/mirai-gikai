@@ -21,7 +21,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { FoldMark } from "@/components/fold-mark";
+import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
@@ -408,7 +408,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
           if (!e.currentTarget.open) setPlaying(false);
         }}
       >
-        <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-4 [&::-webkit-details-marker]:hidden">
+        <summary className={FOLD_SUMMARY_GIST_CLASS}>
           <h2
             id="ward-map-heading"
             className="text-lg font-bold leading-[1.48]"
