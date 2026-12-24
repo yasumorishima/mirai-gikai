@@ -201,6 +201,60 @@ describe("wardAtPoint", () => {
   });
 });
 
+describe("placeWardLabels の件数", () => {
+  const block = (ward: string, x: number, y: number) => ({
+    ward,
+    level: 0,
+    top: "",
+    sides: { light: "", dark: "" },
+    label: { x, y },
+  });
+
+  it("下に件数を書く所が無い区は、名前の右に続けて書く", () => {
+    const labels = placeWardLabels(
+      [block("西区", 0, 0), block("中区", 0, 11), block("南区", 0, -11)],
+      { 西区: 1, 中区: 2, 南区: 3 },
+      10
+    );
+    expect(labels.find((l) => l.ward === "西区")).toMatchObject({
+      count: 1,
+      inline: true,
+    });
+    expect(labels.find((l) => l.ward === "中区")).toMatchObject({ count: 2 });
+    // 名前の場所は動かさない
+    expect(labels.find((l) => l.ward === "西区")).toMatchObject({ x: 0, y: 0 });
+  });
+
+  it("右に書いた件数は、字の上だけがその区になる", () => {
+    const labels = [
+      { ward: "西区", name: "西", x: 0, y: 0, count: 46, inline: true },
+    ];
+    const reach = { shape: 0, outside: 0 };
+    // 「西 46」の幅は 1 + 0.25 + 0.6 × 2 = 2.45 字分
+    expect(wardAtPoint(labels, 10, { x: 12, y: 0 }, "中区", reach)).toBe(
+      "西区"
+    );
+    expect(wardAtPoint(labels, 10, { x: 13, y: 0 }, "中区", reach)).toBe(
+      "中区"
+    );
+  });
+
+  it("実際の 18 区は、回してもほとんどの区に件数が出る", () => {
+    const same = Object.fromEntries(SHAPES.map((s) => [s.ward, 50]));
+    let missing = 0;
+    for (let degrees = 0; degrees < 360; degrees += 45) {
+      const { blocks, viewBox } = buildWardMap3d(
+        SHAPES,
+        toHeights(same, 50),
+        degrees
+      );
+      const labels = placeWardLabels(blocks, same, wardLabelSize(viewBox));
+      missing += labels.filter((l) => l.count === undefined).length;
+    }
+    expect(missing).toBeLessThanOrEqual(8);
+  });
+});
+
 describe("topWard", () => {
   it("いちばん多い区。同じ数なら先の区、全部 0 件なら無し", () => {
     expect(topWard({ 西区: 1, 中区: 3, 南区: 3 })).toBe("中区");

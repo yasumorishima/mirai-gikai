@@ -260,7 +260,12 @@ export type WardLabel = {
   name: string;
   /** 件数も書けるとき（ほかの字と重なるときは名前だけ） */
   count?: number;
+  /** 下に件数を書く所が無いので、名前の右に続けて書く */
+  inline?: boolean;
 };
+
+/** 名前と件数を 1 行に続けて書くときの字 */
+const inlineText = (name: string, count: number) => `${name} ${count}`;
 
 /** 字をずらす幅（字の大きさの何倍か。近い順に試す） */
 const LABEL_SHIFTS = [0, -0.4, 0.4, -0.8, 0.8];
@@ -270,9 +275,16 @@ type Box = { left: number; right: number; top: number; bottom: number };
 const overlaps = (a: Box, b: Box) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
+/** 字の幅（字の大きさの何倍か）。数字と空白は漢字より細い */
+const textWidth = (text: string) =>
+  [...text].reduce(
+    (sum, c) => sum + (c === " " ? 0.25 : /\d/.test(c) ? 0.6 : 1),
+    0
+  );
+
 /** 名前（と件数）の字が入る四角 */
 function labelBox(at: Point, name: string, lines: number, size: number): Box {
-  const half = (Math.max(name.length, 1.2) * size) / 2;
+  const half = (Math.max(textWidth(name), 1.2) * size) / 2;
   return {
     left: at.x - half,
     right: at.x + half,
@@ -299,8 +311,10 @@ export function wardAtPoint(
 ): string | undefined {
   let best: { ward: string; distance: number } | undefined;
   for (const label of labels) {
-    const lines = label.count === undefined ? 1 : 2;
-    const box = labelBox(label, label.name, lines, size);
+    const box =
+      label.inline && label.count !== undefined
+        ? labelBox(label, inlineText(label.name, label.count), 1, size)
+        : labelBox(label, label.name, label.count === undefined ? 1 : 2, size);
     const distance = Math.hypot(
       Math.max(box.left - point.x, 0, point.x - box.right),
       Math.max(box.top - point.y, 0, point.y - box.bottom)
@@ -318,7 +332,8 @@ export function wardAtPoint(
 }
 
 /**
- * 字が重ならないように置く。手前の区から決め、重なるときは件数を、それでも重なるときは名前も省く。
+ * 字が重ならないように置く。手前の区から決め、件数が下に入らなければ、名前の右に書く。
+ * それでも重なるときは件数を、名前も重なるときは名前も省く。
  * 選んだ区はいつも出す。
  */
 export function placeWardLabels(
@@ -354,10 +369,20 @@ export function placeWardLabels(
     labels.push({ ward: block.ward, name, ...at });
   }
   labels.forEach((label, i) => {
-    const box = boxOf(label, label.name, 2);
-    if (taken.some((b, j) => j !== i && overlaps(b, box))) return;
-    taken[i] = box;
-    label.count = counts[label.ward] ?? 0;
+    const count = counts[label.ward] ?? 0;
+    const isFree = (box: Box) =>
+      !taken.some((b, j) => j !== i && overlaps(b, box));
+    // 名前は動かさない（回しているときに字が跳ばないように）
+    const below = boxOf(label, label.name, 2);
+    const beside = boxOf(label, inlineText(label.name, count), 1);
+    if (isFree(below)) {
+      taken[i] = below;
+      label.count = count;
+    } else if (isFree(beside)) {
+      taken[i] = beside;
+      label.count = count;
+      label.inline = true;
+    }
   });
   return labels;
 }

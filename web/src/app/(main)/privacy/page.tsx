@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/layouts/container";
 import {
   LegalList,
   LegalPageLayout,
@@ -30,7 +29,7 @@ export default function PrivacyPage() {
       title="プライバシーポリシー"
       description={`${siteConfig.siteName}で、個人情報などをどう扱うかを説明します。`}
     >
-      <Container className="space-y-8">
+      <div className="space-y-8">
         <p className="text-sm text-mirai-text-muted">
           最終更新日：2026年12月24日
         </p>
@@ -151,7 +150,7 @@ export default function PrivacyPage() {
             </Link>
           </LegalParagraph>
         </section>
-      </Container>
+      </div>
     </LegalPageLayout>
   );
 }
