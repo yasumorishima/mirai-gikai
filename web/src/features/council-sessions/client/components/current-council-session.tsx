@@ -24,6 +24,8 @@ type CurrentCouncilSessionProps = {
   scheduledSession: ScheduleSessionView | null;
   /** いちばん近い本会議の日（まだ載っていなければ null） */
   nextPlenary: NextPlenary | null;
+  /** 開会中の回の議案を、このサイトに 1 件でも載せているか */
+  hasSessionBills: boolean;
   /** カードの上に出すもの（トップの、いろいろな言葉での案内と天気の帯） */
   above?: ReactNode;
 };
@@ -41,6 +43,7 @@ export function CurrentCouncilSession({
   session: recorded,
   scheduledSession,
   nextPlenary,
+  hasSessionBills,
   above,
 }: CurrentCouncilSessionProps) {
   const session =
@@ -94,9 +97,9 @@ export function CurrentCouncilSession({
             </Link>
           </div>
           {inSession && (
-            <p className="text-base font-bold text-primary-accent">
-              {withWesternYear(session.name)}
-              <span className="ml-2 inline-block text-sm text-mirai-text-secondary">
+            <p className="flex flex-wrap items-baseline gap-x-2 text-base font-bold text-primary-accent">
+              <span>{withWesternYear(session.name)}</span>
+              <span className="text-sm text-mirai-text-secondary">
                 {formatSessionPeriod(session.start_date, session.end_date)}
               </span>
             </p>
@@ -120,6 +123,11 @@ export function CurrentCouncilSession({
                   </span>
                 </>
               )}
+            </p>
+          )}
+          {inSession && !hasSessionBills && (
+            <p className="text-sm text-black">
+              この回の議案は、まだ載せていません。やさしい言葉の説明ができたものから順に載せます。
             </p>
           )}
         </div>

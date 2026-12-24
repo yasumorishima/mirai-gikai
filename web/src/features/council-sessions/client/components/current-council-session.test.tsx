@@ -23,9 +23,11 @@ describe("CurrentCouncilSession", () => {
         session={null}
         scheduledSession={planned}
         nextPlenary={{ dateLabel: "1月27日（水）", daysLeft: 0 }}
+        hasSessionBills={false}
       />
     );
     expect(container.textContent).toContain("市会の開会中");
+    expect(container.textContent).toContain("できたものから順に載せます");
     expect(container.textContent).toContain("第1回定例会");
     expect(container.textContent).toContain("今日は本会議の日です");
   });
@@ -36,11 +38,25 @@ describe("CurrentCouncilSession", () => {
         session={null}
         scheduledSession={null}
         nextPlenary={{ dateLabel: "1月27日（水）", daysLeft: 34 }}
+        hasSessionBills={false}
       />
     );
     expect(container.textContent).toContain("市会の閉会中");
+    expect(container.textContent).not.toContain("できたものから順に載せます");
     expect(container.textContent).toContain(
       "次の本会議は1月27日（水）・あと34日"
     );
+  });
+
+  it("開会中の回の議案を載せていれば、まだ載せていないという文は出さない", () => {
+    const { container } = render(
+      <CurrentCouncilSession
+        session={null}
+        scheduledSession={planned}
+        nextPlenary={null}
+        hasSessionBills
+      />
+    );
+    expect(container.textContent).not.toContain("まだ載せていません");
   });
 });

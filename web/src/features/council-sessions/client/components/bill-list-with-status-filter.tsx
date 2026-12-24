@@ -23,10 +23,10 @@ import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
 import { routes } from "@/lib/routes";
 import {
+  availableStatusFilters,
   filterBillsByStatus,
   filterByIds,
   filterComingSoonByStatus,
-  hasOpposedBills,
   type StatusFilterType,
 } from "../../shared/utils/bill-status-filter";
 import { filterResultMessage } from "../../shared/utils/filter-result-message";
@@ -116,8 +116,13 @@ export function BillListWithStatusFilter({
     shownKey.current = activeKey;
   }, [activeKey]);
 
-  const [activeStatusFilter, setActiveStatusFilter] =
+  const [selectedStatus, setActiveStatusFilter] =
     useState<StatusFilterType>("all");
+  const statusFilters = availableStatusFilters(bills, comingSoonBills);
+  // 結果が入って、選んでいたボタンが無くなったら「すべて」に戻す
+  const activeStatusFilter = statusFilters.some((f) => f.key === selectedStatus)
+    ? selectedStatus
+    : "all";
   const [activeTagId, setActiveTagId] = useState<string | null>(initialTagId);
   const [opened, setOpened] = useState(searchParams.get("all") === "1");
 
@@ -205,21 +210,6 @@ export function BillListWithStatusFilter({
     window.history.replaceState(null, "", url);
   };
 
-  // 反対があった議案が 1 件も無い回（賛否の一覧がまだ無い回など）はボタンを出さない
-  const hasOpposed = hasOpposedBills(bills);
-  const statusFilters: {
-    key: StatusFilterType;
-    label: string;
-  }[] = [
-    { key: "all", label: "すべて" },
-    { key: "approved", label: "可決など" },
-    { key: "rejected", label: "否決・不採択など" },
-    ...(hasOpposed
-      ? [{ key: "opposed" as const, label: "賛否が分かれた議案" }]
-      : []),
-    { key: "other", label: "その他" },
-  ];
-
   // 長い一覧は初めの分だけ見せる
   const firstCount = firstItemCount(filteredBills.length, opened);
   const restCount = filteredBills.length - firstCount;
@@ -260,41 +250,43 @@ export function BillListWithStatusFilter({
         議案の一覧
       </h2>
       {/* ステータスフィルターボタン */}
-      <div
-        role="group"
-        aria-labelledby="filter-by-result"
-        className="flex flex-wrap gap-2 print:hidden"
-      >
-        <p id="filter-by-result" className="w-full text-sm font-bold">
-          結果でしぼる
-        </p>
-        {activePick && (
-          <Button
-            // 言葉が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
-            key={activeKey}
-            variant="ghost"
-            aria-pressed
-            onClick={() => selectStatus("all")}
-            className={filterButtonClass(true)}
-          >
-            <span>{activePick.label}</span>
-            <X aria-hidden className="size-4" />
-          </Button>
-        )}
-        {statusFilters.map((filter) => (
-          <Button
-            key={filter.key}
-            variant="ghost"
-            aria-pressed={!activePick && activeStatusFilter === filter.key}
-            onClick={() => selectStatus(filter.key)}
-            className={filterButtonClass(
-              !activePick && activeStatusFilter === filter.key
-            )}
-          >
-            {filter.label}
-          </Button>
-        ))}
-      </div>
+      {(statusFilters.length > 0 || activePick) && (
+        <div
+          role="group"
+          aria-labelledby="filter-by-result"
+          className="flex flex-wrap gap-2 print:hidden"
+        >
+          <p id="filter-by-result" className="w-full text-sm font-bold">
+            結果でしぼる
+          </p>
+          {activePick && (
+            <Button
+              // 言葉が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
+              key={activeKey}
+              variant="ghost"
+              aria-pressed
+              onClick={() => selectStatus("all")}
+              className={filterButtonClass(true)}
+            >
+              <span>{activePick.label}</span>
+              <X aria-hidden className="size-4" />
+            </Button>
+          )}
+          {statusFilters.map((filter) => (
+            <Button
+              key={filter.key}
+              variant="ghost"
+              aria-pressed={!activePick && activeStatusFilter === filter.key}
+              onClick={() => selectStatus(filter.key)}
+              className={filterButtonClass(
+                !activePick && activeStatusFilter === filter.key
+              )}
+            >
+              {filter.label}
+            </Button>
+          ))}
+        </div>
+      )}
 
       {/* タグフィルターボタン */}
       {uniqueTags.length > 0 && (
