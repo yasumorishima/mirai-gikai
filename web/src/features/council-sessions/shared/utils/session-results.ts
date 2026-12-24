@@ -20,8 +20,8 @@ export function sessionResultsLead(
   hasUnsummarized: boolean
 ): string {
   return hasUnsummarized
-    ? `${result.total}件の議案の結果です（市会のページの言葉のまま）。要約がまだの議案も数えています。`
-    : `${result.total}件の議案の結果です（市会のページの言葉のまま）。`;
+    ? `${result.total}件の結果です（言葉は市会のページのまま）。要約がまだの議案も数えています。`
+    : `${result.total}件の結果です（言葉は市会のページのまま）。`;
 }
 
 /** その結果の議案が、下の一覧に 1 件でも出ているか */

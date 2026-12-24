@@ -270,12 +270,12 @@ importers:
       '@ai-sdk/react':
         specifier: ^3.0.315
         version: 3.0.315(react@19.1.10)(zod@4.6.7)
+      '@fontsource-variable/noto-sans-jp':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource/lexend-giga':
         specifier: ^5.3.0
         version: 5.3.0
-      '@fontsource/noto-sans-jp':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@mirai-gikai/shared':
         specifier: workspace:*
         version: link:../packages/shared
@@ -1013,11 +1013,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@fontsource-variable/noto-sans-jp@5.3.2':
+    resolution: {integrity: sha512-cTSTDvPrhRmsn1Ks55chkQ364Tem6a0MVrFhgscMPf62CP6+vK27s3mLSZMyB0hwte7HafZ+g1EBtltPZGaJIA==}
+
   '@fontsource/lexend-giga@5.3.0':
     resolution: {integrity: sha512-MAvhajRbnhVYwZaxBu7dbVI11xFFPCcdKOzi5ey0YmUTrjCU5eTtBgiK+kmHisQ7kr1BtBacPTZYtOVznO5ogA==}
-
-  '@fontsource/noto-sans-jp@5.3.1':
-    resolution: {integrity: sha512-9NNBB/M9PextLYVXGSfIaLZsPnrt5UDw8g2B6T0M775H2yb/oekApSjuS1XKOP7FPcMMEnTavR5rJGDM66qKtA==}
 
   '@google/genai@1.47.0':
     resolution: {integrity: sha512-0VV7AaXm5rQu3oRHNZNEubRAOL2lv5u+YA72eWnDwcOx3B1jFRbvtgL4drRHlocRHOnludvr3xmbQGbR+/RQAQ==}
@@ -5506,9 +5506,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource/lexend-giga@5.3.0': {}
+  '@fontsource-variable/noto-sans-jp@5.3.2': {}
 
-  '@fontsource/noto-sans-jp@5.3.1': {}
+  '@fontsource/lexend-giga@5.3.0': {}
 
   '@google/genai@1.47.0':
     dependencies:

@@ -286,6 +286,6 @@ WHERE email = '<1で作成したユーザーのemail>';
 
 | フォント | 使う場所 | パッケージ | ライセンス |
 |---|---|---|---|
-| Noto Sans JP | web（本文） | [`@fontsource/noto-sans-jp`](https://www.npmjs.com/package/@fontsource/noto-sans-jp) | OFL 1.1 |
+| Noto Sans JP | web（本文） | [`@fontsource-variable/noto-sans-jp`](https://www.npmjs.com/package/@fontsource-variable/noto-sans-jp) | OFL 1.1 |
 | Lexend Giga | web（見出しの英字） | [`@fontsource/lexend-giga`](https://www.npmjs.com/package/@fontsource/lexend-giga) | OFL 1.1 |
 | Geist / Geist Mono | admin | [`geist`](https://www.npmjs.com/package/geist) | OFL 1.1 |

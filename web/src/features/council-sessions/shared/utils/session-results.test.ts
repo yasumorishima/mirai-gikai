@@ -29,7 +29,7 @@ describe("sessionResultsLead", () => {
       "要約がまだの議案も数えています"
     );
     expect(sessionResultsLead(result, false)).toBe(
-      "70件の議案の結果です（市会のページの言葉のまま）。"
+      "70件の結果です（言葉は市会のページのまま）。"
     );
   });
 });
