@@ -50,7 +50,7 @@ export function CurrentSessionBillsSection({
         <h2
           id={CURRENT_SESSION_BILLS_ID}
           tabIndex={-1}
-          className="scroll-mt-44 text-[1.375rem] font-bold text-black leading-[1.48] md:scroll-mt-24"
+          className="text-[1.375rem] font-bold text-black leading-[1.48]"
         >
           <Link
             href={

@@ -231,7 +231,7 @@ export default async function SearchPage({ searchParams }: Props) {
             <p
               id="results"
               tabIndex={-1}
-              className="scroll-mt-44 text-lg font-bold outline-hidden md:scroll-mt-24"
+              className="text-lg font-bold outline-hidden"
             >
               {/* 何の議案かは大見出しにあるので、ここは数だけ */}
               {`${result.total.toLocaleString()}件あります`}

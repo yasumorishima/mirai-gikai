@@ -201,7 +201,7 @@ export function BillListWithStatusFilter({
         id="session-bills"
         ref={headingRef}
         tabIndex={-1}
-        className="scroll-mt-44 text-lg font-bold text-black outline-hidden md:scroll-mt-24"
+        className="text-lg font-bold text-black outline-hidden"
       >
         議案の一覧
       </h2>
@@ -247,7 +247,7 @@ export function BillListWithStatusFilter({
         // 数が多いので畳む。選んだら閉じて、結果がすぐ下に見えるようにする
         <details
           ref={themeRef}
-          className="scroll-mt-44 rounded-2xl border border-mirai-panel bg-white px-4 py-1 md:scroll-mt-24 print:hidden"
+          className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 print:hidden"
         >
           <summary className={FOLD_SUMMARY_CLASS}>
             {/* 言葉が変わったら外側ごと作り直す。ふりがなは外側の中身を書き換えるので、中だけ出し入れするとページが落ちる */}

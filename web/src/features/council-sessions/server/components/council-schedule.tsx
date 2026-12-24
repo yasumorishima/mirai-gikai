@@ -141,9 +141,6 @@ function DayList({ session }: { session: ScheduleSessionView }) {
   );
 }
 
-/** トップの見出しから #session-<slug> で飛んで来る。固定ヘッダーに隠れないよう上を空ける */
-const ANCHOR_CLASS = "scroll-mt-44 md:scroll-mt-24";
-
 function SessionSchedule({
   session,
   open,
@@ -167,7 +164,7 @@ function SessionSchedule({
       <details
         id={scheduleSessionAnchor(session.slug)}
         open={open}
-        className={`rounded-2xl border border-mirai-panel bg-white ${ANCHOR_CLASS}`}
+        className="rounded-2xl border border-mirai-panel bg-white"
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
           {title}
@@ -184,7 +181,7 @@ function SessionSchedule({
   return (
     <section
       id={scheduleSessionAnchor(session.slug)}
-      className={`flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-5 ${ANCHOR_CLASS}`}
+      className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-5"
     >
       <div className="flex flex-col gap-1">
         {title}
@@ -216,7 +213,7 @@ async function EndedSessionFallback({ slug }: { slug: string }) {
   return (
     <section
       id={scheduleSessionAnchor(slug)}
-      className={`flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-5 ${ANCHOR_CLASS}`}
+      className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-5"
     >
       <div className="flex flex-col gap-1">
         <SessionTitle name={session.name} status="closed" />

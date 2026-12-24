@@ -41,14 +41,12 @@ export async function BillContent({ bill, difficulty }: BillContentProps) {
             [&_a:hover]:opacity-70
             [&_a.glossary-term-link]:!decoration-dotted [&_a.glossary-term-link]:decoration-2
             [&_a.glossary-back-link]:text-sm [&_a.glossary-back-link]:inline-block [&_a.glossary-back-link]:py-2
-            [&_[id^=term-]]:scroll-mt-40 md:[&_[id^=term-]]:scroll-mt-24
             [&_:target]:bg-mirai-highlight [&_:target]:ring-4 [&_:target]:ring-mirai-highlight [&_:target]:rounded-sm
             [&_blockquote]:border-l-4 [&_blockquote]:border-gray-300
             [&_blockquote]:pl-4
             [&_pre]:bg-gray-100 [&_pre]:p-4 [&_pre]:rounded [&_pre]:overflow-x-auto
             [&_code]:bg-gray-100 [&_code]:px-1 [&_code]:rounded
             [&_section]:bg-white [&_section]:border [&_section]:border-mirai-panel [&_section]:px-4 [&_section]:py-8 [&_section]:rounded-md [&_section]:mb-9
-           
             [&_section>*:last-child]:mb-0
             [&_section:has(>iframe)]:p-0
             [&_iframe.youtube-embed]:w-full [&_iframe.youtube-embed]:aspect-video [&_iframe.youtube-embed]:mb-4
