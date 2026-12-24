@@ -23,6 +23,18 @@ export const primaryLinks: FooterLink[] = [
     href: routes.home(),
   },
   {
+    label: "議案を探す",
+    href: routes.search(),
+  },
+  {
+    label: "定例会の日程",
+    href: routes.schedule(),
+  },
+  {
+    label: "これから変わること",
+    href: routes.upcomingChanges(),
+  },
+  {
     // 日本語が読みにくい人が見つけられるように、その言葉で書く
     label: "English・中文・한국어",
     href: routes.languages(),
@@ -58,6 +70,9 @@ export const policyLinks: FooterPolicyLink[] = [
     label: "よくあるご質問",
     href: routes.faq(),
   },
+  ...(siteConfig.operator.contactUrl === routes.contact()
+    ? [{ label: "お問い合わせ", href: routes.contact() }]
+    : []),
   {
     label: "利用規約",
     href: routes.terms(),

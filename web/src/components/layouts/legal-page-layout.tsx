@@ -26,13 +26,13 @@ export function LegalPageLayout({
             {title}
           </h1>
           {description ? (
-            <p className="text-base leading-relaxed text-slate-600">
+            <p className="text-base leading-relaxed text-mirai-text">
               <Phrased text={description} />
             </p>
           ) : null}
         </header>
 
-        <div className="space-y-8 text-slate-600">{children}</div>
+        <div className="space-y-8 text-mirai-text">{children}</div>
       </Container>
     </section>
   );
@@ -89,7 +89,7 @@ export function LegalParagraph({ children, className }: LegalParagraphProps) {
   return (
     <p
       className={cn(
-        "text-sm leading-relaxed text-slate-600 sm:text-base",
+        "text-sm leading-relaxed text-mirai-text sm:text-base",
         className
       )}
     >
@@ -112,7 +112,7 @@ export function LegalList({ items, ordered, className }: LegalListProps) {
   return (
     <ListTag
       className={cn(
-        "space-y-1 text-sm leading-relaxed text-slate-600 sm:text-base",
+        "space-y-1 text-sm leading-relaxed text-mirai-text sm:text-base",
         ordered ? "list-decimal pl-5" : "list-disc pl-5",
         className
       )}

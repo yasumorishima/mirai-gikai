@@ -63,8 +63,7 @@ function FooterPrimaryLinks() {
     <nav aria-label="主要リンク" className="w-full mb-5 print:hidden">
       <ul
         className="
-      flex flex-col items-center text-[0.875rem] font-semibold text-slate-800
-      md:flex-row md:justify-center md:gap-5
+      flex flex-wrap justify-center gap-x-5 text-[0.875rem] font-semibold text-slate-800
       "
       >
         {primaryLinks.map((link) => (

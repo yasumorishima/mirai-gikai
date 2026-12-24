@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildUpcomingChanges, upcomingBillIds } from "./upcoming-changes";
+import {
+  buildRecentChanges,
+  buildUpcomingChanges,
+  changeBillIds,
+  countChanges,
+  oneYearBefore,
+} from "./upcoming-changes";
 
 const starts = {
   a: [
@@ -12,10 +18,59 @@ const starts = {
   old: [{ date: "2019-07-01" }],
 };
 
-describe("upcomingBillIds", () => {
-  it("今日から後の日がある議案だけ（今日も入れる）", () => {
-    expect(upcomingBillIds(starts, "2027-01-01")).toEqual(["a", "b", "c", "d"]);
-    expect(upcomingBillIds(starts, "2027-01-02")).toEqual(["b", "d"]);
+describe("oneYearBefore", () => {
+  it("1 年前の同じ日（うるう日は 3 月 1 日）", () => {
+    expect(oneYearBefore("2026-12-24")).toBe("2025-12-24");
+    expect(oneYearBefore("2028-02-29")).toBe("2027-03-01");
+  });
+});
+
+describe("changeBillIds", () => {
+  it("1 年前の今日から後の日がある議案だけ", () => {
+    expect(changeBillIds(starts, "2027-04-01")).toEqual(["a", "b", "c", "d"]);
+    expect(changeBillIds(starts, "2028-01-02")).toEqual(["b", "d"]);
+  });
+});
+
+describe("buildRecentChanges", () => {
+  const bills = [
+    { id: "a", status: "approved" as const, title: "給料", themes: [] },
+    { id: "b", status: "in_committee" as const, title: "採決前", themes: [] },
+    { id: "c", status: "approved" as const, title: "あいさつ", themes: [] },
+    { id: "d", status: "rejected" as const, title: "否決", themes: [] },
+  ];
+  const shown = (today: string) =>
+    buildRecentChanges(starts, bills, today).map((m) => [
+      m.key,
+      countChanges(m),
+    ]);
+
+  it("新しい月から並べ、採決の前と否決は出さない", () => {
+    expect(shown("2027-04-01")).toEqual([
+      ["2027-01", 2],
+      ["2026-04", 1],
+    ]);
+    expect(shown("2027-04-02")).toEqual([["2027-01", 2]]);
+  });
+
+  it("今日始まるものは「これから」に出すので、入れない", () => {
+    expect(shown("2027-01-01")).toEqual([["2026-04", 1]]);
+  });
+
+  it("さかのぼって当てはめるものは、その日に始まったわけではないので出さない", () => {
+    const retroactive = {
+      c: [{ date: "2026-04-01", what: "給料表（さかのぼって当てはめる）" }],
+    };
+    expect(buildRecentChanges(retroactive, bills, "2026-12-24")).toEqual([]);
+  });
+
+  it("同じ月の中も、新しい日から並べる", () => {
+    const [month] = buildRecentChanges(
+      { c: [{ date: "2026-04-01" }, { date: "2026-04-15" }] },
+      bills,
+      "2026-12-24"
+    );
+    expect(month.days.map((d) => d.date)).toEqual(["2026-04-15", "2026-04-01"]);
   });
 });
 
