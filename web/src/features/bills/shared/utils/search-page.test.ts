@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { parseSearchPage, searchPageRange } from "./search-page";
 
 describe("parseSearchPage", () => {
-  it("1〜99 の数を読む", () => {
+  it("1〜999 の数を読む", () => {
     expect(parseSearchPage("1")).toBe(1);
     expect(parseSearchPage("2")).toBe(2);
-    expect(parseSearchPage("99")).toBe(99);
+    expect(parseSearchPage("999")).toBe(999);
   });
 
   it.each([
@@ -17,7 +17,7 @@ describe("parseSearchPage", () => {
     "02",
     "1.5",
     "2a",
-    "100",
+    "1000",
     "２",
   ])("読めない値（%s）は 1 ページ目にする", (raw) => {
     expect(parseSearchPage(raw)).toBe(1);
@@ -34,41 +34,41 @@ describe("searchPageRange", () => {
     });
   });
 
-  it("ちょうど 50 件なら 1 ページだけ", () => {
-    expect(searchPageRange(50, 1)).toEqual({
+  it("ちょうど 20 件なら 1 ページだけ", () => {
+    expect(searchPageRange(20, 1)).toEqual({
       page: 1,
       lastPage: 1,
       from: 1,
-      to: 50,
+      to: 20,
     });
   });
 
-  it("51 件目からは 2 ページ目", () => {
-    expect(searchPageRange(90, 1)).toMatchObject({ from: 1, to: 50 });
-    expect(searchPageRange(90, 2)).toEqual({
+  it("21 件目からは 2 ページ目", () => {
+    expect(searchPageRange(36, 1)).toMatchObject({ from: 1, to: 20 });
+    expect(searchPageRange(36, 2)).toEqual({
       page: 2,
       lastPage: 2,
-      from: 51,
-      to: 90,
+      from: 21,
+      to: 36,
     });
   });
 
-  it("100 件と 101 件の境目", () => {
-    expect(searchPageRange(100, 2)).toMatchObject({
+  it("40 件と 41 件の境目", () => {
+    expect(searchPageRange(40, 2)).toMatchObject({
       lastPage: 2,
-      from: 51,
-      to: 100,
+      from: 21,
+      to: 40,
     });
-    expect(searchPageRange(101, 3)).toEqual({
+    expect(searchPageRange(41, 3)).toEqual({
       page: 3,
       lastPage: 3,
-      from: 101,
-      to: 101,
+      from: 41,
+      to: 41,
     });
   });
 
   it("最後のページを超えたら最後のページを出す", () => {
-    expect(searchPageRange(90, 9).page).toBe(2);
+    expect(searchPageRange(36, 9).page).toBe(2);
     expect(searchPageRange(0, 9).page).toBe(1);
   });
 });

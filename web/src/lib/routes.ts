@@ -82,8 +82,8 @@ export const routes = {
     `/search?ward=${encodeURIComponent(ward)}${
       year ? `&year=${year}` : ""
     }` as const,
-  /** テーマ・区の議案を年で絞る（年の棒とその下の結果が見える所へ飛ぶ） */
-  searchByYear: (key: "tag" | "ward", value: string, year?: number) =>
+  /** 言葉・テーマ・区で探した議案を年で絞る（年の棒とその下の結果が見える所へ飛ぶ） */
+  searchByYear: (key: "q" | "tag" | "ward", value: string, year?: number) =>
     `/search?${key}=${encodeURIComponent(value)}${
       year ? `&year=${year}` : ""
     }#${YEAR_BARS_ANCHOR}` as const,

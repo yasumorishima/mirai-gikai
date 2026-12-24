@@ -30,6 +30,15 @@ export function countYears(
   }));
 }
 
+/** 閉じた欄に出す一言。いちばん多い年（同じ数の年が 2 つ以上あれば、言い切れないので空） */
+export function mostYearNote(years: readonly YearCount[]): string {
+  const max = Math.max(0, ...years.map((y) => y.count));
+  const most = years.filter((y) => y.count === max);
+  return max > 0 && most.length === 1
+    ? `いちばん多いのは${eraYear(most[0].year)}の${max.toLocaleString()}件`
+    : "";
+}
+
 /** URL の year。議案のある年だけを受け付ける */
 export const findYear = (
   years: readonly YearCount[],

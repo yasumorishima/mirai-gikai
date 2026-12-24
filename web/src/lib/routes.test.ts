@@ -144,6 +144,9 @@ describe("routes", () => {
     expect(routes.searchByYear("ward", "中区", 2026)).toBe(
       `/search?ward=${encodeURIComponent("中区")}&year=2026#year-bars`
     );
+    expect(routes.searchByYear("q", "保育", 2026)).toBe(
+      `/search?q=${encodeURIComponent("保育")}&year=2026#year-bars`
+    );
     expect(routes.searchByYear("tag", "t")).toBe("/search?tag=t#year-bars");
     expect(routes.searchPage("ward", "a", 2, 2026)).toBe(
       "/search?ward=a&year=2026&page=2#results"

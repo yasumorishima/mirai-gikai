@@ -1,5 +1,6 @@
 import { NoticeActions } from "@/components/notice/notice-actions";
 import { PageNotice } from "@/components/notice/page-notice";
+import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 
 /**
  * 見つからないときも、黙ってトップへ飛ばさず、その場で伝える。
@@ -9,16 +10,27 @@ export function NotFoundNotice() {
   return (
     <PageNotice
       title={["このページを", "開けませんでした"]}
-      actions={<NoticeActions />}
+      actions={
+        <>
+          {/* 古いリンクや住所の打ち間違いで来た人が、ここから見たい議案へ行けるように */}
+          <div className="w-full max-w-sm pb-4 text-left">
+            <h2 className="pb-2 text-center text-base font-bold">
+              見たい議案を探す
+            </h2>
+            <BillSearchForm />
+          </div>
+          <NoticeActions />
+        </>
+      }
     >
       <p>ページが見つかりませんでした。</p>
       <p>
-        <span className="inline-block">サイトを更新した直後などは、</span>
-        <span className="inline-block">一時的に開けないことがあります。</span>
+        <span className="inline-block">アドレスが</span>
+        <span className="inline-block">違っているかもしれません。</span>
       </p>
       <p>
-        <span className="inline-block">少し時間をおいてから、</span>
-        <span className="inline-block">もう一度開いてください。</span>
+        <span className="inline-block">サイトを更新した直後などは、</span>
+        <span className="inline-block">一時的に開けないことがあります。</span>
       </p>
     </PageNotice>
   );

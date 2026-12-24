@@ -36,7 +36,7 @@ export function PageNotice({ title, children, actions }: PageNoticeProps) {
             {children}
           </div>
         </div>
-        <div className="flex flex-col items-center gap-3">{actions}</div>
+        <div className="flex w-full flex-col items-center gap-3">{actions}</div>
       </div>
     </Container>
   );

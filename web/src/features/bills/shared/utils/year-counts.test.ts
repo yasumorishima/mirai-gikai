@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   countYears,
   findYear,
+  mostYearNote,
   partialYearNote,
   yearBarHeight,
 } from "./year-counts";
@@ -63,5 +64,27 @@ describe("partialYearNote", () => {
       "令和8年は、これまでに要約ができた分です。"
     );
     expect(partialYearNote(years.slice(1), 2027)).toBe("");
+  });
+});
+
+describe("mostYearNote", () => {
+  it("いちばん多い年と件数", () => {
+    expect(
+      mostYearNote([
+        { year: 2019, count: 8 },
+        { year: 2026, count: 10 },
+      ])
+    ).toBe("いちばん多いのは令和8年の10件");
+  });
+
+  it("同じ数の年が並ぶときや、1 件も無いときは出さない", () => {
+    expect(
+      mostYearNote([
+        { year: 2025, count: 3 },
+        { year: 2026, count: 3 },
+      ])
+    ).toBe("");
+    expect(mostYearNote([{ year: 2026, count: 0 }])).toBe("");
+    expect(mostYearNote([])).toBe("");
   });
 });
