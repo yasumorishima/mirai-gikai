@@ -1,4 +1,5 @@
 import { CalendarDays, Pointer } from "lucide-react";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { SELECTED_FILL_CLASS } from "@/components/press-style";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
@@ -7,6 +8,7 @@ import { YEAR_BARS_ANCHOR } from "@/lib/routes";
 import { YearFocus, YearLink } from "../../client/components/year-link";
 import { eraYear } from "../../shared/utils/ward-years";
 import {
+  mostYearNote,
   partialYearNote,
   type YearCount,
   yearBarHeight,
@@ -20,10 +22,12 @@ interface YearBarsNavProps {
   hrefOf: (year?: number) => string;
   /** 結果の件数の id */
   resultsId: string;
+  /** 畳んでおく（結果を先に見せたいとき）。年で絞っているあいだは開いて出す */
+  folded?: boolean;
 }
 
 /**
- * テーマ・区の議案の数を年ごとの棒で見せ、棒を押すとその年に絞る。
+ * 探した議案（言葉・テーマ・区）の数を年ごとの棒で見せ、棒を押すとその年に絞る。
  * 議案のある年が 1 つだけなら、絞っても同じなので出さない。
  */
 export function YearBarsNav({
@@ -31,26 +35,18 @@ export function YearBarsNav({
   current,
   hrefOf,
   resultsId,
+  folded = false,
 }: YearBarsNavProps) {
   if (years.filter((y) => y.count > 0).length < 2) return null;
   const max = Math.max(...years.map((y) => y.count));
   const note = partialYearNote(years, Number(todayInJapan().slice(0, 4)));
-  return (
-    <nav
-      // 別の年・別のテーマへ移ったら作り直す（ふりがなが付いた文字を React が書き換えないように）
-      key={hrefOf(current)}
-      id={YEAR_BARS_ANCHOR}
-      aria-labelledby="year-bars-heading"
-      className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
-    >
-      <YearFocus
-        href={hrefOf(current)}
-        navId={YEAR_BARS_ANCHOR}
-        resultsId={resultsId}
-      />
-      <h2 id="year-bars-heading" className="text-base font-bold">
-        <IconLabel icon={CalendarDays}>年ごとの議案の数</IconLabel>
-      </h2>
+  const heading = (
+    <h2 id="year-bars-heading" className="text-base font-bold">
+      <IconLabel icon={CalendarDays}>年ごとの議案の数</IconLabel>
+    </h2>
+  );
+  const bars = (
+    <>
       {/* 絞ったあとは案内を出さず、結果が近くに見えるようにする */}
       {current ? (
         <YearLink
@@ -106,6 +102,40 @@ export function YearBarsNav({
         <p className="text-xs text-mirai-text-secondary">
           <Phrased text={note} />
         </p>
+      )}
+    </>
+  );
+  const most = mostYearNote(years);
+  return (
+    <nav
+      // 別の年・別のテーマへ移ったときと、「詳しく」の切り替えで件数が変わったときは作り直す
+      // （ふりがなが付いた文字を React が書き換えると、古い数が残ったり、ページが落ちたりする）
+      key={`${hrefOf(current)}\n${years.map((y) => y.count).join()}`}
+      id={YEAR_BARS_ANCHOR}
+      aria-labelledby="year-bars-heading"
+      className={`flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white px-4 print:hidden ${folded ? "py-2.5" : "py-4"}`}
+    >
+      <YearFocus
+        href={hrefOf(current)}
+        navId={YEAR_BARS_ANCHOR}
+        resultsId={resultsId}
+      />
+      {folded ? (
+        <details open={current !== undefined} className="flex flex-col">
+          <summary className={FOLD_SUMMARY_CLASS}>
+            <span className="flex min-w-0 flex-col">
+              {heading}
+              {most && <span className="text-sm font-normal">{most}</span>}
+            </span>
+            <FoldMark />
+          </summary>
+          <div className="flex flex-col gap-2 pt-2">{bars}</div>
+        </details>
+      ) : (
+        <>
+          {heading}
+          {bars}
+        </>
       )}
     </nav>
   );

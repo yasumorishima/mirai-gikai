@@ -1,11 +1,11 @@
 /** 1 ページに出す件数。続きは次のページで出す。 */
-export const SEARCH_PAGE_SIZE = 50;
+export const SEARCH_PAGE_SIZE = 20;
 
 /**
- * URL の page を読む。1〜99 の数だけを受け付け、それ以外は 1 ページ目にする。
+ * URL の page を読む。1〜999 の数だけを受け付け、それ以外は 1 ページ目にする。
  */
 export function parseSearchPage(raw: string | null | undefined): number {
-  return raw && /^[1-9][0-9]?$/.test(raw) ? Number(raw) : 1;
+  return raw && /^[1-9][0-9]{0,2}$/.test(raw) ? Number(raw) : 1;
 }
 
 export type SearchPageRange = {

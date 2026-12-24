@@ -59,21 +59,42 @@ const EMPTY_RESULT: BillSearchResult = {
  * 書き方の違い（「ゴミ」と「ごみ」）と、本文を見るときの決まりは findSearchCandidates に。
  *
  * @param query normalizeSearchQuery を通した文字列
+ * @param year 西暦。渡すと、その年の定例会の議案だけ
  */
 export const searchPublishedBills = cache(
-  async (query: string, page: number): Promise<BillSearchResult> => {
+  async (
+    query: string,
+    page: number,
+    year?: number
+  ): Promise<BillSearchResult> => {
     const difficultyLevel = await getDifficultyLevel();
-    const { ids, note } = await _getCachedSearchIds(query, difficultyLevel);
-    const result = await toSearchResult(ids, difficultyLevel, page);
-    return { ...result, note };
+    const { bills, note } = await _getCachedSearchBills(query, difficultyLevel);
+    const result = await toSearchResult(
+      idsInYear(bills, year),
+      difficultyLevel,
+      page
+    );
+    // どう探したかの文は全部の年の結果について書いてあるので、年で絞ったときは出さない
+    return { ...result, note: year ? null : note };
   }
 );
 
-const _getCachedSearchIds = unstable_cache(
+/** 言葉で見つかった議案の、年ごとの数 */
+export const getSearchYears = cache(
+  async (query: string): Promise<YearCount[]> => {
+    const { bills } = await _getCachedSearchBills(
+      query,
+      await getDifficultyLevel()
+    );
+    return countBillYears(bills);
+  }
+);
+
+const _getCachedSearchBills = unstable_cache(
   async (
     query: string,
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<{ ids: string[]; note: string | null }> => {
+  ): Promise<{ bills: BillYear[]; note: string | null }> => {
     const found = await findSearchCandidates(splitSearchTerms(query), {
       byTitle: (word) =>
         findPublishedBillCandidatesByTerm(
@@ -87,15 +108,19 @@ const _getCachedSearchIds = unstable_cache(
         ),
     });
     return {
-      ids: await toRankedIds(found.candidates),
+      bills: await toRankedBillYears(found.candidates),
       note: describeSearch(query, found),
     };
   },
   // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
-  ["search-published-bill-ids-with-note"],
+  ["search-published-bill-years-with-note"],
   {
     revalidate: 600, // 10分
-    tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
+    tags: [
+      CACHE_TAGS.BILLS,
+      CACHE_TAGS.INTERVIEW_CONFIGS,
+      CACHE_TAGS.COUNCIL_SESSIONS,
+    ],
   }
 );
 
@@ -113,45 +138,55 @@ export const listPublishedBillsByTag = cache(
   ): Promise<BillSearchResult> => {
     const difficultyLevel = await getDifficultyLevel();
     const bills = await _getCachedTagBills(tagId, difficultyLevel);
-    const ids = bills.filter((b) => !year || b.year === year).map((b) => b.id);
-    return toSearchResult(ids, difficultyLevel, page);
+    return toSearchResult(idsInYear(bills, year), difficultyLevel, page);
   }
 );
 
-/** そのテーマの、年ごとの議案の数（古い年が先・始まった定例会のある年は 0 件でも入れる） */
+/** そのテーマの、年ごとの議案の数 */
 export const getThemeYears = cache(
-  async (tagId: string): Promise<YearCount[]> => {
-    const [bills, sessions] = await Promise.all([
-      _getCachedTagBills(tagId, await getDifficultyLevel()),
-      getAllCouncilSessions(),
-    ]);
-    const today = todayInJapan();
-    return countYears(
-      bills.flatMap((b) => b.year ?? []),
-      sessions
-        .filter((s) => s.start_date <= today)
-        .map((s) => Number(s.start_date.slice(0, 4)))
-    );
-  }
+  async (tagId: string): Promise<YearCount[]> =>
+    countBillYears(await _getCachedTagBills(tagId, await getDifficultyLevel()))
 );
 
-/** テーマの議案（新しい定例会から）と、定例会が始まった年（分からなければ null） */
+/** 議案と、その定例会が始まった年（分からなければ null） */
+type BillYear = { id: string; year: number | null };
+
+function idsInYear(bills: BillYear[], year: number | undefined): string[] {
+  return bills.filter((b) => !year || b.year === year).map((b) => b.id);
+}
+
+/** 年ごとの議案の数（古い年が先・始まった定例会のある年は 0 件でも入れる） */
+async function countBillYears(bills: BillYear[]): Promise<YearCount[]> {
+  const today = todayInJapan();
+  return countYears(
+    bills.flatMap((b) => b.year ?? []),
+    (await getAllCouncilSessions())
+      .filter((s) => s.start_date <= today)
+      .map((s) => Number(s.start_date.slice(0, 4)))
+  );
+}
+
+/** 当たった議案を新しい定例会から並べ、年を付ける */
+async function toRankedBillYears(
+  candidates: Parameters<typeof rankSearchCandidates>[0]
+): Promise<BillYear[]> {
+  const [ids, sessions] = await Promise.all([
+    toRankedIds(candidates),
+    getAllCouncilSessions(),
+  ]);
+  const years = billYearsOf(candidates, sessions);
+  return ids.map((id) => ({ id, year: years[id] ?? null }));
+}
+
+/** テーマの議案（新しい定例会から） */
 const _getCachedTagBills = unstable_cache(
   async (
     tagId: string,
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<{ id: string; year: number | null }[]> => {
-    const candidates = await findPublishedBillCandidatesByTag(
-      tagId,
-      difficultyLevel
-    );
-    const [ids, sessions] = await Promise.all([
-      toRankedIds(candidates),
-      getAllCouncilSessions(),
-    ]);
-    const years = billYearsOf(candidates, sessions);
-    return ids.map((id) => ({ id, year: years[id] ?? null }));
-  },
+  ): Promise<BillYear[]> =>
+    toRankedBillYears(
+      await findPublishedBillCandidatesByTag(tagId, difficultyLevel)
+    ),
   ["published-bills-by-tag"],
   {
     revalidate: 600, // 10分
