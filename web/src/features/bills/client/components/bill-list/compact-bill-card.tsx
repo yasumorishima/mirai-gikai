@@ -42,15 +42,23 @@ export function CompactBillCard({
   return (
     <Card
       data-difficulty-content
-      className={`border-mirai-press-border rounded-2xl shadow-none hover:bg-mirai-press transition-colors overflow-hidden ${className ?? ""}`}
+      className={`border-mirai-press-border rounded-2xl shadow-none hover:bg-mirai-press transition-colors overflow-hidden @container ${className ?? ""}`}
     >
-      <div className="flex">
-        {/* コンテンツエリア */}
-        <div className="flex-1 p-4 flex flex-col gap-2">
-          <h3 className="font-bold text-[0.9375rem] leading-[1.6] line-clamp-2">
-            {displayTitle}
-          </h3>
-          <div className="flex items-center gap-3">
+      {/*
+        狭い幅では、題をカードの幅いっぱいに出し、絵はその下の段の右に置く
+        （絵の横に題を入れると、題が細い柱のように長く折れる）
+      */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr] gap-x-4 gap-y-2 p-4 wrap-break-word">
+        {/* 題は切らない（スマホの幅では 2 行だと半分以上の議案で切れ、何の議案か分からない） */}
+        <h3
+          className={`font-bold text-[0.9375rem] leading-[1.6] col-span-2 ${image ? "@md:col-span-1" : ""}`}
+        >
+          {displayTitle}
+        </h3>
+        <div
+          className={`row-start-2 flex min-w-0 flex-col gap-2 ${image ? "" : "col-span-2"}`}
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <BillStatusBadge
               status={bill.status}
               resultLabel={getResultLabel(bill)}
@@ -85,7 +93,7 @@ export function CompactBillCard({
 
         {/* サムネイル画像（小さい絵を隠さないよう、種別の名前・「イメージ」の字は絵の下に出す） */}
         {image && (
-          <div className="flex flex-shrink-0 flex-col items-center gap-1 self-center mr-4">
+          <div className="col-start-2 row-start-2 flex flex-col items-center gap-1 self-start @md:row-span-2 @md:row-start-1 @md:self-center">
             <div className="relative w-24 h-16 rounded-lg overflow-hidden">
               <Image
                 src={image.src}
