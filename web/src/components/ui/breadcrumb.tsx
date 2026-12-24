@@ -19,7 +19,7 @@ interface BreadcrumbProps {
 export function Breadcrumb({ items, className }: BreadcrumbProps) {
   return (
     <nav aria-label="現在の位置" className={className}>
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-mirai-text">
+      <ol className="flex flex-wrap items-center gap-x-2 text-sm text-mirai-text">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
           return (
@@ -33,7 +33,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               {item.href && !isCurrent ? (
                 <Link
                   href={item.href as Route}
-                  className="underline underline-offset-2 hover:opacity-80"
+                  className="inline-block py-2 underline underline-offset-2 hover:opacity-80"
                 >
                   {item.label}
                 </Link>

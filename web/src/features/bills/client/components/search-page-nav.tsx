@@ -50,6 +50,8 @@ export function SearchPageNav({
     >
       {range.page > 1 && (
         <Button
+          // 件数の字が変わるので、ページごとに作り直す（ふりがなが付いた文字は React が書き換えられない）
+          key={`prev-${range.page}`}
           asChild
           variant="outline"
           className="h-auto min-h-13 whitespace-normal"
@@ -61,7 +63,11 @@ export function SearchPageNav({
         </Button>
       )}
       {range.page < range.lastPage && (
-        <Button asChild className="h-auto min-h-13 whitespace-normal">
+        <Button
+          key={`next-${range.page}`}
+          asChild
+          className="h-auto min-h-13 whitespace-normal"
+        >
           <Link href={nextHref as Route} onClick={remember}>
             <span>{`続きを見る（${rangeText(searchPageRange(total, range.page + 1))}）`}</span>
             <ArrowRight aria-hidden />

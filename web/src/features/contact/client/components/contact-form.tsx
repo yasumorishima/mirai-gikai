@@ -184,9 +184,10 @@ export function ContactForm() {
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
         />
-        <p className="text-xs text-mirai-text-subtle">
-          {detail.length} / {CONTACT_LIMITS.detail} 文字
-        </p>
+        {/* 打つたびに変わるので、ふりがなの対象にならない div にする */}
+        <div className="text-xs text-mirai-text-subtle">
+          {`${detail.length} / ${CONTACT_LIMITS.detail} 文字`}
+        </div>
       </div>
 
       <div className="space-y-2">
@@ -245,7 +246,7 @@ export function ContactForm() {
       {repeatNotice > 0 && showMissing && (
         // 同じ欄にいたまま押したときは、フォーカスが動かず読まれないので、ここで読み上げる
         <p key={repeatNotice} role="alert" className="sr-only">
-          {missing.map((f) => f.label).join("・")}を入力してください。
+          {`${missing.map((f) => f.label).join("・")}を入力してください。`}
         </p>
       )}
 
@@ -255,8 +256,8 @@ export function ContactForm() {
           // 押した後は赤く太く。読み上げでは、移った先の欄の説明としてこの文が読まれる
           className={`text-sm ${showMissing ? "font-bold text-mirai-error" : "text-mirai-text-subtle"}`}
         >
-          送信するには、{missing.map((f) => f.label).join("・")}
-          を入力してください。
+          {/* 1 つの文字列にする（分けると、ふりがなが付いたあと React が書き換えられない） */}
+          {`送信するには、${missing.map((f) => f.label).join("・")}を入力してください。`}
         </p>
       )}
 

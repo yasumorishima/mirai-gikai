@@ -69,16 +69,17 @@ export function UpcomingChangesView({
                 {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる（ページの読み直しになる） */}
                 <div role="list" className="flex flex-col gap-2">
                   {day.items.map((item) => (
-                    // 題名は説明の詳しさで変わるので、切り替えたら光らせる
+                    // 題名は説明の詳しさで変わるので、切り替えたら光らせる。
+                    // key に題名も入れて作り直す（ふりがなが付いた文字は React が書き換えられない）
                     <div
                       role="listitem"
-                      key={`${item.billId}-${item.what ?? ""}`}
+                      key={`${item.billId}-${item.what ?? ""}-${item.title}`}
                       data-difficulty-content
                       className="rounded-2xl border border-mirai-panel bg-white p-4"
                     >
                       <Link
                         href={routes.billDetail(item.billId) as Route}
-                        className="block font-bold underline underline-offset-2"
+                        className="-my-2 block py-2 font-bold underline underline-offset-2"
                       >
                         <Phrased text={item.title} />
                       </Link>

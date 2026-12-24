@@ -48,7 +48,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
             <Link
               href={routes.home()}
               // 名前は見えている「みらい議会＠横浜市」のまま（声で操作する人が見えている名前で押せるように）
-              className="flex items-center space-x-2"
+              className="flex min-h-12 items-center space-x-2"
             >
               {siteConfig.features.showTeamMiraiSection && (
                 <Image

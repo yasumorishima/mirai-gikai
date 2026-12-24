@@ -1,7 +1,9 @@
 "use client";
 
 import { Check, CircleAlert, Loader2 } from "lucide-react";
+import { useId } from "react";
 import { Switch } from "@/components/ui/switch";
+import { SwitchLabel } from "@/components/ui/switch-label";
 import { usePageTranslated } from "@/lib/translation/use-page-translated";
 import { useRubyToggle } from "./use-ruby-toggle";
 
@@ -14,6 +16,7 @@ interface RubyToggleProps {
 export function RubyToggle({ className, compact }: RubyToggleProps) {
   const { rubyEnabled, ready, applying, notice, handleRubyToggle } =
     useRubyToggle();
+  const id = useId();
   // 翻訳しているあいだは付けない（文がこわれる）ので、スイッチも出さない
   const translated = usePageTranslated();
   if (translated) return null;
@@ -22,6 +25,7 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
   // 初めてスイッチを出すので、開いた直後に左→右と動いて見えない
   const control = ready ? (
     <Switch
+      id={id}
       checked={rubyEnabled}
       onCheckedChange={handleRubyToggle}
       aria-label="ふりがな表示の切り替え"
@@ -64,8 +68,10 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
   if (compact) {
     return (
       <div className={`flex items-center gap-2 ${className ?? ""}`}>
-        <span className="whitespace-nowrap text-sm font-bold">ふりがな</span>
-        {control}
+        <SwitchLabel htmlFor={id}>
+          <span className="whitespace-nowrap text-sm font-bold">ふりがな</span>
+          {control}
+        </SwitchLabel>
         {status}
       </div>
     );
