@@ -49,8 +49,6 @@ export function SessionResultsSummary({
       </h2>
       <p className="mb-2 text-sm text-mirai-text">
         <Phrased text={sessionResultsLead(results, hasUnsummarized)} />
-      </p>
-      <p className="mb-2 text-sm text-mirai-text">
         <Phrased text="印1つが議案1件です。" />
         {hint && (
           <span className="print:hidden">

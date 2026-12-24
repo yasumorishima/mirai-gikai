@@ -120,6 +120,9 @@ describe("routes", () => {
       `/search?q=${encodeURIComponent("保育 料金")}&page=2#results`
     );
     expect(routes.searchPage("tag", "abc", 1)).toBe("/search?tag=abc#results");
+    expect(routes.searchPage("tag", "abc", 1, undefined, true)).toBe(
+      "/search?tag=abc&all=1#results"
+    );
   });
 
   it("定例会の議案を結果で絞る", () => {

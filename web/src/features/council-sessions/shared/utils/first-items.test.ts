@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { firstItemCount } from "./first-items";
 
 describe("firstItemCount", () => {
-  it("長い一覧は初めの 20 件", () => {
-    expect(firstItemCount(70, false)).toBe(20);
-    expect(firstItemCount(26, false)).toBe(20);
+  it("長い一覧は初めの 10 件", () => {
+    expect(firstItemCount(70, false)).toBe(10);
+    expect(firstItemCount(16, false)).toBe(10);
   });
 
   it("残りが 5 件までなら全部見せる", () => {
-    expect(firstItemCount(25, false)).toBe(25);
+    expect(firstItemCount(15, false)).toBe(15);
     expect(firstItemCount(3, false)).toBe(3);
   });
 

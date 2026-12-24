@@ -3,12 +3,15 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   type SearchPageRange,
   searchPageRange,
 } from "../../shared/utils/search-page";
+
+/** 押して移っている途中のページ（ページごとに作り直されるので、外に持つ） */
+let pressedPage: number | null = null;
 
 interface SearchPageNavProps {
   total: number;
@@ -30,17 +33,11 @@ export function SearchPageNav({
 }: SearchPageNavProps) {
   // Next.js のリンクは画面を動かすだけで、キーボードの位置は一覧の下に残る。
   // ここのボタンで動いたときだけ移す（ブラウザの「戻る」などでは動かさない）。
-  const pressedFrom = useRef<number | null>(null);
   useEffect(() => {
-    if (pressedFrom.current === null || pressedFrom.current === range.page) {
-      return;
-    }
-    pressedFrom.current = null;
+    if (pressedPage !== range.page) return;
+    pressedPage = null;
     document.getElementById(resultsId)?.focus({ preventScroll: true });
   }, [range.page, resultsId]);
-  const remember = () => {
-    pressedFrom.current = range.page;
-  };
 
   if (range.lastPage === 1) return null;
   return (
@@ -56,7 +53,12 @@ export function SearchPageNav({
           variant="outline"
           className="h-auto min-h-13 whitespace-normal"
         >
-          <Link href={prevHref as Route} onClick={remember}>
+          <Link
+            href={prevHref as Route}
+            onNavigate={() => {
+              pressedPage = range.page - 1;
+            }}
+          >
             <ArrowLeft aria-hidden />
             <span>{`前の議案を見る（${rangeText(searchPageRange(total, range.page - 1))}）`}</span>
           </Link>
@@ -68,7 +70,12 @@ export function SearchPageNav({
           asChild
           className="h-auto min-h-13 whitespace-normal"
         >
-          <Link href={nextHref as Route} onClick={remember}>
+          <Link
+            href={nextHref as Route}
+            onNavigate={() => {
+              pressedPage = range.page + 1;
+            }}
+          >
             <span>{`続きを見る（${rangeText(searchPageRange(total, range.page + 1))}）`}</span>
             <ArrowRight aria-hidden />
           </Link>

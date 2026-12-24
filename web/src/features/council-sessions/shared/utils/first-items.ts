@@ -1,5 +1,5 @@
-/** 長い一覧で、初めに見せる件数 */
-export const FIRST_ITEMS = 20;
+/** 長い一覧で、初めに見せる件数（スマホで 2 画面ほど） */
+export const FIRST_ITEMS = 10;
 /** 隠れるのが数件だけなら、押す手間をかけさせずに全部見せる */
 const FEW = 5;
 
