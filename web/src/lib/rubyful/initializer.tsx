@@ -3,19 +3,23 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import {
-  isPageTranslated,
   stripRuby,
   subscribePageTranslation,
   watchPageTranslation,
 } from "@/lib/translation/page-translation";
 import { rubyfulClient } from "./index";
-import { initRubyful, markRubyfulLoadFailed } from "./init-rubyful";
+import {
+  initRubyful,
+  isRubySuspended,
+  markRubyfulLoadFailed,
+  RUBY_CHANGE_EVENT,
+} from "./init-rubyful";
 import { addsRubyResult, requestRubyRescan } from "./rubyful-rescan";
 import "./styles.css";
 
 /** オンにしてあれば付ける。ブラウザの翻訳で訳されているあいだは付けない */
 function startRubyful() {
-  if (!rubyfulClient.getIsEnabledFromStorage() || isPageTranslated()) return;
+  if (!rubyfulClient.getIsEnabledFromStorage() || isRubySuspended()) return;
   initRubyful();
 }
 
@@ -32,27 +36,30 @@ function stripMain() {
 
 export function RubyfulInitializer() {
   useEffect(() => {
-    // 訳し始めたあとに遅れて付いたふりがなも外す
+    // 訳し始めた・オフにしたあとに遅れて付いたふりがなも外す
     const lateRuby = new MutationObserver((records) => {
       if (records.some(addsRubyResult)) stripMain();
     });
     const sync = () => {
-      if (isPageTranslated()) {
+      if (isRubySuspended()) {
         stripMain();
         lateRuby.observe(document.body, { childList: true, subtree: true });
         return;
       }
       lateRuby.disconnect();
-      // 元の日本語に戻したら、また付ける
+      // 元の日本語に戻した・オンに戻したら、また付ける
       startRubyful();
       if (rubyfulClient.getIsEnabledFromStorage()) requestRubyRescan();
     };
-    // 付け直したときに、もう訳されていることもある（そのときは知らせが来ない）
-    if (isPageTranslated()) sync();
+    // 付け直したときに、もう訳されている・オフにしてあることもある
+    // （そのときは知らせが来ない）
+    if (isRubySuspended()) sync();
     const unsubscribe = subscribePageTranslation(sync);
     const stop = watchPageTranslation();
+    window.addEventListener(RUBY_CHANGE_EVENT, sync);
     return () => {
       lateRuby.disconnect();
+      window.removeEventListener(RUBY_CHANGE_EVENT, sync);
       stop();
       unsubscribe();
     };

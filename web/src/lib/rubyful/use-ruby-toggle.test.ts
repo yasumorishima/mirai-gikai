@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { markRubyfulLoadFailed } from "./init-rubyful";
+import { isRubySuspended, markRubyfulLoadFailed } from "./init-rubyful";
 import { useRubyToggle } from "./use-ruby-toggle";
 
 describe("useRubyToggle", () => {
@@ -89,12 +89,18 @@ describe("useRubyToggle", () => {
     expect(init).toHaveBeenCalledTimes(1);
     expect(window.location.reload).not.toHaveBeenCalled();
 
-    // 付け始めたあとにオフにしたときは、読み直して監視を止める
+    // 付け始めたあとにオフにしたときも、読み直さない
     act(() => {
       result.current.handleRubyToggle(false);
     });
     expect(result.current.rubyEnabled).toBe(false);
-    expect(window.location.reload).toHaveBeenCalledTimes(1);
+    expect(isRubySuspended()).toBe(true);
+    expect(window.location.reload).not.toHaveBeenCalled();
+    act(() => {
+      result.current.handleRubyToggle(true);
+    });
+    expect(isRubySuspended()).toBe(false);
+    expect(init).toHaveBeenCalledTimes(1);
 
     window.RubyfulV2 = undefined;
   });
