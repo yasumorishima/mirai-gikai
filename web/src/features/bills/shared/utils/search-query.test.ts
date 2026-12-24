@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  bodySearchForms,
   combineSearchTerms,
   normalizeSearchQuery,
   rankSearchCandidates,
@@ -119,5 +120,21 @@ describe("combineSearchTerms", () => {
 
   it("語が無ければ空", () => {
     expect(combineSearchTerms([])).toEqual({ candidates: [], alsoFound: [] });
+  });
+});
+
+describe("bodySearchForms", () => {
+  it("英数字のある語は、全角でも探す", () => {
+    expect(bodySearchForms("YMCA")).toEqual(["YMCA", "ＹＭＣＡ"]);
+    expect(bodySearchForms("tvk")).toEqual(["tvk", "ｔｖｋ"]);
+    expect(bodySearchForms("第2期")).toEqual(["第2期", "第２期"]);
+  });
+
+  it("「%」だけが全角の書き方でも探す", () => {
+    expect(bodySearchForms("50%")).toEqual(["50%", "50％", "５０％"]);
+  });
+
+  it("英数字の無い語は、そのまま 1 回だけ", () => {
+    expect(bodySearchForms("保育")).toEqual(["保育"]);
   });
 });

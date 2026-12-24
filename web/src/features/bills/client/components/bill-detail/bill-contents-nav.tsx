@@ -5,7 +5,10 @@ import { useEffect, useRef } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { keepCurrentVisible } from "@/components/layouts/keep-current-visible";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
-import type { BillSection } from "../../../shared/utils/bill-sections";
+import {
+  BILL_CONTENTS_ID,
+  type BillSection,
+} from "../../../shared/utils/bill-sections";
 import { useActiveSection } from "../../hooks/use-active-section";
 
 /**
@@ -26,8 +29,10 @@ export function BillContentsNav({ sections }: { sections: BillSection[] }) {
     <nav
       // 「詳しく」で見出しが変わったら作り直す（ふりがなの付いた字を書き換えないように）
       key={sections.map((s) => s.label).join("\n")}
+      id={BILL_CONTENTS_ID}
+      tabIndex={-1}
       aria-labelledby="bill-contents-heading"
-      className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
+      className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden print:hidden"
     >
       <p id="bill-contents-heading" className="text-base font-bold">
         <IconLabel icon={List}>このページの中身</IconLabel>

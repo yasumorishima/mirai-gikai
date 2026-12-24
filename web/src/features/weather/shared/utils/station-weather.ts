@@ -59,8 +59,7 @@ export function toSleetCode(
 }
 
 /**
- * その日の 6〜21 時の 3 時間ごと（6・9・12・15・18・21 時）を取り出す
- * （ファニーズ・南高の天気のページと同じ時間帯）。読めない時刻は飛ばす
+ * その日の 6〜21 時の 3 時間ごと（6・9・12・15・18・21 時）を取り出す。読めない時刻は飛ばす
  */
 function readDayHours(
   hourly: Record<string, unknown>,

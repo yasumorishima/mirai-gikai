@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
-  // 画面を守るための応答ヘッダー（南高 OB 会・ファニーズのサイトと同じ 4 つ）
+  // 画面を守るための応答ヘッダー
   async headers() {
     return [
       {

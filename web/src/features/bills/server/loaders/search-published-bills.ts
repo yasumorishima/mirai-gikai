@@ -18,6 +18,7 @@ import {
   searchPageRange,
 } from "../../shared/utils/search-page";
 import {
+  bodySearchForms,
   rankSearchCandidates,
   splitSearchTerms,
   toIlikePattern,
@@ -141,8 +142,18 @@ const _getCachedSearchBills = unstable_cache(
       byTitle: once((word: string) =>
         findPublishedBillCandidatesByTerm(toIlikePattern(word), difficultyLevel)
       ),
-      byBody: once((word: string) =>
-        findPublishedBillCandidatesByBody(toIlikePattern(word), difficultyLevel)
+      // 半角と全角の両方に当たった議案の重なりは、combineSearchTerms が id でまとめる
+      byBody: once(async (word: string) =>
+        (
+          await Promise.all(
+            bodySearchForms(word).map((form) =>
+              findPublishedBillCandidatesByBody(
+                toIlikePattern(form),
+                difficultyLevel
+              )
+            )
+          )
+        ).flat()
       ),
     };
     const terms = splitSearchTerms(query);
@@ -189,7 +200,7 @@ const _getCachedSearchBills = unstable_cache(
     };
   },
   // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
-  ["search-published-bills-split-words"],
+  ["search-published-bills-wide-body"],
   {
     revalidate: 600, // 10分
     tags: [

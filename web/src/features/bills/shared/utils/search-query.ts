@@ -36,6 +36,19 @@ export function splitSearchTerms(query: string): string[] {
 }
 
 /**
+ * 説明の本文を探すときの、語の書き方（半角と全角）。
+ *
+ * 本文には NFKC でそろえた写しの列が無く、「ＹＭＣＡ」のように全角で書かれた名前が
+ * 半角の語では当たらないため、英数字のある語は全角でも探す。
+ * 「50％」のように、数字は半角で記号だけ全角の書き方も多いので、それも探す。
+ */
+export function bodySearchForms(term: string): string[] {
+  const toWide = (chars: RegExp) =>
+    term.replace(chars, (c) => String.fromCharCode(c.charCodeAt(0) + 0xfee0));
+  return [...new Set([term, toWide(/%/g), toWide(/[A-Za-z0-9%-]/g)])];
+}
+
+/**
  * 部分一致（ILIKE）の形にする。
  *
  * `%` と `_` は ILIKE では「何でも」の意味になるので、打たれた文字として

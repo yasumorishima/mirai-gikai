@@ -4,6 +4,9 @@ import { NO_OBJECTION_LABEL, NO_OBJECTION_RESULT } from "./bill-result-label";
 
 export type BillSection = { id: string; label: string };
 
+/** 目次（このページの中身）の id */
+export const BILL_CONTENTS_ID = "bill-contents";
+
 /** 本文の n 番目（1 から）の見出しの id。rehype-section-ids が同じ順に付ける */
 export const billSectionId = (n: number) => `section-${n}`;
 

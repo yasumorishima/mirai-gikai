@@ -58,7 +58,7 @@ export function CurrentCouncilSession({
 
   return (
     <div className="pt-40 md:pt-5">
-      {/* 天気の帯は、南高 OB 会のサイトと同じく画面の端から端まで出す */}
+      {/* 天気の帯は、画面の端から端まで出す */}
       {above}
       <Container>
         <div className="relative isolate flex min-h-28 flex-col gap-2 overflow-hidden rounded-2xl bg-mirai-light-gradient px-5 py-5 md:min-h-32">
