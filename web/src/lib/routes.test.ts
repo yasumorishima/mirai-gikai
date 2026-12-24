@@ -134,6 +134,12 @@ describe("routes", () => {
     );
   });
 
+  it("言葉で探した結果へのリンクは、言葉を URL に使える形にする", () => {
+    expect(routes.searchByWord("保育 A&B")).toBe(
+      `/search?q=${encodeURIComponent("保育 A&B")}`
+    );
+  });
+
   it("区・テーマで探すときは年でも絞れる", () => {
     expect(routes.searchByTag("t")).toBe("/search?tag=t");
     expect(routes.searchByTag("t", 2026)).toBe("/search?tag=t&year=2026");

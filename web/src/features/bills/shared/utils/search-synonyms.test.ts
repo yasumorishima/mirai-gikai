@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchVariants } from "./search-synonyms";
+import { findKnownWord, searchVariants } from "./search-synonyms";
 
 describe("searchVariants", () => {
   it.each([
@@ -8,6 +8,11 @@ describe("searchVariants", () => {
     ["水道代", ["水道料金"]],
     ["花博", ["園芸博", "GREEN×EXPO"]],
     ["子供", ["子ども", "こども"]],
+    ["再エネ", ["再生可能エネルギー"]],
+    ["ペット", ["動物愛護"]],
+    ["病院代", ["医療費"]],
+    ["車いす", ["車椅子"]],
+    ["建て替え", ["建替え"]],
   ])("ふだんの言い方「%s」を、議案での書き方でも探す", (term, expected) => {
     expect(searchVariants(term)).toEqual(expected);
   });
@@ -53,6 +58,8 @@ describe("searchVariants", () => {
     "全国保育",
     "都市バス",
     "トイレットペーパー",
+    "裁判所",
+    "盲導犬",
   ])("別の言葉の一部には当てない（%s）", (term) => {
     expect(searchVariants(term)).toEqual([]);
   });
@@ -61,5 +68,22 @@ describe("searchVariants", () => {
     expect(searchVariants("地下鉄")).toEqual(["高速鉄道"]);
     expect(searchVariants("公園")).toEqual([]);
     expect(searchVariants("")).toEqual([]);
+  });
+});
+
+describe("findKnownWord", () => {
+  it("文の中の、対応表の言葉を見つける（長い語が先）", () => {
+    expect(findKnownWord("敬老パス廃止")).toEqual({ at: 0, length: 4 });
+    expect(findKnownWord("今の下水道代")).toEqual({ at: 2, length: 4 });
+  });
+
+  it("議案での書き方のほうも見つける", () => {
+    expect(findKnownWord("ひとり親の手当")).toEqual({ at: 0, length: 4 });
+  });
+
+  it("無いとき・別の言葉の一部のときは null", () => {
+    expect(findKnownWord("あああ")).toBeNull();
+    expect(findKnownWord("大学費用")).toBeNull();
+    expect(findKnownWord("AIR")).toBeNull();
   });
 });

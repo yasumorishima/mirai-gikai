@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { describeSearch, findSearchCandidates } from "./search-candidates";
+import {
+  describeSearch,
+  describeSplitSearch,
+  FEW_TITLE_HITS,
+  findSearchCandidates,
+} from "./search-candidates";
 
 /** 言葉 → 当たる議案。どの言葉で探したかも残す */
 function fakeFinder(hits: Record<string, string[]>) {
@@ -18,27 +23,40 @@ const search = async (
 ) => {
   const title = fakeFinder(titleHits);
   const body = fakeFinder(bodyHits);
-  const { candidates, ...rest } = await findSearchCandidates(terms, {
+  const { candidates, bodyOnly, ...rest } = await findSearchCandidates(terms, {
     byTitle: title.find,
     byBody: body.find,
   });
-  return { ids: candidates.map((c) => c.id), ...rest, bodyAsked: body.asked };
+  return {
+    ids: candidates.map((c) => c.id),
+    bodyOnly: bodyOnly.map((c) => c.id),
+    ...rest,
+    bodyAsked: body.asked,
+  };
 };
 
 describe("findSearchCandidates", () => {
-  it("打たれた言葉が題にあれば、本文は見ない", async () => {
+  it("題で十分に見つかれば、本文は見ない", async () => {
+    const many = Array.from({ length: FEW_TITLE_HITS }, (_, i) => `t${i}`);
+    expect(
+      await search(["公園"], { 公園: many }, { 公園: ["z"] })
+    ).toMatchObject({ ids: many, bodyOnly: [], bodyAsked: [] });
+  });
+
+  it("題で少ししか見つからなければ、本文にだけ出てくる議案も分けて足す", async () => {
     expect(
       await search(
         ["保育園"],
         { 保育園: ["a"], 保育所: ["b"] },
-        { 保育園: ["z"] }
+        { 保育園: ["a", "b", "z"], 保育所: ["y"] }
       )
     ).toEqual({
       ids: ["a", "b"],
+      bodyOnly: ["z"],
       alsoFound: ["保育所"],
       inBody: false,
       typedFound: true,
-      bodyAsked: [],
+      bodyAsked: ["保育園"],
     });
   });
 
@@ -51,6 +69,7 @@ describe("findSearchCandidates", () => {
       )
     ).toEqual({
       ids: ["b", "a"],
+      bodyOnly: [],
       alsoFound: ["ひとり親"],
       inBody: true,
       typedFound: false,
@@ -61,6 +80,7 @@ describe("findSearchCandidates", () => {
   it("それでも無ければ、ほかの書き方でも本文を見る", async () => {
     expect(await search(["粗大ゴミ"], {}, { 粗大ごみ: ["a"] })).toEqual({
       ids: ["a"],
+      bodyOnly: [],
       alsoFound: ["粗大ごみ"],
       inBody: true,
       typedFound: false,
@@ -122,5 +142,40 @@ describe("describeSearch", () => {
       "題や短い説明では「母子家庭」が見つからなかったので、説明の本文で見つかった議案と、「ひとり親」が入った議案を出しています。"
     );
     expect(describeSearch("あああ", none)).toBeNull();
+  });
+});
+
+describe("describeSplitSearch", () => {
+  it("分けた言葉と、ほかの書き方を伝える", () => {
+    expect(
+      describeSplitSearch("保育園の料金", ["保育園", "料金"], {
+        alsoFound: ["保育所"],
+        inBody: false,
+      })
+    ).toEqual({
+      main: "「保育園の料金」と続けて書かれた議案は無いので、「保育園」と「料金」の両方が入った議案を出しています。",
+      detail: "「保育所」という書き方でも探しています。",
+    });
+  });
+
+  it("本文で見つけた議案があれば、それも伝える", () => {
+    expect(
+      describeSplitSearch("学校のいじめ", ["学校", "いじめ"], {
+        alsoFound: [],
+        inBody: true,
+      }).detail
+    ).toBe("説明の本文にだけ言葉が出てくる議案も入っています。");
+  });
+
+  it("3 つに分けたとき", () => {
+    expect(
+      describeSplitSearch("abc", ["a", "b", "c"], {
+        alsoFound: [],
+        inBody: false,
+      })
+    ).toEqual({
+      main: "「abc」と続けて書かれた議案は無いので、「a」と「b」と「c」の全部が入った議案を出しています。",
+      detail: "",
+    });
   });
 });

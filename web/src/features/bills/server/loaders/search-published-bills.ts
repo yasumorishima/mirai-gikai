@@ -9,7 +9,9 @@ import type { BillWithContent } from "../../shared/types";
 import { billIdsInWard } from "../../shared/utils/bill-wards";
 import {
   describeSearch,
+  describeSplitSearch,
   findSearchCandidates,
+  type SearchFound,
 } from "../../shared/utils/search-candidates";
 import {
   type SearchPageRange,
@@ -20,6 +22,7 @@ import {
   splitSearchTerms,
   toIlikePattern,
 } from "../../shared/utils/search-query";
+import { splitSentence } from "../../shared/utils/split-sentence";
 import { billWardsInYear, billYearsOf } from "../../shared/utils/ward-years";
 import { countYears, type YearCount } from "../../shared/utils/year-counts";
 import {
@@ -43,6 +46,15 @@ export type BillSearchResult = {
   range: SearchPageRange;
   /** どう探して見つけたか（ほかの書き方や本文で見つけたとき） */
   note?: string | null;
+  /** 説明の本文にだけ出てくる議案（bills の後ろのほうに並ぶ） */
+  bodyOnly?: {
+    ids: ReadonlySet<string>;
+    total: number;
+    /** 探した言葉（分けて探したときは、分けた言葉） */
+    words: string[];
+  };
+  /** 1 件も無いとき、分けた言葉ごとの議案の数（ある言葉だけ・押した先で大きく出す数） */
+  suggestions?: { word: string; count: number }[];
 };
 
 const EMPTY_RESULT: BillSearchResult = {
@@ -68,14 +80,24 @@ export const searchPublishedBills = cache(
     year?: number
   ): Promise<BillSearchResult> => {
     const difficultyLevel = await getDifficultyLevel();
-    const { bills, note } = await _getCachedSearchBills(query, difficultyLevel);
+    const { bills, note, yearNote, words, suggestions } =
+      await _getCachedSearchBills(query, difficultyLevel);
+    if (bills.length === 0) return { ...EMPTY_RESULT, suggestions };
     const result = await toSearchResult(
       idsInYear(bills, year),
       difficultyLevel,
       page
     );
-    // どう探したかの文は全部の年の結果について書いてあるので、年で絞ったときは出さない
-    return { ...result, note: year ? null : note };
+    const bodyIds = idsInYear(
+      bills.filter((b) => b.bodyOnly),
+      year
+    );
+    return {
+      ...result,
+      // どう探したかの文は全部の年の結果について書いてあるので、年で絞ったときは出さない
+      note: year ? yearNote : note,
+      bodyOnly: { ids: new Set(bodyIds), total: bodyIds.length, words },
+    };
   }
 );
 
@@ -90,30 +112,84 @@ export const getSearchYears = cache(
   }
 );
 
+/** 同じ言葉の問い合わせを 1 回にする */
+function once<T>(find: (word: string) => Promise<T>) {
+  const asked = new Map<string, Promise<T>>();
+  return (word: string): Promise<T> => {
+    const result = asked.get(word) ?? find(word);
+    asked.set(word, result);
+    return result;
+  };
+}
+
+type SearchedBills = {
+  bills: SearchedBill[];
+  note: string | null;
+  /** 年で絞ったときの文（どの年でも正しいことだけ） */
+  yearNote: string | null;
+  words: string[];
+  suggestions: { word: string; count: number }[];
+};
+
 const _getCachedSearchBills = unstable_cache(
   async (
     query: string,
     difficultyLevel: DifficultyLevelEnum
-  ): Promise<{ bills: BillYear[]; note: string | null }> => {
-    const found = await findSearchCandidates(splitSearchTerms(query), {
-      byTitle: (word) =>
-        findPublishedBillCandidatesByTerm(
-          toIlikePattern(word),
-          difficultyLevel
-        ),
-      byBody: (word) =>
-        findPublishedBillCandidatesByBody(
-          toIlikePattern(word),
-          difficultyLevel
-        ),
-    });
+  ): Promise<SearchedBills> => {
+    // 分けて探し直すときに、同じ言葉を何度も問い合わせない
+    const find = {
+      byTitle: once((word: string) =>
+        findPublishedBillCandidatesByTerm(toIlikePattern(word), difficultyLevel)
+      ),
+      byBody: once((word: string) =>
+        findPublishedBillCandidatesByBody(toIlikePattern(word), difficultyLevel)
+      ),
+    };
+    const terms = splitSearchTerms(query);
+    const found = await findSearchCandidates(terms, find);
+    if (found.candidates.length > 0) {
+      return {
+        bills: await toSearchedBills(found),
+        note: describeSearch(query, found),
+        yearNote: null,
+        words: terms,
+        suggestions: [],
+      };
+    }
+    // 「保育園の料金」のように続けて打たれて 1 件も無いときは、言葉に分けて探し直す
+    const words = splitSentence(query);
+    if (words.length >= 2) {
+      const split = await findSearchCandidates(words, find);
+      if (split.candidates.length > 0) {
+        const { main, detail } = describeSplitSearch(query, words, split);
+        return {
+          bills: await toSearchedBills(split),
+          note: main + detail,
+          yearNote: main,
+          words,
+          suggestions: [],
+        };
+      }
+    }
+    // それでも無ければ、言葉ごとの数を数える（次に押すボタンにする）
+    const counts = await Promise.all(
+      words
+        .filter((word) => word !== query)
+        .map(async (word) => ({
+          word,
+          count: (await findSearchCandidates([word], find)).candidates.length,
+        }))
+    );
     return {
-      bills: await toRankedBillYears(found.candidates),
-      note: describeSearch(query, found),
+      bills: [],
+      note: null,
+      yearNote: null,
+      words,
+      suggestions: counts.filter(({ count }) => count > 0),
     };
   },
   // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
-  ["search-published-bill-years-with-note"],
+  ["search-published-bills-split-words"],
   {
     revalidate: 600, // 10分
     tags: [
@@ -150,6 +226,23 @@ export const getThemeYears = cache(
 
 /** 議案と、その定例会が始まった年（分からなければ null） */
 type BillYear = { id: string; year: number | null };
+
+/** 言葉で見つかった議案。bodyOnly は、説明の本文にだけ出てくるもの */
+type SearchedBill = BillYear & { bodyOnly: boolean };
+
+/** 題や短い説明で見つかった議案を先に、本文にだけ出てくる議案を後ろに並べる */
+async function toSearchedBills(
+  found: SearchFound<Parameters<typeof rankSearchCandidates>[0][number]>
+): Promise<SearchedBill[]> {
+  const [inTitle, bodyOnly] = await Promise.all([
+    toRankedBillYears(found.candidates),
+    toRankedBillYears(found.bodyOnly),
+  ]);
+  return [
+    ...inTitle.map((b) => ({ ...b, bodyOnly: false })),
+    ...bodyOnly.map((b) => ({ ...b, bodyOnly: true })),
+  ];
+}
 
 function idsInYear(bills: BillYear[], year: number | undefined): string[] {
   return bills.filter((b) => !year || b.year === year).map((b) => b.id);

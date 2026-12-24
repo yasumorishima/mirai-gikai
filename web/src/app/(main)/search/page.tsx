@@ -5,13 +5,14 @@ import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { Container } from "@/components/layouts/container";
+import { PRESS_CLASS } from "@/components/press-style";
 import { siteConfig } from "@/config/site.config";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { SearchPageNav } from "@/features/bills/client/components/search-page-nav";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
-import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
+import { SearchResultList } from "@/features/bills/server/components/search-result-list";
 import { YearBarsNav } from "@/features/bills/server/components/year-bars-nav";
 import {
   getAllBillWards,
@@ -27,12 +28,10 @@ import {
   listPublishedBillsByWard,
   searchPublishedBills,
 } from "@/features/bills/server/loaders/search-published-bills";
-import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import {
   findWard,
   formatWardPlace,
 } from "@/features/bills/shared/utils/bill-wards";
-import { groupConsecutiveBySession } from "@/features/bills/shared/utils/group-by-session";
 import {
   parseSearchPage,
   SEARCH_PAGE_SIZE,
@@ -153,6 +152,9 @@ export default async function SearchPage({ searchParams }: Props) {
     !q ||
     year !== undefined ||
     years.reduce((sum, y) => sum + y.count, 0) > SEARCH_PAGE_SIZE;
+  // 本文にだけ出てくる議案は、題や短い説明で見つかった議案と分けて数える
+  const bodyTotal = result?.bodyOnly?.total ?? 0;
+  const titleTotal = (result?.total ?? 0) - bodyTotal;
   // 使うのは、何も選んでいないときの地図だけ
   const wardYears = result ? [] : await getWardYears();
   const hrefOf = (page: number) =>
@@ -190,7 +192,8 @@ export default async function SearchPage({ searchParams }: Props) {
         {/* 見つからなかったことを先に伝え、すぐ下の探す欄・テーマへつなげる */}
         {result && result.total === 0 && (
           <div
-            key={`empty-${heading}`}
+            // 「詳しく」を切り替えると件数が変わるので、件数も入れる
+            key={`empty-${heading}-${result.suggestions?.map((s) => s.word + s.count).join()}`}
             className="flex items-center gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
           >
             <Image
@@ -214,8 +217,29 @@ export default async function SearchPage({ searchParams }: Props) {
               </p>
               {q && (
                 <p className="text-sm text-mirai-text">
-                  <Phrased text="短い言葉にすると、見つかることがあります（例：保育園の料金 → 保育）。下のテーマや区からも探せます。" />
+                  <Phrased
+                    text={
+                      result.suggestions?.length
+                        ? "次の言葉なら見つかります。下のテーマや区からも探せます。"
+                        : "短い言葉や、ほかの言い方にすると、見つかることがあります。下のテーマや区からも探せます。"
+                    }
+                  />
                 </p>
+              )}
+              {result.suggestions && result.suggestions.length > 0 && (
+                <div role="list" className="flex flex-wrap gap-2">
+                  {result.suggestions.map(({ word, count }) => (
+                    <div role="listitem" key={word}>
+                      <Link
+                        href={routes.searchByWord(word)}
+                        className={`flex min-h-11 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${PRESS_CLASS}`}
+                      >
+                        <span>「{word}」で探す</span>
+                        <span className="font-medium">{count}件</span>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           </div>
@@ -269,7 +293,7 @@ export default async function SearchPage({ searchParams }: Props) {
         {result && result.total > 0 && (
           <div
             // 探すものか件数が変わったら、中を作り直す（ふりがなが付いた文字は React が書き換えられない）
-            key={[q, theme?.id, ward, year, result.total].join("\n")}
+            key={[q, theme?.id, ward, year, result.total, bodyTotal].join("\n")}
             className="flex flex-col gap-4"
           >
             {/* 「続きを見る」を押すと、画面とキーボードの位置をここへ移す（SearchPageNav） */}
@@ -279,8 +303,13 @@ export default async function SearchPage({ searchParams }: Props) {
               className="text-lg font-bold outline-hidden"
             >
               {/* 何の議案かは大見出しにあるので、ここは数だけ */}
-              {`${result.total.toLocaleString()}件あります`}
+              {`${(titleTotal || result.total).toLocaleString()}件あります`}
             </p>
+            {titleTotal > 0 && bodyTotal > 0 && (
+              <p className="text-sm text-mirai-text">
+                {`ほかに、説明の本文にだけ出てくる議案が${bodyTotal.toLocaleString()}件あります（後ろに並べています）。`}
+              </p>
+            )}
             {result.note && (
               // 「詳しく」を切り替えると文が変わることがある（ふりがなが付いた文字は React が書き換えられない）
               <p key={result.note} className="text-sm text-mirai-text">
@@ -303,41 +332,20 @@ export default async function SearchPage({ searchParams }: Props) {
               // ページが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
               <p key={result.range.page} className="text-sm text-mirai-text">
                 <Phrased
-                  text={`新しい順に、${result.range.from.toLocaleString()}〜${result.range.to.toLocaleString()}件目を出しています（全${result.range.lastPage}ページの${result.range.page}ページ目）。${q ? "言葉を足すと絞れます（例：保育 料金）。" : ""}`}
+                  text={`${result.bodyOnly?.total ? "題や短い説明に出てくる議案を先に、それぞれ新しい順で" : "新しい順に"}、${result.range.from.toLocaleString()}〜${result.range.to.toLocaleString()}件目を出しています（全${result.range.lastPage}ページの${result.range.page}ページ目）。${q ? "言葉を足すと絞れます（例：保育 料金）。" : ""}`}
                 />
               </p>
             )}
-            {groupConsecutiveBySession(result.bills).map((group) => (
-              <section
-                key={`${group.sessionId}-${group.bills[0].id}`}
-                className="flex flex-col gap-2"
-              >
-                {group.sessionId && sessionNameById.has(group.sessionId) && (
-                  <h2 className="text-base font-bold text-mirai-text">
-                    {sessionNameById.get(group.sessionId)}
-                  </h2>
-                )}
-                <ul className="flex flex-col gap-3">
-                  {group.bills.map((bill) => (
-                    <li key={billCardKey(bill)}>
-                      <Link href={routes.billDetail(bill.id)}>
-                        <PhrasedCompactBillCard
-                          bill={bill}
-                          place={
-                            ward
-                              ? formatWardPlace(
-                                  billWards[bill.id] ?? [ward],
-                                  ward
-                                )
-                              : undefined
-                          }
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            <SearchResultList
+              bills={result.bills}
+              bodyOnly={result.bodyOnly}
+              sessionNameById={sessionNameById}
+              placeOf={(bill) =>
+                ward
+                  ? formatWardPlace(billWards[bill.id] ?? [ward], ward)
+                  : undefined
+              }
+            />
             <SearchPageNav
               total={result.total}
               range={result.range}

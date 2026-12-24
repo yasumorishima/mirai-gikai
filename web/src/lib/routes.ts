@@ -77,6 +77,9 @@ export const routes = {
 
   // ── 言葉・テーマ・区で探す ────────────────────────────────
   search: () => "/search" as const,
+  /** 言葉で探した結果 */
+  searchByWord: (word: string) =>
+    `/search?q=${encodeURIComponent(word)}` as const,
   /** テーマの議案。year（西暦）を付けると、その年の分だけ */
   searchByTag: (tagId: string, year?: number) =>
     `/search?tag=${encodeURIComponent(tagId)}${

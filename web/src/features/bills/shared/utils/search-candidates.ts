@@ -1,8 +1,13 @@
 import { combineSearchTerms } from "./search-query";
 import { searchVariants } from "./search-synonyms";
 
+/** 題や短い説明で見つかった議案がこれより少なければ、本文にだけ出てくる議案も足す */
+export const FEW_TITLE_HITS = 10;
+
 export type SearchFound<T> = {
   candidates: T[];
+  /** 題や短い説明には無く、説明の本文にだけ出てくる議案（candidates とは分けて、後ろに出す） */
+  bodyOnly: T[];
   /** 打たれた言葉のほかに、議案が見つかった書き方 */
   alsoFound: string[];
   /** 説明の本文を見て見つかった議案があるか */
@@ -16,12 +21,13 @@ type Find<T> = (word: string) => Promise<readonly T[]>;
 /**
  * 言葉で議案を探す順番。
  *
- * 1. 題と短い説明を、打たれた言葉とほかの書き方で探す
+ * 1. 題と短い説明を、打たれた言葉とほかの書き方で探す。
+ *    少ししか無ければ、打たれた言葉が本文にだけ出てくる議案も、分けて足す
  * 2. 打たれた言葉そのものが 1 に無ければ、打たれた言葉だけ本文も見る
  *    （「母子家庭」が本文だけにある議案を、「ひとり親」の議案で隠さない）
  * 3. それでも 1 件も無ければ、ほかの書き方でも本文を見る
  *
- * 本文には議案の中心ではない言葉も多いので、はじめからは見ない。
+ * 本文には議案の中心ではない言葉も多いので、たくさん見つかったときは見ない。
  */
 export async function findSearchCandidates<T extends { id: string }>(
   terms: readonly string[],
@@ -43,8 +49,9 @@ export async function findSearchCandidates<T extends { id: string }>(
   const typedFound =
     combineSearchTerms(title.map(({ typed }) => ({ typed, others: [] })))
       .candidates.length > 0;
-  if (typedFound || terms.length === 0) {
-    return { ...inTitle, inBody: false, typedFound };
+  const titleIds = new Set(inTitle.candidates.map((bill) => bill.id));
+  if (terms.length === 0 || (typedFound && titleIds.size >= FEW_TITLE_HITS)) {
+    return { ...inTitle, bodyOnly: [], inBody: false, typedFound };
   }
 
   const typedBodies = await Promise.all(terms.map(byBody));
@@ -53,6 +60,10 @@ export async function findSearchCandidates<T extends { id: string }>(
     others,
   }));
   let found = combineSearchTerms(withTyped);
+  if (typedFound) {
+    const bodyOnly = found.candidates.filter(({ id }) => !titleIds.has(id));
+    return { ...inTitle, bodyOnly, inBody: false, typedFound };
+  }
   if (found.candidates.length === 0) {
     found = combineSearchTerms(
       await Promise.all(
@@ -68,9 +79,9 @@ export async function findSearchCandidates<T extends { id: string }>(
       )
     );
   }
-  const titleIds = new Set(inTitle.candidates.map((bill) => bill.id));
   return {
     ...found,
+    bodyOnly: [],
     inBody: found.candidates.some((bill) => !titleIds.has(bill.id)),
     typedFound,
   };
@@ -95,4 +106,30 @@ export function describeSearch(
   ].filter(Boolean);
   if (from.length === 0) return null;
   return `題や短い説明では「${query}」が見つからなかったので、${from.join("と、")}を出しています。`;
+}
+
+/**
+ * 言葉を分けて探し直したときの文。
+ *
+ * detail（本文で見つけた・ほかの書き方で見つけた）は全部の年の結果について書いてあるので、
+ * 年で絞ったときは main だけを出す。
+ */
+export function describeSplitSearch(
+  query: string,
+  words: readonly string[],
+  { alsoFound, inBody }: Pick<SearchFound<unknown>, "alsoFound" | "inBody">
+): { main: string; detail: string } {
+  const quoted = words.map((word) => `「${word}」`).join("と");
+  const all = words.length === 2 ? "の両方" : "の全部";
+  const body = inBody
+    ? "説明の本文にだけ言葉が出てくる議案も入っています。"
+    : "";
+  const also =
+    alsoFound.length > 0
+      ? `${alsoFound.map((word) => `「${word}」`).join("")}という書き方でも探しています。`
+      : "";
+  return {
+    main: `「${query}」と続けて書かれた議案は無いので、${quoted}${all}が入った議案を出しています。`,
+    detail: body + also,
+  };
 }
