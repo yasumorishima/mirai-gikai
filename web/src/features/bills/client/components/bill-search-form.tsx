@@ -1,4 +1,5 @@
 import Form from "next/form";
+import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import { SEARCH_QUERY_MAX_LENGTH } from "../../shared/utils/search-query";
 
@@ -41,12 +42,9 @@ export function BillSearchForm({
           // 16px 未満だと iPhone が入力時に拡大する
           className="h-12 min-w-0 flex-1 big-text:basis-40 rounded-full border border-input bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
         />
-        <button
-          type="submit"
-          className="h-12 shrink-0 cursor-pointer rounded-full bg-black forced-colors:border px-6 text-base font-bold text-white"
-        >
+        <Button type="submit" className="h-12 px-6 text-base">
           探す
-        </button>
+        </Button>
       </div>
       <p
         id="bill-search-q-example"

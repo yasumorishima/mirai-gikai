@@ -20,6 +20,11 @@ export const YEAR_BARS_ANCHOR = "year-bars";
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
 export const feedPath = () => "/feed.xml" as const;
 
+/** 本会議の日を入れたカレンダーのファイル（ページではないので routes には入れない） */
+export function plenaryCalendarPath(slug: string) {
+  return `/schedule/calendar.ics?session=${encodeURIComponent(slug)}`;
+}
+
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,

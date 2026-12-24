@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
+import type { Route } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { NewTabNote } from "@/components/ui/new-tab-note";
@@ -26,24 +28,34 @@ export function LinkButton({
   target = "_blank",
   rel = "noopener noreferrer",
 }: LinkButtonProps) {
+  const body = (
+    <>
+      <Image
+        src={icon.src}
+        alt=""
+        width={icon.width}
+        height={icon.height}
+        className={`flex-shrink-0${icon.monochrome ? " dark:brightness-0 dark:invert" : ""}`}
+      />
+      <span className="text-[0.9375rem] font-bold">{children}</span>
+      <ArrowRight aria-hidden className="size-4 flex-shrink-0" />
+    </>
+  );
   return (
     <Button
       asChild
       variant="outline"
       className="w-fit max-w-full rounded-full px-6 py-3 h-auto whitespace-normal text-center"
     >
-      <a href={href} target={target} rel={rel}>
-        <Image
-          src={icon.src}
-          alt=""
-          width={icon.width}
-          height={icon.height}
-          className={`flex-shrink-0${icon.monochrome ? " dark:brightness-0 dark:invert" : ""}`}
-        />
-        <span className="text-[0.9375rem] font-bold">{children}</span>
-        <ArrowRight aria-hidden className="size-4 flex-shrink-0" />
-        {target === "_blank" && <NewTabNote />}
-      </a>
+      {/* サイトの中のページは、同じタブで開く（戻るボタンで戻れるように） */}
+      {href.startsWith("/") ? (
+        <Link href={href as Route}>{body}</Link>
+      ) : (
+        <a href={href} target={target} rel={rel}>
+          {body}
+          {target === "_blank" && <NewTabNote />}
+        </a>
+      )}
     </Button>
   );
 }
