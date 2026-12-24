@@ -41,6 +41,7 @@ import { splitThemeLabel } from "@/features/bills/shared/utils/theme-label";
 import { eraYear } from "@/features/bills/shared/utils/ward-years";
 import { findYear } from "@/features/bills/shared/utils/year-counts";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
+import { firstItemCount } from "@/features/council-sessions/shared/utils/first-items";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -155,14 +156,19 @@ export default async function SearchPage({ searchParams }: Props) {
   // 本文にだけ出てくる議案は、題や短い説明で見つかった議案と分けて数える
   const bodyTotal = result?.bodyOnly?.total ?? 0;
   const titleTotal = (result?.total ?? 0) - bodyTotal;
+  // 1 ページ目は初めの分だけ見せる（続きを見ている人には、全部見せる）
+  const firstCount = firstItemCount(
+    result?.bills.length ?? 0,
+    (result?.range.page ?? 1) > 1
+  );
   // 使うのは、何も選んでいないときの地図だけ
   const wardYears = result ? [] : await getWardYears();
-  const hrefOf = (page: number) =>
+  const hrefOf = (page: number, all = false) =>
     q
-      ? routes.searchPage("q", q, page, year)
+      ? routes.searchPage("q", q, page, year, all)
       : theme
-        ? routes.searchPage("tag", theme.id, page, year)
-        : routes.searchPage("ward", ward ?? "", page, year);
+        ? routes.searchPage("tag", theme.id, page, year, all)
+        : routes.searchPage("ward", ward ?? "", page, year, all);
   const billWards = getAllBillWards();
   const sessionNameById = new Map(
     sessions.map((s) => [s.id, withWesternYear(s.name)])
@@ -278,8 +284,6 @@ export default async function SearchPage({ searchParams }: Props) {
             years={years}
             current={year}
             resultsId="results"
-            // 言葉で探した人には、結果を先に見せる
-            folded={Boolean(q)}
             hrefOf={(y) =>
               q
                 ? routes.searchByYear("q", q, y)
@@ -324,20 +328,33 @@ export default async function SearchPage({ searchParams }: Props) {
             {ward && (
               <p className="text-sm text-mirai-text">
                 <Phrased
-                  text={`要約に${ward}の場所（施設・工事・道路など）が書かれた議案だけを、新しい定例会から出しています。市の全体にかかる議案は入っていません。`}
+                  text={`要約に${ward}の施設や工事などが書かれた議案です。市の全体にかかる議案は入っていません。`}
                 />
               </p>
             )}
             {result.range.lastPage > 1 && (
-              // ページが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-              <p key={result.range.page} className="text-sm text-mirai-text">
+              // ページが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）。
+              // 下の一覧と key が重なると、前のページの文が消えずに残る
+              <p
+                key={`range-${result.range.page}`}
+                className="text-sm text-mirai-text"
+              >
                 <Phrased
-                  text={`${result.bodyOnly?.total ? "題や短い説明に出てくる議案を先に、それぞれ新しい順で" : "新しい順に"}、${result.range.from.toLocaleString()}〜${result.range.to.toLocaleString()}件目を出しています（全${result.range.lastPage}ページの${result.range.page}ページ目）。${q ? "言葉を足すと絞れます（例：保育 料金）。" : ""}`}
+                  text={`${result.bodyOnly?.total ? "題や短い説明に出てくる議案を先に、それぞれ新しい順に" : "新しい順に"}${
+                    // 1 ページ目は続きを畳んでいるので、何件目までかは書かない
+                    result.range.page === 1
+                      ? "並べています。"
+                      : `、${result.range.from.toLocaleString()}〜${result.range.to.toLocaleString()}件目を出しています（全${result.range.lastPage}ページの${result.range.page}ページ目）。`
+                  }${q ? "言葉を足すと絞れます（例：保育 料金）。" : ""}`}
                 />
               </p>
             )}
             <SearchResultList
+              // ページごとに作り直し、続きの開閉を持ち越さない
+              key={`list-${result.range.page}`}
               bills={result.bills}
+              firstCount={firstCount}
+              moreLabel={`続きを見る（${(firstCount + 1).toLocaleString()}〜${result.range.to.toLocaleString()}件目）`}
               bodyOnly={result.bodyOnly}
               sessionNameById={sessionNameById}
               placeOf={(bill) =>
@@ -345,13 +362,19 @@ export default async function SearchPage({ searchParams }: Props) {
                   ? formatWardPlace(billWards[bill.id] ?? [ward], ward)
                   : undefined
               }
-            />
-            <SearchPageNav
-              total={result.total}
-              range={result.range}
-              prevHref={hrefOf(result.range.page - 1)}
-              nextHref={hrefOf(result.range.page + 1)}
-              resultsId="results"
+              after={
+                <SearchPageNav
+                  total={result.total}
+                  range={result.range}
+                  // 1 ページ目へ戻るときは、ボタンの「1〜20件目」のとおり全部出す
+                  prevHref={hrefOf(
+                    result.range.page - 1,
+                    result.range.page === 2
+                  )}
+                  nextHref={hrefOf(result.range.page + 1)}
+                  resultsId="results"
+                />
+              }
             />
             {result.bills.length > 8 && (
               <JumpBackLink targetId="search-box">探す欄へ戻る</JumpBackLink>

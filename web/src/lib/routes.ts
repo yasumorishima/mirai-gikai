@@ -100,11 +100,13 @@ export const routes = {
     key: "q" | "tag" | "ward",
     value: string,
     page: number,
-    year?: number
+    year?: number,
+    /** 1 ページ目で、畳んである続きも開いて出す */
+    all = false
   ) =>
     `/search?${key}=${encodeURIComponent(value)}${year ? `&year=${year}` : ""}${
       page > 1 ? `&page=${page}` : ""
-    }#results` as const,
+    }${all ? "&all=1" : ""}#results` as const,
 
   // ── その他 ────────────────────────────────────────
   /** これから変わること（議案の始まる日の一覧） */
