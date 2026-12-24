@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/layouts/container";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import {
   LegalPageLayout,
   LegalParagraph,
-  LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
@@ -190,18 +189,27 @@ export default function FaqPage() {
       description={`${siteConfig.siteName}に関するよくあるご質問をまとめています。`}
       className="pt-40 md:pt-12"
     >
-      <Container className="space-y-10">
+      <div className="flex flex-col gap-3">
         {faqs
           .filter((faq) => faq.show !== false)
           .map((faq) => (
-            <section key={faq.question} className="space-y-3">
-              <LegalSectionTitle>
-                <Phrased text={faq.question} />
-              </LegalSectionTitle>
-              <LegalParagraph>{faq.answer}</LegalParagraph>
-            </section>
+            // 質問だけを並べ、知りたいものを開く
+            <details
+              key={faq.question}
+              className="rounded-2xl border border-mirai-panel bg-white px-4 py-2"
+            >
+              <summary className={FOLD_SUMMARY_CLASS}>
+                <h2 className="min-w-0 text-base font-bold">
+                  <Phrased text={faq.question} />
+                </h2>
+                <FoldMark />
+              </summary>
+              <LegalParagraph className="pt-1 pb-3 text-base text-mirai-text">
+                {faq.answer}
+              </LegalParagraph>
+            </details>
           ))}
-      </Container>
+      </div>
     </LegalPageLayout>
   );
 }

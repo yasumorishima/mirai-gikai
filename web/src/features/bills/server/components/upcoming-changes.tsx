@@ -1,5 +1,7 @@
+import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import { JumpBackLink } from "@/components/jump-back-link";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -7,7 +9,11 @@ import { ThemeLabelText } from "../../client/components/theme-label-text";
 import { buildUpcomingCalendar } from "../../shared/utils/upcoming-calendar";
 import type { UpcomingChangeMonth } from "../../shared/utils/upcoming-changes";
 import { getUpcomingChanges } from "../loaders/get-upcoming-changes";
-import { UpcomingCalendar, upcomingMonthId } from "./upcoming-calendar";
+import {
+  UPCOMING_CALENDAR_ID,
+  UpcomingCalendar,
+  upcomingMonthId,
+} from "./upcoming-calendar";
 
 /** 「これから変わること」のページの中身 */
 export async function UpcomingChanges() {
@@ -75,31 +81,38 @@ export function UpcomingChangesView({
                       role="listitem"
                       key={`${item.billId}-${item.what ?? ""}-${item.title}`}
                       data-difficulty-content
-                      className="rounded-2xl border border-mirai-panel bg-white p-4"
+                      className="relative flex items-center gap-3 rounded-2xl border border-mirai-press-border bg-white p-4 transition-colors hover:bg-mirai-press"
                     >
-                      <Link
-                        href={routes.billDetail(item.billId) as Route}
-                        className="-my-2 block py-2 font-bold underline underline-offset-2"
-                      >
-                        <Phrased text={item.title} />
-                      </Link>
-                      {item.themes.length > 0 && (
-                        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-mirai-text">
-                          {item.themes.map((theme) => (
-                            <ThemeLabelText key={theme} label={theme} />
-                          ))}
-                        </p>
-                      )}
-                      {item.what && (
-                        <p className="mt-1 text-sm">
-                          この日から始まるもの：{item.what}
-                        </p>
-                      )}
-                      {item.beforeVote && (
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          まだ採決の前です。可決されたときの予定です。
-                        </p>
-                      )}
+                      <div className="min-w-0 flex-1">
+                        <Link
+                          href={routes.billDetail(item.billId) as Route}
+                          // 押せる範囲をカード全体に広げる
+                          className="block font-bold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:outline-3 focus-visible:after:outline-solid focus-visible:after:outline-primary-accent"
+                        >
+                          <Phrased text={item.title} />
+                        </Link>
+                        {item.themes.length > 0 && (
+                          <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-mirai-text">
+                            {item.themes.map((theme) => (
+                              <ThemeLabelText key={theme} label={theme} />
+                            ))}
+                          </p>
+                        )}
+                        {item.what && (
+                          <p className="mt-1 text-sm">
+                            この日から始まるもの：{item.what}
+                          </p>
+                        )}
+                        {item.beforeVote && (
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            まだ採決の前です。可決されたときの予定です。
+                          </p>
+                        )}
+                      </div>
+                      <ChevronRight
+                        className="size-5 shrink-0 text-primary-accent"
+                        aria-hidden
+                      />
                     </div>
                   ))}
                 </div>
@@ -107,6 +120,11 @@ export function UpcomingChangesView({
             ))}
           </section>
         ))
+      )}
+      {months.length > 1 && (
+        <JumpBackLink targetId={UPCOMING_CALENDAR_ID}>
+          月の図へ戻る
+        </JumpBackLink>
       )}
     </div>
   );

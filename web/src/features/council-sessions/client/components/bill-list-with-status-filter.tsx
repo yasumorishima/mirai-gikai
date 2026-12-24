@@ -11,6 +11,7 @@ import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
+import { ThemeLabel } from "@/features/bills/client/components/theme-chip-nav";
 import { ThemeLabelText } from "@/features/bills/client/components/theme-label-text";
 import type {
   BillTag,
@@ -312,7 +313,7 @@ export function BillListWithStatusFilter({
               すべてのテーマ
             </Button>
             {/* 棒の長さで、どのテーマの議案が多い回かも分かるように */}
-            <div className="grid gap-2 md:grid-cols-2">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 md:grid-cols-2">
               {themeCounts.map(({ tag, count }) => (
                 <Button
                   // 件数が変わったら作り直す（ふりがなの付いた字を書き換えないように）
@@ -322,7 +323,7 @@ export function BillListWithStatusFilter({
                   // 0 件のテーマは押しても何も出ない（選んでいるものは外せるように残す）
                   disabled={count === 0 && activeTagId !== tag.id}
                   onClick={() => selectTag(tag.id)}
-                  className={`flex h-auto min-h-14 flex-col items-stretch gap-1.5 rounded-xl px-3 py-2 text-left text-sm font-bold whitespace-normal ${
+                  className={`flex h-auto min-h-14 flex-col items-stretch justify-between gap-1.5 rounded-xl px-3 py-2 text-left text-sm font-bold whitespace-normal ${
                     activeTagId === tag.id
                       ? PRESS_SELECTED_CLASS
                       : count === 0
@@ -330,19 +331,25 @@ export function BillListWithStatusFilter({
                         : PRESS_CLASS
                   }`}
                 >
-                  <span className="flex items-baseline justify-between gap-3">
-                    <ThemeLabelText label={tag.label} />
-                    <span className="shrink-0 tabular-nums">{count}件</span>
+                  <span>
+                    <ThemeLabel label={tag.label} />
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className={`block h-2 rounded-full ${
-                      activeTagId === tag.id
-                        ? "bg-primary-foreground forced-colors:bg-[HighlightText]"
-                        : "bg-mirai-mark forced-colors:bg-[ButtonText]"
-                    }`}
-                    style={{ width: `${(count / maxThemeCount) * 100}%` }}
-                  />
+                  <span className="flex items-center gap-2">
+                    <span aria-hidden="true" className="flex-1">
+                      <span
+                        className={`block h-2 rounded-full ${
+                          activeTagId === tag.id
+                            ? "bg-primary-foreground forced-colors:bg-[HighlightText]"
+                            : "bg-mirai-mark forced-colors:bg-[ButtonText]"
+                        }`}
+                        style={{ width: `${(count / maxThemeCount) * 100}%` }}
+                      />
+                    </span>
+                    {/* 幅をそろえ、棒の長さを比べられるようにする */}
+                    <span className="min-w-[2.75rem] shrink-0 text-right tabular-nums">
+                      {count}件
+                    </span>
+                  </span>
                 </Button>
               ))}
             </div>
