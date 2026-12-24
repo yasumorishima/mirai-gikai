@@ -17,6 +17,7 @@ import { rehypeExternalLinks } from "./rehype-external-links";
 import { rehypeGlossaryLinks } from "./rehype-glossary-links";
 import { rehypeInjectElement } from "./rehype-inject-element";
 import { rehypePhraseBreaks } from "./rehype-phrase-breaks";
+import { rehypeSectionIds } from "./rehype-section-ids";
 import { rehypeTableScroll } from "./rehype-table-scroll";
 import { rehypeWrapSections } from "./rehype-wrap-sections";
 import { remarkFallbackBold } from "./remark-fallback-bold";
@@ -82,6 +83,8 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     .use(rehypeEmbedYouTube)
     // 「ことばの説明」の語を本文からリンクする（id を消されないよう sanitize の後）
     .use(rehypeGlossaryLinks)
+    // 目次から移る先（id を消されないよう sanitize の後）
+    .use(rehypeSectionIds)
     // 表を横に送れるようにする（class を消されないよう sanitize の後、
     // 数の途中に <wbr> が入らないよう文節に分ける前）
     .use(rehypeTableScroll)

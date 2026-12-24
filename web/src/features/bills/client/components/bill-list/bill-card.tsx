@@ -49,7 +49,10 @@ export function BillCard({ bill }: BillCardProps) {
 
         {/* サムネイル画像 */}
         {image && (
-          <div className="relative w-full h-52 md:h-65">
+          <div
+            // 種別・テーマの絵は目印なので低くし、題名と要約が早く見えるようにする
+            className={`relative w-full ${imageLabel ? "h-32 md:h-52" : "h-52 md:h-65"}`}
+          >
             <Image
               src={image.src}
               alt={image.alt}

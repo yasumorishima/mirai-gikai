@@ -14,7 +14,7 @@ interface BillOrdinanceHistoryProps {
 }
 
 /** 初めに出す件数（ほかは畳む） */
-const SHOWN = 5;
+const SHOWN = 3;
 
 function Item({ item }: { item: OrdinanceHistoryItem }) {
   const where = [

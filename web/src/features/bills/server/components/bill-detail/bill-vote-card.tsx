@@ -41,7 +41,7 @@ export function BillVoteCard({
     if (!isBeforeVoteRecords(sessionStartDate, billNumber)) return null;
     return (
       <section>
-        <h2 className="mb-4 text-[1.375rem] font-bold">
+        <h2 id="bill-votes" className="mb-4 text-[1.375rem] font-bold">
           <IconLabel icon={Vote}>会派の賛否</IconLabel>
         </h2>
         <div className="rounded-2xl border border-mirai-panel bg-white px-6 py-5 text-sm leading-relaxed text-mirai-text">
@@ -59,7 +59,7 @@ export function BillVoteCard({
 
   return (
     <section>
-      <h2 className="mb-4 text-[1.375rem] font-bold">
+      <h2 id="bill-votes" className="mb-4 text-[1.375rem] font-bold">
         <IconLabel icon={Vote}>会派の賛否</IconLabel>
       </h2>
       <div className="flex flex-col gap-4">
