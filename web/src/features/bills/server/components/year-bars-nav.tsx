@@ -41,7 +41,7 @@ export function YearBarsNav({
       key={hrefOf(current)}
       id={YEAR_BARS_ANCHOR}
       aria-labelledby="year-bars-heading"
-      className="flex flex-col gap-2 scroll-mt-40 rounded-2xl border border-mirai-panel bg-white p-4 md:scroll-mt-24 print:hidden"
+      className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
     >
       <YearFocus
         href={hrefOf(current)}

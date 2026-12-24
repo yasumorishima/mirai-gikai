@@ -437,6 +437,18 @@
   html[data-font-size="large"] {
     font-size: 112.5%;
   }
+
+  /* 上に固定したヘッダーの裏に、移った先が隠れないようにする。ページの中のリンク・
+     キーボードで順に移ったとき・1 画面ずつ送ったときのどれにも効く（要素ごとの
+     scroll-mt は足さない。足すと二重に空く） */
+  html {
+    scroll-padding-top: 9rem;
+
+    /* ヘッダーが 1 行になる幅（header-client.tsx の md:） */
+    @variant md {
+      scroll-padding-top: 6rem;
+    }
+  }
 }
 
 @layer components {

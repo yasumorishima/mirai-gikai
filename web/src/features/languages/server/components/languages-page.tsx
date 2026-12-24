@@ -55,7 +55,7 @@ function GuideSection({ guide }: { guide: LanguageGuide }) {
       lang={guide.lang}
       translate="no"
       aria-labelledby={`${guide.id}-title`}
-      className="scroll-mt-40 space-y-4 rounded-2xl border border-mirai-panel bg-white p-5 text-base leading-relaxed text-mirai-text md:scroll-mt-28 [&:is([lang=ko],[lang=ja])]:[word-break:keep-all] [overflow-wrap:anywhere]"
+      className="space-y-4 rounded-2xl border border-mirai-panel bg-white p-5 text-base leading-relaxed text-mirai-text [&:is([lang=ko],[lang=ja])]:[word-break:keep-all] [overflow-wrap:anywhere]"
     >
       <h2 id={`${guide.id}-title`} className="text-xl font-bold text-black">
         <WithReadings text={guide.name} />

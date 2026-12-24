@@ -126,12 +126,7 @@ export function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      // 足りない欄へ移ったとき、上に固定したヘッダーの裏に隠れないよう余白を取ってスクロールする
-      className="space-y-6 [&_:is(input,select,textarea)]:scroll-mt-28"
-      noValidate
-    >
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       <div className="space-y-2">
         <label htmlFor={CONTACT_FIELD_IDS.category} className={labelClass}>
           お問い合わせの種類（必須）

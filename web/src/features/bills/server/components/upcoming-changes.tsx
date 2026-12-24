@@ -57,7 +57,7 @@ export function UpcomingChangesView({
             <h2
               id={upcomingMonthId(month.key)}
               tabIndex={-1}
-              className="scroll-mt-40 text-lg font-bold md:scroll-mt-28"
+              className="text-lg font-bold"
             >
               {month.label}
             </h2>
