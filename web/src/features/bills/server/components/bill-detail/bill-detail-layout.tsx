@@ -15,7 +15,11 @@ import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disc
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import type { BillWithContent } from "../../../shared/types";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
-import { decidedWithoutCommittee } from "../../../shared/utils/bill-vote-summary";
+import { listBillSections } from "../../../shared/utils/bill-sections";
+import {
+  decidedWithoutCommittee,
+  isBeforeVoteRecords,
+} from "../../../shared/utils/bill-vote-summary";
 import { findNeighborBills } from "../../../shared/utils/neighbor-bills";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
@@ -24,6 +28,7 @@ import { getBillsByCouncilSession } from "../../loaders/get-bills-by-council-ses
 import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
+import { BillContentsNav } from "./bill-contents-nav";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
 import { BillOrdinanceHistory } from "./bill-ordinance-history";
@@ -88,6 +93,19 @@ export async function BillDetailLayout({
       neighborsPromise,
     ]);
 
+  // 本文の見出しと、本文の下の欄（出ているものだけ）
+  const sections = [
+    ...listBillSections(bill.bill_content?.content ?? ""),
+    ...(votes.length > 0 ||
+    isBeforeVoteRecords(sessionStartDate, bill.bill_number)
+      ? [{ id: "bill-votes", label: "会派の賛否" }]
+      : []),
+    ...(ordinanceHistory
+      ? [{ id: "ordinance-history-heading", label: "同じ条例のほかの議案" }]
+      : []),
+    ...(neighbors ? [{ id: "neighbors-heading", label: "続けて読む" }] : []),
+  ];
+
   return (
     <div className="container mx-auto pb-8 max-w-4xl">
       {/*
@@ -111,6 +129,9 @@ export async function BillDetailLayout({
           difficulty={currentDifficulty}
         />
         <Container>
+          <div className="mt-8 empty:hidden">
+            <BillContentsNav sections={sections} />
+          </div>
           {/* 議案ステータス進捗 */}
           <div className="my-8">
             <BillStatusProgress

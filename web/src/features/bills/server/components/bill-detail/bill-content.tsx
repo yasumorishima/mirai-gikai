@@ -2,6 +2,8 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import { parseMarkdown } from "@/lib/markdown";
 import { remountChildren } from "@/lib/markdown/remount-children";
 import type { BillWithContent } from "../../../shared/types";
+import { getResultLabel } from "../../../shared/utils/bill-result-label";
+import { dropShownResult } from "../../../shared/utils/bill-sections";
 import { DifficultyInfoCard } from "./difficulty-info-card";
 
 interface BillContentProps {
@@ -18,7 +20,9 @@ export async function BillContent({ bill, difficulty }: BillContentProps) {
   }
 
   const content = remountChildren(
-    await parseMarkdown(markdownContent),
+    await parseMarkdown(
+      dropShownResult(markdownContent, bill.status, getResultLabel(bill))
+    ),
     difficulty,
     DifficultyInfoCard
   );
