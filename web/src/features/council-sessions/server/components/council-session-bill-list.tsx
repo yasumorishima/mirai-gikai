@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { JumpBackLink } from "@/components/jump-back-link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
@@ -97,6 +98,13 @@ export function CouncilSessionBillList({
         )}
       </div>
 
+      {/* 結果の図などを飛ばして、すぐ一覧を見たい人のために */}
+      {(bills.length > 0 || comingSoonBills.length > 0) && (
+        <JumpBackLink targetId="session-bills" direction="down">
+          議案の一覧へ
+        </JumpBackLink>
+      )}
+
       {/* 終わった回は、結果ごとの議案の数（評価は書かない） */}
       {results && results.total > 0 && session.slug && (
         <SessionResultsSummary
@@ -115,8 +123,6 @@ export function CouncilSessionBillList({
           listedIds={listedIds}
         />
       )}
-
-      <AboutCouncilSessions />
 
       {/* ほかの回・ほかの年へ */}
       <div className="rounded-2xl border border-mirai-panel bg-white p-4">
@@ -151,6 +157,8 @@ export function CouncilSessionBillList({
           cardTitles={buildPhrasedBillTitles(bills)}
         />
       )}
+
+      <AboutCouncilSessions />
 
       {/* 議会リンク */}
       {session.council_url && (

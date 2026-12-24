@@ -2,7 +2,6 @@ import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
-import { Container } from "@/components/layouts/container";
 import {
   LegalPageLayout,
   LegalParagraph,
@@ -62,19 +61,15 @@ export default async function ContactPage({ searchParams }: Props) {
   return (
     <LegalPageLayout
       title="お問い合わせ"
-      description={`${siteConfig.siteName}の運営者（${siteConfig.operator.name}）へのお問い合わせフォームです。`}
+      description="このサイトの運営者に届きます。横浜市会・市役所や、政党には届きません。"
       className="pt-40 md:pt-12"
     >
-      <Container className="space-y-8">
+      <div className="space-y-6">
         <LegalParagraph>
           {/* 1 つの文字列にする（JSX で行を分けると「。」のあとに空白が入る） */}
           {
-            "個人情報の確認・訂正・削除のご依頼、議案の内容の誤り、サイトの不具合などはこちらからお送りください。送信いただいた内容は運営者だけが読み、公開されることはありません。"
+            "議案の説明の誤り、サイトの不具合、意見、個人情報の確認・訂正・削除の依頼などを送れます。運営者だけが読み、公開はしません。"
           }
-        </LegalParagraph>
-        <LegalParagraph>
-          {siteConfig.siteName}
-          はチームみらいの公式サービスではありません。党へのご意見は党の窓口へお寄せください。
         </LegalParagraph>
         <LegalParagraph>
           いただいた内容の扱いは、
@@ -114,7 +109,7 @@ export default async function ContactPage({ searchParams }: Props) {
           key={bill?.id ?? "none"}
           initial={bill?.initial}
         />
-      </Container>
+      </div>
     </LegalPageLayout>
   );
 }
