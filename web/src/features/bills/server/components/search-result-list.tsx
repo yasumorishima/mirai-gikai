@@ -1,6 +1,7 @@
 import { FileText } from "lucide-react";
 import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
+import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import type { BillWithContent } from "../../shared/types";
 import { billCardKey } from "../../shared/utils/bill-card-key";
@@ -38,7 +39,9 @@ export function SearchResultList({
           <div className="flex flex-col gap-1">
             <h2 id="body-only-heading" className="text-lg font-bold">
               <IconLabel icon={FileText}>
-                {`説明の本文にだけ出てくる議案 ${bodyOnly?.total.toLocaleString()}件`}
+                <Phrased
+                  text={`説明の本文にだけ出てくる議案 ${bodyOnly?.total.toLocaleString()}件`}
+                />
               </IconLabel>
             </h2>
             <p className="text-sm text-mirai-text">
@@ -72,15 +75,16 @@ function BillGroups({
           {sessionNameById.get(group.sessionId)}
         </Heading>
       )}
-      <ul className="flex flex-col gap-3">
+      {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる（ページの読み直しになる） */}
+      <div role="list" className="flex flex-col gap-3">
         {group.bills.map((bill) => (
-          <li key={billCardKey(bill)}>
+          <div role="listitem" key={billCardKey(bill)}>
             <Link href={routes.billDetail(bill.id)}>
               <PhrasedCompactBillCard bill={bill} place={placeOf(bill)} />
             </Link>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   ));
 }

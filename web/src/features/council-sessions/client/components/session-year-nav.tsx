@@ -13,7 +13,7 @@ import {
 
 interface SessionYearNavProps {
   sessions: CouncilSession[];
-  /** いま見ている定例会（ボタンを塗り、その年を開いておく） */
+  /** いま見ている定例会（ボタンを塗り、その年を上に出す） */
   currentSlug?: string;
   /** 見出しの文言 */
   heading?: string;
@@ -50,8 +50,8 @@ function SessionButtons({
 }
 
 /**
- * 今年の各回のボタンを出し、過去の年は「過去の年」にまとめて畳む。
- * 過去の回を見ているときは、その年まで開いておく。
+ * いちばん新しい年（過去の回を見ているときは、その回の年）の各回のボタンを出し、
+ * ほかの年はまとめて畳む。
  */
 export function SessionYearNav({
   sessions,
@@ -61,10 +61,11 @@ export function SessionYearNav({
   const groups = groupSessionsByYear(sessions);
   if (groups.length === 0) return null;
 
-  const [latest, ...past] = groups;
-  const currentPastYear = past.find((g) =>
-    g.sessions.some((s) => s.slug === currentSlug)
-  )?.year;
+  // 見ている回の年を上に出し、ほかの年は畳む
+  const shown =
+    groups.find((g) => g.sessions.some((s) => s.slug === currentSlug)) ??
+    groups[0];
+  const others = groups.filter((g) => g !== shown);
 
   return (
     <nav aria-label="定例会ごとの議案一覧">
@@ -72,23 +73,20 @@ export function SessionYearNav({
         <IconLabel icon={Landmark}>{heading}</IconLabel>
       </h2>
       <p className="text-base font-bold text-black py-2">
-        {withWesternYear(latest.year)}
+        {withWesternYear(shown.year)}
       </p>
-      <SessionButtons group={latest} currentSlug={currentSlug} />
+      <SessionButtons group={shown} currentSlug={currentSlug} />
 
-      {past.length > 0 && (
-        <details
-          className="border-t border-mirai-border"
-          open={currentPastYear !== undefined}
-        >
+      {others.length > 0 && (
+        <details className="border-t border-mirai-border">
           <summary className={FOLD_SUMMARY_CLASS}>
-            <span>過去の年</span>
+            <span>{shown === groups[0] ? "過去の年" : "ほかの年"}</span>
             <FoldMark />
           </summary>
           <ul className="flex flex-col pl-3 @max-[13rem]:pl-0">
-            {past.map((group) => (
+            {others.map((group) => (
               <li key={group.year} className="border-t border-mirai-border">
-                <details open={group.year === currentPastYear}>
+                <details>
                   <summary
                     // 横の欄（SideRail）では狭いので、すき間を詰めて枠に収める
                     className={`${FOLD_SUMMARY_CLASS} @max-[13rem]:gap-1 @max-[13rem]:py-1.5 @max-[13rem]:text-sm @max-[13rem]:leading-snug`}

@@ -1,7 +1,8 @@
 import { ChevronRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
+import { FoldMemory } from "@/components/fold-memory";
 import { LegalPageLayout } from "@/components/layouts/legal-page-layout";
-import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 import {
   CITY_LANGUAGE_PAGE_URL,
@@ -49,65 +50,74 @@ const linkClass =
 function GuideSection({ guide }: { guide: LanguageGuide }) {
   return (
     // 案内そのものは、ブラウザの翻訳で訳し直さない
-    <section
+    <details
       id={guide.id}
       lang={guide.lang}
       translate="no"
-      aria-labelledby={`${guide.id}-title`}
-      className="space-y-4 rounded-2xl border border-mirai-panel bg-white p-5 text-base leading-relaxed text-mirai-text [&:is([lang=ko],[lang=ja])]:[word-break:keep-all] [overflow-wrap:anywhere]"
+      className="rounded-2xl border border-mirai-panel bg-white text-base leading-relaxed text-mirai-text [&:is([lang=ko],[lang=ja])]:[word-break:keep-all] [overflow-wrap:anywhere]"
     >
-      <h2 id={`${guide.id}-title`} className="text-xl font-bold text-black">
-        <WithReadings text={guide.name} />
-      </h2>
-      <p className="font-bold">
-        <WithReadings text={guide.lead} />
-      </p>
-      <TextList items={guide.about} />
+      <summary className={FOLD_SUMMARY_GIST_CLASS}>
+        <h2 className="text-xl font-bold text-black">
+          <WithReadings text={guide.name} />
+        </h2>
+        <span className="row-span-2">
+          <FoldMark
+            openLabel={<WithReadings text={guide.openLabel} />}
+            closeLabel={<WithReadings text={guide.closeLabel} />}
+          />
+        </span>
+        <span>
+          <WithReadings text={guide.lead} />
+        </span>
+      </summary>
+      <div className="space-y-4 px-5 pb-5">
+        <TextList items={guide.about} />
 
-      <h3 className="pt-2 text-lg font-bold text-black">
-        <WithReadings text={guide.howToTitle} />
-      </h3>
-      <p>
-        <WithReadings text={guide.howToLead} />
-      </p>
-      <TextList items={guide.steps} />
+        <h3 className="pt-2 text-lg font-bold text-black">
+          <WithReadings text={guide.howToTitle} />
+        </h3>
+        <p>
+          <WithReadings text={guide.howToLead} />
+        </p>
+        <TextList items={guide.steps} />
 
-      <h3 className="pt-2 text-lg font-bold text-black">
-        <WithReadings text={guide.cautionTitle} />
-      </h3>
-      <TextList items={guide.cautions} />
+        <h3 className="pt-2 text-lg font-bold text-black">
+          <WithReadings text={guide.cautionTitle} />
+        </h3>
+        <TextList items={guide.cautions} />
 
-      <ul className="pt-2">
-        <li>
-          <Link href={routes.home()} className={linkClass}>
-            <ChevronRight className="size-4 shrink-0" aria-hidden />
-            <WithReadings text={guide.topLabel} />
-          </Link>
-        </li>
-        <li>
-          <Link href={routes.contact()} className={linkClass}>
-            <ChevronRight className="size-4 shrink-0" aria-hidden />
-            <WithReadings text={guide.contactLabel} />
-          </Link>
-        </li>
-        <li>
-          <a
-            href={CITY_LANGUAGE_PAGE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className={linkClass}
-          >
-            <ExternalLink className="size-4 shrink-0" aria-hidden />
-            <span>
-              <WithReadings text={guide.cityLabel} />
-              <span className="sr-only">
-                <WithReadings text={guide.newTabNote} />
+        <ul className="pt-2">
+          <li>
+            <Link href={routes.home()} className={linkClass}>
+              <ChevronRight className="size-4 shrink-0" aria-hidden />
+              <WithReadings text={guide.topLabel} />
+            </Link>
+          </li>
+          <li>
+            <Link href={routes.contact()} className={linkClass}>
+              <ChevronRight className="size-4 shrink-0" aria-hidden />
+              <WithReadings text={guide.contactLabel} />
+            </Link>
+          </li>
+          <li>
+            <a
+              href={CITY_LANGUAGE_PAGE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={linkClass}
+            >
+              <ExternalLink className="size-4 shrink-0" aria-hidden />
+              <span>
+                <WithReadings text={guide.cityLabel} />
+                <span className="sr-only">
+                  <WithReadings text={guide.newTabNote} />
+                </span>
               </span>
-            </span>
-          </a>
-        </li>
-      </ul>
-    </section>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
   );
 }
 
@@ -119,22 +129,8 @@ export function LanguagesPage() {
       description="このサイトの説明と、ブラウザの翻訳で読む方法を、英語・中国語・韓国語・やさしい日本語で書いています。"
       className="pt-40 md:pt-12"
     >
-      <div className="space-y-6">
-        <nav aria-label="言葉を選ぶ">
-          <ul className="flex flex-wrap gap-2">
-            {LANGUAGE_GUIDES.map((guide) => (
-              // lang は li に付ける（中の a に付けると、li ごとふりがなの対象になる）
-              <li key={guide.id} lang={guide.lang} translate="no">
-                <a
-                  href={`#${guide.id}`}
-                  className={`inline-flex min-h-11 items-center rounded-full px-4 font-bold ${PRESS_CLASS}`}
-                >
-                  <WithReadings text={guide.name} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <FoldMemory />
+      <div className="space-y-4">
         {LANGUAGE_GUIDES.map((guide) => (
           <GuideSection key={guide.id} guide={guide} />
         ))}

@@ -6,6 +6,7 @@ import {
   FOLD_SUMMARY_GIST_CLASS,
   FoldMark,
 } from "@/components/fold-mark";
+import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
@@ -15,6 +16,7 @@ import { ThemeLabelText } from "../../client/components/theme-label-text";
 import { buildUpcomingCalendar } from "../../shared/utils/upcoming-calendar";
 import {
   countChanges,
+  describeMonth,
   type UpcomingChangeDay,
   type UpcomingChangeMonth,
 } from "../../shared/utils/upcoming-changes";
@@ -49,6 +51,7 @@ export function UpcomingChangesView({
 }) {
   return (
     <div className="flex flex-col gap-8">
+      <FoldMemory />
       <div className="flex flex-col gap-3">
         <h1 className="text-2xl font-bold">これから変わること</h1>
         <p className="leading-relaxed">
@@ -71,22 +74,32 @@ export function UpcomingChangesView({
           今は、これから始まる予定の議案はありません。
         </p>
       ) : (
-        months.map((month) => (
-          <section
-            key={month.key}
-            aria-labelledby={upcomingMonthId(month.key)}
-            className="flex flex-col gap-4"
-          >
-            <h2
+        <div className="flex flex-col gap-3">
+          {/* いちばん近い月だけ開いておく。ほかの月は、図の月を押しても開く */}
+          {months.map((month, i) => (
+            <details
+              key={month.key}
               id={upcomingMonthId(month.key)}
-              tabIndex={-1}
-              className="text-lg font-bold"
+              open={i === 0}
+              className="rounded-2xl border border-mirai-panel bg-white"
             >
-              {month.label}
-            </h2>
-            <ChangeDays days={month.days} />
-          </section>
-        ))
+              <summary className={FOLD_SUMMARY_GIST_CLASS}>
+                <h2 className="text-lg font-bold">
+                  <Phrased text={month.label} />
+                </h2>
+                <span className="row-span-2">
+                  <FoldMark />
+                </span>
+                <span className="text-sm text-mirai-text">
+                  <Phrased text={describeMonth(month)} />
+                </span>
+              </summary>
+              <div className="flex flex-col gap-4 px-3 pb-4">
+                <ChangeDays days={month.days} />
+              </div>
+            </details>
+          ))}
+        </div>
       )}
       {months.length > 1 && (
         <JumpBackLink targetId={UPCOMING_CALENDAR_ID}>
@@ -101,7 +114,10 @@ export function UpcomingChangesView({
 function RecentChanges({ months }: { months: UpcomingChangeMonth[] }) {
   const total = months.reduce((sum, m) => sum + countChanges(m), 0);
   return (
-    <details className="rounded-2xl border border-mirai-panel bg-white">
+    <details
+      id="recent-changes"
+      className="rounded-2xl border border-mirai-panel bg-white"
+    >
       <summary className={FOLD_SUMMARY_GIST_CLASS}>
         <h2 className="text-lg font-bold">
           <IconLabel icon={History}>
@@ -120,7 +136,11 @@ function RecentChanges({ months }: { months: UpcomingChangeMonth[] }) {
           <Phrased text="始まる日付が議案に書かれているものだけです。「公布の日から」のものなどは、入っていません。" />
         </p>
         {months.map((month) => (
-          <details key={month.key} className="border-t border-mirai-border">
+          <details
+            key={month.key}
+            id={`recent-${month.key}`}
+            className="border-t border-mirai-border"
+          >
             <summary className={FOLD_SUMMARY_CLASS}>
               <h3 className="py-2">
                 <Phrased text={month.label} />
