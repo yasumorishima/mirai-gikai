@@ -5,6 +5,10 @@ import { Container } from "@/components/layouts/container";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
 import type { CouncilSession } from "../../shared/types";
+import type {
+  NextPlenary,
+  ScheduleSessionView,
+} from "../../shared/utils/council-schedule";
 import {
   daysUntilEnd,
   formatSessionPeriodWithDots,
@@ -13,6 +17,13 @@ import {
 
 type CurrentCouncilSessionProps = {
   session: CouncilSession | null;
+  /**
+   * 市の予定で開会中の回。会期（session）は議案のページから取り込むので、
+   * 初日に議案がまだ載っていないと無い。そのときに「閉会中」と出さないために使う
+   */
+  scheduledSession: ScheduleSessionView | null;
+  /** いちばん近い本会議の日（まだ載っていなければ null） */
+  nextPlenary: NextPlenary | null;
   /** カードの上に出すもの（トップの、いろいろな言葉での案内と天気の帯） */
   above?: ReactNode;
 };
@@ -27,9 +38,18 @@ type CurrentCouncilSessionProps = {
  * 「開会中／閉会中」は押すと市会の日程のページが開く（いつ開いて閉じるかが分かるように。横浜版だけ）。
  */
 export function CurrentCouncilSession({
-  session,
+  session: recorded,
+  scheduledSession,
+  nextPlenary,
   above,
 }: CurrentCouncilSessionProps) {
+  const session =
+    recorded ??
+    (scheduledSession && {
+      name: scheduledSession.name,
+      start_date: scheduledSession.start,
+      end_date: scheduledSession.periodUnknown ? null : scheduledSession.end,
+    });
   const inSession = session !== null;
   const left = session ? daysUntilEnd(session.end_date, todayInJapan()) : null;
 
@@ -87,6 +107,22 @@ export function CurrentCouncilSession({
           {inSession && left !== null && left >= 0 && (
             <p className="text-sm font-bold text-black">
               {left === 0 ? "今日が最終日です" : `閉会まであと${left}日`}
+            </p>
+          )}
+          {nextPlenary && (
+            <p className="text-sm font-bold text-black">
+              {nextPlenary.daysLeft === 0 ? (
+                "今日は本会議の日です"
+              ) : (
+                <>
+                  <span className="inline-block">
+                    {`次の本会議は${nextPlenary.dateLabel}`}
+                  </span>
+                  <span className="inline-block">
+                    {`・あと${nextPlenary.daysLeft}日`}
+                  </span>
+                </>
+              )}
             </p>
           )}
         </div>

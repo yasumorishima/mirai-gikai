@@ -1,13 +1,27 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { announceRubyChange } from "./init-rubyful";
 import { RubyfulInitializer } from "./initializer";
 
 const RUBY = '<ruby>横浜<rt class="rubyful-rt">よこはま</rt></ruby>';
+const scripts = () =>
+  document.querySelectorAll('script[src*="rubyful"], link[href*="rubyful"]');
 const main = () => document.querySelector("main") as HTMLElement;
 
 describe("RubyfulInitializer", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("使わない人には部品を読み込まず、オンにしたときに読み込む", () => {
+    document.body.innerHTML = "<main><p>横浜市</p></main>";
+    render(<RubyfulInitializer />);
+    expect(scripts()).toHaveLength(0);
+
+    localStorage.setItem("rubyful-enabled", "true");
+    act(() => announceRubyChange(true));
+    expect(scripts().length).toBeGreaterThan(0);
+  });
+
   afterEach(() => {
     act(() => announceRubyChange(true));
     cleanup();

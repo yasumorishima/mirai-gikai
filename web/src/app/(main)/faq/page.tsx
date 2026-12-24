@@ -173,6 +173,21 @@ const faqs: FaqItem[] = [
     ),
   },
   {
+    question: "市会の会議は、だれでも見られますか？",
+    answer: (
+      <>
+        <Phrased text="はい。本会議も委員会も、インターネットの中継で見たり、会場で聞いたり（傍聴）できます。本会議の見かたは、" />
+        <Link
+          href={routes.watchCouncil()}
+          className="underline underline-offset-2"
+        >
+          本会議を見るには
+        </Link>
+        <Phrased text="をご覧ください。" />
+      </>
+    ),
+  },
+  {
     question: "ふりがな（ルビ）はどのようにふっているのですか？",
     answer: (
       <>
