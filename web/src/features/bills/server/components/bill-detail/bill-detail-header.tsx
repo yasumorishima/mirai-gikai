@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { buildSessionBreadcrumb } from "@/features/council-sessions/shared/utils/session-breadcrumb";
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
@@ -31,6 +32,8 @@ interface BillDetailHeaderProps {
   starts?: BillStart[];
   /** 場所のある区（要約に書かれたものだけ） */
   wards?: readonly string[];
+  /** 今の詳しさ。変わる文の所を、切り替えたときに作り直すための key */
+  difficulty: DifficultyLevelEnum;
 }
 
 export async function BillDetailHeader({
@@ -40,6 +43,7 @@ export async function BillDetailHeader({
   opinionCount,
   starts = [],
   wards = [],
+  difficulty,
 }: BillDetailHeaderProps) {
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
@@ -85,7 +89,11 @@ export async function BillDetailHeader({
         className="px-4 pt-6 print:hidden"
       />
 
-      <div data-difficulty-content className="px-4 pt-4 mb-3">
+      <div
+        key={`title-${difficulty}`}
+        data-difficulty-content
+        className="px-4 pt-4 mb-3"
+      >
         {displayTitle && (
           <h1 data-read-aloud className="text-2xl font-bold mb-3">
             <Phrased text={displayTitle} />
@@ -111,7 +119,11 @@ export async function BillDetailHeader({
         <BillWards wards={wards} />
       </div>
 
-      <div data-difficulty-content className="px-4 pb-8">
+      <div
+        key={`summary-${difficulty}`}
+        data-difficulty-content
+        className="px-4 pb-8"
+      >
         {displaySummary && (
           <p data-read-aloud className="mb-4 leading-relaxed">
             <Phrased text={displaySummary} />

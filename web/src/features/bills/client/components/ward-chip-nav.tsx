@@ -26,7 +26,8 @@ export function WardChipNav({
   if (chips.length === 0) return null;
   return (
     <nav aria-label={heading}>
-      <details>
+      {/* 見出しが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない） */}
+      <details key={heading}>
         <summary className={FOLD_SUMMARY_CLASS}>
           <IconLabel icon={MapPin}>{heading}</IconLabel>
           <FoldMark />

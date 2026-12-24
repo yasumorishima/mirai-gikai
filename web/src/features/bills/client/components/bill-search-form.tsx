@@ -29,6 +29,11 @@ export function BillSearchForm({
         <input
           id="bill-search-q"
           type="search"
+          // 何も入れずに押したとき、ブラウザが欄を選んで知らせる（黙って何も起きないようにしない）
+          required
+          // 空白だけのときも知らせる
+          pattern=".*\S.*"
+          title="探したい言葉を入れてください"
           name="q"
           defaultValue={defaultValue}
           maxLength={SEARCH_QUERY_MAX_LENGTH}

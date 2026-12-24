@@ -8,16 +8,23 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   useTransition,
 } from "react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { SwitchLabel } from "@/components/ui/switch-label";
 import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { setDifficultyLevel } from "../../server/actions/set-difficulty-level";
 import type { DifficultyLevelEnum } from "../../shared/types";
 import { getDifficultyNoticeLines } from "../../shared/utils/difficulty-notice";
+import {
+  type ReadingPosition,
+  readReadingPosition,
+  restoreReadingPosition,
+} from "../utils/reading-position";
 
 interface DifficultySelectorProps {
   currentLevel: DifficultyLevelEnum;
@@ -51,6 +58,7 @@ export function DifficultySelector({
   const [isPending, startTransition] = useTransition();
   const [notice, setNotice] = useState<string[] | null>(null);
   const waitingForRefresh = useRef(false);
+  const readingPosition = useRef<ReadingPosition | null>(null);
   const noticeTimer = useRef<number | null>(null);
   const switchRef = useRef<HTMLButtonElement>(null);
   const noticeRef = useRef<HTMLDivElement>(null);
@@ -114,6 +122,14 @@ export function DifficultySelector({
     setSelectedLevel(currentLevel);
   }, [currentLevel]);
 
+  // 新しい文章に入れ替わったら、描く前に、読んでいた所を同じ高さに戻す
+  useLayoutEffect(() => {
+    if (isPending || !readingPosition.current) return;
+    const position = readingPosition.current;
+    readingPosition.current = null;
+    if (waitingForRefresh.current) restoreReadingPosition(position);
+  }, [isPending]);
+
   // 新しい文章が届いたら、変わった所を光らせて知らせる
   useEffect(() => {
     if (isPending || !waitingForRefresh.current) return;
@@ -146,6 +162,7 @@ export function DifficultySelector({
       if (scrollToTop) {
         window.scrollTo(0, 0);
       }
+      readingPosition.current = scrollToTop ? null : readReadingPosition();
       waitingForRefresh.current = true;
 
       // ページを読み直さず、文章だけ入れ替える（画面が上に飛ばない）
@@ -179,27 +196,32 @@ export function DifficultySelector({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="whitespace-nowrap text-sm font-bold" style={labelStyle}>
-        {label != null ? (
-          label
-        ) : (
-          <span>
-            {/* 文字を大きくしているときは、広い画面になるまで短く出す（ヘッダーに入りきらない） */}
-            <span className="hidden md:inline large-font:max-pc:hidden">
-              説明をもっと
+      <SwitchLabel htmlFor={`${uniqueId}-difficulty-toggle`}>
+        <span
+          className="whitespace-nowrap text-sm font-bold"
+          style={labelStyle}
+        >
+          {label != null ? (
+            label
+          ) : (
+            <span>
+              {/* 文字を大きくしているときは、広い画面になるまで短く出す（ヘッダーに入りきらない） */}
+              <span className="hidden md:inline large-font:max-pc:hidden">
+                説明をもっと
+              </span>
+              詳しく
             </span>
-            詳しく
-          </span>
-        )}
-      </span>
-      <Switch
-        ref={switchRef}
-        id={`${uniqueId}-difficulty-toggle`}
-        checked={selectedLevel === "hard"}
-        onCheckedChange={handleToggle}
-        disabled={isSaving || isPending}
-        aria-label="説明をもっと詳しく"
-      />
+          )}
+        </span>
+        <Switch
+          ref={switchRef}
+          id={`${uniqueId}-difficulty-toggle`}
+          checked={selectedLevel === "hard"}
+          onCheckedChange={handleToggle}
+          disabled={isSaving || isPending}
+          aria-label="説明をもっと詳しく"
+        />
+      </SwitchLabel>
       {/* 何が起きたかを文字でも出す（読み上げにも届く）。文ごとに改行する */}
       <div
         ref={noticeRef}

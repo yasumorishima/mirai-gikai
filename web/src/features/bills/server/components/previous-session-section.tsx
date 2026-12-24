@@ -3,6 +3,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { FoldMark } from "@/components/fold-mark";
 import { PRESS_CLASS } from "@/components/press-style";
+import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -47,7 +48,10 @@ export function PreviousSessionSection({
 
         <div className="flex flex-col gap-3 px-4 pb-4">
           {visibleBills.map((bill) => (
-            <Link key={bill.id} href={routes.billDetail(bill.id) as Route}>
+            <Link
+              key={billCardKey(bill)}
+              href={routes.billDetail(bill.id) as Route}
+            >
               <PhrasedCompactBillCard bill={bill} />
             </Link>
           ))}

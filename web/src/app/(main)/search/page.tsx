@@ -24,6 +24,7 @@ import {
   listPublishedBillsByWard,
   searchPublishedBills,
 } from "@/features/bills/server/loaders/search-published-bills";
+import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import {
   findWard,
   formatWardPlace,
@@ -216,7 +217,11 @@ export default async function SearchPage({ searchParams }: Props) {
         )}
 
         {result && result.total > 0 && (
-          <div className="flex flex-col gap-4">
+          <div
+            // 探すものか件数が変わったら、中を作り直す（ふりがなが付いた文字は React が書き換えられない）
+            key={[q, theme?.id, ward, year, result.total].join("\n")}
+            className="flex flex-col gap-4"
+          >
             {/* 「続きを見る」を押すと、画面とキーボードの位置をここへ移す（SearchPageNav） */}
             <p
               id="results"
@@ -238,7 +243,8 @@ export default async function SearchPage({ searchParams }: Props) {
               </p>
             )}
             {result.range.lastPage > 1 && (
-              <p className="text-sm text-mirai-text">
+              // ページが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
+              <p key={result.range.page} className="text-sm text-mirai-text">
                 {`新しい順に、${result.range.from.toLocaleString()}〜${result.range.to.toLocaleString()}件目を出しています（全${result.range.lastPage}ページの${result.range.page}ページ目）。`}
                 {q && "言葉を足すと絞れます（例：保育 料金）。"}
               </p>
@@ -255,7 +261,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 )}
                 <ul className="flex flex-col gap-3">
                   {group.bills.map((bill) => (
-                    <li key={bill.id}>
+                    <li key={billCardKey(bill)}>
                       <Link href={routes.billDetail(bill.id)}>
                         <PhrasedCompactBillCard
                           bill={bill}

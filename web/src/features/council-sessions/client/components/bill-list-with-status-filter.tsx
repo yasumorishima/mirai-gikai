@@ -15,6 +15,7 @@ import type {
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
+import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import { sortTagsByOrder } from "@/features/bills/shared/utils/theme-chips";
 import {
   filterBillsByStatus,
@@ -303,10 +304,12 @@ export function BillListWithStatusFilter({
           {filteredBills.length > 0 && (
             <div className="flex flex-col gap-3">
               {filteredBills.map((bill) => (
-                <Link key={bill.id} href={`/bills/${bill.id}`}>
+                <Link
+                  // 会派の賛否の一行もカードの中の文なので、外側のこの key に足す
+                  key={`${billCardKey(bill)}\n${activePick?.notes?.[bill.id] ?? ""}`}
+                  href={`/bills/${bill.id}`}
+                >
                   <CompactBillCard
-                    // 一行が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
-                    key={activePick?.notes?.[bill.id] ?? ""}
                     bill={
                       activePick?.notes?.[bill.id]
                         ? {
@@ -335,7 +338,10 @@ export function BillListWithStatusFilter({
               </div>
               <div className="flex flex-col gap-3">
                 {filteredComingSoon.map((bill) => (
-                  <Card key={bill.id} className="border border-mirai-panel">
+                  <Card
+                    key={`${bill.id}\n${bill.title}`}
+                    className="border border-mirai-panel"
+                  >
                     <CardContent className="flex items-center justify-between py-4 px-5">
                       <div className="flex flex-col gap-1 min-w-0">
                         <h4 className="font-bold text-base text-black leading-tight">

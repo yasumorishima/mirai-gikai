@@ -58,7 +58,7 @@ export function CurrentCouncilSession({
             <span className="whitespace-nowrap text-xl font-bold">本日は</span>
             <Link
               href={routes.schedule()}
-              className={`inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-3.5 border border-mirai-press-border text-base font-bold transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full py-1 pr-2.5 pl-3.5 border border-mirai-press-border text-base font-bold transition-colors ${
                 inSession
                   ? "bg-mirai-gradient text-black"
                   : "bg-mirai-press text-mirai-text hover:bg-mirai-press-hover"

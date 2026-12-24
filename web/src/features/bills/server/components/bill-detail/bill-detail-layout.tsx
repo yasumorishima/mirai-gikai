@@ -93,6 +93,7 @@ export async function BillDetailLayout({
           opinionCount={publicReportsResult.totalCount}
           starts={getBillStarts(bill.id)}
           wards={getBillWards(bill.id)}
+          difficulty={currentDifficulty}
         />
         <Container>
           {/* 議案ステータス進捗 */}
@@ -106,7 +107,10 @@ export async function BillDetailLayout({
             />
           </div>
 
-          <BillContent bill={bill} />
+          {/* 詳しさを切り替えたら作り直す（ふりがなが付いた文字を React が消そうとすると、ページが落ちる） */}
+          <div key={currentDifficulty}>
+            <BillContent bill={bill} />
+          </div>
         </Container>
       </BillDetailClient>
 

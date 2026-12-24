@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Switch } from "@/components/ui/switch";
+import { SwitchLabel } from "@/components/ui/switch-label";
 import {
   COLOR_SCHEME_STORAGE_KEY,
   type ColorScheme,
@@ -22,6 +23,7 @@ function apply(scheme: ColorScheme) {
 export function ColorSchemeToggle() {
   const [scheme, setScheme] = useState<ColorScheme>("light");
   const [ready, setReady] = useState(false);
+  const id = useId();
 
   // 開いた直後のスクリプトが付けた印に合わせる。ヘッダーにはスマホ用と
   // パソコン用のスイッチが別々にあるので、html の印が変わったら両方とも合わせる
@@ -52,17 +54,20 @@ export function ColorSchemeToggle() {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="whitespace-nowrap text-sm font-bold">暗く</span>
-      {/* 読むまでは同じ大きさの空きだけ置く（開いた直後にスイッチが動いて見えない） */}
-      {ready ? (
-        <Switch
-          checked={scheme === "dark"}
-          onCheckedChange={onChange}
-          aria-label="画面を暗くする"
-        />
-      ) : (
-        <span className="inline-block h-[1.5rem] w-10 shrink-0" aria-hidden />
-      )}
+      <SwitchLabel htmlFor={id}>
+        <span className="whitespace-nowrap text-sm font-bold">暗く</span>
+        {/* 読むまでは同じ大きさの空きだけ置く（開いた直後にスイッチが動いて見えない） */}
+        {ready ? (
+          <Switch
+            id={id}
+            checked={scheme === "dark"}
+            onCheckedChange={onChange}
+            aria-label="画面を暗くする"
+          />
+        ) : (
+          <span className="inline-block h-[1.5rem] w-10 shrink-0" aria-hidden />
+        )}
+      </SwitchLabel>
     </div>
   );
 }
