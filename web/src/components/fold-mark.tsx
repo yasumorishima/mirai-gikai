@@ -4,6 +4,10 @@ import { ChevronDown } from "lucide-react";
 export const FOLD_SUMMARY_CLASS =
   "flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-black big-text:flex-wrap big-text:py-2 [&::-webkit-details-marker]:hidden";
 
+/** 見出しと、閉じたままでも読める一言を左に、FoldMark（row-span-2 で包む）を右に置く <summary> */
+export const FOLD_SUMMARY_GIST_CLASS =
+  "grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-4 big-text:grid-cols-1 big-text:justify-items-start [&::-webkit-details-marker]:hidden";
+
 /**
  * 折りたたみ（<details>）の <summary> の右端に置く印。
  * 矢印だけでは押せると気づきにくいので、「開く」「閉じる」の文字を添える。

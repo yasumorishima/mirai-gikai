@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -32,6 +33,7 @@ import {
   type SessionPick,
 } from "../../shared/utils/session-pick";
 import { SESSION_RESULT_SELECT } from "../../shared/utils/session-result-event";
+import { countThemes, mostThemeNote } from "../../shared/utils/theme-counts";
 
 type Props = {
   bills: BillWithContent[];
@@ -52,6 +54,9 @@ function filterButtonClass(active: boolean) {
 }
 
 const NO_PICKS: SessionPick[] = [];
+
+/** これより多い一覧は、終わりに「しぼり込みへ戻る」を出す */
+const LONG_LIST = 8;
 
 function filterByTag<T extends { tags: BillTag[] }>(
   items: T[],
@@ -122,32 +127,53 @@ export function BillListWithStatusFilter({
     };
     window.addEventListener(SESSION_RESULT_SELECT, showList);
     // 戻る・進むで前の絞り込みに戻ったときも、テーマは外す（重なって 0 件にならないように）
-    const clearTag = () => setActiveTagId(null);
+    // 同じページの中の移動（「しぼり込みへ戻る」）でも起きるので、絞り込みが変わったときだけ
+    const clearTag = () => {
+      const pick = findSessionPick(
+        picks,
+        new URLSearchParams(window.location.search)
+      );
+      const key = pick ? `${pick.param}:${pick.value}` : "";
+      if (key !== shownKey.current) setActiveTagId(null);
+    };
     window.addEventListener("popstate", clearTag);
     return () => {
       window.removeEventListener(SESSION_RESULT_SELECT, showList);
       window.removeEventListener("popstate", clearTag);
     };
-  }, []);
+  }, [picks]);
 
   const uniqueTags = useMemo(
     () => sortTagsByOrder(getUniqueTags(bills, comingSoonBills), tagOrder),
     [bills, comingSoonBills, tagOrder]
   );
 
-  const filteredBills = useMemo(() => {
-    const byStatus = activePick
-      ? filterByIds(bills, activePick.bills)
-      : filterBillsByStatus(bills, activeStatusFilter);
-    return filterByTag(byStatus, activeTagId);
-  }, [bills, activeStatusFilter, activeTagId, activePick]);
+  const byStatus = useMemo(
+    () =>
+      activePick
+        ? {
+            bills: filterByIds(bills, activePick.bills),
+            comingSoon: filterByIds(comingSoonBills, activePick.bills),
+          }
+        : {
+            bills: filterBillsByStatus(bills, activeStatusFilter),
+            comingSoon: filterComingSoonByStatus(
+              comingSoonBills,
+              activeStatusFilter
+            ),
+          },
+    [bills, comingSoonBills, activeStatusFilter, activePick]
+  );
+  const filteredBills = filterByTag(byStatus.bills, activeTagId);
+  const filteredComingSoon = filterByTag(byStatus.comingSoon, activeTagId);
 
-  const filteredComingSoon = useMemo(() => {
-    const byStatus = activePick
-      ? filterByIds(comingSoonBills, activePick.bills)
-      : filterComingSoonByStatus(comingSoonBills, activeStatusFilter);
-    return filterByTag(byStatus, activeTagId);
-  }, [comingSoonBills, activeStatusFilter, activeTagId, activePick]);
+  // テーマの棒は、いまの結果での絞り込みの中で数える（押したあとの件数と合うように）
+  const themeCounts = useMemo(
+    () => countThemes([...byStatus.bills, ...byStatus.comingSoon], uniqueTags),
+    [byStatus, uniqueTags]
+  );
+  const maxThemeCount = Math.max(1, ...themeCounts.map((c) => c.count));
+  const themeNote = mostThemeNote(themeCounts);
 
   const themeRef = useRef<HTMLDetailsElement>(null);
   const activeTag = uniqueTags.find((tag) => tag.id === activeTagId);
@@ -253,13 +279,21 @@ export function BillListWithStatusFilter({
         >
           <summary className={FOLD_SUMMARY_CLASS}>
             {/* 言葉が変わったら外側ごと作り直す。ふりがなは外側の中身を書き換えるので、中だけ出し入れするとページが落ちる */}
-            <span key={activeTag?.id ?? "none"}>
+            <span key={activeTag?.id ?? themeNote ?? "none"}>
               テーマでしぼる
-              {activeTag && (
+              {activeTag ? (
                 <span className="block text-sm">
                   いま：
                   <ThemeLabelText label={activeTag.label} />
                 </span>
+              ) : (
+                themeNote && (
+                  <span className="block text-sm font-normal">
+                    {/* 「の19件」だけが次の行に落ちないように */}
+                    <span className="inline-block">いちばん多いのは</span>
+                    <span className="inline-block">{themeNote}</span>
+                  </span>
+                )
               )}
             </span>
             <FoldMark />
@@ -267,27 +301,54 @@ export function BillListWithStatusFilter({
           <div
             role="group"
             aria-label="テーマでしぼる"
-            className="flex flex-wrap gap-2 pt-1 pb-3"
+            className="flex flex-col gap-2 pt-1 pb-3"
           >
             <Button
               variant="outline"
               aria-pressed={activeTagId === null}
               onClick={() => selectTag(null)}
-              className={filterButtonClass(activeTagId === null)}
+              className={`${filterButtonClass(activeTagId === null)} self-start`}
             >
               すべてのテーマ
             </Button>
-            {uniqueTags.map((tag) => (
-              <Button
-                key={tag.id}
-                variant="outline"
-                aria-pressed={activeTagId === tag.id}
-                onClick={() => selectTag(tag.id)}
-                className={filterButtonClass(activeTagId === tag.id)}
-              >
-                <ThemeLabelText label={tag.label} />
-              </Button>
-            ))}
+            {/* 棒の長さで、どのテーマの議案が多い回かも分かるように */}
+            <div className="grid gap-2 md:grid-cols-2">
+              {themeCounts.map(({ tag, count }) => (
+                <Button
+                  // 件数が変わったら作り直す（ふりがなの付いた字を書き換えないように）
+                  key={`${tag.id}:${count}`}
+                  variant="outline"
+                  aria-pressed={activeTagId === tag.id}
+                  // 0 件のテーマは押しても何も出ない（選んでいるものは外せるように残す）
+                  disabled={count === 0 && activeTagId !== tag.id}
+                  onClick={() => selectTag(tag.id)}
+                  className={`flex h-auto min-h-14 flex-col items-stretch gap-1.5 rounded-xl px-3 py-2 text-left text-sm font-bold whitespace-normal ${
+                    activeTagId === tag.id
+                      ? PRESS_SELECTED_CLASS
+                      : count === 0
+                        ? "border-dashed border-mirai-border bg-white text-mirai-text-secondary disabled:opacity-100"
+                        : PRESS_CLASS
+                  }`}
+                >
+                  <span className="flex items-baseline justify-between gap-3">
+                    <ThemeLabelText label={tag.label} />
+                    <span className="shrink-0 tabular-nums">{count}件</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`block h-2 rounded-full ${
+                      activeTagId === tag.id
+                        ? "bg-primary-foreground forced-colors:bg-[HighlightText]"
+                        : "bg-mirai-mark forced-colors:bg-[ButtonText]"
+                    }`}
+                    style={{ width: `${(count / maxThemeCount) * 100}%` }}
+                  />
+                </Button>
+              ))}
+            </div>
+            <p className="text-xs text-mirai-text-secondary">
+              1つの議案に、テーマが2つ付いていることもあります。
+            </p>
           </div>
         </details>
       )}
@@ -371,6 +432,12 @@ export function BillListWithStatusFilter({
                 ))}
               </div>
             </div>
+          )}
+
+          {filteredBills.length + filteredComingSoon.length > LONG_LIST && (
+            <JumpBackLink targetId="session-bills">
+              しぼり込みへ戻る
+            </JumpBackLink>
           )}
         </>
       )}

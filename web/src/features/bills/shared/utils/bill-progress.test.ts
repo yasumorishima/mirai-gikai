@@ -273,8 +273,13 @@ describe("miniProgressLabel", () => {
 });
 
 describe("lastStepLabel", () => {
-  test("ふつうは段の文字のまま", () => {
-    expect(lastStepLabel("approved", null, "可決\n/否決")).toBe("可決\n/否決");
+  test("決まる前は段の文字のまま、決まったら結果だけ", () => {
+    expect(lastStepLabel("in_committee", null, "可決\n/否決")).toBe(
+      "可決\n/否決"
+    );
+    expect(lastStepLabel("approved", null, "可決\n/否決")).toBe("可決");
+    expect(lastStepLabel("rejected", null, "可決\n/否決")).toBe("否決");
+    expect(lastStepLabel("adopted", null, "可決\n/否決")).toBe("採択");
   });
 
   test("結果の言葉を差し替えたときはその言葉", () => {

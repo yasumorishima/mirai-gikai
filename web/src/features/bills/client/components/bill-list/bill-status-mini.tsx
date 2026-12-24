@@ -5,16 +5,8 @@ import {
   isStepDone,
   miniProgressLabel,
   miniResultLabel,
+  RESULT_LABELS,
 } from "../../../shared/utils/bill-progress";
-
-// 結果の段は、決まったら結果そのものを出す
-const RESULT_LABELS: Partial<Record<BillStatusEnum, string>> = {
-  approved: "可決",
-  rejected: "否決",
-  adopted: "採択",
-  partially_adopted: "趣旨採択",
-  reported: "了承",
-};
 
 /**
  * 議案カード用の、審議の進み具合の小さな図（議案ページの図を簡単にしたもの）

@@ -16,13 +16,16 @@ import { BillStatusProgress } from "../../../client/components/bill-detail/bill-
 import type { BillWithContent } from "../../../shared/types";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { decidedWithoutCommittee } from "../../../shared/utils/bill-vote-summary";
+import { findNeighborBills } from "../../../shared/utils/neighbor-bills";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
+import { getBillsByCouncilSession } from "../../loaders/get-bills-by-council-session";
 import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
+import { BillNeighbors } from "./bill-neighbors";
 import { BillOrdinanceHistory } from "./bill-ordinance-history";
 import { BillVoteCard } from "./bill-vote-card";
 
@@ -58,8 +61,19 @@ export async function BillDetailLayout({
     return null;
   });
 
+  // 同じ定例会の前後の議案（定例会の一覧と同じキャッシュ。読めなくてもページは出す）
+  const neighborsPromise = session
+    ? getBillsByCouncilSession(session.id)
+        .then((bills) => findNeighborBills(bills, bill.id))
+        .catch((e) => {
+          unstable_rethrow(e);
+          console.error("同じ定例会の議案を読めませんでした", e);
+          return null;
+        })
+    : null;
+
   // インタビュー機能が無効なら読まない（無効のときはインタビューの表が無いデータベースもある）
-  const [[interviewConfig, publicReportsResult], ordinanceHistory] =
+  const [[interviewConfig, publicReportsResult], ordinanceHistory, neighbors] =
     await Promise.all([
       siteConfig.features.aiInterview
         ? Promise.all([
@@ -71,6 +85,7 @@ export async function BillDetailLayout({
             { reports: [] as PublicInterviewReport[], totalCount: 0 },
           ] as const),
       ordinanceHistoryPromise,
+      neighborsPromise,
     ]);
 
   return (
@@ -139,6 +154,15 @@ export async function BillDetailLayout({
             <BillOrdinanceHistory
               ordinances={ordinanceHistory.ordinances}
               items={ordinanceHistory.items}
+            />
+          </div>
+        )}
+        {session && neighbors && (
+          <div className="my-8">
+            <BillNeighbors
+              sessionName={session.name}
+              sessionSlug={session.slug}
+              neighbors={neighbors}
             />
           </div>
         )}

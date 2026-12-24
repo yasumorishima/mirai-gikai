@@ -1,7 +1,7 @@
 import { ChartNoAxesColumn, ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
-import { FoldMark } from "@/components/fold-mark";
+import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -43,7 +43,7 @@ export function LatestSessionResults({ sessions, today }: Props) {
       className="rounded-2xl border border-mirai-panel bg-white"
     >
       <details>
-        <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 p-4 [&::-webkit-details-marker]:hidden">
+        <summary className={FOLD_SUMMARY_GIST_CLASS}>
           <h2 id="latest-results-heading" className="text-lg font-bold">
             <IconLabel icon={ChartNoAxesColumn}>
               <Phrased text={`${withWesternYear(session.name)}の結果`} />
