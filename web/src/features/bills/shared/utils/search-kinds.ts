@@ -80,9 +80,9 @@ export const SEARCH_KINDS: readonly SearchKindInfo[] = [
   },
   {
     kind: "opinion",
-    label: "意見書",
-    heading: "意見書の議案",
-    note: "市会が、国などに意見や要望を伝えるための議案です。",
+    label: "意見書・決議",
+    heading: "意見書と決議の議案",
+    note: "市会が、国などに意見を伝えたり（意見書）、市会としての考えを示したり（決議）するための議案です。",
   },
   {
     kind: "split",
@@ -101,14 +101,18 @@ export const findSearchKind = (
 ): SearchKindInfo | undefined => SEARCH_KINDS.find((k) => k.kind === value);
 
 /**
- * 議案の種類（1 つ）。絵を選ぶ種類（getBillKind）に無いものは、名前に「条例」があれば条例。
+ * 議案の種類（1 つ）。絵を選ぶ種類（getBillKind）に無いものは、名前が「決議」で終われば
+ * 意見書と同じ仲間、「条例」があれば条例。
  * どれでもなければ null
  */
 export function kindOfBill(bill: {
   name: string;
   bill_number: string | null;
 }): Exclude<SearchKind, "split"> | null {
-  return getBillKind(bill) ?? (bill.name.includes("条例") ? "ordinance" : null);
+  const kind = getBillKind(bill);
+  if (kind) return kind;
+  if (bill.name.endsWith("決議")) return "opinion";
+  return bill.name.includes("条例") ? "ordinance" : null;
 }
 
 /** その種類に入るか。賛否が分かれたかは、賛否の記録から見る */

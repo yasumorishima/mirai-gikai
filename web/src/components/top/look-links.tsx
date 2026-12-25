@@ -23,7 +23,7 @@ export function LookLinks() {
           <div
             role="listitem"
             key={href}
-            className="flex last:odd:col-span-full md:last:odd:col-auto"
+            className="flex last:odd:col-span-full md:last:odd:col-auto md:last:nth-[3n+1]:col-span-full"
           >
             <Link
               href={href}

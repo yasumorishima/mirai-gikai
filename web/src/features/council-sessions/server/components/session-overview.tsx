@@ -61,7 +61,7 @@ export function SessionOverviewView({
               </span>
             </summary>
             {/* 中の Link が働くように li にしない（ふりがなが li の中身を書き換える） */}
-            <div role="list" className="flex flex-col gap-2 px-3 pb-4">
+            <div role="list" className="flex flex-col gap-2 px-3 pb-2">
               {year.sessions.map((session) => (
                 <div
                   role="listitem"
@@ -71,6 +71,20 @@ export function SessionOverviewView({
                   <SessionRow session={session} max={max} />
                 </div>
               ))}
+            </div>
+            <div className="flex flex-col gap-1 px-3 pb-4">
+              <Link
+                href={
+                  routes.years(
+                    Number(withWesternYear(year.year).match(/\d{4}/)?.[0])
+                  ) as Route
+                }
+                className="flex min-h-11 items-center self-start px-1 text-base font-bold text-primary-accent underline underline-offset-4 print:hidden"
+              >
+                <span>
+                  <Phrased text={`${year.year}をまとめて見る`} />
+                </span>
+              </Link>
               {year.year === "令和元年" && (
                 <p className="px-1 text-sm">
                   <Phrased text="令和元年は5月の定例会からの数です。" />
@@ -84,7 +98,7 @@ export function SessionOverviewView({
   );
 }
 
-function SessionRow({
+export function SessionRow({
   session,
   max,
 }: {

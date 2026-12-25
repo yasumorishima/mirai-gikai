@@ -35,6 +35,10 @@ export const primaryLinks: FooterLink[] = [
     href: routes.upcomingChanges(),
   },
   {
+    label: "1年の市会",
+    href: routes.years(),
+  },
+  {
     label: "これまでの定例会",
     href: routes.sessions(),
   },

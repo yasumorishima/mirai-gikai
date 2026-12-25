@@ -10,6 +10,9 @@ import {
 
 const all = contracts as readonly Contract[];
 
+/** 決めたときの額・期限と、あとで変えたもの */
+export const getContracts = (): readonly Contract[] => all;
+
 /** 期限の早い順 */
 export const getWorks = (): Work[] => all.map(toWork);
 
