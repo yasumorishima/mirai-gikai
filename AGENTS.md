@@ -13,7 +13,7 @@
 | データの正 | このリポジトリの `data/yokohama/sessions/*.json`（会期と議案）と `data/yokohama/contents/<会期>/<議案>.{normal,hard}.md`（要約）と `data/yokohama/votes/<会期>.json`（会派ごとの賛否・令和2年第3回から・市の賛否一覧の PDF から `scrape-votes` で取り込む）。取り込みと整形は `packages/yokohama-data` |
 | DB | Neon（Data API＝PostgREST）。`sync_neon.yml` が `data/yokohama` の変更を push のたびに反映する。DB を手で書き換えない |
 | 取り込み | `scrape_yokohama.yml`（毎日）が市のサイトから会期・議案を読み、bot の PR を出す |
-| 要約 | `summarize_yokohama.yml`（毎日と `data/yokohama/sessions` への push・件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |
+| 要約 | `summarize_yokohama.yml`（新しい議案の PR か要約の PR を merge したときの push と手動だけ。時間では動かさない・1 回の件数は Variables の `SUMMARY_DAILY_LIMIT`）が議案 PDF から Claude API で要約を書き、PR を出す。merge すると公開。API キーは置かず ID 連携。費用の上限は workflow 冒頭のコメント |
 | 問い合わせ | サイトの `/contact` → GitHub App が非公開の受け取り用リポジトリに Issue を立てる |
 | 天気 | トップの帯（`web/src/features/weather`）。横浜駅の位置の予報を Open-Meteo（無料・鍵なし）からサーバーで読み、30 分キャッシュ。読めないときは帯を出さない。止めると今日・明日・明後日のカードを出し、押した日の 6〜21 時の 3 時間ごとを出す。雪は雪だるま、みぞれ（同じ 1 時間に雨と雪＝`toSleetCode` で WMO 68）は雪だるま＋雨粒の自前 SVG |
 

@@ -14,7 +14,7 @@ interface SummaryProgressSectionProps {
 }
 
 /**
- * 要約の進み具合（トップページ）。要約は新しい定例会から順に毎日足している
+ * 要約の進み具合（トップページ）。要約は新しい定例会から順に足している
  */
 export function SummaryProgressSection({
   progress,
@@ -125,7 +125,7 @@ function Explanation({ progress }: { progress: SummaryProgress }) {
                 ? `${withWesternYear(completeSinceName)}以降の議案には、すべて要約があります。`
                 : "") +
               (inProgress
-                ? `いまは${withWesternYear(inProgress.name)}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に毎日足していきます。`
+                ? `いまは${withWesternYear(inProgress.name)}の議案の要約を作っています（${inProgress.total}件中${inProgress.done}件）。それより前の定例会も、新しいものから順に足していきます。`
                 : "")
             }
           />

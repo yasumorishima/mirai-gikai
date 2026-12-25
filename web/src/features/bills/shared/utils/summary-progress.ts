@@ -1,6 +1,6 @@
 /**
  * 要約の進み具合（トップページに出す）。
- * 要約は新しい定例会から順に毎日足していく（要約 normal・hard がそろった議案だけが published）。
+ * 要約は新しい定例会から順に足していく（要約 normal・hard がそろった議案だけが published）。
  */
 
 export type SessionForProgress = {
