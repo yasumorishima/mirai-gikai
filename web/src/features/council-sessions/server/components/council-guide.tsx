@@ -17,8 +17,12 @@ import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
+import { getAllBillVotes } from "@/features/bills/server/loaders/get-bill-votes";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { countVoteShare } from "../../shared/utils/vote-totals";
+import { getPetitionResults } from "../loaders/get-session-results";
+import { Mark, MarkLegend } from "./session-results-summary";
 
 type Step = {
   icon: LucideIcon;
@@ -158,6 +162,8 @@ export function CouncilGuide() {
         </p>
       </section>
 
+      <VoteShare />
+
       <details
         id="guide-petition"
         className="rounded-2xl border border-mirai-panel bg-white"
@@ -175,6 +181,7 @@ export function CouncilGuide() {
         </summary>
         <div className="flex flex-col gap-4 px-4 pb-4">
           <Steps steps={PETITION_STEPS} />
+          <PetitionResults />
           <GuideLink
             href={routes.searchByKind("petition")}
             icon={Search}
@@ -195,13 +202,78 @@ export function CouncilGuide() {
           icon={Tv}
           label="本会議を見る方法"
         />
-        <GuideLink
-          href={routes.searchByKind("split")}
-          icon={Hand}
-          label="賛否が分かれた議案を見る"
-        />
       </nav>
     </div>
+  );
+}
+
+/** 本会議の採決が全会一致だったかを、100 件にちぢめた印で見せる */
+function VoteShare() {
+  const { voted, split, splitPer100 } = countVoteShare(getAllBillVotes());
+  return (
+    <section
+      aria-labelledby="guide-votes"
+      className="flex break-inside-avoid flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4 md:p-6"
+    >
+      <h2 id="guide-votes" className="text-lg font-bold">
+        <Phrased text="賛否がそろう議案は、どのくらい？" />
+      </h2>
+      <p className="leading-relaxed">
+        <Phrased
+          text={`議案100件あたりにすると、全会一致が${100 - splitPer100}件、そうでないものが${splitPer100}件です。`}
+        />
+      </p>
+      <div
+        aria-hidden="true"
+        className="grid w-fit grid-cols-10 gap-2 md:grid-cols-20"
+      >
+        {Array.from({ length: 100 }, (_, i) => (
+          <Mark key={`mark-${i + 1}`} split={i >= 100 - splitPer100} />
+        ))}
+      </div>
+      <div className="flex flex-col gap-1.5 text-sm text-mirai-text">
+        <MarkLegend otherLabel="全会一致の議案" />
+        <p>
+          <Phrased
+            text={`会派ごとの賛否の記録がある、令和2年9月からの${voted.toLocaleString()}件を数えました。反対があったのは${split.toLocaleString()}件です。請願は入れていません。`}
+          />
+        </p>
+      </div>
+      <GuideLink
+        href={routes.searchByKind("split")}
+        icon={Hand}
+        label="賛否が分かれた議案と請願を見る"
+      />
+    </section>
+  );
+}
+
+/** これまでの請願の結果。棒は同じ物差し */
+function PetitionResults() {
+  const rows = getPetitionResults();
+  const max = Math.max(1, ...rows.map((r) => r.count));
+  return (
+    <section className="flex break-inside-avoid flex-col gap-2">
+      <h3 className="font-bold">これまでの請願の結果</h3>
+      <dl className="flex flex-col gap-2">
+        {rows.map(({ label, count }) => (
+          <div key={label} className="flex flex-wrap justify-between gap-x-3">
+            <dt>{label}</dt>
+            <dd className="font-bold">{`${count.toLocaleString()}件`}</dd>
+            {/* dl の中には dt と dd しか置けない */}
+            <dd aria-hidden="true" className="mt-1 h-3 w-full">
+              <span
+                className="block h-full rounded-r-full bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+                style={{ width: `${Math.max((count / max) * 100, 1)}%` }}
+              />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-sm text-mirai-text-secondary">
+        <Phrased text="令和元年からの、結果が出た請願を数えました。" />
+      </p>
+    </section>
   );
 }
 

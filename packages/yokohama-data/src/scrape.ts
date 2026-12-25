@@ -16,6 +16,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeBillVotes } from "./bill-votes";
+import { writeBudgets } from "./budgets";
 import {
   mergePeriods,
   parsePastPeriods,
@@ -153,6 +154,12 @@ async function main() {
     summary.push(await writeSessionResults());
   } catch (e) {
     errors.push(`結果のまとめ: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  try {
+    // 予算の議案が可決されると、サイトの「市のお金」に載る（budgets.json）
+    summary.push(await writeBudgets());
+  } catch (e) {
+    errors.push(`市の予算: ${e instanceof Error ? e.message : String(e)}`);
   }
   try {
     summary.push(await scrapeSchedule());

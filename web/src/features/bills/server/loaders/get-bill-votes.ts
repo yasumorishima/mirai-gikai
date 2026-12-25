@@ -15,6 +15,10 @@ export function getBillVotes(billId: string): BillVote[] {
   return votes ? orderVotes(votes) : [];
 }
 
+/** 賛否の記録がある議案の全部の採決 */
+export const getAllBillVotes = (): BillVote[][] =>
+  Object.values(billVotes as Record<string, BillVote[]>);
+
 /** 本会議の採決で、賛成と反対の両方があった議案か（賛否の記録が無ければ false） */
 export const isSplitVote = (billId: string): boolean =>
   oppositionNote(getBillVotes(billId)) !== null;

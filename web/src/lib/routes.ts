@@ -128,6 +128,9 @@ export const routes = {
   /** 市のお金（予算の図）。year は年度（西暦）。無しはいちばん新しい年度 */
   money: (year?: number) =>
     (year ? `/money?year=${year}` : "/money") as "/money" | `/money?${string}`,
+  /** 「市のお金」の中の、使うお金の図・途中で変えた分・ほかの会計 */
+  moneyPart: (year: number, part: "spending" | "changes" | "accounts") =>
+    `/money?year=${year}#money-${part}` as const,
   /** しおりをはさんだ議案 */
   savedBills: () => "/saved" as const,
   faq: () => "/faq" as const,

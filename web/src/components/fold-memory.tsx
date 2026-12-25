@@ -4,6 +4,14 @@ import { useEffect, useLayoutEffect } from "react";
 
 const STATE_KEY = "openFolds";
 
+/** KEEP_FOLDS のリンクを押したときに開いていた折りたたみ（次のページで 1 回だけ使う） */
+let kept: string[] | null = null;
+
+const openIds = () =>
+  folds()
+    .filter((fold) => fold.open)
+    .map((fold) => fold.id);
+
 const folds = () =>
   Array.from(document.querySelectorAll<HTMLDetailsElement>("details[id]"));
 
@@ -22,10 +30,15 @@ function foldOfHash(hash: string): HTMLDetailsElement | null {
 export function FoldMemory() {
   // 戻ったときの位置合わせより先に開く
   useLayoutEffect(() => {
+    const carried = kept;
+    kept = null;
     const saved: unknown = window.history.state?.[STATE_KEY];
     if (Array.isArray(saved)) {
       for (const fold of folds()) fold.open = saved.includes(fold.id);
       return;
+    }
+    for (const fold of folds()) {
+      if (carried?.includes(fold.id)) fold.open = true;
     }
     const target = foldOfHash(window.location.hash);
     if (target) target.open = true;
@@ -37,10 +50,7 @@ export function FoldMemory() {
     const save = () => {
       const { state } = window.history;
       if (!state) return;
-      const open = folds()
-        .filter((fold) => fold.open)
-        .map((fold) => fold.id);
-      window.history.replaceState({ ...state, [STATE_KEY]: open }, "");
+      window.history.replaceState({ ...state, [STATE_KEY]: openIds() }, "");
     };
     const onToggle = (event: Event) => {
       if (event.target instanceof HTMLDetailsElement && event.target.id) save();
@@ -54,6 +64,7 @@ export function FoldMemory() {
       if (!link.getAttribute("href")?.startsWith("#")) {
         // ほかのページへ移る前に、もう一度残す（「詳しく」の切り替えなどで消えていることがある）
         save();
+        kept = link.hasAttribute("data-keep-folds") ? openIds() : null;
         return;
       }
       const target = foldOfHash(link.hash);

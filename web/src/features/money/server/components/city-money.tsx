@@ -1,18 +1,32 @@
-import { ArrowRight, Coins, FileText, HandCoins, Pointer } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarSync,
+  Coins,
+  FileText,
+  HandCoins,
+  Pointer,
+  Wallet,
+} from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { KEEP_FOLDS } from "@/components/keep-folds";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import {
+  type AccountGroup,
   type Budget,
+  type BudgetChange,
   type BudgetGroup,
+  comparableBudget,
   fiscalYearName,
+  formatDiff,
   formatOku,
+  groupAccounts,
   groupRows,
   INCOME_GROUPS,
   SPENDING_GROUPS,
@@ -32,6 +46,18 @@ export function CityMoney({
   const year = fiscalYearName(budget.fiscalYear);
   const spending = groupRows(budget.spending, SPENDING_GROUPS, budget.total);
   const income = groupRows(budget.income, INCOME_GROUPS, budget.total);
+  // 前の年度との差（表の分け方が変わった年度は出さない）
+  const before = comparableBudget(budgets, budget);
+  const yenBefore =
+    before &&
+    new Map(
+      [
+        ...groupRows(before.spending, SPENDING_GROUPS, before.total),
+        ...groupRows(before.income, INCOME_GROUPS, before.total),
+      ].map((g) => [g.label, g.yen])
+    );
+  const hasBefore = budgets.some((b) => b.fiscalYear === budget.fiscalYear - 1);
+  const accounts = groupAccounts(budget.accounts);
   return (
     // 年度が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
     <div key={budget.fiscalYear} className="flex flex-col gap-6">
@@ -56,9 +82,15 @@ export function CityMoney({
           <p className="text-3xl font-bold">{formatOku(budget.total)}</p>
           <p className="text-sm text-mirai-text">
             <Phrased text="右の数は、全体を1万円とすると、そのうちいくらになるかです。" />
+            {before && (
+              <Phrased text="「前の年度との差」は、年度の初めの予算どうしの差です。仕事の量だけでなく、貸し借りするお金の額や、担当する局の変更でも変わります。" />
+            )}
+            {!before && hasBefore && (
+              <Phrased text="この年度は、市の組織と表の分け方が変わったので、前の年度との差は出していません。" />
+            )}
           </p>
         </div>
-        <Groups groups={spending} />
+        <Groups groups={spending} yenBefore={yenBefore} />
         <JumpBackLink targetId={YEARS_ID}>年度を選び直す</JumpBackLink>
       </section>
 
@@ -83,9 +115,12 @@ export function CityMoney({
           </span>
         </summary>
         <div className="px-4 pb-4 md:px-6">
-          <Groups groups={income} />
+          <Groups groups={income} yenBefore={yenBefore} />
         </div>
       </details>
+
+      {budget.changes.length > 0 && <Changes budget={budget} year={year} />}
+      {accounts.length > 0 && <Accounts groups={accounts} year={year} />}
 
       <Link
         href={routes.billDetail(budget.billId)}
@@ -117,10 +152,16 @@ export function CityMoney({
           <ul className="flex list-disc flex-col gap-1 pl-5">
             <li>議案の表の額を、このサイトで近い仕事どうしにまとめました。</li>
             <li>
-              年度の初めの予算です。途中で変えた分（補正予算）は入っていません。
+              上の「何に使うか」「どこから入るか」は、年度の初めの予算です。途中で変えた分（補正予算）は入っていません。
             </li>
             <li>
-              国民健康保険や水道、市営バス・地下鉄などは別の会計なので、入っていません。
+              国民健康保険や水道、市営バス・地下鉄などは別の会計なので、上の2つの図には入っていません。
+            </li>
+            <li>
+              水道・下水道・市営バス・地下鉄・病院などの額は、日々の運営の支出と、設備などの支出（資本的支出）を足したものです。
+            </li>
+            <li>
+              前の年度との差には、仕事が別の局に移った分も入ることがあります。
             </li>
             <li>
               市の組織や表の分け方が変わると、同じ仕事が別のまとまりに入ることがあります。令和6年度からは、「市役所・区役所など」に、GREEN×EXPO（国際園芸博覧会）や脱炭素の事業も入っています。
@@ -173,6 +214,7 @@ function YearNav({
                 // 変わった図が見える所へ飛ぶ
                 href={`${routes.money(fiscalYear)}#${CHART_ID}` as Route}
                 aria-current={selected ? "page" : undefined}
+                {...KEEP_FOLDS}
                 className={`flex min-h-12 flex-col justify-center gap-1 rounded-xl border px-3 py-1.5 text-sm font-bold ${
                   selected
                     ? "border-primary-accent bg-white ring-2 ring-primary-accent ring-inset"
@@ -207,7 +249,162 @@ function Bar({ ratio }: { ratio: number }) {
   );
 }
 
-function Groups({ groups }: { groups: readonly BudgetGroup[] }) {
+/** 年度の途中で変えた分（補正予算）。始めの額から、上から下へ順に */
+function Changes({ budget, year }: { budget: Budget; year: string }) {
+  const { changes, total } = budget;
+  const last = changes[changes.length - 1].total;
+  const max = Math.max(...changes.map((c) => Math.abs(c.yen)));
+  return (
+    <details
+      id="money-changes"
+      className="rounded-2xl border border-mirai-panel bg-white"
+    >
+      <summary className={FOLD_SUMMARY_GIST_CLASS}>
+        <h2 className="text-lg font-bold">
+          <IconLabel icon={CalendarSync}>
+            <Phrased text={`途中で変えた分（${year}）`} />
+          </IconLabel>
+        </h2>
+        <span className="row-span-2">
+          <FoldMark />
+        </span>
+        <span className="text-sm text-mirai-text">
+          <Phrased
+            text={`これまでに${changes.length}回変えて、${formatOku(total)}から${formatOku(last)}に`}
+          />
+        </span>
+      </summary>
+      <div className="flex flex-col gap-3 px-4 pb-4 md:px-6">
+        <p className="text-sm leading-relaxed">
+          <Phrased text="1年の途中で、給付金や人件費などのために、予算を変えることがあります（補正予算）。棒は、1回に変えた額の大きさです。押すと、その議案を読めます。" />
+        </p>
+        <TotalStep label="年度の初め" yen={total} />
+        {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
+        <div
+          role="list"
+          className="ml-4 flex flex-col gap-2 border-l-4 border-mirai-border pl-4"
+        >
+          {changes.map((change) => (
+            <div role="listitem" key={change.number}>
+              <ChangeLink change={change} max={max} />
+            </div>
+          ))}
+        </div>
+        <TotalStep label={`第${changes.length}号のあと`} yen={last} />
+        {budget.moreChanges && (
+          <p className="text-sm">
+            <Phrased text="このあとにも変えた分があります。準備ができたら載せます。" />
+          </p>
+        )}
+      </div>
+    </details>
+  );
+}
+
+function TotalStep({ label, yen }: { label: string; yen: number }) {
+  return (
+    <p className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-xl border border-mirai-panel px-3 py-2 font-bold">
+      <span>{label}</span>
+      <span className="text-xl">{formatOku(yen)}</span>
+    </p>
+  );
+}
+
+function ChangeLink({ change, max }: { change: BudgetChange; max: number }) {
+  return (
+    <Link
+      href={routes.billDetail(change.billId)}
+      className={`flex break-inside-avoid flex-col gap-1 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
+    >
+      <span className="flex flex-wrap items-baseline justify-between gap-x-3 font-bold">
+        <span>{`第${change.number}号`}</span>
+        <span>
+          {`約${formatOku(Math.abs(change.yen))}${change.yen < 0 ? "減らす" : "増やす"}`}
+        </span>
+      </span>
+      <Bar ratio={Math.abs(change.yen) / max} />
+      <span className="text-sm leading-relaxed">
+        <Phrased text={change.title} />
+      </span>
+    </Link>
+  );
+}
+
+/** 一般会計と分けて扱うお金。どの棒も同じ物差し */
+function Accounts({
+  groups,
+  year,
+}: {
+  groups: readonly AccountGroup[];
+  year: string;
+}) {
+  const all = groups.flatMap((g) => g.accounts);
+  const max = Math.max(...all.map((a) => a.yen));
+  return (
+    <details
+      id="money-accounts"
+      className="rounded-2xl border border-mirai-panel bg-white"
+    >
+      <summary className={FOLD_SUMMARY_GIST_CLASS}>
+        <h2 className="text-lg font-bold">
+          <IconLabel icon={Wallet}>
+            <Phrased text={`ほかの会計（${year}）`} />
+          </IconLabel>
+        </h2>
+        <span className="row-span-2">
+          <FoldMark />
+        </span>
+        <span className="text-sm text-mirai-text">
+          <Phrased
+            text={`国民健康保険や水道、市営地下鉄など、別の財布が${all.length}個`}
+          />
+        </span>
+      </summary>
+      <div className="flex flex-col gap-5 px-4 pb-4 md:px-6">
+        <p className="text-sm leading-relaxed">
+          <Phrased text="保険料や料金などで動かす仕事は、お金を分けて扱います。棒はどれも同じ物差しです。押すと、その議案を読めます。会計どうしでお金を移すことがあるので、足した額は出していません。「借りたお金の返済」には、上の図の返済の分も入っています。" />
+        </p>
+        {groups.map((group) => (
+          <section key={group.label} className="flex flex-col gap-2">
+            <h3 className="font-bold">{group.label}</h3>
+            <div role="list" className="grid gap-2 md:grid-cols-2">
+              {group.accounts.map(({ billId, label, note, yen }) => (
+                <div role="listitem" key={billId} className="*:h-full">
+                  <Link
+                    href={routes.billDetail(billId)}
+                    className={`flex break-inside-avoid flex-col gap-1 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
+                  >
+                    <span className="flex flex-wrap items-baseline justify-between gap-x-3 font-bold">
+                      <span>
+                        <Phrased text={label} />
+                      </span>
+                      <span className="ml-auto">{formatOku(yen)}</span>
+                    </span>
+                    <Bar ratio={yen / max} />
+                    {note && (
+                      <span className="text-sm">
+                        <Phrased text={note} />
+                      </span>
+                    )}
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+function Groups({
+  groups,
+  yenBefore,
+}: {
+  groups: readonly BudgetGroup[];
+  /** 前の年度の額（まとめの名前 → 円）。くらべられなければ null */
+  yenBefore: ReadonlyMap<string, number> | null;
+}) {
   const max = Math.max(...groups.map((g) => g.yen));
   return (
     <ol className="flex flex-col">
@@ -227,9 +424,16 @@ function Groups({ groups }: { groups: readonly BudgetGroup[] }) {
             </p>
           </div>
           <Bar ratio={yen / max} />
-          <p className="text-sm text-mirai-text">
-            <Phrased text={note} />
-          </p>
+          <div className="flex flex-wrap justify-between gap-x-3 text-sm text-mirai-text">
+            <p>
+              <Phrased text={note} />
+            </p>
+            {yenBefore && (
+              <p className="ml-auto">
+                {`前の年度と${formatDiff(yen - (yenBefore.get(label) ?? 0))}`}
+              </p>
+            )}
+          </div>
         </li>
       ))}
     </ol>
@@ -253,7 +457,7 @@ function GroupSources({
             <dt className="font-bold">{label}</dt>
             {rows.map(([name, yen]) => (
               <dd key={name} className="flex justify-between gap-3">
-                <span>{name}</span>
+                <span className="min-w-0 break-all">{name}</span>
                 <span className="shrink-0">{formatOku(yen)}</span>
               </dd>
             ))}

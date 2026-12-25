@@ -21,6 +21,8 @@ import {
   getPublicReportsByBillId,
   type PublicInterviewReport,
 } from "@/features/interview-report/server/loaders/get-public-reports-by-bill-id";
+import { RecordRecentBill } from "@/features/saved-bills/client/components/record-recent-bill";
+import { SaveBillButton } from "@/features/saved-bills/client/components/save-bill-button";
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
@@ -168,6 +170,12 @@ export async function BillDetailLayout({
     ...(neighbors ? [{ id: "neighbors-heading", label: "続けて読む" }] : []),
   ];
 
+  const savedBill = {
+    id: bill.id,
+    title: bill.bill_content?.title ?? bill.name,
+    session: session?.name ?? "",
+  };
+
   return (
     <div className="container mx-auto pb-8 max-w-4xl">
       {/* 目次から「同じテーマの議案」へ来たら開き、戻ったときも同じ形にする */}
@@ -282,6 +290,11 @@ export async function BillDetailLayout({
         {/* シェアボタン */}
         <div className="my-8">
           <BillShareButtons bill={bill} />
+        </div>
+        {/* 読み終えてからも、はさめるように */}
+        <div className="my-8 flex flex-wrap items-center justify-center gap-2 print:hidden">
+          <SaveBillButton bill={savedBill} />
+          <RecordRecentBill {...savedBill} />
         </div>
 
         {/* データの出典と免責事項 */}

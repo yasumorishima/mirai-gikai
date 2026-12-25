@@ -118,7 +118,11 @@ export function ResultRow({ row }: { row: SessionResult["results"][number] }) {
 }
 
 /** 丸と四角の印の説明（全会一致でなかった議案がある回だけ出す） */
-export function MarkLegend() {
+export function MarkLegend({
+  otherLabel = "そのほかの議案",
+}: {
+  otherLabel?: string;
+}) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1">
       <li className="flex items-center gap-1.5">
@@ -127,7 +131,7 @@ export function MarkLegend() {
       </li>
       <li className="flex items-center gap-1.5">
         <Mark split={false} />
-        <span>そのほかの議案</span>
+        <span>{otherLabel}</span>
       </li>
     </ul>
   );

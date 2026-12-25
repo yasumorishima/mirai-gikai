@@ -1,8 +1,10 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import {
+  addRecentBill,
   parseSavedBills,
+  RECENT_BILLS_KEY,
   SAVED_BILLS_KEY,
   type SavedBill,
   toggleSavedBill,
@@ -20,37 +22,59 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function read(): string | null {
+function read(key: string): string | null {
   try {
-    return localStorage.getItem(SAVED_BILLS_KEY);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-/** しおりの一覧と、はさむ・外す操作。サーバーと、読み込みの直後は undefined */
-export function useSavedBills() {
+/** 保存できなければ false（ブラウザが保存を止めているときなど） */
+function update(
+  key: string,
+  change: (bills: SavedBill[]) => SavedBill[]
+): boolean {
+  try {
+    const next = change(parseSavedBills(read(key)));
+    if (next.length > 0) localStorage.setItem(key, JSON.stringify(next));
+    else localStorage.removeItem(key);
+  } catch {
+    return false;
+  }
+  window.dispatchEvent(new Event(CHANGED));
+  return true;
+}
+
+/** ブラウザに残した議案の一覧。サーバーと、読み込みの直後は undefined */
+function useStoredBills(key: string): SavedBill[] | undefined {
   const raw = useSyncExternalStore<string | null | undefined>(
     subscribe,
-    read,
+    useCallback(() => read(key), [key]),
     () => undefined
   );
-  const bills = useMemo(
+  return useMemo(
     () => (raw === undefined ? undefined : parseSavedBills(raw)),
     [raw]
   );
-  /** 保存できなければ false（ブラウザが保存を止めているときなど） */
-  const toggle = (bill: SavedBill): boolean => {
-    try {
-      localStorage.setItem(
-        SAVED_BILLS_KEY,
-        JSON.stringify(toggleSavedBill(parseSavedBills(read()), bill))
-      );
-    } catch {
-      return false;
-    }
-    window.dispatchEvent(new Event(CHANGED));
-    return true;
+}
+
+/** しおりの一覧と、はさむ・外す操作 */
+export function useSavedBills() {
+  return {
+    bills: useStoredBills(SAVED_BILLS_KEY),
+    toggle: (bill: SavedBill): boolean =>
+      update(SAVED_BILLS_KEY, (bills) => toggleSavedBill(bills, bill)),
   };
-  return { bills, toggle };
+}
+
+export const recordRecentBill = (bill: SavedBill): boolean =>
+  update(RECENT_BILLS_KEY, (bills) => addRecentBill(bills, bill));
+
+/** 最近見た議案の一覧と、全部消す操作 */
+export function useRecentBills() {
+  return {
+    bills: useStoredBills(RECENT_BILLS_KEY),
+    clear: (): boolean => update(RECENT_BILLS_KEY, () => []),
+  };
 }

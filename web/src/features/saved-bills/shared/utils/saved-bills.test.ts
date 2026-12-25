@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  addRecentBill,
+  MAX_RECENT_BILLS,
   MAX_SAVED_BILLS,
   parseSavedBills,
+  type SavedBill,
   toggleSavedBill,
 } from "./saved-bills";
 
@@ -44,5 +47,20 @@ describe("toggleSavedBill", () => {
     expect(next).toHaveLength(MAX_SAVED_BILLS);
     expect(next[0]).toEqual(bill(999));
     expect(next).not.toContainEqual(bill(MAX_SAVED_BILLS - 1));
+  });
+});
+
+describe("addRecentBill", () => {
+  it("見た順に並べ、もう一度見たら先頭へ移す", () => {
+    const seen = [bill(1), bill(2)].reduce(addRecentBill, [] as SavedBill[]);
+    expect(seen).toEqual([bill(2), bill(1)]);
+    expect(addRecentBill(seen, bill(1))).toEqual([bill(1), bill(2)]);
+  });
+
+  it("上限を超えたら、古いものから外す", () => {
+    const full = Array.from({ length: MAX_RECENT_BILLS }, (_, i) => bill(i));
+    const next = addRecentBill(full, bill(999));
+    expect(next).toHaveLength(MAX_RECENT_BILLS);
+    expect(next).not.toContainEqual(bill(MAX_RECENT_BILLS - 1));
   });
 });
