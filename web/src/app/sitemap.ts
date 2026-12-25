@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         routes.themes(),
         routes.guide(),
         routes.money(),
+        routes.works(),
         routes.faq(),
         routes.languages(),
         ...themes.map((theme) => routes.searchByTag(theme.id)),

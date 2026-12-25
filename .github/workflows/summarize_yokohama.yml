@@ -107,7 +107,7 @@ jobs:
             if ! git merge --no-edit "origin/$BASE_BRANCH"; then
               # 要約から作り直せる一覧だけがぶつかったときは、base のものを取って続ける（PR を作る手順で作り直す）
               conflicted=$(git diff --name-only --diff-filter=U)
-              if [ -z "$conflicted" ] || grep -qvxE 'data/yokohama/(bill-(starts|wards)|budgets)\.json' <<< "$conflicted" \
+              if [ -z "$conflicted" ] || grep -qvxE 'data/yokohama/(bill-(starts|wards)|budgets|contracts)\.json' <<< "$conflicted" \
                 || ! xargs git checkout --theirs -- <<< "$conflicted" || ! xargs git add -- <<< "$conflicted" \
                 || ! git commit --no-edit -q; then
                 git merge --abort || true
@@ -379,9 +379,9 @@ jobs:
             git fetch origin "$BOT_BRANCH"
             git switch -C "$BOT_BRANCH" "origin/$BOT_BRANCH"
             if ! git merge --no-edit "origin/$BASE_BRANCH"; then
-              # 始まる日・区の一覧（bill-starts.json・bill-wards.json）と予算のまとめ（budgets.json）だけがぶつかったときは、base のものを取って続ける（下で要約から作り直す）
+              # 始まる日・区の一覧（bill-starts.json・bill-wards.json）と予算・契約のまとめ（budgets.json・contracts.json）だけがぶつかったときは、base のものを取って続ける（下で要約から作り直す）
               conflicted=$(git diff --name-only --diff-filter=U)
-              if [ -n "$conflicted" ] && ! grep -qvxE 'data/yokohama/(bill-(starts|wards)|budgets)\.json' <<< "$conflicted"; then
+              if [ -n "$conflicted" ] && ! grep -qvxE 'data/yokohama/(bill-(starts|wards)|budgets|contracts)\.json' <<< "$conflicted"; then
                 while read -r f; do
                   if ! { git checkout --theirs -- "$f" && git add "$f"; }; then
                     git merge --abort || true
@@ -416,13 +416,19 @@ jobs:
           pnpm --silent --filter @mirai-gikai/yokohama-data build-bill-starts
           # 区の一覧も、要約の先頭の wards: から作り直す
           pnpm --silent --filter @mirai-gikai/yokohama-data build-bill-wards
-          # 予算の議案の要約なら「市のお金」の図も。額が読めない・合わないときは、図は前のままにして PR に書く
-          budgets_error=""
-          if ! pnpm --silent --filter @mirai-gikai/yokohama-data build-budgets > "$RUNNER_TEMP/budgets.txt" 2>&1; then
-            budgets_error=$(grep -m1 '^Error:' "$RUNNER_TEMP/budgets.txt" || echo "build-budgets が失敗しました")
-            git checkout -q -- data/yokohama/budgets.json
-          fi
-          git add data/yokohama/contents data/yokohama/bill-starts.json data/yokohama/bill-wards.json data/yokohama/budgets.json
+          # 予算・決算・契約の議案の要約なら「市のお金」「市の工事」の図も。額が読めない・合わないときは、図は前のままにして PR に書く
+          figures_error=""
+          for name in budgets contracts; do
+            if ! pnpm --silent --filter @mirai-gikai/yokohama-data "build-$name" > "$RUNNER_TEMP/$name.txt" 2>&1; then
+              reason=$(grep -m1 '^Error:' "$RUNNER_TEMP/$name.txt" || echo "build-$name が失敗しました")
+              figures_error+="⚠️ 図のもとの $name.json を作り直せませんでした（図は前のまま）：$reason"$'\n'
+              git checkout -q -- "data/yokohama/$name.json"
+            elif notes=$(grep '見直し: ' "$RUNNER_TEMP/$name.txt"); then
+              # 変更の議案・報告を 1 つ読み落とすと、「いまの金額」が古いままになる
+              figures_error+="⚠️ 契約で、読めない・つながらない所があります（要約の額か、書き方を見る）："$'\n'"$notes"$'\n'
+            fi
+          done
+          git add data/yokohama/contents data/yokohama/bill-starts.json data/yokohama/bill-wards.json data/yokohama/budgets.json data/yokohama/contracts.json
           if git diff --cached --quiet; then
             echo "書けた要約なし"
             exit 0
@@ -452,9 +458,8 @@ jobs:
             jq -r 'if (.failed|length) > 0 then "\n### 書けなかった議案（2 回で選ばなくなる。手動実行の reset_failures で戻せる）\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$R"
             jq -r 'if .budget then "\n※ \(.budget)" else "" end' "$R"
             echo
-            if [ -n "$budgets_error" ]; then
-              echo "⚠️ 「市のお金」の図（budgets.json）を作り直せませんでした（図は前のまま）：$budgets_error"
-              echo
+            if [ -n "$figures_error" ]; then
+              echo "$figures_error"
             fi
             echo "## 見てほしいこと"
             echo "- 数・日付・金額・条番号が議案と合っているか（⚠️ の付いた議案は特に、資料の文の写しになっていないか）"

@@ -278,18 +278,24 @@ export const getThemeYears = cache(
 
 /** その種類の公開議案（新しい定例会から） */
 const getKindBillYears = cache(
-  async (kind: SearchKind): Promise<BillYear[]> =>
-    toRankedBillYears(await getBillsOfKind(kind))
+  async (kind: SearchKind, themeId?: string): Promise<BillYear[]> =>
+    toRankedBillYears(
+      (await getBillsOfKind(kind)).filter(
+        (b) => !themeId || b.tags.some((t) => t.id === themeId)
+      )
+    )
 );
 
 export const listPublishedBillsByKind = cache(
   async (
     kind: SearchKind,
     page: number,
-    year?: number
+    year?: number,
+    /** そのテーマの議案だけに絞る */
+    themeId?: string
   ): Promise<BillSearchResult> =>
     toSearchResult(
-      idsInYear(await getKindBillYears(kind), year),
+      idsInYear(await getKindBillYears(kind, themeId), year),
       await getDifficultyLevel(),
       page
     )
@@ -297,8 +303,8 @@ export const listPublishedBillsByKind = cache(
 
 /** その種類の、年ごとの議案の数 */
 export const getKindYears = cache(
-  async (kind: SearchKind): Promise<YearCount[]> =>
-    (await countBillYears(await getKindBillYears(kind))).filter(
+  async (kind: SearchKind, themeId?: string): Promise<YearCount[]> =>
+    (await countBillYears(await getKindBillYears(kind, themeId))).filter(
       ({ year }) => year >= (findSearchKind(kind)?.since?.year ?? 0)
     )
 );

@@ -12,6 +12,7 @@ import {
   SESSIONS_PAGE,
   THEMES_PAGE,
   WORDS_PAGE,
+  WORKS_PAGE,
 } from "@/components/look-pages";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ interface HamburgerMenuProps {
 const MENU_PAGES = [
   SAVED_PAGE,
   MONEY_PAGE,
+  WORKS_PAGE,
   SESSIONS_PAGE,
   THEMES_PAGE,
   GUIDE_PAGE,

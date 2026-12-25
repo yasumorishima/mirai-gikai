@@ -1,4 +1,10 @@
-export type ThemeCount = { id: string; label: string; count: number };
+export type ThemeCount = {
+  id: string;
+  label: string;
+  count: number;
+  /** count のうち、採択された請願の数（請願だけを数えたとき） */
+  adopted?: number;
+};
 
 /** 議案のテーマごとの数（多い順。同じ数ならテーマの並びの順。無いテーマは出さない） */
 export function countThemes(

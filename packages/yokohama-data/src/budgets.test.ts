@@ -13,6 +13,8 @@ import {
   readBudgetChange,
   readBudgetTables,
   readOtherAccount,
+  readSettlement,
+  settlementFiscalYear,
 } from "./budgets";
 
 describe("parseYen", () => {
@@ -169,6 +171,8 @@ describe("isDecided", () => {
     ["可決", true],
     ["附帯意見を付して可決", true],
     ["承認", true],
+    ["認定", true],
+    ["不認定", false],
     ["否決", false],
     ["不承認", false],
     ["修正可決", false],
@@ -210,6 +214,38 @@ describe("readOtherAccount", () => {
   });
 });
 
+describe("settlementFiscalYear", () => {
+  it.each([
+    ["令和６年度横浜市一般会計歳入歳出決算", 2024],
+    ["令和元年度横浜市一般会計歳入歳出決算", 2019],
+    ["令和6年度横浜市水道事業会計決算", null],
+    ["令和6年度横浜市一般会計予算", null],
+  ])("%s → %s", (name, year) => {
+    expect(settlementFiscalYear(name)).toBe(year);
+  });
+});
+
+describe("readSettlement", () => {
+  const content = (spent = "900") => `| 区分 | 歳入 | 歳出 |
+|---|---|---|
+| 予算現額 | 1,000円 | 1,000円 |
+| 決算額 | 950円 | 900円 |
+
+| 款 | 予算現額 | 支出済額 | 翌年度繰越額 | 不用額 |
+|---|---|---|---|---|
+| 1 議会費 | 300 | 280 | 5 | 15 |
+| 2 総務費 | 700 | 620 | 45 | 35 |
+| 歳出合計 | 1,000 | ${spent} | 50 | 50 |`;
+
+  it("表の形が読めなければ止まる", () => {
+    expect(() => readSettlement("本文だけ")).toThrow("使ったお金の表");
+  });
+
+  it("款を足した額が合計と合わなければ止まる", () => {
+    expect(() => readSettlement(content().replace("620", "520"))).toThrow();
+  });
+});
+
 describe("budgets.json", () => {
   it("今ある年度の中身が、要約の表と同じ（違ったら build-budgets で作り直す）", async () => {
     const saved: Budget[] = JSON.parse(await readFile(budgetsPath, "utf8"));
@@ -224,11 +260,19 @@ describe("budgets.json", () => {
         changes: now?.changes,
         moreChanges: now?.moreChanges,
         accounts: old.accounts.length > 0 ? old.accounts : now?.accounts,
+        settlement: old.settlement ?? now?.settlement,
       });
       expect(now?.changes.slice(0, old.changes.length)).toEqual(old.changes);
     }
     // ほかの会計が全部そろっている（要約がそろう前の新しい年度は空なので、確かめた年度だけ）
     const checked = built.filter((b) => b.fiscalYear <= 2026);
     expect(checked.map((b) => b.accounts.length)).toEqual(Array(7).fill(23));
+    // 決算は令和2〜7年度の分があり、使った分・回した分・使わなかった分を足すと予算になる
+    const settled = checked.flatMap((b) => b.settlement ?? []);
+    expect(settled.length).toBeGreaterThanOrEqual(6);
+    for (const s of settled) {
+      expect(s.spent + s.carried + s.unused).toBe(s.planned);
+      expect(s.income).toBeGreaterThan(s.spent);
+    }
   });
 });

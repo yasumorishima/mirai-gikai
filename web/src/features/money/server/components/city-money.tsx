@@ -5,6 +5,7 @@ import {
   FileText,
   HandCoins,
   Pointer,
+  ReceiptJapaneseYen,
   Wallet,
 } from "lucide-react";
 import type { Route } from "next";
@@ -23,12 +24,14 @@ import {
   type BudgetChange,
   type BudgetGroup,
   comparableBudget,
+  compareSpent,
   fiscalYearName,
   formatDiff,
   formatOku,
   groupAccounts,
   groupRows,
   INCOME_GROUPS,
+  type Settlement,
   SPENDING_GROUPS,
 } from "../../shared/utils/budget-view";
 
@@ -120,6 +123,9 @@ export function CityMoney({
       </details>
 
       {budget.changes.length > 0 && <Changes budget={budget} year={year} />}
+      {budget.settlement && (
+        <Settled budget={budget} settlement={budget.settlement} year={year} />
+      )}
       {accounts.length > 0 && <Accounts groups={accounts} year={year} />}
 
       <Link
@@ -238,11 +244,22 @@ function YearNav({
   );
 }
 
-function Bar({ ratio }: { ratio: number }) {
+function Bar({
+  ratio,
+  isPlan = false,
+}: {
+  ratio: number;
+  /** 決算の図の、予算の棒（実際のお金の青と分けて灰色に） */
+  isPlan?: boolean;
+}) {
   return (
     <span aria-hidden="true" className="block h-3 w-full">
       <span
-        className="block h-full rounded-r-full bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+        className={`block h-full rounded-r-full [print-color-adjust:exact] ${
+          isPlan
+            ? "bg-mirai-panel forced-colors:bg-[GrayText]"
+            : "bg-mirai-mark forced-colors:bg-[CanvasText]"
+        }`}
         style={{ width: `${Math.max(ratio * 100, 1)}%` }}
       />
     </span>
@@ -327,6 +344,138 @@ function ChangeLink({ change, max }: { change: BudgetChange; max: number }) {
         <Phrased text={change.title} />
       </span>
     </Link>
+  );
+}
+
+/** 決算。予算と、実際に入ったお金・使ったお金を同じ物差しの棒で並べる */
+function Settled({
+  budget,
+  settlement,
+  year,
+}: {
+  budget: Budget;
+  settlement: Settlement;
+  year: string;
+}) {
+  const { billId, planned, income, spent, carried, unused } = settlement;
+  const groups = compareSpent(budget, settlement);
+  const max = Math.max(planned, income, spent);
+  const groupMax = Math.max(...groups.flatMap((g) => [g.planned, g.spent]));
+  const steps = [
+    { label: "年度の初めの予算", yen: budget.total, isPlan: true },
+    {
+      label: "使えることになったお金",
+      note: "途中で変えた分と、前の年度から回した分も入れた予算",
+      yen: planned,
+      isPlan: true,
+    },
+    { label: "実際に入ったお金", yen: income },
+    { label: "実際に使ったお金", yen: spent },
+  ];
+  return (
+    <details
+      id="money-settlement"
+      className="rounded-2xl border border-mirai-panel bg-white"
+    >
+      <summary className={FOLD_SUMMARY_GIST_CLASS}>
+        <h2 className="text-lg font-bold">
+          <IconLabel icon={ReceiptJapaneseYen}>
+            <Phrased text={`実際に使ったお金（${year}）`} />
+          </IconLabel>
+        </h2>
+        <span className="row-span-2">
+          <FoldMark />
+        </span>
+        <span className="text-sm text-mirai-text">
+          <Phrased
+            text={`使えることになった${formatOku(planned)}のうち、${formatOku(spent)}を使いました`}
+          />
+        </span>
+      </summary>
+      <div className="flex flex-col gap-5 px-4 pb-4 md:px-6">
+        <p className="text-sm leading-relaxed">
+          <Phrased text="1年が終わったあとに、実際に入ったお金と使ったお金をまとめたものを「決算」といいます。市会が確かめて、認めます。" />
+        </p>
+        <ol className="flex flex-col gap-3">
+          {steps.map(({ label, note, yen, isPlan }) => (
+            <li key={label} className="flex break-inside-avoid flex-col gap-1">
+              <span className="flex flex-wrap items-baseline justify-between gap-x-3 font-bold">
+                <span>{label}</span>
+                <span className="ml-auto text-lg">{formatOku(yen)}</span>
+              </span>
+              <Bar ratio={yen / max} isPlan={isPlan} />
+              {note && (
+                <span className="text-sm text-mirai-text">
+                  <Phrased text={note} />
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+        <section className="flex flex-col gap-2">
+          <h3 className="font-bold">
+            <Phrased text="使えることになったお金の、残り" />
+          </h3>
+          <dl className="grid gap-2 md:grid-cols-2">
+            {[
+              { label: "次の年度に回して使う分", yen: carried },
+              { label: "使わずに終わった分", yen: unused },
+            ].map(({ label, yen }) => (
+              <div
+                key={label}
+                className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-xl border border-mirai-panel px-3 py-2"
+              >
+                <dt>{label}</dt>
+                <dd className="ml-auto text-lg font-bold">{formatOku(yen)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section className="flex flex-col gap-2">
+          <h3 className="font-bold">何に使ったか</h3>
+          <p className="text-sm leading-relaxed">
+            <Phrased text="灰色の細い棒が年度の初めの予算、青い棒が実際に使ったお金です。途中で予算を変えたり、次の年度に回したりするので、差が出ます。" />
+          </p>
+          <ol className="flex flex-col">
+            {groups.map(({ label, planned, spent }) => (
+              <li
+                key={label}
+                className="flex break-inside-avoid flex-col gap-1 border-t border-mirai-border py-3 first:border-t-0"
+              >
+                <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span className="font-bold">{label}</span>
+                  <span className="ml-auto flex flex-wrap items-baseline justify-end gap-x-3">
+                    <span className="text-sm">{`予算 ${formatOku(planned)}`}</span>
+                    <span className="font-bold">{`使った ${formatOku(spent)}`}</span>
+                  </span>
+                </span>
+                <span aria-hidden="true" className="block h-1.5 w-full">
+                  <span
+                    className="block h-full rounded-r-full bg-mirai-panel [print-color-adjust:exact] forced-colors:bg-[GrayText]"
+                    style={{
+                      width: `${Math.max((planned / groupMax) * 100, 1)}%`,
+                    }}
+                  />
+                </span>
+                <Bar ratio={spent / groupMax} />
+              </li>
+            ))}
+          </ol>
+        </section>
+        <Link
+          href={routes.billDetail(billId)}
+          className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+        >
+          <IconLabel icon={FileText}>
+            <Phrased text={`${year}の決算の議案を読む`} />
+          </IconLabel>
+          <ArrowRight
+            className="size-5 shrink-0 text-primary-accent"
+            aria-hidden
+          />
+        </Link>
+      </div>
+    </details>
   );
 }
 

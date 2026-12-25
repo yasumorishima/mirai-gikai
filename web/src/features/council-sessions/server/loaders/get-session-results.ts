@@ -12,6 +12,15 @@ export function getSessionResult(slug: string | null): SessionResult | null {
   return (sessionResults as Record<string, SessionResult>)[slug] ?? null;
 }
 
+/** 採択された請願の id */
+export const getAdoptedPetitionIds = (): ReadonlySet<string> =>
+  new Set(
+    Object.values(sessionResults as Record<string, SessionResult>)
+      .flatMap((r) => r.results)
+      .filter((row) => row.label === "採択")
+      .flatMap((row) => row.bills)
+  );
+
 /** これまでの請願の結果 */
 export const getPetitionResults = () =>
   countPetitionResults(

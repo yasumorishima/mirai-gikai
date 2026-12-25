@@ -2,6 +2,7 @@ import {
   ChevronRight,
   Clock,
   Coins,
+  Hammer,
   MessageSquare,
   Shapes,
 } from "lucide-react";
@@ -19,6 +20,7 @@ import { getInterviewLPLink } from "@/features/interview-config/shared/utils/int
 import { getBudgetPlace } from "@/features/money/server/loaders/get-budgets";
 import { fiscalYearName } from "@/features/money/shared/utils/budget-view";
 import { SaveBillButton } from "@/features/saved-bills/client/components/save-bill-button";
+import { getContractOfBill } from "@/features/works/server/loaders/get-works";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
@@ -40,6 +42,7 @@ const BUDGET_PLACE_LABEL = {
   spending: "予算",
   changes: "予算の変わり方",
   accounts: "ほかの会計",
+  settlement: "決算",
 } as const;
 
 interface BillDetailHeaderProps {
@@ -68,6 +71,7 @@ export async function BillDetailHeader({
   const displaySummary = bill.bill_content?.summary;
   const minutes = readingMinutes(bill.bill_content?.content);
   const budgetPlace = getBudgetPlace(bill.id);
+  const contract = getContractOfBill(bill.id);
   const kind = findSearchKind(kindOfBill(bill) ?? undefined);
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
@@ -168,6 +172,20 @@ export async function BillDetailHeader({
               <Phrased
                 text={`${fiscalYearName(budgetPlace.fiscalYear)}の${BUDGET_PLACE_LABEL[budgetPlace.part]}を図で見る`}
               />
+            </IconLabel>
+            <ChevronRight
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+          </Link>
+        )}
+        {contract && (
+          <Link
+            href={routes.workOfBill(contract.billId)}
+            className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+          >
+            <IconLabel icon={Hammer}>
+              <Phrased text="市の工事の一覧で見る" />
             </IconLabel>
             <ChevronRight
               className="size-5 shrink-0 text-primary-accent"

@@ -13,8 +13,8 @@ import { SearchPageNav } from "@/features/bills/client/components/search-page-na
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
+import { ResultThemesNav } from "@/features/bills/server/components/result-themes-nav";
 import { SearchResultList } from "@/features/bills/server/components/search-result-list";
-import { WardThemesNav } from "@/features/bills/server/components/ward-themes-nav";
 import { YearBarsNav } from "@/features/bills/server/components/year-bars-nav";
 import { getKindChips } from "@/features/bills/server/loaders/get-bill-kinds";
 import {
@@ -24,6 +24,7 @@ import {
 } from "@/features/bills/server/loaders/get-bill-wards";
 import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import {
+  getKindThemes,
   getWardThemes,
   getWardThemeYears,
 } from "@/features/bills/server/loaders/get-ward-themes";
@@ -66,7 +67,7 @@ type Props = {
     tag?: string | string[];
     ward?: string | string[];
     kind?: string | string[];
-    /** 区の議案を、さらにテーマで絞る */
+    /** 区や種類の議案を、さらにテーマで絞る */
     theme?: string | string[];
     year?: string | string[];
     page?: string | string[];
@@ -75,6 +76,11 @@ type Props = {
 
 const first = (v: string | string[] | undefined) =>
   Array.isArray(v) ? v[0] : v;
+
+const kindHeading = (kind: { heading: string }, theme?: { label: string }) =>
+  theme
+    ? `テーマ「${splitThemeLabel(theme.label).text}」の${kind.heading}`
+    : kind.heading;
 
 /**
  * 言葉（q）があれば言葉で、無ければテーマ（tag）、区（ward）、種類（kind）の順に見て探す。
@@ -90,9 +96,14 @@ async function readParams(searchParams: Props["searchParams"]) {
     q || theme ? undefined : findWard(getWards(), first(params.ward));
   const kind =
     q || theme || ward ? undefined : findSearchKind(first(params.kind));
-  const wardTheme = ward
-    ? (await getWardThemes(ward)).find((t) => t.id === first(params.theme))
-    : undefined;
+  const themesIn = (year?: number) =>
+    ward
+      ? getWardThemes(ward, year)
+      : kind
+        ? getKindThemes(kind.kind, year)
+        : [];
+  // 区や種類の議案を、さらに絞っているテーマ
+  const subTheme = (await themesIn()).find((t) => t.id === first(params.theme));
   const allYears = q
     ? await getSearchYears(q)
     : theme
@@ -102,22 +113,22 @@ async function readParams(searchParams: Props["searchParams"]) {
             .map((y) => ({ year: y.year, count: y.counts[ward] }))
             .reverse()
         : kind
-          ? await getKindYears(kind.kind)
+          ? await getKindYears(kind.kind, subTheme?.id)
           : [];
   // 区の議案をテーマで絞っているあいだは、年の棒もそのテーマの数にする
   const years =
-    ward && wardTheme
-      ? await getWardThemeYears(ward, wardTheme.id, allYears)
+    ward && subTheme
+      ? await getWardThemeYears(ward, subTheme.id, allYears)
       : allYears;
   const year = findYear(years, first(params.year));
   const page = parseSearchPage(first(params.page));
-  const wardThemes = ward ? await getWardThemes(ward, year) : [];
+  const subThemes = await themesIn(year);
   return {
     q,
     theme,
     ward,
-    wardThemes,
-    wardTheme,
+    subThemes,
+    subTheme,
     kind,
     year,
     years,
@@ -130,15 +141,16 @@ function findBills({
   q,
   theme,
   ward,
-  wardTheme,
+  subTheme,
   kind,
   year,
   page,
 }: Awaited<ReturnType<typeof readParams>>) {
   if (q) return searchPublishedBills(q, page, year);
   if (theme) return listPublishedBillsByTag(theme.id, page, year);
-  if (ward) return listPublishedBillsByWard(ward, page, year, wardTheme?.id);
-  if (kind) return listPublishedBillsByKind(kind.kind, page, year);
+  if (ward) return listPublishedBillsByWard(ward, page, year, subTheme?.id);
+  if (kind)
+    return listPublishedBillsByKind(kind.kind, page, year, subTheme?.id);
   return null;
 }
 
@@ -146,7 +158,7 @@ export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
   const read = await readParams(searchParams);
-  const { q, theme, ward, wardTheme, kind, year } = read;
+  const { q, theme, ward, subTheme, kind, year } = read;
   // 2 ページ目からは、題でも何ページ目かが分かるようにする
   const shownPage = read.page > 1 ? (await findBills(read))?.range.page : 1;
   const pageNote = shownPage && shownPage > 1 ? `（${shownPage}ページ目）` : "";
@@ -172,16 +184,16 @@ export async function generateMetadata({
   }
   if (ward) {
     return pageMetadata({
-      title: `${ward}の${wardTheme ? `テーマ「${splitThemeLabel(wardTheme.label).text}」の` : ""}議案${year ? `（${eraYear(year)}）` : ""}${pageNote}`,
+      title: `${ward}の${subTheme ? `テーマ「${splitThemeLabel(subTheme.label).text}」の` : ""}議案${year ? `（${eraYear(year)}）` : ""}${pageNote}`,
       description: `${siteConfig.councilName}に${year ? `${withWesternYear(eraYear(year))}に` : ""}出された議案のうち、${siteConfig.cityName}${ward}に関わるものの一覧です。やさしい言葉の説明つき。`,
-      path: `${routes.searchByWard(ward, year)}${wardTheme ? `&theme=${wardTheme.id}` : ""}${pageQuery}`,
+      path: `${routes.searchByWard(ward, year)}${subTheme ? `&theme=${subTheme.id}` : ""}${pageQuery}`,
     });
   }
   if (kind) {
     return pageMetadata({
-      title: `${kind.heading}${year ? `（${eraYear(year)}）` : ""}${pageNote}`,
+      title: `${kindHeading(kind, subTheme)}${year ? `（${eraYear(year)}）` : ""}${pageNote}`,
       description: `${siteConfig.councilName}の「${kind.heading}」の一覧です。${kind.note}`,
-      path: `${routes.searchByKind(kind.kind)}${year ? `&year=${year}` : ""}${pageQuery}`,
+      path: `${routes.searchByKind(kind.kind)}${year ? `&year=${year}` : ""}${subTheme ? `&theme=${subTheme.id}` : ""}${pageQuery}`,
     });
   }
   return pageMetadata({
@@ -193,7 +205,7 @@ export async function generateMetadata({
 
 export default async function SearchPage({ searchParams }: Props) {
   const read = await readParams(searchParams);
-  const { q, theme, ward, wardThemes, wardTheme, kind, year, years, chips } =
+  const { q, theme, ward, subThemes, subTheme, kind, year, years, chips } =
     read;
   const [result, sessions, kindChips] = await Promise.all([
     findBills(read),
@@ -220,8 +232,8 @@ export default async function SearchPage({ searchParams }: Props) {
       : null;
   // 使うのは、何も選んでいないときの地図だけ
   const wardYears = result ? [] : await getWardYears();
-  // 区の議案をテーマで絞っているあいだは、次のページでも絞ったままにする
-  const withTheme = (href: string, themeId = wardTheme?.id) =>
+  // 区や種類の議案をテーマで絞っているあいだは、次のページでも絞ったままにする
+  const withTheme = (href: string, themeId = subTheme?.id) =>
     themeId ? href.replace("#", `&theme=${themeId}#`) : href;
   const hrefOf = (page: number, all = false) =>
     q
@@ -229,7 +241,7 @@ export default async function SearchPage({ searchParams }: Props) {
       : theme
         ? routes.searchPage("tag", theme.id, page, year, all)
         : kind
-          ? routes.searchPage("kind", kind.kind, page, year, all)
+          ? withTheme(routes.searchPage("kind", kind.kind, page, year, all))
           : withTheme(routes.searchPage("ward", ward ?? "", page, year, all));
   const billWards = getAllBillWards();
   const sessionNameById = new Map(
@@ -242,9 +254,9 @@ export default async function SearchPage({ searchParams }: Props) {
     : theme
       ? `テーマ「${splitThemeLabel(theme.label).text}」の議案${year ? `（${eraYear(year)}）` : ""}`
       : ward
-        ? `${ward}の${wardTheme ? `テーマ「${splitThemeLabel(wardTheme.label).text}」の` : ""}議案${year ? `（${eraYear(year)}）` : ""}`
+        ? `${ward}の${subTheme ? `テーマ「${splitThemeLabel(subTheme.label).text}」の` : ""}議案${year ? `（${eraYear(year)}）` : ""}`
         : kind
-          ? `${kind.heading}${year ? `（${eraYear(year)}）` : ""}`
+          ? `${kindHeading(kind, subTheme)}${year ? `（${eraYear(year)}）` : ""}`
           : "";
 
   return (
@@ -384,18 +396,30 @@ export default async function SearchPage({ searchParams }: Props) {
                 : theme
                   ? routes.searchByYear("tag", theme.id, y)
                   : kind
-                    ? routes.searchByYear("kind", kind.kind, y)
+                    ? withTheme(routes.searchByYear("kind", kind.kind, y))
                     : withTheme(routes.searchByYear("ward", ward ?? "", y))
             }
           />
         )}
 
-        {ward && result && result.total > 0 && (
-          <WardThemesNav
-            themes={wardThemes}
-            activeId={wardTheme?.id}
+        {(ward || kind) && result && result.total > 0 && (
+          <ResultThemesNav
+            heading={
+              ward
+                ? "この区の議案のテーマ"
+                : kind?.kind === "petition"
+                  ? "請願のテーマと結果"
+                  : "この種類の議案のテーマ"
+            }
+            themes={subThemes}
+            activeId={subTheme?.id}
             hrefOf={(id) =>
-              withTheme(routes.searchPage("ward", ward, 1, year), id ?? "")
+              withTheme(
+                kind
+                  ? routes.searchPage("kind", kind.kind, 1, year)
+                  : routes.searchPage("ward", ward ?? "", 1, year),
+                id ?? ""
+              )
             }
           />
         )}
@@ -407,7 +431,7 @@ export default async function SearchPage({ searchParams }: Props) {
               q,
               theme?.id,
               ward,
-              wardTheme?.id,
+              subTheme?.id,
               kind?.kind,
               year,
               result.total,

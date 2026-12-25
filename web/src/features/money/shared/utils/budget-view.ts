@@ -12,6 +12,21 @@ export type Budget = {
   moreChanges: boolean;
   /** ほかの会計の当初予算（要約がそろっていなければ空） */
   accounts: readonly OtherAccount[];
+  /** 決算（1 年間に実際に使ったお金）。市会で認定される前は null */
+  settlement: Settlement | null;
+};
+
+export type Settlement = {
+  billId: string;
+  /** 使えることになっていた額（途中で変えた分と、前の年度から回した分も入れた予算） */
+  planned: number;
+  income: number;
+  spent: number;
+  /** 次の年度に回して使う分 */
+  carried: number;
+  /** 使わなかった分 */
+  unused: number;
+  spending: readonly BudgetRow[];
 };
 
 export type BudgetChange = {
@@ -179,6 +194,41 @@ export function formatOku(yen: number): string {
   const rest = oku % 10000;
   if (cho === 0) return `${oku.toLocaleString()}億円`;
   return `${cho}兆${rest > 0 ? `${rest.toLocaleString()}億` : ""}円`;
+}
+
+/** 「9億5,733万円」（万より下は四捨五入） */
+export function formatMan(yen: number): string {
+  const man = Math.round(yen / 1e4);
+  const oku = Math.floor(man / 1e4);
+  const rest = man % 1e4;
+  return `${oku > 0 ? `${oku.toLocaleString()}億` : ""}${rest > 0 ? `${rest.toLocaleString()}万` : ""}円`;
+}
+
+/** 「6,787,000,000円（約67億8,700万円）」。端数が無ければ（）は「約」なし */
+export function formatYen(yen: number): string {
+  return `${yen.toLocaleString()}円（${yen % 1e4 === 0 ? "" : "約"}${formatMan(yen)}）`;
+}
+
+export type SpentGroup = {
+  label: string;
+  /** 年度の初めの予算 */
+  planned: number;
+  spent: number;
+};
+
+/** 使ったお金を、予算の図と同じまとまりで、年度の初めの予算と並べる（使った額の大きい順） */
+export function compareSpent(
+  budget: Budget,
+  settlement: Settlement
+): SpentGroup[] {
+  const planned = groupRows(budget.spending, SPENDING_GROUPS, budget.total);
+  return groupRows(settlement.spending, SPENDING_GROUPS, settlement.spent).map(
+    ({ label, yen }) => ({
+      label,
+      planned: planned.find((g) => g.label === label)?.yen ?? 0,
+      spent: yen,
+    })
+  );
 }
 
 /** 「令和8年度」 */
@@ -383,7 +433,7 @@ export function groupAccounts(
 
 export type BudgetPlace = {
   fiscalYear: number;
-  part: "spending" | "changes" | "accounts";
+  part: "spending" | "changes" | "accounts" | "settlement";
 };
 
 export function findBudgetPlace(
@@ -396,6 +446,9 @@ export function findBudgetPlace(
     if (budget.billId === billId) return { fiscalYear, part: "spending" };
     if (has(budget.changes)) return { fiscalYear, part: "changes" };
     if (has(budget.accounts)) return { fiscalYear, part: "accounts" };
+    if (budget.settlement?.billId === billId) {
+      return { fiscalYear, part: "settlement" };
+    }
   }
   return null;
 }

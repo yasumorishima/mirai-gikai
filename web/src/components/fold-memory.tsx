@@ -15,10 +15,10 @@ const openIds = () =>
 const folds = () =>
   Array.from(document.querySelectorAll<HTMLDetailsElement>("details[id]"));
 
-/** # の先が折りたたみか、その中のものなら、その折りたたみ */
-function foldOfHash(hash: string): HTMLDetailsElement | null {
+/** # の先が折りたたみか、その中のものなら、その折りたたみ（折りたたみの中の折りたたみなら、外側も） */
+function foldsOfHash(hash: string): HTMLDetailsElement[] {
   const el = document.getElementById(hash.slice(1));
-  return el?.closest<HTMLDetailsElement>("details[id]") ?? null;
+  return el ? folds().filter((fold) => fold.contains(el)) : [];
 }
 
 /**
@@ -40,8 +40,16 @@ export function FoldMemory() {
     for (const fold of folds()) {
       if (carried?.includes(fold.id)) fold.open = true;
     }
-    const target = foldOfHash(window.location.hash);
-    if (target) target.open = true;
+    const targets = foldsOfHash(window.location.hash);
+    for (const fold of targets) fold.open = true;
+    // 折りたたみの中の行へ来たら、どの行か分かるように合わせる（tabindex のある行だけ）
+    if (targets.length === 0) return;
+    const timer = window.setTimeout(() => {
+      document
+        .getElementById(window.location.hash.slice(1))
+        ?.focus({ preventScroll: true });
+    }, 50);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -67,21 +75,21 @@ export function FoldMemory() {
         kept = link.hasAttribute("data-keep-folds") ? openIds() : null;
         return;
       }
-      const target = foldOfHash(link.hash);
-      if (target) target.open = true;
+      const targets = foldsOfHash(link.hash);
+      for (const fold of targets) fold.open = true;
       window.clearTimeout(timer);
       // キーボードと読み上げの位置は、ブラウザが移り終わってから合わせる
       timer = window.setTimeout(() => {
         const el = document.getElementById(link.hash.slice(1));
         // 折りたたみの中の言葉などへ移ったときは、そこへ合わせる
-        const spot = el === target ? target?.querySelector("summary") : el;
-        if (target) spot?.focus({ preventScroll: true });
+        const spot =
+          el instanceof HTMLDetailsElement ? el.querySelector("summary") : el;
+        if (targets.length > 0) spot?.focus({ preventScroll: true });
       }, 50);
     };
     // アドレス欄などで # だけが変わったとき
     const onHashChange = () => {
-      const target = foldOfHash(window.location.hash);
-      if (target) target.open = true;
+      for (const fold of foldsOfHash(window.location.hash)) fold.open = true;
     };
 
     // toggle は親へ伝わらないので、捕まえる側で受ける
