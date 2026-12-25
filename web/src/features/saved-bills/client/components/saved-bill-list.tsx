@@ -7,6 +7,7 @@ import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
+import type { SavedBill } from "../../shared/utils/saved-bills";
 import { useSavedBills } from "../hooks/use-saved-bills";
 
 /** しおりをはさんだ議案の一覧（新しくはさんだものが先） */
@@ -60,21 +61,7 @@ export function SavedBillList() {
             key={bill.id}
             className="flex flex-col gap-1 rounded-2xl border border-mirai-panel bg-white p-3"
           >
-            <Link
-              href={routes.billDetail(bill.id)}
-              className={`flex min-h-12 items-center justify-between gap-2 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
-            >
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-bold leading-relaxed">{bill.title}</span>
-                {bill.session && (
-                  <span className="text-sm">{bill.session}</span>
-                )}
-              </span>
-              <ArrowRight
-                className="size-5 shrink-0 text-primary-accent"
-                aria-hidden
-              />
-            </Link>
+            <BillRowLink bill={bill} />
             <Button
               variant="ghost"
               size="sm"
@@ -92,5 +79,21 @@ export function SavedBillList() {
         ))}
       </div>
     </div>
+  );
+}
+
+/** 議案へ行く 1 行（最近見た議案でも使う） */
+export function BillRowLink({ bill }: { bill: SavedBill }) {
+  return (
+    <Link
+      href={routes.billDetail(bill.id)}
+      className={`flex min-h-12 items-center justify-between gap-2 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
+    >
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="font-bold leading-relaxed">{bill.title}</span>
+        {bill.session && <span className="text-sm">{bill.session}</span>}
+      </span>
+      <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />
+    </Link>
   );
 }

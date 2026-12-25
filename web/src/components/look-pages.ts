@@ -53,7 +53,7 @@ export const MONEY_PAGE: LookPage = {
 export const SAVED_PAGE: LookPage = {
   href: routes.savedBills(),
   label: "しおり",
-  gist: "あとで読む議案",
+  gist: "あとで読む・最近見た議案",
   icon: Bookmark,
 };
 const CHANGES_PAGE: LookPage = {

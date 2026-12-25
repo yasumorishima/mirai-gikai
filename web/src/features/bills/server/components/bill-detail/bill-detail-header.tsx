@@ -16,7 +16,7 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { buildSessionBreadcrumb } from "@/features/council-sessions/shared/utils/session-breadcrumb";
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
-import { getBudgetYear } from "@/features/money/server/loaders/get-budgets";
+import { getBudgetPlace } from "@/features/money/server/loaders/get-budgets";
 import { fiscalYearName } from "@/features/money/shared/utils/budget-view";
 import { SaveBillButton } from "@/features/saved-bills/client/components/save-bill-button";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -35,6 +35,12 @@ import { findSearchKind, kindOfBill } from "../../../shared/utils/search-kinds";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStartDates } from "./bill-start-dates";
 import { BillWards } from "./bill-wards";
+
+const BUDGET_PLACE_LABEL = {
+  spending: "予算",
+  changes: "予算の変わり方",
+  accounts: "ほかの会計",
+} as const;
 
 interface BillDetailHeaderProps {
   bill: BillWithContent;
@@ -61,7 +67,7 @@ export async function BillDetailHeader({
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
   const minutes = readingMinutes(bill.bill_content?.content);
-  const budgetYear = getBudgetYear(bill.id);
+  const budgetPlace = getBudgetPlace(bill.id);
   const kind = findSearchKind(kindOfBill(bill) ?? undefined);
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
@@ -153,13 +159,15 @@ export async function BillDetailHeader({
 
       {/* 始まる日と区は難易度で変わらないので、切り替えの対象（data-difficulty-content）の外に置く */}
       <div className="px-4 sm:px-6 lg:px-8 mb-3 flex flex-col gap-3 empty:hidden">
-        {budgetYear && (
+        {budgetPlace && (
           <Link
-            href={routes.money(budgetYear)}
+            href={routes.moneyPart(budgetPlace.fiscalYear, budgetPlace.part)}
             className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
           >
             <IconLabel icon={Coins}>
-              <Phrased text={`${fiscalYearName(budgetYear)}の予算を図で見る`} />
+              <Phrased
+                text={`${fiscalYearName(budgetPlace.fiscalYear)}の${BUDGET_PLACE_LABEL[budgetPlace.part]}を図で見る`}
+              />
             </IconLabel>
             <ChevronRight
               className="size-5 shrink-0 text-primary-accent"

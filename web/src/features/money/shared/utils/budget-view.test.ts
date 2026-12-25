@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import budgets from "../../../../../../data/yokohama/budgets.json";
 import {
+  ACCOUNT_GROUPS,
   type Budget,
+  comparableBudget,
+  findBudgetPlace,
   fiscalYearName,
+  formatDiff,
   formatOku,
+  groupAccounts,
   groupRows,
   INCOME_GROUPS,
   pickBudget,
@@ -15,11 +20,13 @@ const all = budgets as unknown as Budget[];
 describe("groupRows", () => {
   it.each(
     all.map((b) => [b.fiscalYear, b] as const)
-  )("%s 年度：全部の款がどこかに入り、足すと総額になる", (_, budget) => {
+  )("%s 年度：全部の款にまとめ方があり、足すと総額になる", (_, budget) => {
     for (const [rows, defs] of [
       [budget.spending, SPENDING_GROUPS],
       [budget.income, INCOME_GROUPS],
     ] as const) {
+      const names = defs.flatMap((d) => d.names);
+      expect(rows.filter(([name]) => !names.includes(name))).toEqual([]);
       const groups = groupRows(rows, defs, budget.total);
       const sum = groups.reduce((acc, g) => acc + g.yen, 0);
       expect(Math.abs(sum - budget.total)).toBeLessThan(1e6);
@@ -28,7 +35,7 @@ describe("groupRows", () => {
     }
   });
 
-  it("額の大きい順に並べ、知らない款があれば止まる", () => {
+  it("額の大きい順に並べ、知らない款は「そのほか」に入れる", () => {
     const defs = [
       { label: "A", note: "", names: ["a"] },
       { label: "B", note: "", names: ["b", "c"] },
@@ -47,7 +54,9 @@ describe("groupRows", () => {
       ["B", 7000, ["c", "b"]],
       ["A", 3000, ["a"]],
     ]);
-    expect(() => groupRows([["x", 1]], defs, 1)).toThrow("x");
+    expect(groupRows([["x", 1]], defs, 1).map((g) => g.label)).toEqual([
+      "そのほか",
+    ]);
   });
 });
 
@@ -76,5 +85,76 @@ describe("fiscalYearName", () => {
   it("令和の年度で書く", () => {
     expect(fiscalYearName(2026)).toBe("令和8年度");
     expect(fiscalYearName(2019)).toBe("令和元年度");
+  });
+});
+
+describe("formatDiff", () => {
+  it.each([
+    [12_200_000_000, "の差 ＋122億円"],
+    [-60_000_000, "の差 −6,000万円"],
+    [-40_000_000, "ほぼ同じ"],
+    [0, "ほぼ同じ"],
+  ])("%i は %s", (yen, text) => {
+    expect(formatDiff(yen)).toBe(text);
+  });
+});
+
+describe("comparableBudget", () => {
+  const of = (year: number) =>
+    comparableBudget(all, pickBudget(all, String(year)))?.fiscalYear ?? null;
+
+  it("前の年度が無いとき・表の分け方が変わった年度は、くらべない", () => {
+    expect(of(2026)).toBe(2025);
+    expect(of(2024)).toBeNull();
+    expect(of(2020)).toBeNull();
+  });
+});
+
+describe("groupAccounts", () => {
+  it.each(
+    all.map((b) => [b.fiscalYear, b] as const)
+  )("%s 年度：全部の会計に、ふだんの言葉での名前がある", (_, budget) => {
+    const groups = groupAccounts(budget.accounts);
+    expect(groups.flatMap((g) => g.accounts)).toHaveLength(
+      budget.accounts.length
+    );
+    const names = ACCOUNT_GROUPS.flatMap((g) => g.accounts.map((a) => a.name));
+    expect(budget.accounts.filter((a) => !names.includes(a.name))).toEqual([]);
+  });
+
+  it("額の大きい順に並べ、知らない会計は最後に名前のまま出す", () => {
+    const account = (name: string, yen: number) => ({
+      name,
+      yen,
+      kind: "special" as const,
+      billId: name,
+    });
+    expect(
+      groupAccounts([
+        account("新しい会計", 9),
+        account("下水道事業会計", 1),
+        account("水道事業会計", 2),
+      ]).map((g) => g.accounts.map((a) => a.label))
+    ).toEqual([["水道", "下水道"], ["新しい会計"]]);
+  });
+});
+
+describe("findBudgetPlace", () => {
+  // 途中で変えた分も、ほかの会計もそろっている年度
+  const budget = pickBudget(all, "2026");
+
+  it("当初予算・途中で変えた分・ほかの会計のどれか", () => {
+    const { fiscalYear } = budget;
+    expect(findBudgetPlace(all, budget.billId)).toEqual({
+      fiscalYear,
+      part: "spending",
+    });
+    expect(findBudgetPlace(all, budget.changes[0].billId)?.part).toBe(
+      "changes"
+    );
+    expect(findBudgetPlace(all, budget.accounts[0].billId)?.part).toBe(
+      "accounts"
+    );
+    expect(findBudgetPlace(all, "x")).toBeNull();
   });
 });

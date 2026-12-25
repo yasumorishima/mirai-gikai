@@ -4,9 +4,16 @@ import "server-only";
 // 作り方は packages/yokohama-data/src/session-results.ts
 import sessionResults from "../../../../../../data/yokohama/session-results.json";
 import type { SessionResult } from "../../shared/types/session-result";
+import { countPetitionResults } from "../../shared/utils/vote-totals";
 
 /** 定例会（slug）の結果のまとめ。無ければ null */
 export function getSessionResult(slug: string | null): SessionResult | null {
   if (!slug) return null;
   return (sessionResults as Record<string, SessionResult>)[slug] ?? null;
 }
+
+/** これまでの請願の結果 */
+export const getPetitionResults = () =>
+  countPetitionResults(
+    Object.values(sessionResults as Record<string, SessionResult>)
+  );
