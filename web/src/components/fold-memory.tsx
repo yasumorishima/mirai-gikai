@@ -17,7 +17,7 @@ function foldOfHash(hash: string): HTMLDetailsElement | null {
  * id の付いた折りたたみ（<details id>）のあるページに 1 つ置く。
  * - # のリンクで来たら、その折りたたみを開く（閉じた行へ移るだけだと、何も起きないように見える）
  * - どれを開いていたかを履歴に残し、議案のページから戻ったときに同じ形に戻す
- *   （# には残さない。付いていると、戻ったときに読んでいた所でなく見出しへ飛ぶので、移る前に外す）
+ *   （# へ移っている間は、履歴の印が無いので残さない。ほかのページへ移る前に HashHistory が付け直す）
  */
 export function FoldMemory() {
   // 戻ったときの位置合わせより先に開く
@@ -32,16 +32,15 @@ export function FoldMemory() {
   }, []);
 
   useEffect(() => {
-    // # へ移ると履歴の印（Next.js が使う）が消えるので、移る前のものを付け直す
-    let lastState = window.history.state;
     let timer: number | undefined;
 
-    const save = (url?: string) => {
+    const save = () => {
+      const { state } = window.history;
+      if (!state) return;
       const open = folds()
         .filter((fold) => fold.open)
         .map((fold) => fold.id);
-      const state = window.history.state ?? lastState;
-      window.history.replaceState({ ...state, [STATE_KEY]: open }, "", url);
+      window.history.replaceState({ ...state, [STATE_KEY]: open }, "");
     };
     const onToggle = (event: Event) => {
       if (event.target instanceof HTMLDetailsElement && event.target.id) save();
@@ -53,18 +52,15 @@ export function FoldMemory() {
           : null;
       if (!link) return;
       if (!link.getAttribute("href")?.startsWith("#")) {
-        // ほかのページへ移る前に、もう一度残す（「詳しく」の切り替えなどで消えていることがある）。
-        // # は外す（戻ったときに、読んでいた所へ戻れるように）
-        save(window.location.pathname + window.location.search);
+        // ほかのページへ移る前に、もう一度残す（「詳しく」の切り替えなどで消えていることがある）
+        save();
         return;
       }
-      lastState = window.history.state ?? lastState;
       const target = foldOfHash(link.hash);
       if (target) target.open = true;
       window.clearTimeout(timer);
       // キーボードと読み上げの位置は、ブラウザが移り終わってから合わせる
       timer = window.setTimeout(() => {
-        save();
         target?.querySelector("summary")?.focus({ preventScroll: true });
       }, 50);
     };

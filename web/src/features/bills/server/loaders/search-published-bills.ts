@@ -23,7 +23,9 @@ import {
   splitSearchTerms,
   toIlikePattern,
 } from "../../shared/utils/search-query";
+import { shorterWords } from "../../shared/utils/shorter-words";
 import { splitSentence } from "../../shared/utils/split-sentence";
+import { pickThemeNeighbors } from "../../shared/utils/theme-neighbors";
 import { billWardsInYear, billYearsOf } from "../../shared/utils/ward-years";
 import { countYears, type YearCount } from "../../shared/utils/year-counts";
 import {
@@ -183,24 +185,38 @@ const _getCachedSearchBills = unstable_cache(
       }
     }
     // それでも無ければ、言葉ごとの数を数える（次に押すボタンにする）
-    const counts = await Promise.all(
-      words
-        .filter((word) => word !== query)
-        .map(async (word) => ({
-          word,
-          count: (await findSearchCandidates([word], find)).candidates.length,
-        }))
-    );
+    const countWords = async (candidates: string[]) =>
+      (
+        await Promise.all(
+          candidates.map(async (word) => ({
+            word,
+            count: (await findSearchCandidates([word], find)).candidates.length,
+          }))
+        )
+      ).filter(({ count }) => count > 0);
+    const counts = await countWords(words.filter((word) => word !== query));
+    // 分けた言葉も無ければ、短くした言葉（「宿泊税」→「宿泊」）を数える
+    const countShorter = async (word: string) => {
+      for (const group of shorterWords(word)) {
+        const found = await countWords(group);
+        if (found.length > 0) return found;
+      }
+      return [];
+    };
+    const suggestions =
+      counts.length > 0
+        ? counts
+        : (await Promise.all(words.map(countShorter))).flat();
     return {
       bills: [],
       note: null,
       yearNote: null,
       words,
-      suggestions: counts.filter(({ count }) => count > 0),
+      suggestions,
     };
   },
   // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
-  ["search-published-bills-wide-body"],
+  ["search-published-bills-shorter-groups"],
   {
     revalidate: 600, // 10分
     tags: [
@@ -228,6 +244,25 @@ export const listPublishedBillsByTag = cache(
     return toSearchResult(idsInYear(bills, year), difficultyLevel, page);
   }
 );
+
+/**
+ * 同じテーマの、出された時期の近い議案（議案のページ用）。
+ *
+ * @param exclude ページのほかの欄に出ている議案
+ */
+export async function getThemeNeighbors(
+  tagId: string,
+  billId: string,
+  exclude: ReadonlySet<string>
+): Promise<BillWithContent[]> {
+  const difficultyLevel = await getDifficultyLevel();
+  const ids = pickThemeNeighbors(
+    (await _getCachedTagBills(tagId, difficultyLevel)).map((b) => b.id),
+    billId,
+    exclude
+  );
+  return (await toSearchResult(ids, difficultyLevel, 1)).bills;
+}
 
 /** そのテーマの、年ごとの議案の数 */
 export const getThemeYears = cache(
