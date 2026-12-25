@@ -1,4 +1,4 @@
-import { Landmark } from "lucide-react";
+import { ChevronRight, Landmark } from "lucide-react";
 import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
@@ -101,6 +101,13 @@ export function SessionYearNav({
           </ul>
         </details>
       )}
+      <Link
+        href={routes.sessions()}
+        className="flex min-h-12 items-center gap-1 border-t border-mirai-border text-base font-bold text-primary-accent underline underline-offset-4"
+      >
+        <span>全部の回を見くらべる</span>
+        <ChevronRight className="size-4 shrink-0" aria-hidden />
+      </Link>
     </nav>
   );
 }

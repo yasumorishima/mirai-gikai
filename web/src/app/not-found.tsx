@@ -13,7 +13,7 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   return (
-    <main>
+    <main className="min-h-dvh bg-mirai-surface">
       <NotFoundNotice />
     </main>
   );

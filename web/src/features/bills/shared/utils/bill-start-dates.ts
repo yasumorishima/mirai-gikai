@@ -1,3 +1,4 @@
+import { daysUntilEnd } from "@/features/council-sessions/shared/utils/session-period";
 import type { BillStatusEnum } from "../types";
 import type { BillStart } from "../types/bill-start";
 
@@ -54,8 +55,16 @@ export function isBeforeVote(status: BillStatusEnum): boolean {
   );
 }
 
+export type StartLine = {
+  text: string;
+  /** もう始まっているか */
+  started: boolean;
+  /** 「今日から」「あと97日」。もう始まったもの・採決の前は null */
+  countdown: string | null;
+};
+
 export type StartDatesView = {
-  lines: string[];
+  lines: StartLine[];
   /** まだ結果が出ていない議案に添える一言（結果が出たものは null） */
   note: string | null;
 };
@@ -63,18 +72,30 @@ export type StartDatesView = {
 /**
  * 議案ページに出す「いつから」。
  * 否決・撤回・取り下げ（status が rejected）は始まらないので出さない。
- * まだ結果が出ていない議案は、可決されたときの予定だと添える。
+ * まだ結果が出ていない議案は、可決されたときの予定だと添える（始まったとも、あと何日とも書かない）。
  */
 export function buildStartDatesView(
   starts: BillStart[],
-  status: BillStatusEnum
+  status: BillStatusEnum,
+  today: string
 ): StartDatesView | null {
   if (starts.length === 0 || status === "rejected") return null;
+  const beforeVote = isBeforeVote(status);
   return {
-    lines: starts.map(formatStartLine),
-    note: isBeforeVote(status)
-      ? "まだ採決の前です。可決されたときの予定です。"
-      : null,
+    lines: starts.map((start) => {
+      const days = daysUntilEnd(start.date, today) ?? 0;
+      return {
+        text: formatStartLine(start),
+        started: !beforeVote && days <= 0,
+        countdown:
+          beforeVote || days < 0
+            ? null
+            : days === 0
+              ? "今日から"
+              : `あと${days.toLocaleString()}日`,
+      };
+    }),
+    note: beforeVote ? "まだ採決の前です。可決されたときの予定です。" : null,
   };
 }
 
@@ -82,9 +103,9 @@ export function buildStartDatesView(
 const MAX_SHOWN = 3;
 const SHOWN_WHEN_FOLDED = 2;
 
-export function splitShownStartLines(lines: string[]): {
-  shown: string[];
-  folded: string[];
+export function splitShownStartLines<T>(lines: readonly T[]): {
+  shown: readonly T[];
+  folded: readonly T[];
 } {
   if (lines.length <= MAX_SHOWN) return { shown: lines, folded: [] };
   return {

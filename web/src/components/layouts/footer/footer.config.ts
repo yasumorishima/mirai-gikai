@@ -35,6 +35,14 @@ export const primaryLinks: FooterLink[] = [
     href: routes.upcomingChanges(),
   },
   {
+    label: "これまでの定例会",
+    href: routes.sessions(),
+  },
+  {
+    label: "市会のことば",
+    href: routes.words(),
+  },
+  {
     // 日本語が読みにくい人が見つけられるように、その言葉で書く
     label: "English・中文・한국어",
     href: routes.languages(),

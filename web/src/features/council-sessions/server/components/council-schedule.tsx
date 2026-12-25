@@ -6,6 +6,7 @@ import { PRESS_CLASS } from "@/components/press-style";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { findCouncilWord } from "@/features/words/shared/utils/find-council-word";
 import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import {
@@ -49,42 +50,24 @@ const DOT_CLASS: Record<DayState, string> = {
   future: "border-2 border-primary-accent bg-white",
 };
 
-/** 本会議でよく出てくることば */
+/** 本会議でよく出てくることば（説明は「市会のことば」と同じもの） */
+const councilTerms = (...words: string[]) =>
+  words.flatMap((term) => {
+    const found = findCouncilWord(term);
+    return found ? { term, text: found.text } : [];
+  });
 const GLOSSARY: { term: string; text: string }[] = [
-  {
-    term: "本会議",
-    text: "議員の全員でつくる会議です。議案を認めるかどうかは、ここで決まります。",
-  },
+  ...councilTerms("本会議"),
   {
     term: "（第1日）など",
     text: "その定例会で何回目の本会議かを表します。会期の何日目かではありません。",
   },
-  { term: "会期決定", text: "その定例会を何日まで開くかを決めます。" },
-  { term: "上程", text: "議案を本会議で取り上げることです。" },
+  ...councilTerms("会期決定", "上程"),
   {
     term: "説明",
     text: "議案を出した市長などが、議案の中身を説明することです。",
   },
-  {
-    term: "質疑",
-    text: "議員が、議案を出した市長などに、議案の中身をたずねることです。予算について行うものを、予算代表質疑・予算関連質疑と呼びます。",
-  },
-  {
-    term: "付託",
-    text: "議案を委員会に預けて、くわしく話し合ってもらうことです。分野ごとの常任委員会のほか、予算や決算のために特別委員会を作ることもあります。",
-  },
-  {
-    term: "議決",
-    text: "議案を認めるかどうか（可決・否決など）を、本会議で決めることです。決算は「認定」するかどうかを決めます。",
-  },
-  {
-    term: "追加議案",
-    text: "会期の途中で、あとから出された議案です。",
-  },
-  {
-    term: "一般質問",
-    text: "議案に限らず、市の仕事について、議員が市長などに質問することです。",
-  },
+  ...councilTerms("質疑", "付託", "議決", "追加議案", "一般質問"),
 ];
 
 /** 回の名前と状態（畳んだ回では summary の中に置くので、見出し1つだけにする） */

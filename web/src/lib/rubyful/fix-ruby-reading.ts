@@ -4,6 +4,9 @@
  * - 「4月」が「4つき」になる → 数字のすぐ後の「月」は「がつ」。
  *   ただし「1月につき」「3月以内」など、期間や料金の「ひと月・み月」はそのままにする
  * - 「占用料」が「うらないようりょう」になる → 「せんようりょう」
+ * - 「人が」が「じんが」、「道を」が「どうを」になる → 1 字だけで立つ漢字は「ひと」「みち」
+ * - 「繰越明許費」が「〜めいもとひ」になる → 「めいきょ」
+ * - 「児童相談所」は「じどうそうだんじょ」にそろえる
  */
 
 /** 後ろにこれが続く「◯月」は、暦の月ではなく期間 */
@@ -16,6 +19,24 @@ const isCalendarMonth = (before: string, after: string) =>
   /[0-9０-９]$/.test(before) &&
   !PERIOD_BEFORE.test(before) &&
   !PERIOD_AFTER.test(after);
+
+/** 前後に漢字も数字も無く、1 字だけで立つときの読み（字: [まちがった読み, 正しい読み]） */
+const ALONE_READINGS: Record<string, readonly [string, string]> = {
+  人: ["じん", "ひと"],
+  国: ["こく", "くに"],
+  道: ["どう", "みち"],
+  物: ["ぶつ", "もの"],
+  船: ["せん", "ふね"],
+  次: ["じ", "つぎ"],
+  力: ["りょく", "ちから"],
+  店: ["てん", "みせ"],
+  水: ["すい", "みず"],
+  港: ["こう", "みなと"],
+  形: ["がた", "かたち"],
+  川: ["がわ", "かわ"],
+};
+const JOINED_BEFORE = /[\p{Script=Han}\p{Nd}\p{Script=Katakana}ー]$/u;
+const JOINED_AFTER = /^[\p{Script=Han}\p{Nd}\p{Script=Katakana}]/u;
 
 /** 読みを直した <ruby> の中身。直す所が無ければ null */
 export function fixedReading(
@@ -35,6 +56,25 @@ export function fixedReading(
   }
   if (base.includes("占用") && reading.includes("うらないよう")) {
     return reading.replace("うらないよう", "せんよう");
+  }
+  if (base === "許" && reading === "もと" && textBefore.endsWith("繰越明")) {
+    return "きょ";
+  }
+  if (base === "所" && reading === "しょ" && textBefore.endsWith("児童相談")) {
+    return "じょ";
+  }
+  if (base === "年" && reading === "ねん" && textAfter.startsWith("によって")) {
+    return JOINED_BEFORE.test(textBefore) ? null : "とし";
+  }
+  const alone = ALONE_READINGS[base];
+  if (
+    alone?.[0] === reading &&
+    !JOINED_BEFORE.test(textBefore) &&
+    !JOINED_AFTER.test(textAfter) &&
+    // 「ひな形」「ひし形」は「がた」のまま
+    !(base === "形" && /(?:ひな|ひし|くし)$/.test(textBefore))
+  ) {
+    return alone[1];
   }
   return null;
 }

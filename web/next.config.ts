@@ -4,6 +4,18 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  // アドレスを途中まで打った・後ろを消した人を、いちばん近いページへ送る
+  async redirects() {
+    return [
+      { source: "/bills", destination: "/search", permanent: false },
+      { source: "/session", destination: "/sessions", permanent: false },
+      {
+        source: "/sessions/:slug",
+        destination: "/sessions/:slug/bills",
+        permanent: false,
+      },
+    ];
+  },
   // 画面を守るための応答ヘッダー
   async headers() {
     return [

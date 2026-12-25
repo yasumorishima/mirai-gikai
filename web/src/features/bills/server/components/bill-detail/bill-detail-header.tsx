@@ -1,4 +1,4 @@
-import { MessageSquare } from "lucide-react";
+import { Clock, MessageSquare } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,6 +19,7 @@ import { getBillShareData } from "../../../client/utils/share";
 import type { BillWithContent } from "../../../shared/types";
 import type { BillStart } from "../../../shared/types/bill-start";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
+import { readingMinutes } from "../../../shared/utils/reading-minutes";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStartDates } from "./bill-start-dates";
 import { BillWards } from "./bill-wards";
@@ -47,6 +48,7 @@ export async function BillDetailHeader({
 }: BillDetailHeaderProps) {
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
+  const minutes = readingMinutes(bill.bill_content?.content);
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
   const isPhoto = image != null && !image.kindImage && !image.themePhoto;
@@ -121,9 +123,15 @@ export async function BillDetailHeader({
             resultLabel={getResultLabel(bill)}
             className="w-fit"
           />
-          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-muted-foreground">
             {bill.published_at && (
               <time>{formatDateJa(bill.published_at)} 提出</time>
+            )}
+            {minutes && (
+              <span className="inline-flex items-center gap-1 print:hidden">
+                <Clock className="size-3.5 shrink-0" aria-hidden />
+                <span>約{minutes}分で読めます</span>
+              </span>
             )}
           </div>
         </div>

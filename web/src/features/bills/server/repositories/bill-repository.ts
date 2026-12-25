@@ -691,6 +691,27 @@ export async function findPublishedBillTagLinks(): Promise<
 }
 
 /**
+ * 公開議案の、出された定例会とテーマ（回ごとの数を数えるため）
+ */
+export async function findPublishedBillSessionTags(): Promise<
+  { council_session_id: string | null; tags: { id: string }[] }[]
+> {
+  const supabase = createAdminClient();
+  const rows = await readAllPages((from, to, count) =>
+    supabase
+      .from("bills")
+      .select("id, council_session_id, bills_tags(tag_id)", { count })
+      .eq("publish_status", "published")
+      .order("id", { ascending: true })
+      .range(from, to)
+  );
+  return rows.map((row) => ({
+    council_session_id: row.council_session_id,
+    tags: row.bills_tags.map(({ tag_id }) => ({ id: tag_id })),
+  }));
+}
+
+/**
  * 名前にその文字が入る議案（公開していないものも）。同じ条例のほかの議案を探すのに使う。
  * 見るのは NFKC でそろえた写しの列（name_search）なので、pattern も NFKC でそろえた語から作る。
  */
