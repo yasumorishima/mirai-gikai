@@ -46,12 +46,30 @@ const NUMBERS_IN: Record<number, number> = {
 /** これより縦にも横にも長い線を斜めの線とみなす（表の罫線は、どちらかがほぼ 0） */
 const SLASH_MIN = 3;
 
+export type PdfLine = {
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+};
+
 /** 斜めの直線のまん中を集める（座標は PDF のまま） */
-export function findSlashes(ops: {
-  fnArray: ArrayLike<number>;
-  argsArray: ArrayLike<unknown>;
-}): PdfSlash[] {
-  const found: PdfSlash[] = [];
+export function findSlashes(ops: PdfOps): PdfSlash[] {
+  return findLines(ops)
+    .filter(
+      ({ from, to }) =>
+        Math.abs(to.x - from.x) > SLASH_MIN &&
+        Math.abs(to.y - from.y) > SLASH_MIN
+    )
+    .map(({ from, to }) => ({
+      x: (from.x + to.x) / 2,
+      y: (from.y + to.y) / 2,
+    }));
+}
+
+type PdfOps = { fnArray: ArrayLike<number>; argsArray: ArrayLike<unknown> };
+
+/** 直線を全部集める（座標は PDF のまま） */
+export function findLines(ops: PdfOps): PdfLine[] {
+  const found: PdfLine[] = [];
   const stack: Matrix[] = [];
   let matrix: Matrix = [1, 0, 0, 1, 0, 0];
   for (let i = 0; i < ops.fnArray.length; i++) {
@@ -67,26 +85,21 @@ export function findSlashes(ops: {
     } else if (fn === OPS.paintFormXObjectEnd) matrix = stack.pop() ?? matrix;
     else if (fn === OPS.constructPath) {
       const path = (args as [number, [ArrayLike<number> | null]])[1][0];
-      if (path) found.push(...slashesIn(path, matrix));
+      if (path) found.push(...linesIn(path, matrix));
     }
   }
   return found;
 }
 
-function slashesIn(path: ArrayLike<number>, matrix: Matrix): PdfSlash[] {
-  const found: PdfSlash[] = [];
+function linesIn(path: ArrayLike<number>, matrix: Matrix): PdfLine[] {
+  const found: PdfLine[] = [];
   let from = { x: 0, y: 0 };
   for (let i = 0; i < path.length; ) {
     const kind = path[i];
     const count = NUMBERS_IN[kind] ?? 0;
     if (count > 0) {
       const to = apply(matrix, path[i + count - 1], path[i + count]);
-      const slanted =
-        Math.abs(to.x - from.x) > SLASH_MIN &&
-        Math.abs(to.y - from.y) > SLASH_MIN;
-      if (kind === DRAW.lineTo && slanted) {
-        found.push({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 });
-      }
+      if (kind === DRAW.lineTo) found.push({ from, to });
       from = to;
     }
     i += count + 1;

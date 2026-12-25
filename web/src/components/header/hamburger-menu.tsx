@@ -6,6 +6,7 @@ import { useState } from "react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import {
+  FACILITIES_PAGE,
   GUIDE_PAGE,
   MONEY_PAGE,
   SAVED_PAGE,
@@ -38,6 +39,7 @@ const MENU_PAGES = [
   SAVED_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,
+  FACILITIES_PAGE,
   YEARS_PAGE,
   SESSIONS_PAGE,
   THEMES_PAGE,

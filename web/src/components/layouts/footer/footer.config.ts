@@ -55,6 +55,10 @@ export const primaryLinks: FooterLink[] = [
     href: routes.works(),
   },
   {
+    label: "市の施設",
+    href: routes.facilities(),
+  },
+  {
     label: "議案が決まるまで",
     href: routes.guide(),
   },

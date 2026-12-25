@@ -1,6 +1,7 @@
 import {
   Bookmark,
   BookOpenText,
+  Building2,
   CalendarCheck,
   CalendarDays,
   ChartBarBig,
@@ -64,6 +65,12 @@ export const WORKS_PAGE: LookPage = {
   gist: "学校や道路をいつまでに",
   icon: Hammer,
 };
+export const FACILITIES_PAGE: LookPage = {
+  href: routes.facilities(),
+  label: "市の施設",
+  gist: "どの団体にまかせるか",
+  icon: Building2,
+};
 export const SAVED_PAGE: LookPage = {
   href: routes.savedBills(),
   label: "しおり",
@@ -89,6 +96,7 @@ export const LOOK_PAGES: readonly LookPage[] = [
   YEARS_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,
+  FACILITIES_PAGE,
   GUIDE_PAGE,
   THEMES_PAGE,
   SESSIONS_PAGE,
