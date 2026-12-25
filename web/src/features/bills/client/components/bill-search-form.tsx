@@ -1,7 +1,10 @@
 import Form from "next/form";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import { SEARCH_QUERY_MAX_LENGTH } from "../../shared/utils/search-query";
+
+const EXAMPLE_WORDS = ["保育", "道路", "公園"];
 
 /**
  * 言葉で議案を探す入口（トップと検索ページ）。
@@ -38,7 +41,6 @@ export function BillSearchForm({
           name="q"
           defaultValue={defaultValue}
           maxLength={SEARCH_QUERY_MAX_LENGTH}
-          aria-describedby="bill-search-q-example"
           // 16px 未満だと iPhone が入力時に拡大する
           className="h-12 min-w-0 flex-1 big-text:basis-40 rounded-full border border-input bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
         />
@@ -46,12 +48,18 @@ export function BillSearchForm({
           探す
         </Button>
       </div>
-      <p
-        id="bill-search-q-example"
-        className="px-5 text-sm text-mirai-text-secondary"
-      >
-        例：保育、道路、予算
-      </p>
+      <div className="flex flex-wrap items-center gap-x-1 px-4 text-sm">
+        <span>例の言葉で探す：</span>
+        {EXAMPLE_WORDS.map((word) => (
+          <Link
+            key={word}
+            href={routes.searchByWord(word)}
+            className="inline-flex min-h-11 items-center px-2 font-bold text-primary-accent underline underline-offset-4"
+          >
+            {word}
+          </Link>
+        ))}
+      </div>
     </Form>
   );
 }

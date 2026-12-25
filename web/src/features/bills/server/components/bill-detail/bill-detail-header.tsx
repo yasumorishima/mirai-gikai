@@ -1,7 +1,14 @@
-import { ChevronRight, Clock, MessageSquare, Shapes } from "lucide-react";
+import {
+  ChevronRight,
+  Clock,
+  Coins,
+  MessageSquare,
+  Shapes,
+} from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
@@ -9,6 +16,9 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { buildSessionBreadcrumb } from "@/features/council-sessions/shared/utils/session-breadcrumb";
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
+import { getBudgetYear } from "@/features/money/server/loaders/get-budgets";
+import { fiscalYearName } from "@/features/money/shared/utils/budget-view";
+import { SaveBillButton } from "@/features/saved-bills/client/components/save-bill-button";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
@@ -51,6 +61,7 @@ export async function BillDetailHeader({
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
   const minutes = readingMinutes(bill.bill_content?.content);
+  const budgetYear = getBudgetYear(bill.id);
   const kind = findSearchKind(kindOfBill(bill) ?? undefined);
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
@@ -142,6 +153,20 @@ export async function BillDetailHeader({
 
       {/* 始まる日と区は難易度で変わらないので、切り替えの対象（data-difficulty-content）の外に置く */}
       <div className="px-4 sm:px-6 lg:px-8 mb-3 flex flex-col gap-3 empty:hidden">
+        {budgetYear && (
+          <Link
+            href={routes.money(budgetYear)}
+            className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+          >
+            <IconLabel icon={Coins}>
+              <Phrased text={`${fiscalYearName(budgetYear)}の予算を図で見る`} />
+            </IconLabel>
+            <ChevronRight
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+          </Link>
+        )}
         <BillStartDates starts={starts} status={bill.status} />
         <BillWards wards={wards} />
       </div>
@@ -214,6 +239,13 @@ export async function BillDetailHeader({
             thumbnailUrl={thumbnailUrl}
           />
           <ReadAloudButton />
+          <SaveBillButton
+            bill={{
+              id: bill.id,
+              title: displayTitle ?? bill.name,
+              session: session?.name ?? "",
+            }}
+          />
         </div>
       </div>
     </div>

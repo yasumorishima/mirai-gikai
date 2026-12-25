@@ -48,9 +48,13 @@ export function useRubyToggle() {
     setRubyEnabled(enabled);
     // オンで開いた（オンに切り替えて読み直した）ときも、付くまでは知らせる
     if (enabled && !hasAutoRuby()) setApplying(true);
-    if (sessionStorage.getItem(JUST_ENABLED_KEY)) {
-      sessionStorage.removeItem(JUST_ENABLED_KEY);
-      announceRef.current = enabled;
+    try {
+      if (sessionStorage.getItem(JUST_ENABLED_KEY)) {
+        sessionStorage.removeItem(JUST_ENABLED_KEY);
+        announceRef.current = enabled;
+      }
+    } catch {
+      // 保存を全部止めているブラウザ。知らせが出ないだけなので、そのまま続ける
     }
     setReady(true);
     // ヘッダーの 2 か所（幅で出し分け）を揃える
@@ -128,7 +132,12 @@ export function useRubyToggle() {
     // だけなら、届いたときに付く（RubyfulInitializer の onLoad）
     if (initRubyful() || !hasRubyfulLoadFailed()) return;
     // スクリプトを読み込めなかったときだけ、読み直して取り直す
-    sessionStorage.setItem(JUST_ENABLED_KEY, "1");
+    try {
+      sessionStorage.setItem(JUST_ENABLED_KEY, "1");
+    } catch {
+      // 保存できなければ、読み直してもオンにならない
+      return;
+    }
     window.location.reload();
   };
 

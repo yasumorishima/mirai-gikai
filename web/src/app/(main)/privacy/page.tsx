@@ -81,14 +81,17 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-4">
-          <LegalSectionTitle>3. お使いの機器に保存する設定</LegalSectionTitle>
+          <LegalSectionTitle>
+            3. お使いの機器に保存する設定としおり
+          </LegalSectionTitle>
           <LegalParagraph>
-            次に見るときも同じ設定で表示するため、選んだ設定をお使いのブラウザに保存します。ブラウザの設定から消せます。
+            次に見るときも同じ設定で表示したり、しおりから開いたりできるように、お使いのブラウザに保存します。ブラウザの設定から消せます。
           </LegalParagraph>
           <LegalList
             items={[
               "「詳しく」の切り替え（クッキー・1年間）",
               "「ふりがな」「大きく」「暗く」の切り替え（ブラウザの保存領域）",
+              "「しおり」をはさんだ議案の番号・題名・定例会の名前（ブラウザの保存領域）。運営者には送りません。しおりを外すと消えます。",
             ]}
           />
         </section>
