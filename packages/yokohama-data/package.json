@@ -10,6 +10,7 @@
     "build-bill-starts": "tsx src/bill-starts.ts",
     "build-bill-wards": "tsx src/bill-wards.ts",
     "build-budgets": "tsx src/budgets.ts",
+    "build-contracts": "tsx src/contracts.ts",
     "build-sync": "tsx src/build-sync.ts",
     "test": "vitest run",
     "test:coverage": "vitest run",

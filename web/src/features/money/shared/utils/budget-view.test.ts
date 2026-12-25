@@ -4,10 +4,12 @@ import {
   ACCOUNT_GROUPS,
   type Budget,
   comparableBudget,
+  compareSpent,
   findBudgetPlace,
   fiscalYearName,
   formatDiff,
   formatOku,
+  formatYen,
   groupAccounts,
   groupRows,
   INCOME_GROUPS,
@@ -69,6 +71,29 @@ describe("formatOku", () => {
     [1000, "1万円未満"],
   ])("%i は %s", (yen, text) => {
     expect(formatOku(yen)).toBe(text);
+  });
+});
+
+describe("formatYen", () => {
+  it.each([
+    [6_787_000_000, "6,787,000,000円（67億8,700万円）"],
+    [1_057_939_300, "1,057,939,300円（約10億5,794万円）"],
+    [600_000_000, "600,000,000円（6億円）"],
+  ])("%s → %s", (yen, text) => {
+    expect(formatYen(yen)).toBe(text);
+  });
+});
+
+describe("compareSpent", () => {
+  it.each(
+    all.flatMap((b) =>
+      b.settlement ? [[b.fiscalYear, b, b.settlement] as const] : []
+    )
+  )("%s 年度：どのまとまりにも予算があり、足すと使った額になる", (_, budget, settlement) => {
+    const groups = compareSpent(budget, settlement);
+    const sum = groups.reduce((acc, g) => acc + g.spent, 0);
+    expect(Math.abs(sum - settlement.spent)).toBeLessThan(1e6);
+    expect(groups.filter((g) => g.planned === 0)).toEqual([]);
   });
 });
 

@@ -33,6 +33,18 @@ describe("splitPhrases", () => {
     }
   });
 
+  it("始めかっこを、行の終わりに残さない", () => {
+    for (const text of [
+      "外側の護岸の地盤を固める工事（その16）",
+      "「（仮称）公園」をつくる工事（",
+    ]) {
+      const phrases = splitPhrases(text);
+      expect(phrases.join("")).toBe(text);
+      expect(phrases.slice(0, -1).filter((p) => /[（「]$/.test(p))).toEqual([]);
+      expect(phrases).not.toContain("");
+    }
+  });
+
   it("空の文は空の配列", () => {
     expect(splitPhrases("")).toEqual([]);
   });

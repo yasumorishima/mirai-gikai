@@ -23,6 +23,8 @@ import {
 } from "@/features/interview-report/server/loaders/get-public-reports-by-bill-id";
 import { RecordRecentBill } from "@/features/saved-bills/client/components/record-recent-bill";
 import { SaveBillButton } from "@/features/saved-bills/client/components/save-bill-button";
+import { ContractNow } from "@/features/works/server/components/contract-now";
+import { getContractOfBill } from "@/features/works/server/loaders/get-works";
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
@@ -68,6 +70,7 @@ export async function BillDetailLayout({
   currentDifficulty,
 }: BillDetailLayoutProps) {
   const votes = getBillVotes(bill.id);
+  const contract = getContractOfBill(bill.id);
   // 議案が出た定例会（パンくずと、賛否の欄で使う。ヘッダーと同じキャッシュ）
   // 読めなくてもページは出す（パンくずの定例会を省くだけ）
   const allSessions = await getAllCouncilSessions().catch((e) => {
@@ -217,6 +220,12 @@ export async function BillDetailLayout({
               nextPlenary={nextPlenary}
             />
           </div>
+
+          {contract && (
+            <div className="my-8 empty:hidden">
+              <ContractNow contract={contract} billId={bill.id} />
+            </div>
+          )}
 
           <BillContent bill={bill} difficulty={currentDifficulty} />
           <GlossaryPeek />

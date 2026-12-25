@@ -5,6 +5,7 @@ import {
   ChartBarBig,
   ChartNoAxesColumn,
   Coins,
+  Hammer,
   type LucideIcon,
   Route as RouteIcon,
   Scale,
@@ -50,6 +51,12 @@ export const MONEY_PAGE: LookPage = {
   gist: "何にいくら使うか",
   icon: Coins,
 };
+export const WORKS_PAGE: LookPage = {
+  href: routes.works(),
+  label: "市の工事",
+  gist: "学校や道路をいつまでに",
+  icon: Hammer,
+};
 export const SAVED_PAGE: LookPage = {
   href: routes.savedBills(),
   label: "しおり",
@@ -73,6 +80,7 @@ const SPLIT_PAGE: LookPage = {
 export const LOOK_PAGES: readonly LookPage[] = [
   CHANGES_PAGE,
   MONEY_PAGE,
+  WORKS_PAGE,
   GUIDE_PAGE,
   THEMES_PAGE,
   SESSIONS_PAGE,

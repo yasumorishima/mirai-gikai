@@ -17,6 +17,9 @@ export const WATCH_COUNCIL_ANCHOR = "watch-council-heading";
 /** 探すページの、年ごとの棒の欄の id */
 export const YEAR_BARS_ANCHOR = "year-bars";
 
+/** 「市の工事」の一覧の、その契約の行の id */
+export const workAnchor = (billId: string) => `work-${billId}` as const;
+
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
 export const feedPath = () => "/feed.xml" as const;
 
@@ -128,9 +131,16 @@ export const routes = {
   /** 市のお金（予算の図）。year は年度（西暦）。無しはいちばん新しい年度 */
   money: (year?: number) =>
     (year ? `/money?year=${year}` : "/money") as "/money" | `/money?${string}`,
-  /** 「市のお金」の中の、使うお金の図・途中で変えた分・ほかの会計 */
-  moneyPart: (year: number, part: "spending" | "changes" | "accounts") =>
-    `/money?year=${year}#money-${part}` as const,
+  /** 「市のお金」の中の、使うお金の図・途中で変えた分・ほかの会計・決算 */
+  moneyPart: (
+    year: number,
+    part: "spending" | "changes" | "accounts" | "settlement"
+  ) => `/money?year=${year}#money-${part}` as const,
+  /** 市の工事（市会で決めた契約）。kind は種類 */
+  works: (kind?: string) =>
+    (kind ? `/works?kind=${kind}` : "/works") as "/works" | `/works?${string}`,
+  /** 「市の工事」の中の、その契約の行 */
+  workOfBill: (billId: string) => `/works#${workAnchor(billId)}` as const,
   /** しおりをはさんだ議案 */
   savedBills: () => "/saved" as const,
   faq: () => "/faq" as const,

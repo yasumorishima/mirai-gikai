@@ -46,6 +46,23 @@ export type OtherAccount = {
   billId: string;
 };
 
+/** 一般会計の決算（1 年間に実際に入ったお金と使ったお金） */
+export type Settlement = {
+  billId: string;
+  /** 使えることになっていた額（途中で変えた分と、前の年度から回した分も入れた予算） */
+  planned: number;
+  /** 入ったお金（収入済額） */
+  income: number;
+  /** 使ったお金（支出済額） */
+  spent: number;
+  /** 次の年度に回して使う分（翌年度繰越額） */
+  carried: number;
+  /** 使わなかった分（不用額） */
+  unused: number;
+  /** 使ったお金の、款ごとの額 */
+  spending: BudgetRow[];
+};
+
 export type Budget = {
   /** 年度の始まる年（西暦） */
   fiscalYear: number;
@@ -59,6 +76,8 @@ export type Budget = {
   moreChanges: boolean;
   /** その年度の会計の要約が全部そろうまでは空 */
   accounts: OtherAccount[];
+  /** 決算。市会で認定され、要約がそろうまでは null */
+  settlement: Settlement | null;
 };
 
 const UNITS = { 兆: 1e12, 億: 1e8, 万: 1e4, 千: 1e3, "": 1 } as const;
@@ -196,7 +215,87 @@ export function chainChanges(
  */
 export function isDecided(result: string | null): boolean {
   const text = (result ?? "").normalize("NFKC");
-  return /可決|承認|了承/.test(text) && !/不承認|修正/.test(text);
+  return /可決|承認|了承|認定/.test(text) && !/不承認|不認定|修正/.test(text);
+}
+
+/** 「令和７年度横浜市一般会計歳入歳出決算」→ 2025。一般会計の決算でなければ null */
+export function settlementFiscalYear(billName: string): number | null {
+  const match = /^令和(元|\d+)年度横浜市一般会計歳入歳出決算$/.exec(
+    billName.normalize("NFKC").replace(/\s/g, "")
+  );
+  if (!match) return null;
+  return 2018 + (match[1] === "元" ? 1 : Number(match[1]));
+}
+
+/** 一般会計の決算の要約から、入ったお金・使ったお金と、款ごとの使ったお金を読む */
+export function readSettlement(content: string): Omit<Settlement, "billId"> {
+  const rows = content
+    .normalize("NFKC")
+    .replaceAll("*", "")
+    .split("\n")
+    .map((line) => line.split("|").map((cell) => cell.trim()));
+  const yen = (cell: string | undefined) =>
+    cell && /^\d[\d,]*円?$/.test(cell)
+      ? Number(cell.replace(/[,円]/g, ""))
+      : null;
+  /** その列の名前がある表の、見出しの行と中の行 */
+  const table = (test: (head: string[]) => boolean) => {
+    const at = rows.findIndex(test);
+    if (at < 0) return null;
+    const end = rows.findIndex((r, i) => i > at && r.length < 3);
+    return {
+      head: rows[at],
+      body: rows.slice(at + 2, end < 0 ? undefined : end),
+    };
+  };
+  const spendingTable = table(
+    (r) => r.includes("款") && r.includes("支出済額")
+  );
+  if (!spendingTable) throw new Error("使ったお金の表がありません");
+  const spentAt = spendingTable.head.indexOf("支出済額");
+  const all = spendingTable.body.flatMap((r): BudgetRow[] => {
+    const value = yen(r[spentAt]);
+    return value === null ? [] : [[r[1].replace(/^\d+\s*/, ""), value]];
+  });
+  const spending = all.filter(([name]) => !name.endsWith("合計"));
+
+  // 全体の額：「全体」の表（区分 | 歳入 | 歳出）か、款の表の合計の行
+  const whole = table((r) => r.includes("歳入") && r.includes("歳出"));
+  const incomeTable = table((r) => r.includes("款") && r.includes("収入済額"));
+  const wholeOf = (label: RegExp, side: "歳入" | "歳出") => {
+    if (whole) {
+      const row = whole.body.find((r) => label.test(r[1]));
+      return yen(row?.[whole.head.indexOf(side)]);
+    }
+    const from = side === "歳入" ? incomeTable : spendingTable;
+    const row = from?.body.find((r) => r[1].endsWith("合計"));
+    const at = from?.head.findIndex((head) => label.test(head)) ?? -1;
+    return at < 0 ? null : yen(row?.[at]);
+  };
+  const planned = wholeOf(/^予算現額$/, "歳出");
+  const income = wholeOf(/収入済額/, "歳入");
+  const spent = wholeOf(/支出済額/, "歳出");
+  const carried = wholeOf(/翌年度繰越額/, "歳出");
+  const unused = wholeOf(/不用額/, "歳出");
+  if (
+    planned === null ||
+    income === null ||
+    spent === null ||
+    carried === null ||
+    unused === null
+  ) {
+    throw new Error("決算の全体の額が読めません");
+  }
+  const sum = spending.reduce((acc, [, value]) => acc + value, 0);
+  if (sum !== spent) {
+    throw new Error(`使ったお金の表の和 ${sum} が合計 ${spent} と違います`);
+  }
+  if (spent + carried + unused !== planned) {
+    throw new Error(
+      `使ったお金・次の年度に回す分・使わなかった分の和が、予算 ${planned} と違います`
+    );
+  }
+  return { planned, income, spent, carried, unused, spending };
 }
 
 /** 「令和８年度横浜市水道事業会計予算」→ 年度と会計の名前。一般会計・補正予算なら null */
@@ -311,6 +410,9 @@ export function buildBudgets(
         const { kind, yen } = read(b.key, () => readOtherAccount(b.content));
         return [{ name: account.name, kind, yen, billId: b.billId }];
       });
+      const settled = bills.find(
+        (b) => settlementFiscalYear(b.name) === fiscalYear
+      );
       const chain = read(key, () => chainChanges(tables.total, changes));
       return [
         {
@@ -320,6 +422,12 @@ export function buildBudgets(
           changes: chain,
           moreChanges: chain.length < changes.length,
           accounts: accounts.length === accountCount ? accounts : [],
+          settlement: settled
+            ? {
+                billId: settled.billId,
+                ...read(settled.key, () => readSettlement(settled.content)),
+              }
+            : null,
         },
       ];
     })
