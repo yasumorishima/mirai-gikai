@@ -87,14 +87,16 @@ interface LegalParagraphProps {
 
 export function LegalParagraph({ children, className }: LegalParagraphProps) {
   return (
-    <p
+    // <p> だと、ふりがなが中身を書き換えて、文の中の Link が効かなくなる
+    <div
+      role="paragraph"
       className={cn(
         "text-sm leading-relaxed text-mirai-text sm:text-base",
         className
       )}
     >
       <PhrasedChildren>{children}</PhrasedChildren>
-    </p>
+    </div>
   );
 }
 

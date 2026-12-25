@@ -27,11 +27,11 @@ function SessionButtons({
   currentSlug?: string;
 }) {
   return (
-    <ul className="flex flex-wrap gap-2 pb-3">
+    <div role="list" className="flex flex-wrap gap-2 pb-3">
       {group.sessions.map((session) => {
         const isCurrent = session.slug === currentSlug;
         return (
-          <li key={session.slug}>
+          <div role="listitem" key={session.slug}>
             <Link
               href={routes.sessionBills(session.slug)}
               aria-label={`${session.label}（${withWesternYear(session.name)}）の議案一覧`}
@@ -42,10 +42,10 @@ function SessionButtons({
             >
               <span>{session.label}</span>
             </Link>
-          </li>
+          </div>
         );
       })}
-    </ul>
+    </div>
   );
 }
 
@@ -83,9 +83,13 @@ export function SessionYearNav({
             <span>{shown === groups[0] ? "過去の年" : "ほかの年"}</span>
             <FoldMark />
           </summary>
-          <ul className="flex flex-col pl-3 @max-[13rem]:pl-0">
+          <div role="list" className="flex flex-col pl-3 @max-[13rem]:pl-0">
             {others.map((group) => (
-              <li key={group.year} className="border-t border-mirai-border">
+              <div
+                role="listitem"
+                key={group.year}
+                className="border-t border-mirai-border"
+              >
                 <details>
                   <summary
                     // 横の欄（SideRail）では狭いので、すき間を詰めて枠に収める
@@ -96,9 +100,9 @@ export function SessionYearNav({
                   </summary>
                   <SessionButtons group={group} currentSlug={currentSlug} />
                 </details>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </details>
       )}
       <Link

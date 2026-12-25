@@ -24,13 +24,14 @@ export function AboutCouncilSessions() {
         <p>
           <Phrased text="議案の結果は、本会議で決まります。市のサイトに結果が載ったあと、このサイトにも順に入れています。要約は毎日少しずつ作っています。" />
         </p>
-        <p>
-          今の回と次の回の本会議の日付は、
+        {/* <p> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
+        <div role="paragraph">
+          <Phrased text="今の回と次の回の本会議の日付は、" />
           <Link href={routes.schedule()} className="font-medium underline">
             定例会の日程
           </Link>
-          のページにまとめています。
-        </p>
+          <Phrased text="のページにまとめています。" />
+        </div>
       </div>
     </details>
   );
