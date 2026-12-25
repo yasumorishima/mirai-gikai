@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 import { writeBillVotes } from "./bill-votes";
 import { writeBudgets } from "./budgets";
 import { writeContracts } from "./contracts";
+import { writeManagers } from "./managers";
 import {
   mergePeriods,
   parsePastPeriods,
@@ -167,6 +168,19 @@ async function main() {
     summary.push(await writeContracts());
   } catch (e) {
     errors.push(`市の契約: ${e instanceof Error ? e.message : String(e)}`);
+  }
+  try {
+    // 指定管理者の議案が可決されると、サイトの「市の施設をまかせる相手」に載る（managers.json）
+    summary.push(
+      await writeManagers(async (url) => {
+        await sleep(WAIT_MS);
+        return fetchBytes(url);
+      })
+    );
+  } catch (e) {
+    errors.push(
+      `施設をまかせる相手: ${e instanceof Error ? e.message : String(e)}`
+    );
   }
   try {
     summary.push(await scrapeSchedule());

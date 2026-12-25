@@ -14,6 +14,8 @@ import {
 } from "@/features/council-sessions/shared/utils/council-schedule";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
+import { FacilityListLink } from "@/features/facilities/server/components/facility-list-link";
+import { getFacilityKindOfBill } from "@/features/facilities/server/loaders/get-facilities";
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { BillInterviewOpinionsSection } from "@/features/interview-report/server/components/bill-interview-opinions-section";
@@ -71,6 +73,7 @@ export async function BillDetailLayout({
 }: BillDetailLayoutProps) {
   const votes = getBillVotes(bill.id);
   const contract = getContractOfBill(bill.id);
+  const facilityKind = getFacilityKindOfBill(bill.id);
   // 議案が出た定例会（パンくずと、賛否の欄で使う。ヘッダーと同じキャッシュ）
   // 読めなくてもページは出す（パンくずの定例会を省くだけ）
   const allSessions = await getAllCouncilSessions().catch((e) => {
@@ -224,6 +227,12 @@ export async function BillDetailLayout({
           {contract && (
             <div className="my-8 empty:hidden">
               <ContractNow contract={contract} billId={bill.id} />
+            </div>
+          )}
+
+          {facilityKind && (
+            <div className="my-8">
+              <FacilityListLink kind={facilityKind} />
             </div>
           )}
 

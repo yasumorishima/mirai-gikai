@@ -139,6 +139,11 @@ export const routes = {
     year: number,
     part: "spending" | "changes" | "accounts" | "settlement"
   ) => `/money?year=${year}#money-${part}` as const,
+  /** 市の施設をまかせる相手。種類を付けると、その種類の一覧 */
+  facilities: (kind?: string) =>
+    (kind ? `/facilities?kind=${kind}` : "/facilities") as
+      | "/facilities"
+      | `/facilities?${string}`,
   /** 市の工事（市会で決めた契約）。kind は種類 */
   works: (kind?: string) =>
     (kind ? `/works?kind=${kind}` : "/works") as "/works" | `/works?${string}`,

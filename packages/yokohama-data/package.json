@@ -11,6 +11,7 @@
     "build-bill-wards": "tsx src/bill-wards.ts",
     "build-budgets": "tsx src/budgets.ts",
     "build-contracts": "tsx src/contracts.ts",
+    "build-managers": "tsx src/build-managers.ts",
     "build-sync": "tsx src/build-sync.ts",
     "test": "vitest run",
     "test:coverage": "vitest run",
