@@ -65,9 +65,10 @@ export function YearBarsNav({
       )}
       {/* 狭い画面でブラウザの文字をとても大きくしたときは、重ならないよう横に送る */}
       {/* <li> を使わない：ふりがなが <li> の中身を書き換え、押したあとの動きが効かなくなる */}
+      {/* relative：読み上げ用の「件」（absolute）が枠の外へ出て、ページが横に動くのを防ぐ */}
       <div
         role="list"
-        className="flex items-stretch gap-0.5 overflow-x-auto min-[360px]:gap-1 md:gap-2"
+        className="relative flex items-stretch gap-0.5 overflow-x-auto min-[360px]:gap-1 md:gap-2"
       >
         {years.map((y) => (
           <div

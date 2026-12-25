@@ -26,7 +26,7 @@ interface CurrentSessionBillsSectionProps {
 /**
  * 開会中の定例会の議案（トップページ）
  *
- * 見出しは押すと市会の日程のページが開く（定例会がいつ開いて閉じるかが分かるように。
+ * 見出しの横の「日程を見る」で市会の日程のページが開く（定例会がいつ開いて閉じるかが分かるように。
  * 上の「開会中／閉会中」と同じ。横浜版だけ）。
  * 見出しはページの上のリンクの飛び先（tabIndex=-1 で、読み上げの位置もここへ移る。
  * 上の帯は fixed なので、その分だけ下げて止める）。
@@ -47,26 +47,27 @@ export function CurrentSessionBillsSection({
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
-        <h2
-          id={CURRENT_SESSION_BILLS_ID}
-          tabIndex={-1}
-          className="text-[1.375rem] font-bold text-black leading-[1.48]"
-        >
+        {/* 見出しの中に Link を入れると、ふりがなが中身を書き換えて効かなくなるので、横に並べる */}
+        <div className="flex flex-wrap items-center gap-x-2">
+          <h2
+            id={CURRENT_SESSION_BILLS_ID}
+            tabIndex={-1}
+            className="text-[1.375rem] font-bold text-black leading-[1.48]"
+          >
+            {withWesternYear(sessionName)}の議案
+          </h2>
           <Link
             href={
               sessionSlug
                 ? routes.scheduleOfSession(sessionSlug)
                 : routes.schedule()
             }
-            className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 transition-opacity hover:opacity-80"
+            className="inline-flex min-h-11 items-center gap-0.5 whitespace-nowrap text-sm text-mirai-text-secondary underline underline-offset-2"
           >
-            <span>{withWesternYear(sessionName)}の議案</span>
-            <span className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-normal text-mirai-text-secondary underline underline-offset-2">
-              <span>日程を見る</span>
-              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
-            </span>
+            <span>日程を見る</span>
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
-        </h2>
+        </div>
         <p className="text-xs text-mirai-text-secondary">
           全{bills.length}件のうち{visibleBills.length}件を表示しています
         </p>

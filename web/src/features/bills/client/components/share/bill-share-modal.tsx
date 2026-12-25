@@ -1,9 +1,16 @@
 "use client";
 
 import Image from "next/image";
-
-import type { KeyboardEvent, MouseEvent } from "react";
+import { useRef } from "react";
 import { PRESS_CLASS } from "@/components/press-style";
+import { ShareUrlButton } from "@/components/share/share-url-button";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   shareNative,
   shareOnFacebook,
@@ -20,6 +27,7 @@ interface BillShareModalProps {
   thumbnailUrl?: string | null;
 }
 
+/** 「このページを人に教える」の送り方を選ぶ小窓 */
 export function BillShareModal({
   isOpen,
   onClose,
@@ -27,12 +35,18 @@ export function BillShareModal({
   shareUrl,
   thumbnailUrl,
 }: BillShareModalProps) {
-  if (!isOpen) return null;
+  const opener = useRef<Element | null>(null);
 
   // 共有ボタンの設定
   const shareButtons = [
     {
-      name: "X (Twitter)",
+      name: "LINE",
+      iconPath: "/icons/sns/icon_line.png",
+      onClick: () => shareOnLine(shareMessage, shareUrl),
+      className: "md:hidden",
+    },
+    {
+      name: "X",
       iconPath: "/icons/sns/icon_x.png",
       onClick: () => shareOnTwitter(shareMessage, shareUrl),
     },
@@ -42,57 +56,45 @@ export function BillShareModal({
       onClick: () => shareOnFacebook(shareUrl),
     },
     {
-      name: "LINE",
-      iconPath: "/icons/sns/icon_line.png",
-      onClick: () => shareOnLine(shareMessage, shareUrl),
-      className: "md:hidden",
-    },
-    {
       name: "Threads",
       iconPath: "/icons/sns/icon_threads.png",
       onClick: () => shareOnThreads(shareMessage, shareUrl),
       className: "md:hidden",
     },
-    {
-      name: "共有",
-      iconPath: "/icons/share-general.png",
-      onClick: () => shareNative(shareMessage, shareUrl),
-      className: "md:hidden",
-    },
+    // 端末の共有の機能が無いブラウザでは、押しても何も起きないので出さない
+    ...(typeof navigator !== "undefined" && "share" in navigator
+      ? [
+          {
+            name: "ほかのアプリ",
+            iconPath: "/icons/share-general.png",
+            onClick: () => shareNative(shareMessage, shareUrl),
+            className: "md:hidden",
+          },
+        ]
+      : []),
   ];
 
-  const handleBackgroundClick = (e: MouseEvent<HTMLDivElement>) => {
-    // 背景クリック時のみモーダルを閉じる
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
-
-  const handleBackgroundKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    // Escapeキーでモーダルを閉じる
-    if (e.key === "Escape") {
-      onClose();
-    }
-  };
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-100 flex items-center justify-center bg-mirai-overlay/50 p-3"
-      onClick={handleBackgroundClick}
-      onKeyDown={handleBackgroundKeyDown}
-      tabIndex={-1}
-    >
-      <div className="bg-white rounded-2xl p-7 w-[370px] max-w-full flex flex-col items-center gap-9">
-        {/* タイトル */}
-        <h2 className="text-xl font-bold text-gray-800 text-center w-full">
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent
+        aria-describedby={undefined}
+        // 閉じたら、開いたボタンに戻す（DialogTrigger を使っていないので自分で覚える）
+        onOpenAutoFocus={() => {
+          opener.current = document.activeElement;
+        }}
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+          if (opener.current instanceof HTMLElement) opener.current.focus();
+        }}
+        className="flex max-h-[90dvh] w-[370px] flex-col items-center gap-4 overflow-y-auto wrap-anywhere"
+      >
+        <DialogTitle className="w-full text-center text-xl font-bold leading-normal">
           このページを人に教える
-        </h2>
+        </DialogTitle>
 
         {/* サムネイル画像エリア */}
         {thumbnailUrl && (
-          <div className="w-full h-[180px] relative rounded-md overflow-hidden">
+          <div className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-md">
             <Image
               src={thumbnailUrl}
               alt="記事のサムネイル"
@@ -102,44 +104,39 @@ export function BillShareModal({
           </div>
         )}
 
-        {/* シェアセクション */}
-        <div className="flex flex-col items-center gap-4 w-full">
-          <p className="text-base font-bold text-gray-800 text-center">
+        <div className="flex w-full flex-col items-center gap-3">
+          <p className="text-center text-base font-bold">
             送り方を選んでください
           </p>
-
-          {/* SNSアイコン */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-start justify-center gap-2">
             {shareButtons.map((button) => (
-              <button
+              <Button
                 key={button.name}
-                type="button"
+                variant="ghost"
                 onClick={button.onClick}
-                className={`w-12 h-12 flex items-center justify-center ${
-                  button.className || ""
-                }`}
+                className={`h-auto w-24 max-w-full whitespace-normal flex-col gap-1 rounded-xl px-1 py-2 text-xs ${button.className ?? ""}`}
               >
+                {/* 名前はすぐ下に出すので、絵は読み上げない */}
                 <Image
                   src={button.iconPath}
-                  alt={button.name}
+                  alt=""
                   width={48}
                   height={48}
-                  className="w-12 h-12 rounded-full dark:ring-1 dark:ring-mirai-border-muted"
+                  className="size-12 rounded-full dark:ring-1 dark:ring-mirai-border-muted"
                 />
-              </button>
+                <span>{button.name}</span>
+              </Button>
             ))}
           </div>
+          <ShareUrlButton url={shareUrl} />
         </div>
 
-        {/* 閉じるボタン */}
-        <button
-          type="button"
-          onClick={onClose}
-          className={`w-[287px] max-w-full rounded-full px-6 py-3 font-bold text-base ${PRESS_CLASS}`}
+        <DialogClose
+          className={`w-full rounded-full px-6 py-3 text-base font-bold ${PRESS_CLASS}`}
         >
           このまま閉じる
-        </button>
-      </div>
-    </div>
+        </DialogClose>
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -493,7 +493,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
               role="img"
               aria-label={`横浜市の18区を、${yearName || "令和元年から"}の議案の数だけ高くした立体の地図。${
                 top ? `いちばん多いのは${top}の${counts[top]}件です。` : ""
-              }区ごとの件数は「住んでいる区で探す」に並び、区を選ぶと年ごとの件数も出ます。`}
+              }区ごとの件数は、下の「区の名前で選ぶ」に並んでいます。`}
               viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
               // 回しても下の文が動かないよう、枠の形は変えない
               className="aspect-square w-full touch-pan-y touch-pinch-zoom select-none"
@@ -587,6 +587,21 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
             </p>
           )}
 
+          <Link
+            key={`summary-${selected}`}
+            href={routes.wards(selected)}
+            className={`flex min-h-14 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+          >
+            <span>
+              <span className="inline-block">{selected}のまとめ</span>
+              <span className="inline-block">（市の施設・工事も）</span>
+            </span>
+            <ChevronRight
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+          </Link>
+
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <label htmlFor="ward-map-select" className="shrink-0 text-base">
               <span>区の名前で選ぶ</span>
@@ -635,13 +650,16 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
           <div role="status" className="sr-only">
             {announcement}
           </div>
-          <p className="text-sm text-mirai-text-secondary">
-            要約に場所（施設・工事・道路など）の区が書かれた議案だけを数えています。市の全体にかかる議案は入っていません。年ごとの高さは、どの年も同じ物差しです（「全部」とはちがいます）。区の形は
+          {/* <p> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
+          <div role="paragraph" className="text-sm text-mirai-text-secondary">
+            <span>
+              要約に場所（施設・工事・道路など）の区が書かれた議案だけを数えています。市の全体にかかる議案は入っていません。年ごとの高さは、どの年も同じ物差しです（「全部」とはちがいます）。区の形は
+            </span>
             <Link href={routes.photoCredits()} className="underline">
               国のデータを加工
             </Link>
-            したものです。
-          </p>
+            <span>したものです。</span>
+          </div>
         </div>
       </details>
     </section>

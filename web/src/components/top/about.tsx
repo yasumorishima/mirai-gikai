@@ -47,7 +47,8 @@ export function About() {
                 <p>
                   <Phrased text="政党「チームみらい」が作った「みらい議会」をもとに、個人が作っています。チームみらいの公式サイトではありません。" />
                 </p>
-                <p>
+                {/* <p> だと、ふりがなが中身を書き換えてリンクが効かなくなる */}
+                <div role="paragraph">
                   <Phrased text="意見や誤りの知らせは、党ではなく、" />
                   <a
                     href={siteConfig.operator.contactUrl}
@@ -62,7 +63,7 @@ export function About() {
                     )}
                   </a>
                   <Phrased text="に送ってください。" />
-                </p>
+                </div>
 
                 <div className="flex flex-col gap-4">
                   <LinkButton

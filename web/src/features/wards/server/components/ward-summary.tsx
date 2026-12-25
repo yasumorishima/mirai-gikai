@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Building2,
+  CalendarDays,
   FileText,
   Hammer,
   type LucideIcon,
@@ -13,16 +14,26 @@ import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { siteConfig } from "@/config/site.config";
+import { PageShareButton } from "@/features/bills/client/components/share/page-share-button";
+import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
 import { ResultThemesNav } from "@/features/bills/server/components/result-themes-nav";
+import { YearBar } from "@/features/bills/server/components/year-bars-nav";
 import {
   getAllBillWards,
+  getWardChips,
   getWards,
 } from "@/features/bills/server/loaders/get-bill-wards";
 import { getWardThemes } from "@/features/bills/server/loaders/get-ward-themes";
+import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
 import { listPublishedBillsByWard } from "@/features/bills/server/loaders/search-published-bills";
 import wardShapes from "@/features/bills/shared/data/ward-shapes.json";
 import { formatWardPlace } from "@/features/bills/shared/utils/bill-wards";
+import {
+  partialYearNote,
+  type YearCount,
+} from "@/features/bills/shared/utils/year-counts";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { getFacilities } from "@/features/facilities/server/loaders/get-facilities";
 import {
@@ -37,9 +48,11 @@ import {
   getWorksInWard,
 } from "@/features/works/server/loaders/get-works";
 import { splitWorks } from "@/features/works/shared/utils/works-view";
+import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
+import { MyWardButton } from "../../client/components/my-ward-button";
 import {
   outlinePath,
   outlineViewBox,
@@ -79,7 +92,10 @@ export async function WardSummary({ ward }: { ward?: string }) {
           <WardPicker ward={ward} />
         </>
       ) : (
-        <WardPicker />
+        <>
+          <WardPicker />
+          <WardMap3d chips={getWardChips()} years={await getWardYears()} />
+        </>
       )}
     </div>
   );
@@ -150,10 +166,15 @@ function WardLocator({ ward }: { ward: string }) {
 async function WardContents({ ward }: { ward: string }) {
   const today = todayInJapan();
   const billWards = getAllBillWards();
-  const [bills, themes] = await Promise.all([
+  const [bills, themes, wardYears] = await Promise.all([
     listPublishedBillsByWard(ward, 1),
     getWardThemes(ward),
+    getWardYears(),
   ]);
+  // 古い年から並べる
+  const years = wardYears
+    .map((y) => ({ year: y.year, count: y.counts[ward] ?? 0 }))
+    .reverse();
   const facilities = facilitiesInWard(getFacilities(today), ward);
   const kinds = countByKind(facilities);
   const changing = changingFacilities(facilities);
@@ -173,6 +194,8 @@ async function WardContents({ ward }: { ward: string }) {
           <Count label="大きな工事など" count={works.length} />
         </dl>
       </div>
+
+      <MyWardButton ward={ward} />
 
       <Section icon={FileText} id="ward-bills" heading="新しい議案">
         {bills.total === 0 ? (
@@ -195,6 +218,8 @@ async function WardContents({ ward }: { ward: string }) {
           </>
         )}
       </Section>
+
+      <WardYearsChart ward={ward} years={years} />
 
       <ResultThemesNav
         heading="この区の議案のテーマ"
@@ -281,7 +306,58 @@ async function WardContents({ ward }: { ward: string }) {
           期限が過ぎた工事も見る
         </MoreLink>
       </Section>
+
+      <PageShareButton
+        shareMessage={`${ward}のまとめ（議案・市の施設・工事）｜${siteConfig.siteName}`}
+        shareUrl={new URL(routes.wards(ward), env.webUrl).toString()}
+      />
     </>
+  );
+}
+
+/** その区の議案の数を、年ごとの棒で見せる。押すと、その年の一覧へ */
+function WardYearsChart({
+  ward,
+  years,
+}: {
+  ward: string;
+  years: readonly YearCount[];
+}) {
+  if (years.filter((y) => y.count > 0).length < 2) return null;
+  const max = Math.max(...years.map((y) => y.count));
+  const note = partialYearNote([...years], Number(todayInJapan().slice(0, 4)));
+  return (
+    <Section icon={CalendarDays} id="ward-years" heading="年ごとの議案の数">
+      <p className="text-sm">
+        <Phrased text="年を押すと、その年の議案の一覧へ移ります。" />
+      </p>
+      <div
+        role="list"
+        className="relative flex items-stretch gap-1 overflow-x-auto"
+      >
+        {years.map((y) => (
+          <div role="listitem" key={y.year} className="flex min-w-7 flex-1">
+            {y.count > 0 ? (
+              <Link
+                href={routes.searchByYear("ward", ward, y.year) as Route}
+                className={`flex w-full flex-col overflow-hidden rounded-lg pt-1 ${PRESS_CLASS}`}
+              >
+                <YearBar {...y} max={max} short />
+              </Link>
+            ) : (
+              <span className="flex w-full flex-col rounded-lg border border-dashed border-mirai-border pt-1">
+                <YearBar {...y} max={max} short />
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+      {note && (
+        <p className="text-sm">
+          <Phrased text={note} />
+        </p>
+      )}
+    </Section>
   );
 }
 

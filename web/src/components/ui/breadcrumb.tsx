@@ -35,11 +35,15 @@ export function Breadcrumb({ items, currentName, className }: BreadcrumbProps) {
           __html: breadcrumbJsonLd(named, env.webUrl),
         }}
       />
-      <ol className="flex flex-wrap items-center gap-x-2 text-sm text-mirai-text">
+      <div
+        role="list"
+        className="flex flex-wrap items-center gap-x-2 text-sm text-mirai-text"
+      >
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
           return (
-            <li
+            <div
+              role="listitem"
               key={`${index}-${item.label}`}
               className="flex items-center gap-2"
             >
@@ -58,10 +62,10 @@ export function Breadcrumb({ items, currentName, className }: BreadcrumbProps) {
                   {item.label}
                 </span>
               )}
-            </li>
+            </div>
           );
         })}
-      </ol>
+      </div>
     </nav>
   );
 }

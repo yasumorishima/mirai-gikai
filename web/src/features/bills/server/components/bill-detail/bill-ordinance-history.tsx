@@ -44,7 +44,7 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
   );
   const box = "flex flex-col gap-1 rounded-xl border px-4 py-3";
   return (
-    <li>
+    <div role="listitem">
       {item.published ? (
         <Link
           href={routes.billDetail(item.id) as Route}
@@ -55,7 +55,7 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
       ) : (
         <div className={`${box} border-mirai-panel bg-white`}>{body}</div>
       )}
-    </li>
+    </div>
   );
 }
 
@@ -84,22 +84,22 @@ export function BillOrdinanceHistory({
           text={`${ordinances.map((o) => `「${o}」`).join("と")}を変えたり作ったりした、ほかの議案です（新しい定例会から）。`}
         />
       </p>
-      <ul className="flex flex-col gap-3">
+      <div role="list" className="flex flex-col gap-3">
         {shown.map((item) => (
           <Item key={item.id} item={item} />
         ))}
-      </ul>
+      </div>
       {folded.length > 0 && (
         <details className="mt-3">
           <summary className={FOLD_SUMMARY_CLASS}>
             <span>あと{folded.length}件の議案</span>
             <FoldMark />
           </summary>
-          <ul className="flex flex-col gap-3">
+          <div role="list" className="flex flex-col gap-3">
             {folded.map((item) => (
               <Item key={item.id} item={item} />
             ))}
-          </ul>
+          </div>
         </details>
       )}
     </section>

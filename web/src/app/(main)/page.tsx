@@ -44,6 +44,7 @@ import {
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { LanguageLinks } from "@/features/languages/server/components/language-links";
+import { MyWardLink } from "@/features/wards/client/components/my-ward-link";
 import {
   WeatherStrip,
   WeatherStripSkeleton,
@@ -173,6 +174,13 @@ export default async function Home() {
           </div>
         </Container>
       )}
+
+      {/* 自分の区を残してあれば、その区をすぐ開く */}
+      <Container>
+        <div className="pt-4">
+          <MyWardLink wards={wardChips.map((c) => c.ward)} />
+        </div>
+      </Container>
 
       {/* 言葉・テーマで探す・年ごとに各回の議案一覧へ（下まで読まなくても選べるよう上に置く） */}
       <Container>

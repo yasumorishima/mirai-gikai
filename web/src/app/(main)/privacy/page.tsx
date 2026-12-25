@@ -31,7 +31,7 @@ export default function PrivacyPage() {
     >
       <div className="space-y-8">
         <p className="text-sm text-mirai-text-muted">
-          最終更新日：2026年12月24日
+          最終更新日：2026年12月25日
         </p>
 
         <section className="space-y-4 rounded-2xl border border-mirai-panel bg-white p-5">
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
 
         <section className="space-y-4">
           <LegalSectionTitle>
-            3. お使いの機器に保存する設定・しおり・見た議案
+            3. お使いの機器に保存する設定・しおり・見た議案・区
           </LegalSectionTitle>
           <LegalParagraph>
             次に見るときも同じ設定で表示したり、しおりや見た議案から開いたりできるように、お使いのブラウザに保存します。ブラウザの設定から消せます。
@@ -93,6 +93,7 @@ export default function PrivacyPage() {
               "「ふりがな」「大きく」「暗く」の切り替え（ブラウザの保存領域）",
               "「しおり」をはさんだ議案の番号・題名・定例会の名前（ブラウザの保存領域）。運営者には送りません。しおりを外すと消えます。",
               "最近見た議案10件までの番号・題名・定例会の名前（ブラウザの保存領域）。運営者には送りません。「しおり」のページの「最近見た議案を消す」で消せます。",
+              "「区のまとめ」でトップページに入口を出した区の名前（ブラウザの保存領域）。運営者には送りません。「トップページに出すのをやめる」で消せます。",
             ]}
           />
         </section>
