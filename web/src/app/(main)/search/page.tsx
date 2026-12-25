@@ -44,6 +44,8 @@ import { getAllCouncilSessions } from "@/features/council-sessions/server/loader
 import { getNewestSessionWithBills } from "@/features/council-sessions/server/loaders/get-newest-session-with-bills";
 import { firstItemCount } from "@/features/council-sessions/shared/utils/first-items";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { SearchedWordNote } from "@/features/words/server/components/council-words";
+import { findCouncilWord } from "@/features/words/shared/utils/find-council-word";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -179,6 +181,8 @@ export default async function SearchPage({ searchParams }: Props) {
   const sessionNameById = new Map(
     sessions.map((s) => [s.id, withWesternYear(s.name)])
   );
+  // 市会の言葉で探したら、その意味も見せる
+  const councilWord = q ? findCouncilWord(q) : null;
   const heading = q
     ? `「${q}」の議案${year ? `（${eraYear(year)}）` : ""}`
     : theme
@@ -200,6 +204,8 @@ export default async function SearchPage({ searchParams }: Props) {
         >
           {heading || "議案を探す"}
         </h1>
+
+        {councilWord && <SearchedWordNote word={councilWord} />}
 
         {/* 見つからなかったことを先に伝え、すぐ下の探す欄・テーマへつなげる */}
         {result && result.total === 0 && (

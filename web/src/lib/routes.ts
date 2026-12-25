@@ -61,6 +61,8 @@ export const routes = {
   reportChatLog: (reportId: string) => `/report/${reportId}/chat-log` as const,
 
   // ── 定例会セッション ────────────────────────────────
+  /** これまでの定例会（回ごとの議案の数） */
+  sessions: () => "/sessions" as const,
   sessionBills: (slug: string) => `/sessions/${slug}/bills` as const,
   /** その回の議案のうち、結果の言葉（可決・不採択など）が同じものだけ（一覧の先頭へ飛ぶ） */
   sessionBillsByResult: (slug: string, result: string) =>
@@ -111,6 +113,8 @@ export const routes = {
   // ── その他 ────────────────────────────────────────
   /** これから変わること（議案の始まる日の一覧） */
   upcomingChanges: () => "/changes" as const,
+  /** 市会のことば（よく出てくる言葉の説明） */
+  words: () => "/words" as const,
   faq: () => "/faq" as const,
   /** 英語・中国語・韓国語・やさしい日本語の案内 */
   languages: () => "/languages" as const,

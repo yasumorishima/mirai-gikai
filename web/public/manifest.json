@@ -20,5 +20,23 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "議案を探す",
+      "url": "/search"
+    },
+    {
+      "name": "定例会の日程",
+      "url": "/schedule"
+    },
+    {
+      "name": "これから変わること",
+      "url": "/changes"
+    },
+    {
+      "name": "市会のことば",
+      "url": "/words"
+    }
   ]
 }

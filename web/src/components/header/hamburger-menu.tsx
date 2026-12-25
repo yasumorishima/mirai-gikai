@@ -1,6 +1,13 @@
 "use client";
 
-import { Languages, Library, Mail, Menu } from "lucide-react";
+import {
+  BookOpenText,
+  ChartBarBig,
+  Languages,
+  Library,
+  Mail,
+  Menu,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { IconLabel } from "@/components/icon-label";
@@ -101,8 +108,22 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
                   );
                 })}
               </ul>
+              <Link
+                href={routes.sessions()}
+                onClick={close}
+                className={`mt-2 ${MENU_ROW_CLASS}`}
+              >
+                <IconLabel icon={ChartBarBig}>これまでの定例会</IconLabel>
+              </Link>
             </div>
           )}
+          <Link
+            href={routes.words()}
+            onClick={close}
+            className={MENU_ROW_CLASS}
+          >
+            <IconLabel icon={BookOpenText}>市会のことば</IconLabel>
+          </Link>
           <Link
             href={routes.contact()}
             onClick={close}

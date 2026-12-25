@@ -25,7 +25,7 @@ export function Footer({ disclaimer }: FooterProps) {
 
   return (
     <footer className="bg-mirai-gradient text-slate-900">
-      <div className="mx-auto flex w-full max-w-[500px] flex-col items-center px-6 py-14 pb-20 text-center print:py-4">
+      <div className="mx-auto flex w-full max-w-[500px] flex-col items-center px-6 pt-8 pb-10 md:pt-12 md:pb-14 text-center print:py-4">
         {siteConfig.features.showTeamMiraiSection && <FooterLogoSection />}
         <FooterPrimaryLinks />
         <FooterPolicies />

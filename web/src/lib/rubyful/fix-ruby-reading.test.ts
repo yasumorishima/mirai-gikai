@@ -67,4 +67,39 @@ describe("fixRubyReadings", () => {
   it("「占い」はそのまま", () => {
     expect(readings(`${ruby("占", "うらない")}の店`)).toEqual(["うらない"]);
   });
+
+  it("1 字だけで立つ漢字は「ひと」「みち」のように読む", () => {
+    expect(readings(`入る${ruby("人", "じん")}が`)).toEqual(["ひと"]);
+    expect(readings(`${ruby("道", "どう")}を`)).toEqual(["みち"]);
+    expect(
+      readings(
+        `${ruby("年", "ねん")}によって${ruby("土地", "とち")}の${ruby("形", "がた")}を`
+      )
+    ).toEqual(["とし", "とち", "かたち"]);
+  });
+
+  it("漢字・数字・カタカナに続くときと、もう合っている読みはそのまま", () => {
+    expect(readings(`アメリカ${ruby("人", "じん")}が`)).toEqual(["じん"]);
+    expect(readings(`${ruby("成", "せい")}${ruby("人", "じん")}の`)).toEqual([
+      "せい",
+      "じん",
+    ]);
+    expect(readings(`3${ruby("次", "じ")}の`)).toEqual(["じ"]);
+    expect(readings(`3${ruby("年", "ねん")}によって`)).toEqual(["ねん"]);
+    expect(readings(`5${ruby("人", "にん")}が`)).toEqual(["にん"]);
+    expect(readings(`ひな${ruby("形", "がた")}を`)).toEqual(["がた"]);
+  });
+
+  it("「繰越明許費」と「児童相談所」の読みをそろえる", () => {
+    expect(
+      readings(
+        `${ruby("繰越", "くりこし")}${ruby("明", "めい")}${ruby("許", "もと")}${ruby("費", "ひ")}`
+      )
+    ).toEqual(["くりこし", "めい", "きょ", "ひ"]);
+    expect(
+      readings(
+        `${ruby("児童", "じどう")}${ruby("相談", "そうだん")}${ruby("所", "しょ")}`
+      )
+    ).toEqual(["じどう", "そうだん", "じょ"]);
+  });
 });
