@@ -37,7 +37,7 @@ const UNITS = { 兆: 1e12, 億: 1e8, 万: 1e4, 千: 1e3, "": 1 } as const;
 /** 「約1兆7,400億1,641万円」→ 1740016410000。読めなければ止まる */
 export function parseYen(text: string): number {
   const t = text.normalize("NFKC").replace(/^約/, "").replaceAll(",", "");
-  if (!/^(?:\d+(?:\.\d+)?[兆億万千]?)+円$/.test(t)) {
+  if (!/^(?=\d)(?:\d+(?:\.\d+)?[兆億万千])*(?:\d+)?円$/.test(t)) {
     throw new Error(`金額の形が違います: ${text}`);
   }
   let sum = 0;

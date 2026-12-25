@@ -21,6 +21,7 @@ describe("parseYen", () => {
 
   it("読めない形なら止まる", () => {
     expect(() => parseYen("10億円くらい")).toThrow("金額の形");
+    expect(() => parseYen("円")).toThrow("金額の形");
   });
 });
 
