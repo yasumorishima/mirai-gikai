@@ -1,6 +1,7 @@
 import {
   Bookmark,
   BookOpenText,
+  CalendarCheck,
   CalendarDays,
   ChartBarBig,
   ChartNoAxesColumn,
@@ -38,6 +39,12 @@ export const SESSIONS_PAGE: LookPage = {
   label: "これまでの定例会",
   gist: "回ごとの議案の数",
   icon: ChartBarBig,
+};
+export const YEARS_PAGE: LookPage = {
+  href: routes.years(),
+  label: "1年の市会",
+  gist: "その年のまとめ",
+  icon: CalendarCheck,
 };
 export const THEMES_PAGE: LookPage = {
   href: routes.themes(),
@@ -79,6 +86,7 @@ const SPLIT_PAGE: LookPage = {
 /** トップの「見て分かる市会」に並べる順 */
 export const LOOK_PAGES: readonly LookPage[] = [
   CHANGES_PAGE,
+  YEARS_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,
   GUIDE_PAGE,

@@ -69,6 +69,9 @@ export const routes = {
   // ── 定例会セッション ────────────────────────────────
   /** これまでの定例会（回ごとの議案の数） */
   sessions: () => "/sessions" as const,
+  /** 1年の市会（その年に出された議案のまとめ）。year は西暦。無しはいちばん新しい年 */
+  years: (year?: number) =>
+    (year ? `/years?year=${year}` : "/years") as "/years" | `/years?${string}`,
   /** テーマの移り変わり（年ごとの議案の数） */
   themes: () => "/themes" as const,
   /** 議案が決まるまで（市会のしくみ） */

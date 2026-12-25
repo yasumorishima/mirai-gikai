@@ -18,6 +18,8 @@ describe("kindOfBill", () => {
     ["子どもの医療費について", "請願第3号", "petition"],
     ["令和8年度横浜市一般会計補正予算（第2号）", "市第2号議案", "budget"],
     ["市道路線の認定及び廃止", "市第3号議案", "road"],
+    ["平和の早期実現を求める決議", "議第5号議案", "opinion"],
+    ["監視カメラの取りやめを求める決議", "請願第4号", "petition"],
     ["町区域の設定", "市第4号議案", null],
   ])("%s（%s）は %s", (name, number, kind) => {
     expect(kindOfBill(bill(name, number))).toBe(kind);

@@ -13,6 +13,7 @@ import {
   THEMES_PAGE,
   WORDS_PAGE,
   WORKS_PAGE,
+  YEARS_PAGE,
 } from "@/components/look-pages";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,7 @@ const MENU_PAGES = [
   SAVED_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,
+  YEARS_PAGE,
   SESSIONS_PAGE,
   THEMES_PAGE,
   GUIDE_PAGE,

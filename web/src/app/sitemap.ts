@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         routes.search(),
         routes.schedule(),
         routes.upcomingChanges(),
+        routes.years(),
         routes.sessions(),
         routes.words(),
         routes.themes(),
