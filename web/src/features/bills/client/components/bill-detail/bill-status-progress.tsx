@@ -155,7 +155,7 @@ export function BillStatusProgress({
       <h2 className="text-[1.375rem] font-bold mb-4">
         <IconLabel icon={Route}>審議の進み具合</IconLabel>
       </h2>
-      <div className="bg-white rounded-lg border px-4 py-5 md:p-6">
+      <div className="bg-white rounded-lg border px-4 py-5 [print-color-adjust:exact] md:p-6">
         <div className="flex flex-col items-center gap-5 md:gap-7">
           {/* ステータスメッセージバッジ */}
           <StatusBadge message={statusMessage} />

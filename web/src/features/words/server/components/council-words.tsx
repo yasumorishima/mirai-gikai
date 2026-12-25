@@ -1,16 +1,21 @@
-import { ArrowRight, BookOpenText, Search } from "lucide-react";
+import { ArrowDownAZ, ArrowRight, BookOpenText, Search } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import {
   COUNCIL_WORD_GROUPS,
   type CouncilWord,
 } from "../../shared/data/council-words";
-import { wordsGist } from "../../shared/utils/find-council-word";
+import {
+  councilWordAnchor,
+  wordsByKana,
+  wordsGist,
+} from "../../shared/utils/find-council-word";
 
 /** 「市会のことば」のページの中身。種類ごとに畳んで並べる */
 export function CouncilWords() {
@@ -23,6 +28,7 @@ export function CouncilWords() {
           <Phrased text="議案によく出てくる言葉を、短く説明しています。" />
         </p>
       </div>
+      <KanaIndex />
       <div className="flex flex-col gap-3">
         {COUNCIL_WORD_GROUPS.map((group) => (
           <details
@@ -60,15 +66,63 @@ export function CouncilWords() {
   );
 }
 
+const KANA_INDEX_ID = "words-kana";
+
+/** 五十音の索引。押すと、下の種類の折りたたみが開いてその言葉へ移る */
+function KanaIndex() {
+  return (
+    <details
+      id={KANA_INDEX_ID}
+      className="rounded-2xl border border-mirai-panel bg-white print:hidden"
+    >
+      <summary className={FOLD_SUMMARY_GIST_CLASS}>
+        <h2 className="text-lg font-bold">
+          <IconLabel icon={ArrowDownAZ}>五十音から探す</IconLabel>
+        </h2>
+        <span className="row-span-2">
+          <FoldMark />
+        </span>
+        <span className="text-sm text-mirai-text">
+          <Phrased text="言葉を押すと、その説明へ移ります" />
+        </span>
+      </summary>
+      <div className="flex flex-col gap-4 px-4 pb-4">
+        {wordsByKana().map(({ row, words }) => (
+          <section key={row} aria-label={row}>
+            <h3 className="mb-2 text-sm font-bold">{row}</h3>
+            <div role="list" className="flex flex-wrap gap-2">
+              {words.map((word) => (
+                <div role="listitem" key={word.word}>
+                  <a
+                    href={`#${councilWordAnchor(word)}`}
+                    className={`flex min-h-11 items-center rounded-full px-4 py-1.5 text-sm font-bold ${PRESS_CLASS}`}
+                  >
+                    <span>{word.word}</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function WordItem({
-  word: { word, kana, text },
+  word: entry,
   searchable,
 }: {
   word: CouncilWord;
   searchable: boolean;
 }) {
+  const { word, kana, text } = entry;
   return (
-    <section className="break-inside-avoid border-t border-mirai-border py-3">
+    <section
+      id={councilWordAnchor(entry)}
+      tabIndex={-1}
+      className="outline-hidden target:outline-2 target:outline-offset-4 target:outline-primary-accent rounded-sm break-inside-avoid border-t border-mirai-border py-3"
+    >
       <h3 className="font-bold">
         <Phrased text={word} />
         {kana && (

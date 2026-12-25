@@ -25,6 +25,9 @@ export function plenaryCalendarPath(slug: string) {
   return `/schedule/calendar.ics?session=${encodeURIComponent(slug)}`;
 }
 
+/** 探すページで、何で探しているか（住所の ? の名前） */
+type SearchKey = "q" | "tag" | "ward" | "kind";
+
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,
@@ -63,6 +66,10 @@ export const routes = {
   // ── 定例会セッション ────────────────────────────────
   /** これまでの定例会（回ごとの議案の数） */
   sessions: () => "/sessions" as const,
+  /** テーマの移り変わり（年ごとの議案の数） */
+  themes: () => "/themes" as const,
+  /** 議案が決まるまで（市会のしくみ） */
+  guide: () => "/guide" as const,
   sessionBills: (slug: string) => `/sessions/${slug}/bills` as const,
   /** その回の議案のうち、結果の言葉（可決・不採択など）が同じものだけ（一覧の先頭へ飛ぶ） */
   sessionBillsByResult: (slug: string, result: string) =>
@@ -92,14 +99,17 @@ export const routes = {
     `/search?ward=${encodeURIComponent(ward)}${
       year ? `&year=${year}` : ""
     }` as const,
+  /** その種類の議案（請願・予算・賛否が分かれた議案など） */
+  searchByKind: (kind: string) =>
+    `/search?kind=${encodeURIComponent(kind)}` as const,
   /** 言葉・テーマ・区で探した議案を年で絞る（年の棒とその下の結果が見える所へ飛ぶ） */
-  searchByYear: (key: "q" | "tag" | "ward", value: string, year?: number) =>
+  searchByYear: (key: SearchKey, value: string, year?: number) =>
     `/search?${key}=${encodeURIComponent(value)}${
       year ? `&year=${year}` : ""
     }#${YEAR_BARS_ANCHOR}` as const,
   /** 探した結果のそのページ（結果の先頭へ飛ぶ） */
   searchPage: (
-    key: "q" | "tag" | "ward",
+    key: SearchKey,
     value: string,
     page: number,
     year?: number,

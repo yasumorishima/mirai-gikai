@@ -4,7 +4,11 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { describe, expect, it } from "vitest";
-import { glossaryTermOf, linkGlossaryTerms } from "./rehype-glossary-links";
+import {
+  addExtraWords,
+  glossaryTermOf,
+  linkGlossaryTerms,
+} from "./rehype-glossary-links";
 import { rehypeWrapSections } from "./rehype-wrap-sections";
 
 async function render(markdown: string): Promise<string> {
@@ -161,5 +165,53 @@ PFIで建てます。
     expect(html).toContain("使用料を<wbr><a");
     // 「滞納｜している」は一つの文節なので、後ろには入れない
     expect(html).toContain("</a>している");
+  });
+});
+
+describe("addExtraWords", () => {
+  const words = [
+    { word: "付託", kana: "ふたく", text: "預けることです。" },
+    { word: "補正予算", text: "変えることです。" },
+    { word: "損害賠償", text: "うめ合わせです。" },
+  ];
+  const el = (tagName: string, ...children: unknown[]) => ({
+    type: "element",
+    tagName,
+    properties: {},
+    children: children.map((c) =>
+      typeof c === "string" ? { type: "text", value: c } : c
+    ),
+  });
+  const added = (body: string, ...explained: string[]) => {
+    const list = el(
+      "ul",
+      ...explained.map((t) => el("li", el("strong", t), "：説明"))
+    );
+    const tree = {
+      type: "root",
+      children: [
+        el("section", el("p", body)),
+        el("h2", "ことばの説明"),
+        el("section", list),
+      ],
+    };
+    addExtraWords(tree as never, words);
+    return (
+      list.children as { children: { children: { value: string }[] }[] }[]
+    )
+      .slice(explained.length)
+      .map((li) => li.children[0].children[0].value);
+  };
+
+  it("本文にあって説明の無い言葉を、読みを付けて足す", () => {
+    expect(added("委員会に付託されました。", "市債")).toEqual([
+      "付託（ふたく）",
+    ]);
+  });
+
+  it("もう説明がある言葉・その長い語の一部・漢字が続く語には足さない", () => {
+    expect(added("付託した。", "付託・議決")).toEqual([]);
+    expect(added("一般会計補正予算です。", "一般会計補正予算")).toEqual([]);
+    expect(added("損害賠償額を決めた。", "市債")).toEqual([]);
   });
 });

@@ -102,4 +102,10 @@ describe("fixRubyReadings", () => {
       )
     ).toEqual(["じどう", "そうだん", "じょ"]);
   });
+
+  it("五十音の「あ行」は「ぎょう」。「〜か行く」などはそのまま", () => {
+    expect(readings(`あ${ruby("行", "くだり")}`)).toEqual(["ぎょう"]);
+    expect(readings(`か${ruby("行", "ゆき")}`)).toEqual(["ぎょう"]);
+    expect(readings(`どこか${ruby("行", "い")}く`)).toEqual(["い"]);
+  });
 });

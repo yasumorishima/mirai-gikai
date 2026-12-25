@@ -15,6 +15,10 @@ export function getBillVotes(billId: string): BillVote[] {
   return votes ? orderVotes(votes) : [];
 }
 
+/** 本会議の採決で、賛成と反対の両方があった議案か（賛否の記録が無ければ false） */
+export const isSplitVote = (billId: string): boolean =>
+  oppositionNote(getBillVotes(billId)) !== null;
+
 /** その会派の名前が、カードの賛否の一行で「ほか◯」に隠れる議案なら、先頭に出した一行 */
 export function hiddenFactionNote(
   billId: string,

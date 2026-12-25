@@ -690,22 +690,34 @@ export async function findPublishedBillTagLinks(): Promise<
   return rows.map((row) => ({ tag_id: row.tag_id }));
 }
 
+/** 数えるのに使う、議案ごとの事実だけ */
+export type BillFacts = {
+  id: string;
+  name: string;
+  bill_number: string | null;
+  council_session_id: string | null;
+  tags: { id: string }[];
+};
+
 /**
- * 公開議案の、出された定例会とテーマ（回ごとの数を数えるため）
+ * 公開議案の、名前・番号・出された定例会・テーマ（回・年・種類ごとの数を数えるため）
  */
-export async function findPublishedBillSessionTags(): Promise<
-  { council_session_id: string | null; tags: { id: string }[] }[]
-> {
+export async function findPublishedBillFacts(): Promise<BillFacts[]> {
   const supabase = createAdminClient();
   const rows = await readAllPages((from, to, count) =>
     supabase
       .from("bills")
-      .select("id, council_session_id, bills_tags(tag_id)", { count })
+      .select("id, name, bill_number, council_session_id, bills_tags(tag_id)", {
+        count,
+      })
       .eq("publish_status", "published")
       .order("id", { ascending: true })
       .range(from, to)
   );
   return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    bill_number: row.bill_number,
     council_session_id: row.council_session_id,
     tags: row.bills_tags.map(({ tag_id }) => ({ id: tag_id })),
   }));

@@ -1,16 +1,17 @@
-import { ArrowDown, CalendarDays, ChevronRight, Search } from "lucide-react";
+import { ArrowDown, Search } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
 import { PRESS_CLASS } from "@/components/press-style";
 import { About } from "@/components/top/about";
+import { LookLinks } from "@/components/top/look-links";
 import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
+import { KindChipNav } from "@/features/bills/client/components/kind-chip-nav";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
@@ -21,6 +22,7 @@ import {
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
 import { SummaryProgressSection } from "@/features/bills/server/components/summary-progress-section";
+import { getKindChips } from "@/features/bills/server/loaders/get-bill-kinds";
 import { getWardChips } from "@/features/bills/server/loaders/get-bill-wards";
 import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
 import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
@@ -92,6 +94,7 @@ export default async function Home() {
     allSessions,
     wardYears,
     upcomingSessions,
+    kindChips,
   ] = await Promise.all([
     getCurrentCouncilSession(today),
     getDifficultyLevel(),
@@ -99,6 +102,7 @@ export default async function Home() {
     getAllCouncilSessions(),
     getWardYears(),
     getUpcomingSessions(),
+    getKindChips(),
   ]);
   const schedule = buildScheduleView(upcomingSessions, today);
 
@@ -182,19 +186,16 @@ export default async function Home() {
             </div>
             <ThemeChipNav chips={themeChips} />
             <WardChipNav chips={wardChips} />
+            <KindChipNav chips={kindChips} />
             <SessionYearNav sessions={allSessions} />
-            {/* 決まったことがいつから始まるかの一覧へ */}
-            <Link
-              href={routes.upcomingChanges()}
-              className={`flex min-h-12 items-center justify-between rounded-2xl px-4 py-2 text-base font-bold ${PRESS_CLASS}`}
-            >
-              <IconLabel icon={CalendarDays}>これから変わること</IconLabel>
-              <ChevronRight
-                className="size-5 text-primary-accent"
-                aria-hidden
-              />
-            </Link>
           </div>
+        </div>
+      </Container>
+
+      {/* 図や一覧で市会を見るページへの入口 */}
+      <Container>
+        <div className="pt-4">
+          <LookLinks />
         </div>
       </Container>
 

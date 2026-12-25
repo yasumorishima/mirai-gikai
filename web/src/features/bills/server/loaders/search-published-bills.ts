@@ -14,6 +14,10 @@ import {
   type SearchFound,
 } from "../../shared/utils/search-candidates";
 import {
+  findSearchKind,
+  type SearchKind,
+} from "../../shared/utils/search-kinds";
+import {
   type SearchPageRange,
   searchPageRange,
 } from "../../shared/utils/search-page";
@@ -37,6 +41,7 @@ import {
   findPublishedBillsByIds,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
+import { getBillsOfKind } from "./get-bill-kinds";
 import { withVoteFacts } from "./get-bill-votes";
 import { getAllBillWards } from "./get-bill-wards";
 import { getWardBillYears } from "./get-ward-years";
@@ -268,6 +273,33 @@ export async function getThemeNeighbors(
 export const getThemeYears = cache(
   async (tagId: string): Promise<YearCount[]> =>
     countBillYears(await _getCachedTagBills(tagId, await getDifficultyLevel()))
+);
+
+/** その種類の公開議案（新しい定例会から） */
+const getKindBillYears = cache(
+  async (kind: SearchKind): Promise<BillYear[]> =>
+    toRankedBillYears(await getBillsOfKind(kind))
+);
+
+export const listPublishedBillsByKind = cache(
+  async (
+    kind: SearchKind,
+    page: number,
+    year?: number
+  ): Promise<BillSearchResult> =>
+    toSearchResult(
+      idsInYear(await getKindBillYears(kind), year),
+      await getDifficultyLevel(),
+      page
+    )
+);
+
+/** その種類の、年ごとの議案の数 */
+export const getKindYears = cache(
+  async (kind: SearchKind): Promise<YearCount[]> =>
+    (await countBillYears(await getKindBillYears(kind))).filter(
+      ({ year }) => year >= (findSearchKind(kind)?.since?.year ?? 0)
+    )
 );
 
 /** 議案と、その定例会が始まった年（分からなければ null） */

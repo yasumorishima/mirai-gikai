@@ -24,6 +24,7 @@ import {
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
+import { GlossaryPeek } from "../../../client/components/bill-detail/glossary-peek";
 import type { BillWithContent } from "../../../shared/types";
 import {
   isUndecided,
@@ -210,6 +211,7 @@ export async function BillDetailLayout({
           </div>
 
           <BillContent bill={bill} difficulty={currentDifficulty} />
+          <GlossaryPeek />
           {/* 広い画面では目次が横に出たままなので要らない */}
           {sections.length >= 2 && (
             <div className="wide:hidden">

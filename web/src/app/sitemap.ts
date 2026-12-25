@@ -28,6 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         routes.upcomingChanges(),
         routes.sessions(),
         routes.words(),
+        routes.themes(),
+        routes.guide(),
         routes.faq(),
         routes.languages(),
         ...themes.map((theme) => routes.searchByTag(theme.id)),
