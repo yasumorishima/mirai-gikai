@@ -17,7 +17,7 @@ export function LookLinks() {
       </h2>
       <div
         role="list"
-        className="grid grid-cols-2 gap-2 md:grid-cols-3 big-text:grid-cols-1 large-font:max-[359px]:grid-cols-1"
+        className="grid grid-cols-2 gap-2 md:grid-cols-4 big-text:grid-cols-1 large-font:max-[359px]:grid-cols-1"
       >
         {LOOK_PAGES.map(({ href, label, gist, icon: Icon }) => (
           <div role="listitem" key={href} className="flex">

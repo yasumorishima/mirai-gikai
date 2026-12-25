@@ -7,6 +7,8 @@ import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import {
   GUIDE_PAGE,
+  MONEY_PAGE,
+  SAVED_PAGE,
   SESSIONS_PAGE,
   THEMES_PAGE,
   WORDS_PAGE,
@@ -30,7 +32,14 @@ interface HamburgerMenuProps {
   sessions: CouncilSession[];
 }
 
-const MENU_PAGES = [SESSIONS_PAGE, THEMES_PAGE, GUIDE_PAGE, WORDS_PAGE];
+const MENU_PAGES = [
+  SAVED_PAGE,
+  MONEY_PAGE,
+  SESSIONS_PAGE,
+  THEMES_PAGE,
+  GUIDE_PAGE,
+  WORDS_PAGE,
+];
 
 /** メニューの行。押せると分かる色にする */
 const MENU_ROW_CLASS = `flex min-h-12 items-center rounded-xl px-3 py-2 text-base font-semibold ${PRESS_CLASS}`;

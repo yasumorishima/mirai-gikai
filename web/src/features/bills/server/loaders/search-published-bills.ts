@@ -44,6 +44,7 @@ import {
 import { getBillsOfKind } from "./get-bill-kinds";
 import { withVoteFacts } from "./get-bill-votes";
 import { getAllBillWards } from "./get-bill-wards";
+import { getBillIdsOfTheme } from "./get-ward-themes";
 import { getWardBillYears } from "./get-ward-years";
 
 export type BillSearchResult = {
@@ -379,12 +380,17 @@ export const listPublishedBillsByWard = cache(
   async (
     ward: string,
     page: number,
-    year?: number
+    year?: number,
+    /** そのテーマの議案だけに絞る */
+    themeId?: string
   ): Promise<BillSearchResult> => {
     const billWards = year
       ? billWardsInYear(getAllBillWards(), await getWardBillYears(), year)
       : getAllBillWards();
-    const wardIds = billIdsInWard(billWards, ward);
+    const themeIds = themeId ? await getBillIdsOfTheme(themeId) : null;
+    const wardIds = billIdsInWard(billWards, ward).filter(
+      (id) => !themeIds || themeIds.has(id)
+    );
     if (wardIds.length === 0) return EMPTY_RESULT;
     const difficultyLevel = await getDifficultyLevel();
     // id の並びもキャッシュの鍵に入れる（区の JSON を merge したら、古い結果を使わない）

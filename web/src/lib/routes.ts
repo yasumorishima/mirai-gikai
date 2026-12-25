@@ -125,6 +125,11 @@ export const routes = {
   upcomingChanges: () => "/changes" as const,
   /** 市会のことば（よく出てくる言葉の説明） */
   words: () => "/words" as const,
+  /** 市のお金（予算の図）。year は年度（西暦）。無しはいちばん新しい年度 */
+  money: (year?: number) =>
+    (year ? `/money?year=${year}` : "/money") as "/money" | `/money?${string}`,
+  /** しおりをはさんだ議案 */
+  savedBills: () => "/saved" as const,
   faq: () => "/faq" as const,
   /** 英語・中国語・韓国語・やさしい日本語の案内 */
   languages: () => "/languages" as const,

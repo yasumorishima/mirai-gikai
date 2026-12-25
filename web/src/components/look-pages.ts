@@ -1,8 +1,10 @@
 import {
+  Bookmark,
   BookOpenText,
   CalendarDays,
   ChartBarBig,
   ChartNoAxesColumn,
+  Coins,
   type LucideIcon,
   Route as RouteIcon,
   Scale,
@@ -42,6 +44,18 @@ export const THEMES_PAGE: LookPage = {
   gist: "年ごとの議案の数",
   icon: ChartNoAxesColumn,
 };
+export const MONEY_PAGE: LookPage = {
+  href: routes.money(),
+  label: "市のお金",
+  gist: "何にいくら使うか",
+  icon: Coins,
+};
+export const SAVED_PAGE: LookPage = {
+  href: routes.savedBills(),
+  label: "しおり",
+  gist: "あとで読む議案",
+  icon: Bookmark,
+};
 const CHANGES_PAGE: LookPage = {
   href: routes.upcomingChanges(),
   label: "これから変わること",
@@ -58,9 +72,11 @@ const SPLIT_PAGE: LookPage = {
 /** トップの「見て分かる市会」に並べる順 */
 export const LOOK_PAGES: readonly LookPage[] = [
   CHANGES_PAGE,
+  MONEY_PAGE,
   GUIDE_PAGE,
   THEMES_PAGE,
   SESSIONS_PAGE,
   SPLIT_PAGE,
   WORDS_PAGE,
+  SAVED_PAGE,
 ];
