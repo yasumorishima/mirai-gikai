@@ -9,6 +9,7 @@ import {
   Coins,
   Hammer,
   type LucideIcon,
+  MapPin,
   Route as RouteIcon,
   Scale,
 } from "lucide-react";
@@ -71,6 +72,12 @@ export const FACILITIES_PAGE: LookPage = {
   gist: "どの団体にまかせるか",
   icon: Building2,
 };
+export const WARDS_PAGE: LookPage = {
+  href: routes.wards(),
+  label: "区のまとめ",
+  gist: "議案・施設・工事",
+  icon: MapPin,
+};
 export const SAVED_PAGE: LookPage = {
   href: routes.savedBills(),
   label: "しおり",
@@ -93,6 +100,7 @@ const SPLIT_PAGE: LookPage = {
 /** トップの「見て分かる市会」に並べる順 */
 export const LOOK_PAGES: readonly LookPage[] = [
   CHANGES_PAGE,
+  WARDS_PAGE,
   YEARS_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,

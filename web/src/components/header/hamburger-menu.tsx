@@ -12,6 +12,7 @@ import {
   SAVED_PAGE,
   SESSIONS_PAGE,
   THEMES_PAGE,
+  WARDS_PAGE,
   WORDS_PAGE,
   WORKS_PAGE,
   YEARS_PAGE,
@@ -37,6 +38,7 @@ interface HamburgerMenuProps {
 
 const MENU_PAGES = [
   SAVED_PAGE,
+  WARDS_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,
   FACILITIES_PAGE,

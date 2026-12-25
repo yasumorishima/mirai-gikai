@@ -1,18 +1,26 @@
 import "server-only";
 // 指定管理者を決めた議案の表（packages/yokohama-data の build-managers で作る）
+import places from "../../../../../../data/yokohama/facility-places.json";
 import managers from "../../../../../../data/yokohama/managers.json";
 import {
-  type Facility,
   type FacilityKind,
+  type FacilityPlace,
   facilitiesOn,
   type ManagerBill,
   mainKindOf,
+  type PlacedFacility,
 } from "../../shared/utils/facilities-view";
 
 const all: readonly ManagerBill[] = managers;
 
-export const getFacilities = (today: string): Facility[] =>
-  facilitiesOn(all, today);
+const placeOf = places as Readonly<Record<string, FacilityPlace>>;
+const NO_PLACE: FacilityPlace = { wards: [], users: null, costK: null };
+
+export const getFacilities = (today: string): PlacedFacility[] =>
+  facilitiesOn(all, today).map((f) => ({
+    ...f,
+    ...(placeOf[f.name] ?? NO_PLACE),
+  }));
 
 /** 指定管理者を決めた議案なら、その施設の種類。ほかの議案なら null */
 export function getFacilityKindOfBill(billId: string): FacilityKind | null {

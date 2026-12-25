@@ -27,6 +27,18 @@ export type Facility = {
   next: Term | null;
 };
 
+/** 施設の区と数字（data/yokohama/facility-places.json の 1 件） */
+export type FacilityPlace = {
+  /** 市の外にあるものは「市外」。散らばっていて決められないものは空 */
+  wards: readonly string[];
+  /** 1 年の利用者数 */
+  users: number | null;
+  /** 市が払った管理費など（千円） */
+  costK: number | null;
+};
+
+export type PlacedFacility = Facility & FacilityPlace;
+
 export type FacilityKind =
   | "care"
   | "community"
@@ -194,6 +206,45 @@ export function countByKind(
   })).filter((k) => k.count > 0);
 }
 
+export const facilitiesInWard = <T extends { wards: readonly string[] }>(
+  facilities: readonly T[],
+  ward: string
+): T[] => facilities.filter((f) => f.wards.includes(ward));
+
+/** 種類の並びの順に、施設を種類ごとにまとめる */
+export const groupByKind = <T extends Facility>(
+  facilities: readonly T[]
+): { kind: FacilityKind; label: string; facilities: T[] }[] =>
+  FACILITY_KINDS.map(({ kind, label }) => ({
+    kind,
+    label,
+    facilities: facilities.filter((f) => f.kind === kind),
+  })).filter((group) => group.facilities.length > 0);
+
+/** 行に添える場所。名前に区が入っているか、見ている区だけなら出さず、多ければ数にする */
+export function placeLabel(
+  name: string,
+  wards: readonly string[],
+  /** いま見ている区 */
+  current?: string
+): string {
+  if (wards.length === 1 && wards[0] === current) return "";
+  const rest = wards.filter((ward) => !name.includes(ward));
+  if (rest.length === 0) return "";
+  return rest.length > 3 ? `${rest.length}つの区` : rest.join("・");
+}
+
+/** 1 年の利用者数と市が払った管理費。片方だけのこともある */
+export function describeUse(
+  { users, costK }: Pick<FacilityPlace, "users" | "costK">,
+  formatYen: (yen: number) => string
+): string[] {
+  return [
+    users !== null ? `使った人は年に${users.toLocaleString("ja-JP")}人` : "",
+    costK !== null ? `市が払った管理費などは${formatYen(costK * 1000)}` : "",
+  ].filter(Boolean);
+}
+
 const flat = (text: string): string =>
   text
     .normalize("NFKC")
@@ -206,18 +257,23 @@ const flat = (text: string): string =>
 const searchName = (name: string): string =>
   name.includes("よこはま動物園") ? `${name}ズーラシア` : name;
 
-/** 施設か団体の名前に、打った言葉が全部入っているもの */
-export function searchFacilities<T extends Facility>(
-  facilities: readonly T[],
-  query: string
-): T[] {
+/** 施設か団体か区の名前に、打った言葉が全部入っているもの */
+export function searchFacilities<
+  T extends Facility & { wards?: readonly string[] },
+>(facilities: readonly T[], query: string): T[] {
   const words = query.normalize("NFKC").split(/\s+/).map(flat).filter(Boolean);
   if (words.length === 0) return [];
-  return facilities.filter(({ name, now, next }) => {
+  const known = new Set(facilities.flatMap((f) => f.wards ?? []));
+  return facilities.filter(({ name, now, next, wards = [] }) => {
     const text = [searchName(name), now?.manager, next?.manager].map((t) =>
       flat(t ?? "")
     );
-    return words.every((word) => text.some((t) => t.includes(word)));
+    return words.every((word) =>
+      // 「南区」で「港南区」の施設を出さないように、区は場所だけで見る
+      known.has(word)
+        ? wards.includes(word)
+        : text.some((t) => t.includes(word))
+    );
   });
 }
 

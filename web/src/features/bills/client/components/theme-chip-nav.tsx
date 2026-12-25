@@ -83,11 +83,15 @@ function ThemeChipList({
   return (
     // 列の数は決めず、ボタンが 8.5rem より狭くならない数だけ並べる
     // md からは絵を文字の上に置いて幅を詰める。標準の字なら 10 のテーマが 5 つずつ 2 段にそろう（大きい字では列が減る）
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] md:grid-cols-[repeat(auto-fill,minmax(6.9rem,1fr))] gap-2">
+    // <li> だと、ふりがなが中身を書き換えて Link が効かなくなる
+    <div
+      role="list"
+      className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] md:grid-cols-[repeat(auto-fill,minmax(6.9rem,1fr))] gap-2"
+    >
       {chips.map((chip) => {
         const active = chip.id === activeTagId;
         return (
-          <li key={chip.id} className="flex">
+          <div role="listitem" key={chip.id} className="flex">
             <Link
               href={routes.searchByTag(chip.id) as Route}
               aria-current={active ? "page" : undefined}
@@ -100,9 +104,9 @@ function ThemeChipList({
               </span>
               <span className="text-sm font-medium">{chip.count}件</span>
             </Link>
-          </li>
+          </div>
         );
       })}
-    </ul>
+    </div>
   );
 }

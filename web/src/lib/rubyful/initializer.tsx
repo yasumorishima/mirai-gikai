@@ -14,7 +14,11 @@ import {
   markRubyfulLoadFailed,
   RUBY_CHANGE_EVENT,
 } from "./init-rubyful";
-import { addsRubyResult, requestRubyRescan } from "./rubyful-rescan";
+import {
+  addsRubyResult,
+  requestRubyRescan,
+  watchMissingRuby,
+} from "./rubyful-rescan";
 import "./styles.css";
 
 /** オンにしてあれば付ける。ブラウザの翻訳で訳されているあいだは付けない */
@@ -76,6 +80,13 @@ export function RubyfulInitializer() {
       unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    if (!wanted) return;
+    return watchMissingRuby(
+      () => rubyfulClient.getIsEnabledFromStorage() && !isRubySuspended()
+    );
+  }, [wanted]);
 
   if (!wanted) return null;
   return (

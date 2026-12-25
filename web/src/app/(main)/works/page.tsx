@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
+import { getWards } from "@/features/bills/server/loaders/get-bill-wards";
+import { findWard } from "@/features/bills/shared/utils/bill-wards";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { CityWorks } from "@/features/works/server/components/city-works";
 import { getWorks } from "@/features/works/server/loaders/get-works";
@@ -11,21 +13,28 @@ import {
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
-type Props = { searchParams: Promise<{ kind?: string | string[] }> };
+type Value = string | string[] | undefined;
+type Props = { searchParams: Promise<{ kind?: Value; ward?: Value }> };
 
-async function readKind(searchParams: Props["searchParams"]) {
-  const { kind } = await searchParams;
-  return pickWorkKind(getWorks(), Array.isArray(kind) ? kind[0] : kind);
+const first = (value: Value) => (Array.isArray(value) ? value[0] : value);
+
+/** 区・種類の順に見て、1 つだけ使う */
+async function readParams(searchParams: Props["searchParams"]) {
+  const params = await searchParams;
+  const ward = findWard(getWards(), first(params.ward));
+  const kind = ward ? undefined : pickWorkKind(getWorks(), first(params.kind));
+  return { ward, kind };
 }
 
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
-  const kind = await readKind(searchParams);
+  const { ward, kind } = await readParams(searchParams);
+  const what = ward ?? (kind && workKindLabel(kind));
   return pageMetadata({
-    title: `市の工事${kind ? `（${workKindLabel(kind)}）` : ""}`,
+    title: `市の工事${what ? `（${what}）` : ""}`,
     description: `${siteConfig.councilName}で契約を決めた大きな工事を、いまの金額と、いつまでかの一覧で見られます。`,
-    path: routes.works(kind),
+    path: ward ? routes.worksOfWard(ward) : routes.works(kind),
   });
 }
 
@@ -35,7 +44,7 @@ export default async function Page({ searchParams }: Props) {
     <Container className="pt-40 pb-8 md:pt-12">
       <CityWorks
         works={getWorks()}
-        kind={await readKind(searchParams)}
+        {...(await readParams(searchParams))}
         today={todayInJapan()}
       />
     </Container>

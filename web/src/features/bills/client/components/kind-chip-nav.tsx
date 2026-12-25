@@ -26,11 +26,15 @@ export function KindChipNav({
           <IconLabel icon={Shapes}>{heading}</IconLabel>
           <FoldMark />
         </summary>
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 pt-1">
+        {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
+        <div
+          role="list"
+          className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 pt-1"
+        >
           {chips.map(({ kind, label, count }) => {
             const active = kind === activeKind;
             return (
-              <li key={kind} className="flex">
+              <div role="listitem" key={kind} className="flex">
                 <Link
                   href={routes.searchByKind(kind) as Route}
                   aria-current={active ? "page" : undefined}
@@ -43,10 +47,10 @@ export function KindChipNav({
                     {count.toLocaleString()}件
                   </span>
                 </Link>
-              </li>
+              </div>
             );
           })}
-        </ul>
+        </div>
       </details>
     </nav>
   );

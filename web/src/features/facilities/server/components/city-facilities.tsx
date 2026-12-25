@@ -30,24 +30,30 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
+import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { SEARCH_QUERY_MAX_LENGTH } from "@/features/bills/shared/utils/search-query";
+import { formatMan } from "@/features/money/shared/utils/budget-view";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
 import {
   changingFacilities,
   countByKind,
-  type Facility,
+  describeUse,
   type FacilityKind,
+  facilitiesInWard,
   facilityKindLabel,
+  groupByKind,
   isNextUnknown,
+  type PlacedFacility,
+  placeLabel,
   searchFacilities,
   shortFacilityName,
   type Term,
 } from "../../shared/utils/facilities-view";
 
 /** nextUnknown は、もうすぐ終わるのに次の相手がまだ無いか */
-type Row = Facility & { nextUnknown: boolean };
+type Row = PlacedFacility & { nextUnknown: boolean };
 
 const PICK_ID = "facilities-pick";
 const LIST_ID = "facilities-list";
@@ -73,11 +79,17 @@ const KIND_ICONS: Record<FacilityKind, LucideIcon> = {
 export function CityFacilities({
   facilities: found,
   today,
+  wards,
   kind,
+  ward,
   query,
 }: {
-  facilities: readonly Facility[];
+  facilities: readonly PlacedFacility[];
   today: string;
+  /** 市の区。市の並びの順 */
+  wards: readonly string[];
+  /** 選んでいる区 */
+  ward?: string;
   /** 選んでいる種類 */
   kind?: FacilityKind;
   /** 打った言葉 */
@@ -90,10 +102,12 @@ export function CityFacilities({
   const changing = changingFacilities(facilities);
   const shown = query
     ? searchFacilities(facilities, query)
-    : facilities.filter((f) => f.kind === kind);
+    : ward
+      ? facilitiesInWard(facilities, ward)
+      : facilities.filter((f) => f.kind === kind);
   return (
     // 中身が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={`${kind}:${query}`} className="flex flex-col gap-6">
+    <div key={`${kind}:${ward}:${query}`} className="flex flex-col gap-6">
       <FoldMemory />
       <div className="flex flex-col gap-3">
         <h1 className="text-2xl font-bold">
@@ -117,10 +131,20 @@ export function CityFacilities({
         </h2>
         <SearchForm query={query} />
         {/* 言葉で探したときは、結果を先に見せる（種類の下だと、画面の外に出る） */}
-        {!query && <KindNav facilities={facilities} kind={kind} />}
+        <WardChipNav
+          heading={ward ? "ほかの区で探す" : "区で探す"}
+          note="いくつかの区の施設をまとめてまかせるときは、どの区にも入れています。"
+          chips={wards.map((w) => ({
+            ward: w,
+            count: facilitiesInWard(facilities, w).length,
+          }))}
+          activeWard={ward}
+          hrefOf={(w) => `${routes.facilitiesOfWard(w)}#${LIST_ID}`}
+        />
+        {!query && !ward && <KindNav facilities={facilities} kind={kind} />}
       </section>
 
-      {(kind || query) && (
+      {(kind || ward || query) && (
         <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
           <h2
             id={LIST_ID}
@@ -131,7 +155,9 @@ export function CityFacilities({
               text={`${
                 kind
                   ? facilityKindLabel(kind)
-                  : `「${query}」が名前に入る施設・団体`
+                  : ward
+                    ? `${ward}の施設`
+                    : `「${query}」が名前に入る施設・団体・区`
               }（${shown.length}件）`}
             />
           </h2>
@@ -139,6 +165,8 @@ export function CityFacilities({
             <p className="rounded-2xl border border-mirai-panel bg-white p-4 leading-relaxed">
               <Phrased text="見つかりませんでした。施設の名前の一部だけを入れるか、下の種類から選んでください。" />
             </p>
+          ) : ward ? (
+            <WardGroups facilities={shown} ward={ward} />
           ) : (
             <>
               <FacilityRows facilities={shown.slice(0, FIRST)} Heading="h3" />
@@ -167,13 +195,13 @@ export function CityFacilities({
         </section>
       )}
 
-      {query && (
+      {(query || ward) && (
         <div className="rounded-2xl border border-mirai-panel bg-white p-4">
           <KindNav facilities={facilities} />
         </div>
       )}
 
-      {changing.length > 0 && !query && !kind && (
+      {changing.length > 0 && !query && !kind && !ward && (
         <details
           id="facilities-changing"
           className="rounded-2xl border border-mirai-panel bg-white"
@@ -227,9 +255,28 @@ export function CityFacilities({
             議案に始まる日が書かれていない新しい施設は、「使い始める日から」としています。もう使い始めたかどうかは、議案からは分かりません。
           </li>
           <li>
-            団体を選んだ方法と、かかるお金は、議案の表に書かれていないので載せていません。
+            団体を選んだ方法は、議案の表に書かれていないので載せていません。
           </li>
           <li>種類は、施設の名前から、このサイトで分けました。</li>
+          <li>
+            区は、市のオープンデータにある施設と公園の一覧などから付けました。市内の港などに散らばっている2件は、どの区にも入れていません。
+          </li>
+          <li>
+            使った人の数と、市が払った管理費など（管理をまかせるお金・委託料など）は、市が公表した2024年度の数です。数え方は施設の種類でちがい、同じ人が何度使っても数えます。まとめて1つの相手にまかせるときは足した数です。市の資料に合う行が無い施設、その年に休館していたか、開く前か、市が自分で運営していた施設などには出していません。
+          </li>
+          <li>
+            もとにした市の資料：
+            <a
+              href="https://data.city.yokohama.lg.jp/dataset/zaisei_manejiment_hakusho"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-primary-accent underline underline-offset-4"
+            >
+              横浜市「公共建築物の施設情報（令和6年度末時点）」（クリエイティブ・コモンズ
+              表示）
+            </a>
+            と、横浜市「都市公園一覧表」。使う所だけを写しました。
+          </li>
         </ul>
       </details>
     </div>
@@ -244,7 +291,7 @@ function SearchForm({ query }: { query: string }) {
       className="flex flex-col gap-2"
     >
       <label htmlFor="facility-q" className="text-sm">
-        <Phrased text="施設か団体の名前（一部でも探せます）" />
+        <Phrased text="施設・団体・区の名前（一部でも探せます）" />
       </label>
       <div className="flex flex-wrap gap-2">
         <input
@@ -253,7 +300,7 @@ function SearchForm({ query }: { query: string }) {
           name="q"
           required
           pattern=".*\S.*"
-          title="施設か団体の名前を入れてください"
+          title="施設・団体・区の名前を入れてください"
           defaultValue={query}
           maxLength={SEARCH_QUERY_MAX_LENGTH}
           // 16px 未満だと iPhone が入力時に拡大する
@@ -271,7 +318,7 @@ function KindNav({
   facilities,
   kind,
 }: {
-  facilities: readonly Facility[];
+  facilities: readonly Row[];
   kind?: FacilityKind;
 }) {
   return (
@@ -323,19 +370,64 @@ function KindNav({
   );
 }
 
+/** その区の施設を、種類ごとに畳んで見せる。初めの種類だけ開いておく */
+function WardGroups({
+  facilities,
+  ward,
+}: {
+  facilities: readonly Row[];
+  ward: string;
+}) {
+  return (
+    <>
+      {groupByKind(facilities).map(({ kind, label, facilities }, i) => (
+        <details
+          key={kind}
+          id={`facilities-${kind}`}
+          open={i === 0}
+          className="rounded-2xl border border-mirai-panel bg-white"
+        >
+          <summary className={`${FOLD_SUMMARY_CLASS} px-4 py-2`}>
+            <h3 className="text-base font-bold">
+              <IconLabel icon={KIND_ICONS[kind]}>
+                <Phrased text={`${label}（${facilities.length}件）`} />
+              </IconLabel>
+            </h3>
+            <FoldMark />
+          </summary>
+          <div className="px-3 pb-4">
+            <FacilityRows facilities={facilities} Heading="h4" ward={ward} />
+          </div>
+        </details>
+      ))}
+      <Link
+        href={routes.wards(ward) as Route}
+        className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
+      >
+        <span>
+          <Phrased text={`${ward}の議案や工事も見る`} />
+        </span>
+      </Link>
+    </>
+  );
+}
+
 function FacilityRows({
   facilities,
   Heading,
+  ward,
 }: {
   facilities: readonly Row[];
   Heading: "h3" | "h4";
+  /** いま見ている区 */
+  ward?: string;
 }) {
   return (
     // <li> だと、ふりがなが中身を書き換えて Link が効かなくなる
     <div role="list" className="flex flex-col gap-2">
       {facilities.map((facility) => (
         <div role="listitem" key={facility.name}>
-          <FacilityLink facility={facility} Heading={Heading} />
+          <FacilityLink facility={facility} Heading={Heading} ward={ward} />
         </div>
       ))}
     </div>
@@ -351,12 +443,17 @@ const termText = (term: Term, { isNext = false, hasNext = false } = {}) => {
 
 /** 押すと、いちばん新しい議案へ行く */
 function FacilityLink({
-  facility: { name, now, next, nextUnknown },
+  facility,
   Heading,
+  ward,
 }: {
   facility: Row;
   Heading: "h3" | "h4";
+  ward?: string;
 }) {
+  const { name, now, next, nextUnknown, wards } = facility;
+  const place = placeLabel(name, wards, ward);
+  const use = describeUse(facility, formatMan);
   const latest = next ?? now;
   if (!latest) return null;
   const same = now !== null && next !== null && now.manager === next.manager;
@@ -369,6 +466,7 @@ function FacilityLink({
         <Heading className="font-bold leading-snug">
           <Phrased text={shortFacilityName(name)} />
         </Heading>
+        {place && <span className="text-sm">{place}</span>}
         {now && (
           <TermLine
             // 同じ相手が続くときは、続けた終わりの日だけを見せる
@@ -395,6 +493,16 @@ function FacilityLink({
               term={termText(next, { isNext: true })}
             />
           </>
+        )}
+        {use.length > 0 && (
+          <span className="flex flex-wrap gap-x-4 border-t border-mirai-border pt-1 text-sm">
+            <span>2024年度</span>
+            {use.map((text) => (
+              <span key={text}>
+                <Phrased text={text} />
+              </span>
+            ))}
+          </span>
         )}
       </span>
       <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />

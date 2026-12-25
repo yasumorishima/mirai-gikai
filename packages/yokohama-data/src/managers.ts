@@ -14,6 +14,7 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { repoRoot } from "./bill-starts";
 import { isDecided } from "./budgets";
 import { readSessions, resolveBillRows, uuidV5 } from "./build-sync";
+import { buildPlaces, type CityLists } from "./facility-places";
 import { MANAGERS_BY_HAND } from "./managers-by-hand";
 import type { ScrapedSession } from "./types";
 import { findLines, type PdfLine } from "./votes-pdf";
@@ -316,7 +317,20 @@ export async function buildManagers(
 
 export const managersPath = path.join(repoRoot, "data/yokohama/managers.json");
 
-/** 作り直して書き、ひとことを返す */
+const dataPath = (name: string) => path.join(repoRoot, "data/yokohama", name);
+
+const readData = async (name: string) =>
+  JSON.parse(await readFile(dataPath(name), "utf8"));
+
+export async function readCityLists(): Promise<CityLists> {
+  return {
+    buildings: (await readData("city-buildings.json")).rows,
+    parks: await readData("city-parks.json"),
+    wards: await readData("wards.json"),
+  };
+}
+
+/** 作り直して書き、ひとことを返す（施設の区と数字 facility-places.json も合わせる） */
 export async function writeManagers(
   readPdf: (url: string) => Promise<Uint8Array>
 ): Promise<string> {
@@ -338,9 +352,20 @@ export async function writeManagers(
   );
   const lines = bills.map((b) => JSON.stringify(b));
   await writeFile(managersPath, `[\n${lines.join(",\n")}\n]\n`);
+  const { places, notes: unplaced } = buildPlaces(
+    bills.flatMap((b) => b.rows.map((row) => row.facility)),
+    await readCityLists()
+  );
+  const placeLines = Object.entries(places).map(
+    ([name, place]) => `${JSON.stringify(name)}: ${JSON.stringify(place)}`
+  );
+  await writeFile(
+    dataPath("facility-places.json"),
+    `{\n${placeLines.join(",\n")}\n}\n`
+  );
   const count = bills.reduce((sum, b) => sum + b.rows.length, 0);
   return [
     `市の施設をまかせる相手: 議案 ${bills.length} 件・${count} 行`,
-    ...notes.map((note) => `  見直し: ${note}`),
+    ...[...notes, ...unplaced].map((note) => `  見直し: ${note}`),
   ].join("\n");
 }

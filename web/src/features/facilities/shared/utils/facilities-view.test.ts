@@ -3,6 +3,8 @@ import managers from "../../../../../../data/yokohama/managers.json";
 import {
   changingFacilities,
   countByKind,
+  describeUse,
+  facilitiesInWard,
   facilitiesOn,
   facilityKindOf,
   facilityParts,
@@ -10,6 +12,7 @@ import {
   type ManagerBill,
   mainKindOf,
   pickFacilityKind,
+  placeLabel,
   searchFacilities,
   shortFacilityName,
 } from "./facilities-view";
@@ -202,5 +205,63 @@ describe("managers.json", () => {
         expect(from === null || from < until).toBe(true);
       }
     }
+  });
+});
+
+describe("区の名前で探す", () => {
+  it("「南区」で「港南区」の施設を出さない。ほかの言葉と合わせられる", () => {
+    const at = (name: string, ward: string) => ({
+      name,
+      wards: [ward],
+      kind: "sports" as const,
+      now: null,
+      next: null,
+    });
+    const all = [
+      at("港南区プール", "港南区"),
+      at("甲プール", "南区"),
+      at("乙公園", "南区"),
+    ];
+    const names = (q: string) => searchFacilities(all, q).map((f) => f.name);
+    expect(names("南区")).toEqual(["甲プール", "乙公園"]);
+    expect(names("南区 プール")).toEqual(["甲プール"]);
+  });
+});
+
+describe("区と数字", () => {
+  const place = (name: string, ...wards: string[]) => ({ name, wards });
+
+  it("その区にある施設だけにする。いくつもの区にまたがるものも入れる", () => {
+    const all = [
+      place("甲", "南区"),
+      place("乙", "港南区"),
+      place("丙", "南区", "中区"),
+      place("丁"),
+    ];
+    expect(facilitiesInWard(all, "南区").map((f) => f.name)).toEqual([
+      "甲",
+      "丙",
+    ]);
+  });
+
+  it("場所は、名前に入っている区を除き、多ければ数にする", () => {
+    expect(placeLabel("横浜市戸塚区民文化センター", ["戸塚区"])).toBe("");
+    expect(placeLabel("元町公園", ["中区", "南区"])).toBe("中区・南区");
+    expect(placeLabel("駐車場", ["中区", "南区", "西区", "緑区"])).toBe(
+      "4つの区"
+    );
+    expect(placeLabel("物流等関連施設", [])).toBe("");
+    expect(placeLabel("元町公園", ["中区"], "中区")).toBe("");
+    expect(placeLabel("元町公園", ["中区", "南区"], "中区")).toBe("中区・南区");
+  });
+
+  it("使った人の数と管理費は、ある方だけを出す", () => {
+    const yen = (n: number) => `${n}円`;
+    expect(describeUse({ users: 12345, costK: 6 }, yen)).toEqual([
+      "使った人は年に12,345人",
+      "市が払った管理費などは6000円",
+    ]);
+    expect(describeUse({ users: null, costK: 6 }, yen)).toHaveLength(1);
+    expect(describeUse({ users: null, costK: null }, yen)).toEqual([]);
   });
 });

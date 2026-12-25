@@ -144,9 +144,18 @@ export const routes = {
     (kind ? `/facilities?kind=${kind}` : "/facilities") as
       | "/facilities"
       | `/facilities?${string}`,
+  facilitiesOfWard: (ward: string) =>
+    `/facilities?ward=${encodeURIComponent(ward)}` as const,
+  /** 区ごとの、議案・市の施設・工事のまとめ */
+  wards: (ward?: string) =>
+    (ward ? `/wards?ward=${encodeURIComponent(ward)}` : "/wards") as
+      | "/wards"
+      | `/wards?${string}`,
   /** 市の工事（市会で決めた契約）。kind は種類 */
   works: (kind?: string) =>
     (kind ? `/works?kind=${kind}` : "/works") as "/works" | `/works?${string}`,
+  worksOfWard: (ward: string) =>
+    `/works?ward=${encodeURIComponent(ward)}` as const,
   /** 「市の工事」の中の、その契約の行 */
   workOfBill: (billId: string) => `/works#${workAnchor(billId)}` as const,
   /** しおりをはさんだ議案 */
