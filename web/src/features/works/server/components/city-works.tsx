@@ -28,7 +28,11 @@ import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS } from "@/components/press-style";
-import { getBillWards } from "@/features/bills/server/loaders/get-bill-wards";
+import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
+import {
+  getBillWards,
+  getWards,
+} from "@/features/bills/server/loaders/get-bill-wards";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import {
   formatMan,
@@ -47,8 +51,10 @@ import {
   type WorkKind,
   workKindLabel,
 } from "../../shared/utils/works-view";
+import { getWorksInWard } from "../loaders/get-works";
 
 const KINDS_ID = "works-kinds";
+const WARDS_ID = "works-wards";
 const LIST_ID = "works-list";
 
 const KIND_ICONS: Record<WorkKind, LucideIcon> = {
@@ -74,24 +80,35 @@ const yearLabel = (year: number | null) =>
 export function CityWorks({
   works,
   kind,
+  ward,
   today,
 }: {
   works: readonly Work[];
   /** 絞っている種類 */
   kind?: WorkKind;
+  /** 絞っている区 */
+  ward?: string;
   today: string;
 }) {
   const all = splitWorks(works, today);
   const totals = totalByKind(all.ongoing);
   const { ongoing, past, longTerm } = splitWorks(
-    kind ? works.filter((w) => w.kind === kind) : works,
+    ward
+      ? getWorksInWard(works, ward)
+      : kind
+        ? works.filter((w) => w.kind === kind)
+        : works,
     today
   );
   const years = groupByYear(ongoing);
-  const what = kind ? `${workKindLabel(kind)}の工事` : "工事";
+  const what = ward
+    ? `${ward}の工事`
+    : kind
+      ? `${workKindLabel(kind)}の工事`
+      : "工事";
   return (
     // 種類が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={kind ?? "all"} className="flex flex-col gap-6">
+    <div key={ward ?? kind ?? "all"} className="flex flex-col gap-6">
       <FoldMemory />
       <div className="flex flex-col gap-3">
         <h1 className="text-2xl font-bold">市の工事</h1>
@@ -100,11 +117,39 @@ export function CityWorks({
         </p>
       </div>
 
-      <KindNav
-        totals={totals}
-        longTermCount={all.longTerm.length}
-        kind={kind}
-      />
+      {/* 図は市の全体の数なので、区で絞っているあいだは出さない */}
+      {!ward && (
+        <KindNav
+          totals={totals}
+          longTermCount={all.longTerm.length}
+          kind={kind}
+        />
+      )}
+
+      <div
+        id={WARDS_ID}
+        tabIndex={-1}
+        className="rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden"
+      >
+        <WardChipNav
+          heading={ward ? "ほかの区で探す" : "区で探す"}
+          note="要約に場所の区が書かれた契約だけです。期限が過ぎたものも数えています。"
+          chips={getWards().map((w) => ({
+            ward: w,
+            count: getWorksInWard(works, w).length,
+          }))}
+          activeWard={ward}
+          hrefOf={(w) => `${routes.worksOfWard(w)}#${LIST_ID}`}
+        />
+        {ward && (
+          <Link
+            href={`${routes.works()}#${LIST_ID}` as Route}
+            className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
+          >
+            <span>市の全体の工事を見る</span>
+          </Link>
+        )}
+      </div>
 
       <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
         <h2
@@ -128,7 +173,7 @@ export function CityWorks({
             key={year}
             id={`works-${year ?? "undated"}`}
             // 絞ったときは少ないので、全部開いておく
-            open={i === 0 || kind !== undefined}
+            open={i === 0 || kind !== undefined || ward !== undefined}
             className="rounded-2xl border border-mirai-panel bg-white"
           >
             <summary className={FOLD_SUMMARY_GIST_CLASS}>
@@ -151,7 +196,9 @@ export function CityWorks({
             <WorkRows works={works} today={today} className="px-3 pb-4" />
           </details>
         ))}
-        <JumpBackLink targetId={KINDS_ID}>種類を選び直す</JumpBackLink>
+        <JumpBackLink targetId={ward ? WARDS_ID : KINDS_ID}>
+          {ward ? "区を選び直す" : "種類や区を選び直す"}
+        </JumpBackLink>
       </section>
 
       {longTerm.length > 0 && (
@@ -329,7 +376,7 @@ function KindNav({
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-3">
                     <span className="font-bold">{total.label}</span>
-                    <span className="ml-auto flex items-baseline gap-2">
+                    <span className="ml-auto flex flex-wrap items-baseline justify-end gap-x-2">
                       <span>{`${total.count}件`}</span>
                       <span className="font-bold">{formatOku(total.yen)}</span>
                     </span>

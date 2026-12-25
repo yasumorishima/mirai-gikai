@@ -1,4 +1,4 @@
-import { ArrowRight, Landmark, Search } from "lucide-react";
+import { ArrowRight, Landmark, MapPin, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -272,6 +272,27 @@ export default async function SearchPage({ searchParams }: Props) {
         >
           {heading || "議案を探す"}
         </h1>
+
+        {ward && !subTheme && (
+          <Link
+            // 区が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
+            key={`ward-${ward}`}
+            href={routes.wards(ward)}
+            className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+          >
+            <MapPin
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+            <span className="min-w-0 flex-1">
+              <Phrased text={`${ward}の市の施設と工事も見る`} />
+            </span>
+            <ArrowRight
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden
+            />
+          </Link>
+        )}
 
         {councilWord && <SearchedWordNote word={councilWord} />}
 

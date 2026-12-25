@@ -47,6 +47,10 @@ export const primaryLinks: FooterLink[] = [
     href: routes.themes(),
   },
   {
+    label: "区のまとめ",
+    href: routes.wards(),
+  },
+  {
     label: "市のお金",
     href: routes.money(),
   },

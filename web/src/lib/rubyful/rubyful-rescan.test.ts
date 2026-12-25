@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   addsRubyResult,
   isFinishedContent,
+  lacksRuby,
   rememberFinishedContents,
   requestRubyRescan,
+  watchMissingRuby,
 } from "./rubyful-rescan";
 
 const RUBY = '<ruby>議会<rt class="rubyful-rt">ぎかい</rt></ruby>';
@@ -85,5 +87,49 @@ describe("rememberFinishedContents", () => {
     rememberFinishedContents(document.querySelectorAll("p"));
     rememberFinishedContents([]);
     expect(isFinishedContent(html)).toBe(false);
+  });
+});
+
+describe("watchMissingRuby", () => {
+  let stop = () => {};
+  beforeEach(() => {
+    vi.useFakeTimers();
+    document.body.innerHTML = "<main><p>議会</p></main>";
+  });
+  afterEach(() => {
+    stop();
+    vi.useRealTimers();
+    window.history.replaceState(null, "", "/");
+    document.body.innerHTML = "";
+  });
+
+  /** 時間を進め、見直しを頼んだ回数を数える */
+  const countRescans = (ms: number) => {
+    const main = document.querySelector("main") as HTMLElement;
+    const append = vi.spyOn(main, "append");
+    vi.advanceTimersByTime(ms);
+    const count = append.mock.calls.length;
+    append.mockRestore();
+    return count;
+  };
+
+  it("付いていなければ、画面ごとに 5 回まで頼む", () => {
+    stop = watchMissingRuby(() => true);
+    expect(countRescans(60_000)).toBe(5);
+    window.history.replaceState(null, "", "/works?ward=1");
+    expect(countRescans(60_000)).toBe(5);
+  });
+
+  it("付いている・止めている・漢字が無いときは頼まない", () => {
+    stop = watchMissingRuby(() => false);
+    expect(countRescans(10_000)).toBe(0);
+    stop();
+    stop = watchMissingRuby(() => true);
+    const main = document.querySelector("main") as HTMLElement;
+    main.innerHTML = `<p>${RUBY}</p>`;
+    expect(lacksRuby()).toBe(false);
+    expect(countRescans(10_000)).toBe(0);
+    main.innerHTML = "<p>ひらがな</p>";
+    expect(countRescans(10_000)).toBe(0);
   });
 });

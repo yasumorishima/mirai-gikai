@@ -31,6 +31,40 @@ export function requestRubyRescan(doc: Document = document): void {
 
 const KANJI = /\p{Script=Han}/u;
 
+/** main に漢字があるのに、ふりがなが 1 つも付いていないか */
+export function lacksRuby(doc: Document = document): boolean {
+  const main = doc.querySelector("main");
+  return (
+    main !== null &&
+    main.querySelector(RUBY_RESULT) === null &&
+    KANJI.test(main.textContent ?? "")
+  );
+}
+
+const RETRY_MS = 1500;
+const MAX_RETRIES = 5;
+
+/**
+ * ふりがなの返事を待つうちに次の画面へ移ると、返事は前の画面と一緒に捨てられ、
+ * 新しい画面には付かないままになる。画面ごとに何回かまで、付いていなければ
+ * 見直しを頼む（つながらないときに、ずっと頼み続けないように）
+ */
+export function watchMissingRuby(isActive: () => boolean): () => void {
+  let page = "";
+  let retries = 0;
+  const timer = window.setInterval(() => {
+    const now = window.location.pathname + window.location.search;
+    if (now !== page) {
+      page = now;
+      retries = 0;
+    }
+    if (retries >= MAX_RETRIES || !isActive() || !lacksRuby()) return;
+    retries++;
+    requestRubyRescan();
+  }, RETRY_MS);
+  return () => window.clearInterval(timer);
+}
+
 /** どの漢字にもふりがなが付いているか（一部だけ付いた要素・漢字の無い要素は false） */
 export function isFullyAnnotated(element: Element): boolean {
   if (!element.querySelector(RUBY_RESULT)) return false;

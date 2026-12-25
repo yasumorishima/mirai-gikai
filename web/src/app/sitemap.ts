@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getWardChips } from "@/features/bills/server/loaders/get-bill-wards";
+import {
+  getWardChips,
+  getWards,
+} from "@/features/bills/server/loaders/get-bill-wards";
 import { getSitemapBills } from "@/features/bills/server/loaders/get-sitemap-bills";
 import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
@@ -34,6 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         routes.money(),
         routes.works(),
         routes.facilities(),
+        routes.wards(),
+        ...getWards().map((ward) => routes.wards(ward)),
         routes.faq(),
         routes.languages(),
         ...themes.map((theme) => routes.searchByTag(theme.id)),

@@ -12,16 +12,22 @@ interface WardChipNavProps {
   /** いま見ている区（区の一覧のページで色を変える） */
   activeWard?: string;
   heading?: string;
+  /** 数の数え方。渡さなければ、議案の説明 */
+  note?: string;
+  /** 押したときの行き先。渡さなければ、その区の議案の一覧 */
+  hrefOf?: (ward: string) => string;
 }
 
 /**
  * 区のボタン（18 区）。数が多いので、いつも畳んでおく。
- * 議案の無い区は押せない文字にする（押しても空の一覧になるだけなので）。
+ * 1 件も無い区は押せない文字にする（押しても空の一覧になるだけなので）。
  */
 export function WardChipNav({
   chips,
   activeWard,
   heading = "住んでいる区で探す",
+  note = "要約に場所（施設・工事・道路など）の区が書かれた議案だけです。市の全体にかかる議案は入っていません。",
+  hrefOf = routes.searchByWard,
 }: WardChipNavProps) {
   if (chips.length === 0) return null;
   return (
@@ -32,26 +38,28 @@ export function WardChipNav({
           <IconLabel icon={MapPin}>{heading}</IconLabel>
           <FoldMark />
         </summary>
-        <p className="mb-2 text-sm text-mirai-text-secondary">
-          要約に場所（施設・工事・道路など）の区が書かれた議案だけです。市の全体にかかる議案は入っていません。
-        </p>
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2">
+        <p className="mb-2 text-sm text-mirai-text-secondary">{note}</p>
+        {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
+        <div
+          role="list"
+          className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2"
+        >
           {chips.map(({ ward, count }) => {
             const active = ward === activeWard;
             const box =
               "flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug";
             return (
-              <li key={ward} className="flex">
+              <div role="listitem" key={ward} className="flex">
                 {count === 0 ? (
                   <span
                     className={`${box} border border-dashed border-mirai-border text-mirai-text-secondary`}
                   >
                     <span className="whitespace-nowrap">{ward}</span>
-                    <span className="text-sm font-medium">まだありません</span>
+                    <span className="text-sm font-medium">ありません</span>
                   </span>
                 ) : (
                   <Link
-                    href={routes.searchByWard(ward) as Route}
+                    href={hrefOf(ward) as Route}
                     aria-current={active ? "page" : undefined}
                     className={`${box} ${
                       active ? PRESS_SELECTED_CLASS : PRESS_CLASS
@@ -61,10 +69,10 @@ export function WardChipNav({
                     <span className="text-sm font-medium">{count}件</span>
                   </Link>
                 )}
-              </li>
+              </div>
             );
           })}
-        </ul>
+        </div>
       </details>
     </nav>
   );
