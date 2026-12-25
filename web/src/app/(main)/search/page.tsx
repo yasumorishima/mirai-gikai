@@ -8,12 +8,14 @@ import { Container } from "@/components/layouts/container";
 import { PRESS_CLASS } from "@/components/press-style";
 import { siteConfig } from "@/config/site.config";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
+import { KindChipNav } from "@/features/bills/client/components/kind-chip-nav";
 import { SearchPageNav } from "@/features/bills/client/components/search-page-nav";
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { SearchResultList } from "@/features/bills/server/components/search-result-list";
 import { YearBarsNav } from "@/features/bills/server/components/year-bars-nav";
+import { getKindChips } from "@/features/bills/server/loaders/get-bill-kinds";
 import {
   getAllBillWards,
   getWardChips,
@@ -22,8 +24,10 @@ import {
 import { getThemeChips } from "@/features/bills/server/loaders/get-theme-chips";
 import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
 import {
+  getKindYears,
   getSearchYears,
   getThemeYears,
+  listPublishedBillsByKind,
   listPublishedBillsByTag,
   listPublishedBillsByWard,
   searchPublishedBills,
@@ -32,6 +36,7 @@ import {
   findWard,
   formatWardPlace,
 } from "@/features/bills/shared/utils/bill-wards";
+import { findSearchKind } from "@/features/bills/shared/utils/search-kinds";
 import {
   parseSearchPage,
   SEARCH_PAGE_SIZE,
@@ -55,6 +60,7 @@ type Props = {
     q?: string | string[];
     tag?: string | string[];
     ward?: string | string[];
+    kind?: string | string[];
     year?: string | string[];
     page?: string | string[];
   }>;
@@ -64,8 +70,8 @@ const first = (v: string | string[] | undefined) =>
   Array.isArray(v) ? v[0] : v;
 
 /**
- * 言葉（q）があれば言葉で、無ければテーマ（tag）で、それも無ければ区（ward）で探す。
- * テーマ・区はボタンに出ているものだけを受け付ける（知らないものは DB に問い合わせない）。
+ * 言葉（q）があれば言葉で、無ければテーマ（tag）、区（ward）、種類（kind）の順に見て探す。
+ * テーマ・区・種類はボタンに出ているものだけを受け付ける（知らないものは DB に問い合わせない）。
  */
 async function readParams(searchParams: Props["searchParams"]) {
   const params = await searchParams;
@@ -75,6 +81,8 @@ async function readParams(searchParams: Props["searchParams"]) {
   const theme = q ? undefined : chips.find((c) => c.id === tagId);
   const ward =
     q || theme ? undefined : findWard(getWards(), first(params.ward));
+  const kind =
+    q || theme || ward ? undefined : findSearchKind(first(params.kind));
   const years = q
     ? await getSearchYears(q)
     : theme
@@ -83,22 +91,26 @@ async function readParams(searchParams: Props["searchParams"]) {
         ? (await getWardYears())
             .map((y) => ({ year: y.year, count: y.counts[ward] }))
             .reverse()
-        : [];
+        : kind
+          ? await getKindYears(kind.kind)
+          : [];
   const year = findYear(years, first(params.year));
   const page = parseSearchPage(first(params.page));
-  return { q, theme, ward, year, years, chips, page };
+  return { q, theme, ward, kind, year, years, chips, page };
 }
 
 function findBills({
   q,
   theme,
   ward,
+  kind,
   year,
   page,
 }: Awaited<ReturnType<typeof readParams>>) {
   if (q) return searchPublishedBills(q, page, year);
   if (theme) return listPublishedBillsByTag(theme.id, page, year);
   if (ward) return listPublishedBillsByWard(ward, page, year);
+  if (kind) return listPublishedBillsByKind(kind.kind, page, year);
   return null;
 }
 
@@ -106,7 +118,7 @@ export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
   const read = await readParams(searchParams);
-  const { q, theme, ward, year } = read;
+  const { q, theme, ward, kind, year } = read;
   // 2 ページ目からは、題でも何ページ目かが分かるようにする
   const shownPage = read.page > 1 ? (await findBills(read))?.range.page : 1;
   const pageNote = shownPage && shownPage > 1 ? `（${shownPage}ページ目）` : "";
@@ -137,19 +149,27 @@ export async function generateMetadata({
       path: `${routes.searchByWard(ward, year)}${pageQuery}`,
     });
   }
+  if (kind) {
+    return pageMetadata({
+      title: `${kind.heading}${year ? `（${eraYear(year)}）` : ""}${pageNote}`,
+      description: `${siteConfig.councilName}の「${kind.heading}」の一覧です。${kind.note}`,
+      path: `${routes.searchByKind(kind.kind)}${year ? `&year=${year}` : ""}${pageQuery}`,
+    });
+  }
   return pageMetadata({
     title: "議案を探す",
-    description: `${siteConfig.councilName}に出された議案を、言葉・テーマ・区で探せます。`,
+    description: `${siteConfig.councilName}に出された議案を、言葉・テーマ・区・種類で探せます。`,
     path: routes.search(),
   });
 }
 
 export default async function SearchPage({ searchParams }: Props) {
   const read = await readParams(searchParams);
-  const { q, theme, ward, year, years, chips } = read;
-  const [result, sessions] = await Promise.all([
+  const { q, theme, ward, kind, year, years, chips } = read;
+  const [result, sessions, kindChips] = await Promise.all([
     findBills(read),
     getAllCouncilSessions(),
+    getKindChips(),
   ]);
   // 言葉で探して 1 ページに収まるときは、絞るまでもないので棒を出さない
   const showYears =
@@ -176,7 +196,9 @@ export default async function SearchPage({ searchParams }: Props) {
       ? routes.searchPage("q", q, page, year, all)
       : theme
         ? routes.searchPage("tag", theme.id, page, year, all)
-        : routes.searchPage("ward", ward ?? "", page, year, all);
+        : kind
+          ? routes.searchPage("kind", kind.kind, page, year, all)
+          : routes.searchPage("ward", ward ?? "", page, year, all);
   const billWards = getAllBillWards();
   const sessionNameById = new Map(
     sessions.map((s) => [s.id, withWesternYear(s.name)])
@@ -189,7 +211,9 @@ export default async function SearchPage({ searchParams }: Props) {
       ? `テーマ「${splitThemeLabel(theme.label).text}」の議案${year ? `（${eraYear(year)}）` : ""}`
       : ward
         ? `${ward}の議案${year ? `（${eraYear(year)}）` : ""}`
-        : "";
+        : kind
+          ? `${kind.heading}${year ? `（${eraYear(year)}）` : ""}`
+          : "";
 
   return (
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
@@ -306,6 +330,11 @@ export default async function SearchPage({ searchParams }: Props) {
             activeWard={ward}
             heading={ward ? "ほかの区で探す" : "住んでいる区で探す"}
           />
+          <KindChipNav
+            chips={kindChips}
+            activeKind={kind?.kind}
+            heading={kind ? "ほかの種類で探す" : "種類で探す"}
+          />
         </div>
 
         {/* 何も選んでいないときだけ（結果を出しているときは結果を先に見せる） */}
@@ -316,12 +345,15 @@ export default async function SearchPage({ searchParams }: Props) {
             years={years}
             current={year}
             resultsId="results"
+            countNote={kind?.since?.note}
             hrefOf={(y) =>
               q
                 ? routes.searchByYear("q", q, y)
                 : theme
                   ? routes.searchByYear("tag", theme.id, y)
-                  : routes.searchByYear("ward", ward ?? "", y)
+                  : kind
+                    ? routes.searchByYear("kind", kind.kind, y)
+                    : routes.searchByYear("ward", ward ?? "", y)
             }
           />
         )}
@@ -329,7 +361,15 @@ export default async function SearchPage({ searchParams }: Props) {
         {result && result.total > 0 && (
           <div
             // 探すものか件数が変わったら、中を作り直す（ふりがなが付いた文字は React が書き換えられない）
-            key={[q, theme?.id, ward, year, result.total, bodyTotal].join("\n")}
+            key={[
+              q,
+              theme?.id,
+              ward,
+              kind?.kind,
+              year,
+              result.total,
+              bodyTotal,
+            ].join("\n")}
             className="flex flex-col gap-4"
           >
             {/* 「続きを見る」を押すと、画面とキーボードの位置をここへ移す（SearchPageNav） */}
@@ -362,6 +402,11 @@ export default async function SearchPage({ searchParams }: Props) {
                 <Phrased
                   text={`要約に${ward}の施設や工事などが書かれた議案です。市の全体にかかる議案は入っていません。`}
                 />
+              </p>
+            )}
+            {kind && (
+              <p className="text-sm text-mirai-text">
+                <Phrased text={kind.note} />
               </p>
             )}
             {result.range.lastPage > 1 && (

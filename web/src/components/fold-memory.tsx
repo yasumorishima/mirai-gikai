@@ -7,10 +7,10 @@ const STATE_KEY = "openFolds";
 const folds = () =>
   Array.from(document.querySelectorAll<HTMLDetailsElement>("details[id]"));
 
-/** # の先が折りたたみなら、その折りたたみ */
+/** # の先が折りたたみか、その中のものなら、その折りたたみ */
 function foldOfHash(hash: string): HTMLDetailsElement | null {
   const el = document.getElementById(hash.slice(1));
-  return el instanceof HTMLDetailsElement ? el : null;
+  return el?.closest<HTMLDetailsElement>("details[id]") ?? null;
 }
 
 /**
@@ -61,7 +61,10 @@ export function FoldMemory() {
       window.clearTimeout(timer);
       // キーボードと読み上げの位置は、ブラウザが移り終わってから合わせる
       timer = window.setTimeout(() => {
-        target?.querySelector("summary")?.focus({ preventScroll: true });
+        const el = document.getElementById(link.hash.slice(1));
+        // 折りたたみの中の言葉などへ移ったときは、そこへ合わせる
+        const spot = el === target ? target?.querySelector("summary") : el;
+        if (target) spot?.focus({ preventScroll: true });
       }, 50);
     };
     // アドレス欄などで # だけが変わったとき

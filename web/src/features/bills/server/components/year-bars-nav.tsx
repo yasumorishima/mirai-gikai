@@ -22,6 +22,8 @@ interface YearBarsNavProps {
   hrefOf: (year?: number) => string;
   /** 結果の件数の id */
   resultsId: string;
+  /** 数え方の断り書き（年の断り書きの前に出す） */
+  countNote?: string;
 }
 
 /**
@@ -34,10 +36,12 @@ export function YearBarsNav({
   current,
   hrefOf,
   resultsId,
+  countNote = "",
 }: YearBarsNavProps) {
   if (years.filter((y) => y.count > 0).length < 2) return null;
   const max = Math.max(...years.map((y) => y.count));
-  const note = partialYearNote(years, Number(todayInJapan().slice(0, 4)));
+  const note =
+    countNote + partialYearNote(years, Number(todayInJapan().slice(0, 4)));
   const bars = (
     <>
       {/* 絞ったあとは案内を出さず、結果が近くに見えるようにする */}
@@ -81,11 +85,11 @@ export function YearBarsNav({
                     : "bg-mirai-press"
                 }`}
               >
-                <Bar {...y} max={max} selected={y.year === current} />
+                <YearBar {...y} max={max} selected={y.year === current} />
               </YearLink>
             ) : (
               <span className="flex w-full flex-col rounded-lg border border-dashed border-mirai-border pt-1">
-                <Bar {...y} max={max} />
+                <YearBar {...y} max={max} />
               </span>
             )}
           </div>
@@ -130,12 +134,18 @@ export function YearBarsNav({
 }
 
 /** 上から数・棒・年。読み上げは「令和8年 99件」の順になるよう、並びを逆に書く */
-function Bar({
+export function YearBar({
   year,
   count,
   max,
   selected = false,
-}: YearCount & { max: number; selected?: boolean }) {
+  short = false,
+}: YearCount & {
+  max: number;
+  selected?: boolean;
+  /** 棒を低くする（たくさん並べるとき） */
+  short?: boolean;
+}) {
   const [, era, rest] = eraYear(year).match(/^(令和)(.+)$/) ?? [];
   return (
     <span className="flex flex-col-reverse items-center gap-1">
@@ -153,15 +163,19 @@ function Bar({
           <span>{year}</span>
         )}
       </span>
-      <span className="flex h-28 w-full flex-col items-center justify-end">
+      <span
+        className={`flex ${short ? "h-20" : "h-28"} w-full flex-col items-center justify-end`}
+      >
         <span className="text-xs font-bold tabular-nums">
           {count}
           <span className="sr-only">件</span>
         </span>
         <span
           aria-hidden="true"
-          className="w-3/5 max-w-10 rounded-t-sm bg-mirai-mark"
-          style={{ height: `${yearBarHeight(count, max) * 0.8}%` }}
+          className="w-3/5 max-w-10 rounded-t-sm bg-mirai-mark [print-color-adjust:exact]"
+          style={{
+            height: `${yearBarHeight(count, max) * (short ? 0.75 : 0.8)}%`,
+          }}
         />
       </span>
     </span>

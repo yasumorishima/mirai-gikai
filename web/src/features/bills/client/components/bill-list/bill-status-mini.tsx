@@ -36,7 +36,7 @@ export function BillStatusMini({
 
   return (
     <div
-      className="w-full max-w-[340px] px-6 pb-1"
+      className="w-full max-w-[340px] px-6 pb-1 [print-color-adjust:exact]"
       role="img"
       aria-label={miniProgressLabel(labels, current, skipped)}
     >

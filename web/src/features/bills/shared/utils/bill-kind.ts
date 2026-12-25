@@ -24,7 +24,7 @@ const RULES: readonly {
     test: (_, number) => /請願|陳情/.test(number),
   },
   { kind: "opinion", test: (name) => name.includes("意見書") },
-  { kind: "budget", test: (name) => name.includes("予算") },
+  { kind: "budget", test: (name) => /予算|繰越計算書/.test(name) },
   { kind: "contract", test: (name) => name.includes("契約") },
   { kind: "manager", test: (name) => name.includes("指定管理者") },
   { kind: "dispute", test: (name) => /訴え|和解|損害賠償|調停/.test(name) },
@@ -35,7 +35,7 @@ const RULES: readonly {
   // 「土地」だけで見ると「土地区画整理事業施行条例」に当たるので、取得・処分・交換で見る
   {
     kind: "property",
-    test: (name) => /財産|の取得|の処分|交換/.test(name),
+    test: (name) => /財産|の取得|の処分|の減額貸付け|交換/.test(name),
   },
 ];
 

@@ -7,6 +7,7 @@
  * - 「人が」が「じんが」、「道を」が「どうを」になる → 1 字だけで立つ漢字は「ひと」「みち」
  * - 「繰越明許費」が「〜めいもとひ」になる → 「めいきょ」
  * - 「児童相談所」は「じどうそうだんじょ」にそろえる
+ * - 五十音の「あ行」が「あくだり」「かゆき」になる → 「ぎょう」
  */
 
 /** 後ろにこれが続く「◯月」は、暦の月ではなく期間 */
@@ -65,6 +66,12 @@ export function fixedReading(
   }
   if (base === "年" && reading === "ねん" && textAfter.startsWith("によって")) {
     return JOINED_BEFORE.test(textBefore) ? null : "とし";
+  }
+  if (
+    base === "行" &&
+    /(?:^|[^ぁ-ん])[あかさたなはまやらわ]$/.test(textBefore)
+  ) {
+    return textAfter === "" ? "ぎょう" : null;
   }
   const alone = ALONE_READINGS[base];
   if (

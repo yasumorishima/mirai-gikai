@@ -773,4 +773,11 @@ details[open] > summary .fold-mark-arrow {
   [data-slot="button"] {
     display: none !important;
   }
+
+  /* 見出しだけがページの下に残らないように */
+  summary,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }

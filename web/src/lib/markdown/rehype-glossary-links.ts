@@ -90,23 +90,112 @@ interface GlossaryItem {
  * rehype プラグイン。押すとその語の説明へ移り、説明の側には本文へ戻るリンクを付ける。
  * 見出し・既存のリンク・コードの中は変えない。id が消されないよう rehype-sanitize より後、
  * 文節の切れ目（rehype-phrase-breaks）より前に使う。
+ *
+ * extraWords を渡すと、本文に出てくるのに「ことばの説明」に無い言葉を、その後ろに足してから結ぶ。
  */
-export function rehypeGlossaryLinks() {
+export function rehypeGlossaryLinks({
+  extraWords = [],
+}: {
+  extraWords?: readonly ExtraWord[];
+} = {}) {
   return (tree: Root) => {
+    addExtraWords(tree, extraWords);
     linkGlossaryTerms(tree);
   };
 }
 
-export function linkGlossaryTerms(tree: Root): void {
+export type ExtraWord = { word: string; kana?: string; text: string };
+
+/** 足す言葉の数の上限（要約の説明より多くならないように） */
+const MAX_EXTRA_WORDS = 4;
+
+const HAN = /\p{Script=Han}/u;
+
+/** 「ことばの説明」の欄（見出しの次の section）と、見出しの位置 */
+function findGlossary(tree: Root) {
   const headingIndex = tree.children.findLastIndex(
     (c) => isElement(c, "h2") && textOf(c).trim() === GLOSSARY_HEADING
   );
-  if (headingIndex < 0) return;
-
+  if (headingIndex < 0) return null;
   const section = tree.children
     .slice(headingIndex + 1)
     .find((c): c is Element => c.type === "element");
-  if (!section || section.tagName !== "section") return;
+  return section?.tagName === "section" ? { headingIndex, section } : null;
+}
+
+/** リンクを付ける所（見出し・リンクなどの外）の文だけを集める */
+function linkableText(node: RootContent | ElementContent): string {
+  if (node.type === "text") return node.value;
+  if (node.type !== "element" || SKIP_TAGS.has(node.tagName)) return "\n";
+  return node.children.map(linkableText).join("");
+}
+
+export function addExtraWords(
+  tree: Root,
+  extraWords: readonly ExtraWord[]
+): void {
+  const glossary = findGlossary(tree);
+  if (!glossary || extraWords.length === 0) return;
+  const list = glossary.section.children.findLast(
+    (c): c is Element => c.type === "element" && c.tagName === "ul"
+  );
+  if (!list) return;
+
+  const explained = list.children.flatMap((li) => {
+    const label =
+      li.type === "element" && li.tagName === "li" && leadingTermLabel(li);
+    return label ? [label] : [];
+  });
+  const byWord = new Map(extraWords.map((w) => [w.word, w]));
+  // 要約で説明している長い語の一部（「一般会計補正予算」の「補正予算」）には足さない
+  const pattern = new RegExp(
+    [...byWord.keys(), ...explained.map(glossaryTermOf)]
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length)
+      .map(escapeRegExp)
+      .join("|"),
+    "gu"
+  );
+  const text = tree.children
+    .slice(0, glossary.headingIndex)
+    .map(linkableText)
+    .join("\n");
+
+  const added = new Set<ExtraWord>();
+  for (const match of text.matchAll(pattern)) {
+    if (added.size >= MAX_EXTRA_WORDS) break;
+    const word = byWord.get(match[0]);
+    if (!word || explained.some((label) => label.includes(word.word))) continue;
+    // 「損害賠償額」のように、ほかの漢字とつながった語の一部は別の言葉とみなす
+    const start = match.index ?? 0;
+    const around = [text[start - 1], text[start + word.word.length]];
+    if (around.some((c) => c && HAN.test(c))) continue;
+    added.add(word);
+  }
+  for (const { word, kana, text: meaning } of added) {
+    list.children.push({
+      type: "element",
+      tagName: "li",
+      properties: {},
+      children: [
+        {
+          type: "element",
+          tagName: "strong",
+          properties: {},
+          children: [
+            { type: "text", value: kana ? `${word}（${kana}）` : word },
+          ],
+        },
+        { type: "text", value: `：${meaning}` },
+      ],
+    });
+  }
+}
+
+export function linkGlossaryTerms(tree: Root): void {
+  const glossary = findGlossary(tree);
+  if (!glossary) return;
+  const { headingIndex, section } = glossary;
 
   const items: GlossaryItem[] = [];
   for (const list of section.children) {

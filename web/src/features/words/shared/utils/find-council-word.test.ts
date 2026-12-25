@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { COUNCIL_WORD_GROUPS } from "../data/council-words";
-import { findCouncilWord, wordsGist } from "./find-council-word";
+import {
+  councilWordAnchor,
+  findCouncilWord,
+  WORDS_TO_EXPLAIN,
+  wordsByKana,
+  wordsGist,
+} from "./find-council-word";
 
 const all = COUNCIL_WORD_GROUPS.flatMap((g) => g.words);
 
@@ -37,5 +43,37 @@ describe("wordsGist", () => {
   it("初めの 3 つと数を書く", () => {
     expect(wordsGist(words)).toBe("あ、い、うなど4語");
     expect(wordsGist(words.slice(0, 2))).toBe("あ、いの2語");
+  });
+});
+
+describe("wordsByKana", () => {
+  it("全部の言葉が、どこかの行に 1 回だけ入る", () => {
+    const listed = wordsByKana().flatMap((r) => r.words);
+    expect(listed).toHaveLength(all.length);
+    expect(new Set(listed).size).toBe(all.length);
+  });
+
+  it("濁る音・カタカナの読みも、清音の行に入る", () => {
+    const rowOf = (word: string) =>
+      wordsByKana().find((r) => r.words.some((w) => w.word === word))?.row;
+    expect(rowOf("PFI")).toBe("は行");
+    expect(rowOf("護岸")).toBe("か行");
+    expect(rowOf("コミュニティハウス")).toBe("か行");
+  });
+});
+
+describe("WORDS_TO_EXPLAIN", () => {
+  it("議案によって意味が合わない言葉と、どの議案にも出る短い言葉は足さない", () => {
+    const words = WORDS_TO_EXPLAIN.map((w) => w.word);
+    expect(words).toEqual(expect.arrayContaining(["付託", "補正予算"]));
+    for (const word of ["教育委員会", "利用料金", "予算", "条例"]) {
+      expect(words).not.toContain(word);
+    }
+  });
+});
+
+describe("councilWordAnchor", () => {
+  it("言葉ごとに違う id", () => {
+    expect(new Set(all.map(councilWordAnchor)).size).toBe(all.length);
   });
 });

@@ -70,7 +70,7 @@ export const COUNCIL_WORD_GROUPS: readonly CouncilWordGroup[] = [
       {
         word: "人事",
         kana: "じんじ",
-        text: "副市長や監査委員などを選ぶことです。市長が選んだ人でよいかを、市会が決めます。",
+        text: "副市長や監査委員などを選ぶことです。市長が選んだ人でよいかを、市会が決めます。人権擁護委員のように、市会が意見を答えるものもあります。",
         aliases: ["人事案件"],
       },
     ],
@@ -123,7 +123,7 @@ export const COUNCIL_WORD_GROUPS: readonly CouncilWordGroup[] = [
       {
         word: "了承",
         kana: "りょうしょう",
-        text: "市長からの報告を、市会が受け入れることです。可決や否決のように、認めるかどうかを決めるものとは別です。",
+        text: "市長からの報告に対する、市会の結果の言葉です。市会が前もって市長に任せた専決処分や、お金の繰り越しなどの報告に使われます。",
       },
       {
         word: "答申",
@@ -186,7 +186,7 @@ export const COUNCIL_WORD_GROUPS: readonly CouncilWordGroup[] = [
       {
         word: "会期決定",
         kana: "かいきけってい",
-        text: "その定例会を何日まで開くかを決めます。",
+        text: "その回の市会を何日まで開くかを、初めに決めることです。",
       },
       {
         word: "上程",
@@ -201,7 +201,7 @@ export const COUNCIL_WORD_GROUPS: readonly CouncilWordGroup[] = [
       {
         word: "付託",
         kana: "ふたく",
-        text: "議案を委員会に預けて、くわしく話し合ってもらうことです。分野ごとの常任委員会のほか、予算や決算のために特別委員会を作ることもあります。",
+        text: "議案を委員会に預けて、くわしく話し合ってもらうことです。分野ごとの常任委員会のほか、毎年、予算や決算のための特別委員会も作られます。",
       },
       {
         word: "議決",
@@ -359,7 +359,7 @@ export const COUNCIL_WORD_GROUPS: readonly CouncilWordGroup[] = [
       {
         word: "繰出金",
         kana: "くりだしきん",
-        text: "その会計から、ほかの会計に移すお金です。",
+        text: "おもに一般会計から、特別会計や公営企業の会計に移すお金です。",
       },
       {
         word: "繰越金",
@@ -522,7 +522,7 @@ export const COUNCIL_WORD_GROUPS: readonly CouncilWordGroup[] = [
       {
         word: "中央卸売市場",
         kana: "ちゅうおうおろしうりしじょう",
-        text: "野菜・果物・魚などの食べ物を、店などに売るために開かれている市場です。",
+        text: "野菜・果物・魚・肉などの食べ物を、店などに売るために開かれている市場です。",
       },
       {
         word: "児童相談所",
@@ -619,7 +619,7 @@ export const COUNCIL_WORD_GROUPS: readonly CouncilWordGroup[] = [
       {
         word: "会計年度任用職員",
         kana: "かいけいねんどにんようしょくいん",
-        text: "1年度ごとに採用される、市の職員です。",
+        text: "1年度以内の期間を決めて採用される、市の非常勤の職員です。",
       },
       {
         word: "放課後児童クラブ",

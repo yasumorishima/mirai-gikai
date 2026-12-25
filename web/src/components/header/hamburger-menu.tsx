@@ -1,16 +1,16 @@
 "use client";
 
-import {
-  BookOpenText,
-  ChartBarBig,
-  Languages,
-  Library,
-  Mail,
-  Menu,
-} from "lucide-react";
+import { Languages, Library, Mail, Menu } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import {
+  GUIDE_PAGE,
+  SESSIONS_PAGE,
+  THEMES_PAGE,
+  WORDS_PAGE,
+} from "@/components/look-pages";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,6 +29,8 @@ import { MAIN_LINKS } from "./main-links";
 interface HamburgerMenuProps {
   sessions: CouncilSession[];
 }
+
+const MENU_PAGES = [SESSIONS_PAGE, THEMES_PAGE, GUIDE_PAGE, WORDS_PAGE];
 
 /** メニューの行。押せると分かる色にする */
 const MENU_ROW_CLASS = `flex min-h-12 items-center rounded-xl px-3 py-2 text-base font-semibold ${PRESS_CLASS}`;
@@ -81,13 +83,14 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
               </span>
             </IconLabel>
           </Link>
+          {/* 数が多いので畳む。年だけ並べ、回はそれぞれのページで選ぶ */}
           {yearGroups.length > 0 && (
-            <div>
-              <p className="mb-2 text-sm font-semibold text-gray-600">
+            <details>
+              <summary className={FOLD_SUMMARY_CLASS}>
                 <IconLabel icon={Library}>年ごとの議案</IconLabel>
-              </p>
-              {/* 年だけ並べる。回はそれぞれのページで選ぶ（2 つずつ並べて、下の行き先まで見えるように） */}
-              <ul className="grid grid-cols-2 gap-2">
+                <FoldMark />
+              </summary>
+              <ul className="grid grid-cols-2 gap-2 pt-1">
                 {yearGroups.map((group) => {
                   const latest = group.sessions[group.sessions.length - 1];
                   return (
@@ -108,22 +111,18 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
                   );
                 })}
               </ul>
-              <Link
-                href={routes.sessions()}
-                onClick={close}
-                className={`mt-2 ${MENU_ROW_CLASS}`}
-              >
-                <IconLabel icon={ChartBarBig}>これまでの定例会</IconLabel>
-              </Link>
-            </div>
+            </details>
           )}
-          <Link
-            href={routes.words()}
-            onClick={close}
-            className={MENU_ROW_CLASS}
-          >
-            <IconLabel icon={BookOpenText}>市会のことば</IconLabel>
-          </Link>
+          {MENU_PAGES.map((page) => (
+            <Link
+              key={page.href}
+              href={page.href}
+              onClick={close}
+              className={MENU_ROW_CLASS}
+            >
+              <IconLabel icon={page.icon}>{page.label}</IconLabel>
+            </Link>
+          ))}
           <Link
             href={routes.contact()}
             onClick={close}

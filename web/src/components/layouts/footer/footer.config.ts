@@ -39,6 +39,14 @@ export const primaryLinks: FooterLink[] = [
     href: routes.sessions(),
   },
   {
+    label: "テーマの移り変わり",
+    href: routes.themes(),
+  },
+  {
+    label: "議案が決まるまで",
+    href: routes.guide(),
+  },
+  {
     label: "市会のことば",
     href: routes.words(),
   },

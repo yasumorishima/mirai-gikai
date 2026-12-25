@@ -1,7 +1,8 @@
-import { Clock, MessageSquare } from "lucide-react";
+import { ChevronRight, Clock, MessageSquare, Shapes } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
@@ -20,6 +21,7 @@ import type { BillWithContent } from "../../../shared/types";
 import type { BillStart } from "../../../shared/types/bill-start";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { readingMinutes } from "../../../shared/utils/reading-minutes";
+import { findSearchKind, kindOfBill } from "../../../shared/utils/search-kinds";
 import { getBillImage } from "../../../shared/utils/theme-photo";
 import { BillStartDates } from "./bill-start-dates";
 import { BillWards } from "./bill-wards";
@@ -49,6 +51,7 @@ export async function BillDetailHeader({
   const displayTitle = bill.bill_content?.title;
   const displaySummary = bill.bill_content?.summary;
   const minutes = readingMinutes(bill.bill_content?.content);
+  const kind = findSearchKind(kindOfBill(bill) ?? undefined);
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
   const isPhoto = image != null && !image.kindImage && !image.themePhoto;
@@ -155,13 +158,21 @@ export async function BillDetailHeader({
         )}
 
         {/* タグ表示 */}
-        {bill.tags && bill.tags.length > 0 && (
-          <div className="flex flex-wrap gap-3 mb-4">
-            {bill.tags.map((tag) => (
-              <BillTag key={tag.id} tag={tag} linked />
-            ))}
-          </div>
-        )}
+        <div className="mb-4 flex flex-wrap gap-3 empty:hidden">
+          {bill.tags?.map((tag) => (
+            <BillTag key={tag.id} tag={tag} linked />
+          ))}
+          {kind && (
+            <Link
+              href={routes.searchByKind(kind.kind) as Route}
+              className={`inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-medium ${PRESS_CLASS}`}
+            >
+              <Shapes className="size-4 shrink-0" aria-hidden />
+              <span>{kind.heading}</span>
+              <ChevronRight className="size-4 shrink-0" aria-hidden />
+            </Link>
+          )}
+        </div>
 
         <p className="text-sm text-muted-foreground font-medium mb-4">
           {bill.name}
