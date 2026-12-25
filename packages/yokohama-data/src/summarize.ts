@@ -55,7 +55,7 @@ const WAIT_MS = 2000;
 const EVALUATIVE = ["メリット", "デメリット", "懸念", "期待され", "課題"];
 /** 資料と同じ文字がこれ以上続いたら「写しの疑い」として PR に書く（議案名は除いて数える） */
 const COPY_WARN_CHARS = 50;
-/** この回数書けなかった議案は次から選ばない（毎日同じ議案で費用を使い、ほかが進まなくなるのを防ぐ） */
+/** この回数書けなかった議案は次から選ばない（同じ議案で何度も費用を使い、ほかが進まなくなるのを防ぐ） */
 export const MAX_FAILURES = 2;
 
 export const MODEL = process.env.SUMMARY_MODEL || "claude-opus-5-5";
@@ -129,7 +129,7 @@ export type Report = {
   stopped: string | null;
   /** 止めたために手を付けなかった議案 */
   pending: string[];
-  /** 費用の上限で書かなかったときの説明（Issue にはしない） */
+  /** 費用の上限で書かなかったときの説明（1 件も書けなかったときだけ Issue にする） */
   budget: string | null;
   total: Usage;
   /** 今の期間（毎月 period-day 日から）にこの要約で使った費用（今回を含む） */
@@ -1057,7 +1057,7 @@ export async function run(
         }
         const estimate = estimateUsd(promptTokens);
         if (report.total.usd + estimate > allowance) {
-          // 決めた上限で止まるのはふつうの動き（Issue にはしない）。残りは次の実行で書く
+          // 決めた上限で止まるのはふつうの動き（1 件も書けなかったときだけ workflow が Issue にする）。残りは次の実行で書く
           report.budget = `今回使える $${allowance.toFixed(2)}（1 回の上限 $${maxUsd}・期間の上限 $${periodMax} のうち使用済み $${before.toFixed(2)}）を、次の議案の見積もり $${estimate.toFixed(2)} で超えるので止めた。残り ${targets.length - i} 件は次の実行で`;
           console.log(report.budget);
           break;

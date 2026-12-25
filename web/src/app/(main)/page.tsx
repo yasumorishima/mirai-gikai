@@ -217,7 +217,7 @@ export default async function Home() {
       <Container className="">
         <div className="py-10">
           <div className="flex flex-col gap-16">
-            {/* 要約の進み具合（新しい定例会から順に毎日足している） */}
+            {/* 要約の進み具合（新しい定例会から順に足している） */}
             <SummaryProgressSection progress={summaryProgress} />
 
             {/* 注目の議案セクション */}

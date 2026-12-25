@@ -1,10 +1,14 @@
 name: Summarize Yokohama Bills
 
 # 要約（normal・hard）の無い議案の要約を Claude API で書き、PR にする。merge すると公開になる。
+# 時間では動かさない。動くのは次のとき：
+#   1. scrape_yokohama.yml（毎日）が見つけた新しい議案の PR を merge したとき（sessions が変わる）
+#   2. 要約の PR を merge したとき（contents が変わる）。1 回に書く数に上限があるので、残りの続きを書く
+#   3. 手動
 # 認証は ID 連携（Workload Identity Federation）＝GitHub が発行する数分だけ有効なトークンで呼ぶ。API キーは置かない。
 # Console の連携ルール・組織・サービスアカウントの ID を Variables に入れる（秘密ではない）：
 #   ANTHROPIC_FEDERATION_RULE_ID（fdrl_…）・ANTHROPIC_ORGANIZATION_ID・ANTHROPIC_SERVICE_ACCOUNT_ID（svac_…）・
-#   ANTHROPIC_WORKSPACE_ID（wrkspc_…）。ルールは yokohama/develop のこの workflow（push・schedule・手動）だけを通す
+#   ANTHROPIC_WORKSPACE_ID（wrkspc_…）。ルールは yokohama/develop のこの workflow（push・手動）だけを通す
 # 月の利用枠の中だけで動かす：
 # 枠が尽きて API が断ったらそこで止め、Issue「要約対応必要」に書く。1 回の費用にも上限を置く。
 # サイトの利用者のためには動かさない（運営者の作業のためだけ）。
@@ -19,9 +23,7 @@ on:
     branches: [yokohama/develop]
     paths:
       - "data/yokohama/sessions/**"
-  schedule:
-    # 毎日 JST 03:23（残っている議案を新しい会期から少しずつ）
-    - cron: "23 18 * * *"
+      - "data/yokohama/contents/**"
   workflow_dispatch:
     inputs:
       memo:
@@ -280,7 +282,8 @@ jobs:
   # PR を作り、記録を残し、止まったら Issue に書く（トークンは取れない）
   publish:
     needs: [prepare, write]
-    if: always()
+    # 書く議案が無いときは動かさない（書けなかった回数を消したときは、その記録を残すために動かす）
+    if: always() && (needs.prepare.result != 'success' || needs.prepare.outputs.count != '0' || inputs.reset_failures)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -449,7 +452,7 @@ jobs:
             echo "Claude API（運営者の組織・ID 連携・$(jq -r .model "$R")）が議案 PDF（PDF が無い議案は市の「内容」の文）から書いた要約です（自動）。"
             echo "書いてから、もう 1 回資料と照らして直しています。**merge するとサイトに公開されます。**"
             echo
-            echo "この PR の議案：${files} 件"
+            echo "この PR の議案：${files} 件（まだ要約の無い議案が残っていれば、merge したあとに続きを書きます）"
             echo
             echo "## 今回の実行（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})）"
             jq -r '"費用：今回 $\(.total.usd*100|round/100)・期間（26 日〜）の合計 $\(.periodUsd*100|round/100)"' "$R"
@@ -499,6 +502,10 @@ jobs:
           if [ -z "$reason" ] && [ -f "$R" ] && [ "$(jq '.failed | length' "$R")" != "0" ]; then
             reason="書けなかった議案があります"
           fi
+          # 上限で止まるのはふつうの動きだが、1 件も書けないと PR が出ず、続きを書くきっかけが無いので知らせる
+          if [ -z "$reason" ] && [ -f "$R" ] && [ "$(jq '(.done | length) == 0 and (.budget // "") != ""' "$R")" = "true" ]; then
+            reason="費用の上限で 1 件も書けませんでした：$(jq -r .budget "$R")"
+          fi
           [ -z "$reason" ] && exit 0
           {
             echo "要約の自動作成で対応が必要です（[run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})）。"
@@ -506,9 +513,12 @@ jobs:
             echo "理由：${reason}"
             if [ -f "$R" ]; then
               jq -r '"\n費用：今回 $\(.total.usd*100|round/100)・期間（26 日〜）の合計 $\(.periodUsd*100|round/100)（\(.model)）"' "$R"
-              jq -r 'if (.pending|length) > 0 then "\n手を付けていない議案（次の実行で続きから書きます）：\n" + ([.pending[] | "- \(.)"] | join("\n")) else "" end' "$R"
+              jq -r 'if (.pending|length) > 0 then "\n手を付けていない議案：\n" + ([.pending[] | "- \(.)"] | join("\n")) else "" end' "$R"
               jq -r 'if (.failed|length) > 0 then "\n書けなかった議案：\n" + ([.failed[] | "- \(.key)：\(.reason)"] | join("\n")) else "" end' "$R"
+              jq -r 'if .budget then "\n※ \(.budget)" else "" end' "$R"
             fi
+            echo
+            echo "時間では再開しません。要約の PR が出ていれば、それを merge すると続きを書きます。出ていなければ、Actions の「Summarize Yokohama Bills」を手動で動かしてください（まだ要約の無い議案を、新しい会期から選び直して書きます）。"
           } > "$RUNNER_TEMP/issue.md"
           existing=$(gh issue list --state open --search "in:title ${ISSUE_TITLE}" --json number,title --jq ".[] | select(.title == \"${ISSUE_TITLE}\") | .number" | head -1)
           if [ -n "$existing" ]; then
