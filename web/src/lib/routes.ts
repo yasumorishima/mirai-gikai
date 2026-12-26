@@ -26,6 +26,9 @@ export const ORDINANCES_LIST_ANCHOR = "ordinances-list";
 export const FACILITIES_LIST_ANCHOR = "facilities-list";
 /** 議案のページの「まわりを、立体で見る」の id */
 export const PLACE_ANCHOR = "place-around";
+/** 「立体で見る市の建物と工事」の、市全体の地図 */
+export const CITY_MAP_ANCHOR = "city-map";
+export const PLACE_PARAM = "place";
 export const WORKS_LIST_ANCHOR = "works-list";
 
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
@@ -194,6 +197,9 @@ export const routes = {
   workOfBill: (billId: string) => `/works#${workAnchor(billId)}` as const,
   /** 立体で見られる市の建物と工事 */
   places: () => "/places" as const,
+  /** 市全体の地図。その場所に印を付けて開く */
+  placeOnMap: (placeId: string) =>
+    `/places?${PLACE_PARAM}=${placeId}#${CITY_MAP_ANCHOR}` as const,
   /** 議案のページの「まわりを、立体で見る」の欄 */
   placeOfBill: (billId: string) => `/bills/${billId}#${PLACE_ANCHOR}` as const,
   /** これまでの請願 */

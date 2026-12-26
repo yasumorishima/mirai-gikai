@@ -739,6 +739,25 @@ html[data-difficulty-changed] [data-difficulty-content] {
   fill: color-mix(in oklab, var(--ward) 68%, black);
   stroke: color-mix(in oklab, var(--ward) 68%, black);
 }
+/* 立体で見られる所の、市全体の地図（city-map-view.tsx）。上の面には空からの写真を張る */
+.dark .city-map-ground {
+  filter: brightness(0.6);
+}
+.city-map-ward {
+  fill: transparent;
+  stroke: var(--color-white);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.city-map-ward-on {
+  fill: color-mix(in srgb, var(--mirai-star) 45%, transparent);
+}
+.city-map-pin {
+  fill: var(--mirai-place-building);
+  stroke: var(--color-white);
+  pointer-events: none;
+}
 /* 折りたたみの「開く」「閉じる」（fold-mark.tsx）。すぐ上の <details> が開いているかで切り替える */
 .fold-mark-close,
 details[open] > summary .fold-mark-open {

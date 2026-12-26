@@ -15,6 +15,8 @@ export type Place = {
   id: string;
   kind: PlaceKind;
   ward: string;
+  /** 市全体の地図の中の位置（区の形 ward-shapes.json と同じ座標） */
+  at: readonly [number, number];
   /** その場所の契約を決める・変える議案、古い順（変更の報告は、ほかの工事とまとめたページなので入れない） */
   billIds: readonly string[];
   name: string;
@@ -64,6 +66,7 @@ export const PLACES: readonly Place[] = [
     id: "marine",
     kind: "civic",
     ward: "中区",
+    at: [163, 31],
     billIds: ["50f58704-5764-5fad-a8e0-3e163fe9e4cc"],
     name: "横浜マリンタワー",
     label: "横浜マリンタワー",
@@ -75,6 +78,7 @@ export const PLACES: readonly Place[] = [
     id: "museum",
     kind: "civic",
     ward: "西区",
+    at: [104, -16],
     billIds: [
       "e37b1ee1-2924-5bfb-ac26-ae1ec6a7bdd9",
       "c0afd900-41d6-5d8c-9509-d71eae0f6b1b",
@@ -91,6 +95,7 @@ export const PLACES: readonly Place[] = [
     id: "kaiko",
     kind: "civic",
     ward: "中区",
+    at: [134, 19],
     billIds: ["b8f02ed1-f74b-5e15-b039-7a848826054f"],
     name: "開港記念会館",
     label: "開港記念会館",
@@ -102,6 +107,7 @@ export const PLACES: readonly Place[] = [
     id: "kikuna",
     kind: "school",
     ward: "港北区",
+    at: [116, -216],
     billIds: ["f6915ad7-5726-5e35-ac05-b88c345978a8"],
     name: "菊名小学校",
     label: "建て替える前の学校",
@@ -113,6 +119,7 @@ export const PLACES: readonly Place[] = [
     id: "toyooka",
     kind: "school",
     ward: "鶴見区",
+    at: [233, -215],
     billIds: ["80af2b9f-e8dd-5450-918a-f7a8995b1457"],
     name: "豊岡町の複合施設",
     label: "建て替える前の学校",
@@ -124,6 +131,7 @@ export const PLACES: readonly Place[] = [
     id: "noh",
     kind: "civic",
     ward: "西区",
+    at: [88, -1],
     billIds: ["4ba483ce-10d7-5ac0-ace7-945e675d4140"],
     name: "横浜能楽堂",
     label: "横浜能楽堂",
@@ -135,6 +143,7 @@ export const PLACES: readonly Place[] = [
     id: "west-sports",
     kind: "civic",
     ward: "西区",
+    at: [39, -26],
     billIds: ["4a83ed9d-cde1-5366-aadf-22ce75c584eb"],
     name: "西スポーツセンター",
     label: "西スポーツセンター",
@@ -146,6 +155,7 @@ export const PLACES: readonly Place[] = [
     id: "mice",
     kind: "civic",
     ward: "西区",
+    at: [115, -34],
     billIds: [
       "8aef32db-401c-5b6b-9be5-1c6814ae39b2",
       "0503d10a-7557-513b-9d62-ed08ef7f7ba3",
@@ -169,6 +179,7 @@ export const PLACES: readonly Place[] = [
     id: "totsuka-office",
     kind: "civic",
     ward: "戸塚区",
+    at: [-180, 187],
     billIds: [
       "e90d1be1-2222-5037-8f2f-9d9ceb4dafcb",
       "37f7bedd-8c1f-5e03-b04a-8123c21662f2",
@@ -185,6 +196,7 @@ export const PLACES: readonly Place[] = [
     id: "seya-office",
     kind: "civic",
     ward: "瀬谷区",
+    at: [-282, -48],
     billIds: ["d7a8d9c0-521f-584d-8e60-8a6813851ccd"],
     name: "瀬谷区総合庁舎",
     label: "瀬谷区総合庁舎",
@@ -196,6 +208,7 @@ export const PLACES: readonly Place[] = [
     id: "tsurumi-plant",
     kind: "waste",
     ward: "鶴見区",
+    at: [278, -101],
     billIds: [
       "6833cf75-b680-5703-a1ee-ea5b3145761f",
       "49ac52a6-1e0f-5d10-99f3-22f7e3b665cd",
@@ -211,6 +224,7 @@ export const PLACES: readonly Place[] = [
     id: "kanazawa-plant",
     kind: "waste",
     ward: "金沢区",
+    at: [160, 315],
     billIds: [
       "8e0b9509-65cb-525c-b25c-4f384a7ce73c",
       "ffce0abe-fa61-5219-8448-c8f25f2a65fa",
@@ -226,6 +240,7 @@ export const PLACES: readonly Place[] = [
     id: "science-high",
     kind: "school",
     ward: "鶴見区",
+    at: [243, -164],
     billIds: ["8c7538ac-fcfa-5769-a7b9-6cbd5cfa90c3"],
     name: "横浜サイエンスフロンティア高校",
     label: "市立の高校",
@@ -237,6 +252,7 @@ export const PLACES: readonly Place[] = [
     id: "yako",
     kind: "school",
     ward: "鶴見区",
+    at: [245, -289],
     billIds: ["cdd09e4c-0289-5072-8eff-494462258465"],
     name: "矢向小学校",
     label: "建て替える前の学校",
@@ -248,6 +264,7 @@ export const PLACES: readonly Place[] = [
     id: "sugeta",
     kind: "school",
     ward: "神奈川区",
+    at: [-27, -157],
     billIds: [
       "c4db22db-e9bf-5728-8cba-066254fdb8cc",
       "93352158-0f10-5709-9c24-f99120865d93",
@@ -262,6 +279,7 @@ export const PLACES: readonly Place[] = [
     id: "yoshihara",
     kind: "school",
     ward: "港南区",
+    at: [-34, 197],
     billIds: ["46eac132-e84f-5435-ba76-ac8c87608db5"],
     name: "吉原小学校",
     label: "建て替える前の学校",
@@ -273,6 +291,7 @@ export const PLACES: readonly Place[] = [
     id: "sakuraoka",
     kind: "school",
     ward: "港南区",
+    at: [-4, 143],
     billIds: ["f6da09ae-3573-527e-bfbb-e0af5e94dce5"],
     name: "桜岡小学校",
     label: "建て替える前の学校",
@@ -285,6 +304,7 @@ export const PLACES: readonly Place[] = [
     id: "kamisugeta",
     kind: "school",
     ward: "保土ケ谷区",
+    at: [-85, -113],
     billIds: [
       "b9dedea0-2c9d-5303-9f6d-74ad6ce508d2",
       "a4866196-8570-54a6-91d2-a58bc2c89812",
@@ -299,6 +319,7 @@ export const PLACES: readonly Place[] = [
     id: "tsuoka",
     kind: "school",
     ward: "旭区",
+    at: [-216, -117],
     billIds: [
       "83d8b063-a7d9-5532-b2cf-ac54d58740cc",
       "f4e3ae36-614a-5ab9-bb32-baba49936852",
@@ -313,6 +334,7 @@ export const PLACES: readonly Place[] = [
     id: "futamatagawa",
     kind: "school",
     ward: "旭区",
+    at: [-193, -41],
     billIds: [
       "5e309144-1f5b-5e39-878f-f315d02fde01",
       "f3f3cecc-3a75-503c-bc15-7a147f6552a7",
@@ -327,6 +349,7 @@ export const PLACES: readonly Place[] = [
     id: "makigahara",
     kind: "school",
     ward: "旭区",
+    at: [-179, -1],
     billIds: [
       "270ae0ac-11ea-5fc4-8e6e-1a199e9e10d9",
       "92bdc9ce-0fd5-570c-867e-a26682054526",
@@ -342,6 +365,7 @@ export const PLACES: readonly Place[] = [
     id: "imajuku",
     kind: "school",
     ward: "旭区",
+    at: [-172, -113],
     billIds: ["d403bb05-5284-5aac-b381-d525b5ac26d9"],
     name: "今宿小学校",
     label: "建て替える前の学校",
@@ -353,6 +377,7 @@ export const PLACES: readonly Place[] = [
     id: "shiomidai",
     kind: "school",
     ward: "磯子区",
+    at: [35, 184],
     billIds: ["40685ffa-5991-5300-9959-af807d345f1c"],
     name: "汐見台小学校",
     label: "建て替える前の学校",
@@ -365,6 +390,7 @@ export const PLACES: readonly Place[] = [
     id: "nagatsuta",
     kind: "school",
     ward: "緑区",
+    at: [-304, -277],
     billIds: ["d719f386-4519-5509-9ae0-42c13ccc9618"],
     name: "長津田小学校",
     label: "増やす前の学校",
@@ -376,6 +402,7 @@ export const PLACES: readonly Place[] = [
     id: "tokaichiba",
     kind: "school",
     ward: "緑区",
+    at: [-236, -243],
     billIds: ["a0f51953-ca38-5084-97ff-151e2ab7c673"],
     name: "十日市場小学校",
     label: "十日市場小学校",
@@ -387,6 +414,7 @@ export const PLACES: readonly Place[] = [
     id: "enokigaoka",
     kind: "school",
     ward: "青葉区",
+    at: [-249, -319],
     billIds: [
       "251b913e-3fae-5002-b831-59c7e91442d4",
       "2793e12e-7604-5305-be38-1650c3953c3f",
@@ -401,6 +429,7 @@ export const PLACES: readonly Place[] = [
     id: "tsutsujigaoka",
     kind: "school",
     ward: "青葉区",
+    at: [-219, -298],
     billIds: ["4c003330-4bba-5493-84ef-15f503f5db8f"],
     name: "つつじが丘小学校",
     label: "建て替える前の学校",
@@ -412,6 +441,7 @@ export const PLACES: readonly Place[] = [
     id: "katsuta",
     kind: "school",
     ward: "都筑区",
+    at: [0, -325],
     billIds: [
       "74d39dfa-838f-5690-a7d1-d0b723dfbc1c",
       "559254a3-da16-58c7-95be-09ed2b2489cb",
@@ -426,6 +456,7 @@ export const PLACES: readonly Place[] = [
     id: "totsuka-es",
     kind: "school",
     ward: "戸塚区",
+    at: [-184, 197],
     billIds: ["65d89dfa-d133-50eb-ad32-4a5965ebde03"],
     name: "戸塚小学校",
     label: "建て替える前の学校",
@@ -438,6 +469,7 @@ export const PLACES: readonly Place[] = [
     id: "hongo",
     kind: "school",
     ward: "栄区",
+    at: [-130, 313],
     billIds: ["4349d5e0-2bff-5628-8946-955e327d2098"],
     name: "本郷中学校",
     label: "建て替える前の学校",
@@ -449,6 +481,7 @@ export const PLACES: readonly Place[] = [
     id: "ryokuen",
     kind: "school",
     ward: "泉区",
+    at: [-200, 31],
     billIds: [
       "0dc875c2-b466-58e1-8769-b99efdd095bb",
       "ca34b711-53d6-566d-afda-59d433dfc44b",
@@ -463,6 +496,7 @@ export const PLACES: readonly Place[] = [
     id: "seya-es",
     kind: "school",
     ward: "瀬谷区",
+    at: [-324, -71],
     billIds: [
       "fac420c1-25c5-50f4-9ceb-88a5118aceaa",
       "bb6e601f-fe81-5e0a-94c7-d32a15736ebd",
@@ -478,6 +512,7 @@ export const PLACES: readonly Place[] = [
     id: "station",
     kind: "road",
     ward: "西区",
+    at: [76, -51],
     billIds: [
       "5f412677-c08a-51a0-9e7a-177cd2949de7",
       "9679f690-c43f-50f0-9ac6-989634a0e428",
@@ -493,6 +528,7 @@ export const PLACES: readonly Place[] = [
     id: "sueyoshi",
     kind: "road",
     ward: "鶴見区",
+    at: [207, -290],
     billIds: [
       "6541551e-b4d6-524c-b836-abf56fd2bacd",
       "8dd84279-6848-5ae2-9751-c28b98bd792c",
@@ -509,6 +545,7 @@ export const PLACES: readonly Place[] = [
     id: "kitamachi",
     kind: "road",
     ward: "瀬谷区",
+    at: [-331, -163],
     billIds: [
       "0b403c08-f95e-5a19-bf95-278639c052ea",
       "50b8d22e-6f20-5444-9117-1567bc72e2cc",
@@ -524,6 +561,7 @@ export const PLACES: readonly Place[] = [
     id: "seya-road",
     kind: "road",
     ward: "瀬谷区",
+    at: [-299, -65],
     billIds: ["dd58271a-cc7d-51cf-87f0-80d004080825"],
     name: "瀬谷地内線と相鉄線が交わる所",
     label: "道をつくる所",
@@ -535,6 +573,7 @@ export const PLACES: readonly Place[] = [
     id: "market",
     kind: "life",
     ward: "神奈川区",
+    at: [121, -60],
     billIds: [
       "a8f0c002-72dd-562d-b288-c7c88fdc934c",
       "8b617f94-ccda-5d09-a93b-17deedef116c",
@@ -551,6 +590,7 @@ export const PLACES: readonly Place[] = [
     id: "fire-hq",
     kind: "life",
     ward: "保土ケ谷区",
+    at: [1, -28],
     billIds: [
       "6b5a45bc-fe0b-58c7-af08-3aa119be0f19",
       "b2a0922c-3f9b-5622-99ea-1e0a18f00068",
@@ -569,6 +609,7 @@ export const PLACES: readonly Place[] = [
     id: "kawabe",
     kind: "life",
     ward: "保土ケ谷区",
+    at: [9, -18],
     billIds: ["10605b7c-0d53-5351-b1d7-7dddf8e1e7ee"],
     name: "川辺町住宅",
     label: "市営住宅",
@@ -580,6 +621,7 @@ export const PLACES: readonly Place[] = [
     id: "nakamura",
     kind: "life",
     ward: "南区",
+    at: [98, 73],
     billIds: ["00ec328b-7c1b-58c6-b732-83ae1b990343"],
     name: "中村町住宅",
     label: "市営住宅",
@@ -591,6 +633,7 @@ export const PLACES: readonly Place[] = [
     id: "nanbu-jiso",
     kind: "life",
     ward: "港南区",
+    at: [-63, 188],
     billIds: [
       "f03d4740-918a-5b24-a766-7cd531263e6e",
       "c14a5e87-0c91-5dca-8ba4-6d62f559a972",
@@ -605,6 +648,7 @@ export const PLACES: readonly Place[] = [
     id: "yokodai",
     kind: "life",
     ward: "磯子区",
+    at: [-1, 281],
     billIds: ["4acb8b46-f1fa-59c4-a686-9989aa0d0b84"],
     name: "洋光台住宅",
     label: "市営住宅",
@@ -616,6 +660,7 @@ export const PLACES: readonly Place[] = [
     id: "fire-tr",
     kind: "life",
     ward: "戸塚区",
+    at: [-265, 228],
     billIds: [
       "d8467991-2f32-56ab-bd1a-52f24e05e78f",
       "b7331af1-0aa7-5a15-848c-8ff85ec5f98f",
@@ -631,6 +676,7 @@ export const PLACES: readonly Place[] = [
     id: "shofu",
     kind: "life",
     ward: "泉区",
+    at: [-332, 111],
     billIds: ["819c6193-a471-5396-8804-78a591eacf49"],
     name: "松風学園",
     label: "松風学園",
@@ -643,6 +689,7 @@ export const PLACES: readonly Place[] = [
     id: "mm-hall",
     kind: "civic",
     ward: "西区",
+    at: [114, -15],
     billIds: [
       "115b5a99-de16-5da4-a228-2c085410b210",
       "8f550fd5-4f27-5244-837a-654ab1a73c46",
@@ -658,6 +705,7 @@ export const PLACES: readonly Place[] = [
     id: "minowa",
     kind: "school",
     ward: "港北区",
+    at: [146, -330],
     billIds: ["137520e5-8c69-566a-9fc5-74a0dae43126"],
     name: "箕輪小学校",
     label: "箕輪小学校",
@@ -670,6 +718,7 @@ export const PLACES: readonly Place[] = [
     id: "seya-jhs",
     kind: "school",
     ward: "瀬谷区",
+    at: [-339, -104],
     billIds: [
       "e662e6fb-03f9-5770-b437-2716fffc02f5",
       "81e52310-7251-5cd5-a9eb-3d938aff4a15",
