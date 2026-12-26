@@ -12,7 +12,7 @@ const PICTURES = [
 ];
 
 /**
- * トップの大きな絵。押すと「立体で見る市の建物」の一覧へ。
+ * トップの大きな絵。押すと「立体で見る市の建物と工事」の一覧へ。
  * 絵はマリンタワーのまわりを写したもの。1つの議案だけを目立たせないよう、議案ではなく一覧へつなぐ。
  */
 export function PlacesBanner() {
@@ -41,7 +41,7 @@ export function PlacesBanner() {
         <span className="flex min-w-0 grow flex-col">
           <span className="font-bold">横浜を、立体で見る</span>
           <span className="text-xs text-mirai-text-secondary">
-            学校や区役所など、市の建物{PLACES.length}か所
+            学校や橋など、市の建物と工事{PLACES.length}か所
           </span>
         </span>
         <RowArrow />

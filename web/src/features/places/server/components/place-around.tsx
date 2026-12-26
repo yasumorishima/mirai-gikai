@@ -30,7 +30,7 @@ export function PlaceAround({ place }: { place: Place }) {
         />
       </p>
       <PlaceCredits />
-      <TextLink href={routes.places()}>ほかの建物も立体で見る</TextLink>
+      <TextLink href={routes.places()}>ほかの場所も立体で見る</TextLink>
     </FoldCard>
   );
 }

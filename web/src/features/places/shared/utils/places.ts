@@ -1,10 +1,12 @@
-export type PlaceKind = "school" | "civic" | "waste";
+export type PlaceKind = "school" | "civic" | "life" | "road" | "waste";
 
-export type PlaceShapeState = "kept" | "rebuilt" | "extended";
+export type PlaceShapeState = "kept" | "rebuilt" | "extended" | "spot";
 
 export const PLACE_KINDS: readonly { kind: PlaceKind; label: string }[] = [
   { kind: "civic", label: "区役所・文化施設など" },
   { kind: "school", label: "学校" },
+  { kind: "life", label: "消防・福祉・住宅など" },
+  { kind: "road", label: "道と橋と駅前" },
   { kind: "waste", label: "ごみの工場" },
 ];
 
@@ -16,7 +18,7 @@ export type Place = {
   /** その場所の契約を決める・変える議案、古い順（変更の報告は、ほかの工事とまとめたページなので入れない） */
   billIds: readonly string[];
   name: string;
-  /** 絵の中で、青い建物に付ける札 */
+  /** 絵の中で、青い建物や輪に付ける札 */
   label: string;
   /** どんな所か（絵が見えなくても分かるように、文でも書く） */
   around: string;
@@ -47,9 +49,16 @@ export const SHAPES: Record<
     blue: "青い建物は、増やす前からある校舎です。",
     note: "絵は、おもに2020年に測った、建物を増やす前の形です。新しい建物の形は入っていません。",
   },
+  spot: {
+    blue: "青い輪のあたりが、この議案の場所です。輪は目安で、工事の範囲ではありません。",
+    note: "まわりの建物は、2020年に測った形です。工事のあとの形は入っていません。",
+  },
 };
 
-/** 議案に書かれた住所を地図と空からの写真で見て、1 か所ずつ建物を確かめたもの */
+/**
+ * 議案に書かれた住所を地図と空からの写真で見て、1 か所ずつ確かめたもの。
+ * 建物を 1 つに決められるものは青く塗り、道や橋・建て替える所・建物を決めきれない所は青い輪で囲む（shape: "spot"）
+ */
 export const PLACES: readonly Place[] = [
   {
     id: "marine",
@@ -464,6 +473,214 @@ export const PLACES: readonly Place[] = [
     shape: "rebuilt",
     yaw: 34,
     distance: 360,
+  },
+  {
+    id: "station",
+    kind: "road",
+    ward: "西区",
+    billIds: [
+      "5f412677-c08a-51a0-9e7a-177cd2949de7",
+      "9679f690-c43f-50f0-9ac6-989634a0e428",
+    ],
+    name: "横浜駅中央西口の駅前広場",
+    label: "駅前広場",
+    around: "西区南幸一丁目。横浜駅の西口の、高いビルにかこまれた広場です。",
+    shape: "spot",
+    yaw: 184,
+    distance: 380,
+  },
+  {
+    id: "sueyoshi",
+    kind: "road",
+    ward: "鶴見区",
+    billIds: [
+      "6541551e-b4d6-524c-b836-abf56fd2bacd",
+      "8dd84279-6848-5ae2-9751-c28b98bd792c",
+      "475ec726-f7b2-57fb-bb4d-89a962b3e69e",
+    ],
+    name: "末吉橋",
+    label: "末吉橋",
+    around:
+      "鶴見区上末吉五丁目から川崎市幸区まで。鶴見川にかかる橋です。川崎市側の建物は、絵に入っていません。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "kitamachi",
+    kind: "road",
+    ward: "瀬谷区",
+    billIds: [
+      "0b403c08-f95e-5a19-bf95-278639c052ea",
+      "50b8d22e-6f20-5444-9117-1567bc72e2cc",
+    ],
+    name: "環状4号線の橋（北町）",
+    label: "橋をかける所",
+    around: "瀬谷区瀬谷町から北町まで。大きな道どうしが交わる所です。",
+    shape: "spot",
+    yaw: 34,
+    distance: 420,
+  },
+  {
+    id: "seya-road",
+    kind: "road",
+    ward: "瀬谷区",
+    billIds: ["dd58271a-cc7d-51cf-87f0-80d004080825"],
+    name: "瀬谷地内線と相鉄線が交わる所",
+    label: "道をつくる所",
+    around: "瀬谷区二ツ橋町。相鉄線の線路と川の近くの、家が多い所です。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "market",
+    kind: "life",
+    ward: "神奈川区",
+    billIds: [
+      "a8f0c002-72dd-562d-b288-c7c88fdc934c",
+      "8b617f94-ccda-5d09-a93b-17deedef116c",
+      "5558834e-b3f1-548b-9e42-a974f6e20628",
+    ],
+    name: "中央卸売市場の青果部",
+    label: "青果の市場",
+    around: "神奈川区橋本町一丁目。海に近い、市場とマンションの間です。",
+    shape: "spot",
+    yaw: 34,
+    distance: 370,
+  },
+  {
+    id: "fire-hq",
+    kind: "life",
+    ward: "保土ケ谷区",
+    billIds: [
+      "6b5a45bc-fe0b-58c7-af08-3aa119be0f19",
+      "b2a0922c-3f9b-5622-99ea-1e0a18f00068",
+      "d506297f-db51-5e77-9aee-81909be36b9a",
+      "8c1b9815-1bdc-5be7-993e-53e758ef3b82",
+      "4c34cbbb-2633-5786-8c18-4e66efdc7745",
+      "03c6e3f8-3efd-55c3-954d-678bf7fae540",
+    ],
+    name: "消防本部",
+    label: "消防本部",
+    around: "保土ケ谷区川辺町。星川駅の北の、区役所や警察署のそばです。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "kawabe",
+    kind: "life",
+    ward: "保土ケ谷区",
+    billIds: ["10605b7c-0d53-5351-b1d7-7dddf8e1e7ee"],
+    name: "川辺町住宅",
+    label: "市営住宅",
+    around: "保土ケ谷区川辺町。星川駅の南東の、川のそばです。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "nakamura",
+    kind: "life",
+    ward: "南区",
+    billIds: ["00ec328b-7c1b-58c6-b732-83ae1b990343"],
+    name: "中村町住宅",
+    label: "市営住宅",
+    around: "南区中村町三丁目。坂の下の、家が多い所です。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "nanbu-jiso",
+    kind: "life",
+    ward: "港南区",
+    billIds: [
+      "f03d4740-918a-5b24-a766-7cd531263e6e",
+      "c14a5e87-0c91-5dca-8ba4-6d62f559a972",
+    ],
+    name: "南部児童相談所など",
+    label: "児童相談所など",
+    around: "港南区丸山台一丁目。上永谷駅の近くの、川のそばです。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "yokodai",
+    kind: "life",
+    ward: "磯子区",
+    billIds: ["4acb8b46-f1fa-59c4-a686-9989aa0d0b84"],
+    name: "洋光台住宅",
+    label: "市営住宅",
+    around: "磯子区洋光台五丁目。同じ向きの建物が並ぶ、大きな団地です。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "fire-tr",
+    kind: "life",
+    ward: "戸塚区",
+    billIds: [
+      "d8467991-2f32-56ab-bd1a-52f24e05e78f",
+      "b7331af1-0aa7-5a15-848c-8ff85ec5f98f",
+    ],
+    name: "消防訓練センター",
+    label: "消防訓練センター",
+    around: "戸塚区深谷町。畑と林にかこまれた、広い敷地です。",
+    shape: "spot",
+    yaw: 34,
+    distance: 420,
+  },
+  {
+    id: "shofu",
+    kind: "life",
+    ward: "泉区",
+    billIds: ["819c6193-a471-5396-8804-78a591eacf49"],
+    name: "松風学園",
+    label: "松風学園",
+    around: "泉区上飯田町。家が多い所の中の、木の多い敷地です。",
+    shape: "spot",
+    yaw: 34,
+    distance: 330,
+  },
+  {
+    id: "mm-hall",
+    kind: "civic",
+    ward: "西区",
+    billIds: [
+      "115b5a99-de16-5da4-a228-2c085410b210",
+      "8f550fd5-4f27-5244-837a-654ab1a73c46",
+    ],
+    name: "横浜みなとみらいホール",
+    label: "みなとみらいホール",
+    around: "西区みなとみらい二丁目。高いビルが並ぶ、海の近くです。",
+    shape: "spot",
+    yaw: 34,
+    distance: 400,
+  },
+  {
+    id: "minowa",
+    kind: "school",
+    ward: "港北区",
+    billIds: ["137520e5-8c69-566a-9fc5-74a0dae43126"],
+    name: "箕輪小学校",
+    label: "箕輪小学校",
+    around:
+      "港北区箕輪町二丁目。大きな道の近くの、家と会社の建物がある所です。",
+    shape: "spot",
+    yaw: 34,
+  },
+  {
+    id: "seya-jhs",
+    kind: "school",
+    ward: "瀬谷区",
+    billIds: [
+      "e662e6fb-03f9-5770-b437-2716fffc02f5",
+      "81e52310-7251-5cd5-a9eb-3d938aff4a15",
+    ],
+    name: "瀬谷中学校の移転先",
+    label: "学校が移る先",
+    around:
+      "瀬谷区中屋敷二丁目。畑と林と家がある所です。絵の中の学校のような建物は、前からあるものです。",
+    shape: "spot",
+    yaw: 34,
+    distance: 370,
   },
 ];
 

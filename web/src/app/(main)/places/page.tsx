@@ -6,8 +6,8 @@ import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "立体で見る市の建物",
-  description: `${siteConfig.councilName}で決めた工事や契約の学校・ホールなどを、まわりの建物ごと、立体の絵で見られます。`,
+  title: "立体で見る市の建物と工事",
+  description: `${siteConfig.councilName}で決めた工事や契約の学校・ホール・橋などを、まわりの建物ごと、立体の絵で見られます。`,
   path: routes.places(),
 });
 

@@ -1,9 +1,11 @@
 import {
   Building2,
+  House,
   Landmark,
   type LucideIcon,
   Recycle,
   School,
+  TrafficCone,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,17 +28,19 @@ import { PlaceCredits } from "./place-credits";
 const KIND_ICONS: Record<PlaceKind, LucideIcon> = {
   civic: Landmark,
   school: School,
+  life: House,
+  road: TrafficCone,
   waste: Recycle,
 };
 
-/** 「立体で見る市の建物」のページの中身。押すと、その場所の議案の立体の欄へ行く */
+/** 「立体で見る市の建物と工事」のページの中身。押すと、その場所の議案の立体の欄へ行く */
 export function PlaceList() {
   const groups = groupPlaces(PLACES, getWards());
   return (
     <div className="flex flex-col gap-6">
       <FoldMemory />
       <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">立体で見る市の建物</h1>
+        <h1 className="text-2xl font-bold">立体で見る市の建物と工事</h1>
         <p className="leading-relaxed">
           <Phrased text="市会で決めた工事や契約の場所を、まわりの建物ごと、空から見た絵で見られます。押すと、その議案のページで絵を回せます。" />
         </p>
@@ -67,10 +71,10 @@ export function PlaceList() {
         id="places-notes"
         icon={Building2}
         heading="この一覧の作り方"
-        gist="載せている建物と、絵の元"
+        gist="載せている場所と、絵の元"
       >
         <p className="text-sm leading-relaxed">
-          <Phrased text="議案に場所が書かれていて、地図と空からの写真で、どの建物か確かめられたものだけです。道路や橋、港の工事と、場所がはっきりしない建物は載せていません。" />
+          <Phrased text="議案に場所が書かれていて、地図と空からの写真で確かめられたものだけです。建物を1つに決められるものは青く塗り、道や橋、建て替える所、建物を決めきれない所は青い輪で囲みました。長い道路や港の工事と、場所がはっきりしないものは載せていません。" />
         </p>
         <p className="text-sm leading-relaxed">
           <Phrased text="絵は、おもに2020年に測った形です。そのあとに建ったり、なくなったりした建物は、いまとちがいます。" />

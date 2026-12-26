@@ -90,7 +90,32 @@ function addClass(element: Element, names: string[]) {
   ];
 }
 
+/** 番号の列（1、2（代表者）、3…）か */
+const ROW_NUMBER = /^[\d０-９]+(?:（[^）]*）)?$/;
+
+/**
+ * 空の見出しに言葉を入れる。空のままだと、画面読み上げで何の列か分からない
+ */
+function nameEmptyHeads(table: Element) {
+  const [head] = elements(table, ["thead"]).flatMap((g) => elements(g, ["tr"]));
+  if (!head) return;
+  const body = elements(table, ["tbody"]).flatMap((g) => elements(g, ["tr"]));
+  elements(head, ["th"]).forEach((cell, index) => {
+    if (cell.children.map(cellText).join("").trim() !== "") return;
+    const isNumbers =
+      body.length > 0 &&
+      body.every((row) => {
+        const target = elements(row, ["th", "td"])[index];
+        return ROW_NUMBER.test(
+          (target?.children ?? []).map(cellText).join("").trim()
+        );
+      });
+    cell.children = [{ type: "text", value: isNumbers ? "番号" : "項目" }];
+  });
+}
+
 function styleTable(table: Element): boolean {
+  nameEmptyHeads(table);
   const rows = elements(table, ["thead", "tbody"]).flatMap((group) =>
     elements(group, ["tr"])
   );
