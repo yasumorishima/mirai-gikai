@@ -20,7 +20,7 @@ export async function City3d() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold">横浜市の全体を立体で見る</h1>
         <p className="leading-relaxed">
-          <Phrased text="市の土地と、86万を超える建物です。なぞると動き、2本の指で広げると近づきます。青い所が、議案の場所です。印を押すと、その議案が出ます。" />
+          <Phrased text="市の土地と、86万を超える建物です。なぞると動き、2本の指で広げると近づきます。色の付いた所が、議案の場所です。印を押すと、その議案が出ます。" />
         </p>
       </div>
       <CityView3d

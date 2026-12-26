@@ -18,6 +18,7 @@ import {
   type Meters,
   project,
   type Ring,
+  shadesOf,
   tilesInView,
 } from "../../shared/utils/city-scene";
 import {
@@ -29,6 +30,7 @@ import {
   isPlaceModel,
   toRgb,
 } from "../../shared/utils/place-scene";
+import { TIMINGS, type Timing } from "../../shared/utils/place-timing";
 import { link } from "./webgl";
 
 /** 市の端の、板の底（m） */
@@ -55,13 +57,15 @@ uniform vec3 close;
 uniform sampler2D cover;
 in vec3 corner, facing;
 in vec2 place;
+in float shade;
 in vec4 size;
 in float ground;
 out vec3 normal;
-out float high, up, marked;
+out float high, up, marked, mark;
 void main() {
   float code = floor(size.z * 255.0 + 0.5);
   marked = mod(code, 2.0);
+  mark = shade;
   float turn = floor(code / 2.0) / 128.0 * 3.14159265;
   mat2 spin = mat2(cos(turn), sin(turn), -sin(turn), cos(turn));
   vec2 side = size.xy * size.xy * ${MAX_SIDE.toFixed(1)};
@@ -81,15 +85,15 @@ void main() {
 }`;
 const BUILDING_FRAGMENT = `#version 300 es
 precision mediump float;
-uniform vec3 color, markColor;
+uniform vec3 color, markColors[3];
 in vec3 normal;
-in float high, up, marked;
+in float high, up, marked, mark;
 out vec4 result;
 void main() {
   float light = 0.58 + 0.30 * max(dot(normal, normalize(vec3(-0.45, -0.6, 0.75))), 0.0) + 0.16 * normal.z;
   light *= mix(0.78, 1.0, up);
   light *= mix(0.93, 1.05, smoothstep(6.0, 60.0, high));
-  result = vec4((marked > 0.5 ? markColor : color) * light, 1.0);
+  result = vec4((marked > 0.5 ? markColors[int(mark + 0.5)] : color) * light, 1.0);
 }`;
 const GROUND_VERTEX = `${VIEW}
 uniform vec4 photoArea;
@@ -173,7 +177,9 @@ const COLORS = {
   sky: "--mirai-place-sky",
   ground: "--mirai-place-ground",
   around: "--mirai-place-around",
-  place: "--mirai-place-building",
+  ahead: "--mirai-place-ahead",
+  past: "--mirai-place-past",
+  none: "--mirai-place-none",
   border: "--mirai-city-border",
   edge: "--mirai-city-edge",
   line: "--mirai-place-line",
@@ -230,7 +236,11 @@ export type CitySpot = Meters & {
   id: string;
   /** 建物ではなく、輪で示す場所か */
   ring: boolean;
+  timing: Timing;
 };
+
+/** 塗り分けの番号の順 */
+const SHADES = TIMINGS.map(({ timing }) => timing);
 
 async function readSpot(id: string) {
   const photo = new Image();
@@ -287,10 +297,20 @@ export function createCityRenderer(
     gl.bufferData(kind, data, gl.STATIC_DRAW);
     return buffer;
   };
-  type Block = { places: WebGLBuffer; grounds: WebGLBuffer; count: number };
+  type Block = {
+    places: WebGLBuffer;
+    grounds: WebGLBuffer;
+    shades: WebGLBuffer;
+    count: number;
+  };
+  // 輪の場所には、色を付ける箱が無い
+  const owners = spots
+    .filter(({ ring }) => !ring)
+    .map(({ x, y, timing }) => ({ x, y, shade: SHADES.indexOf(timing) }));
   const toBlock = (data: Uint8Array): Block => ({
     places: upload(data),
     grounds: upload(groundsOf(city.ground, data)),
+    shades: upload(shadesOf(city.ground, data, owners)),
     count: data.length / BUILDING_BYTES,
   });
 
@@ -370,11 +390,12 @@ export function createCityRenderer(
   /** 読んだ（読んでいる間は undefined の）細かい形。使った順 */
   const close = new Map<string, ReturnType<typeof toClose> | undefined>();
   const toClose = (
-    { ring, ...at }: CitySpot,
+    { ring, x, y }: CitySpot,
     { model, photo }: Awaited<ReturnType<typeof readSpot>>
   ) => {
-    const groundAt = (x: number, y: number) =>
-      groundHeight(city.ground, { x: at.x + x, y: at.y + y });
+    const at = { x, y };
+    const groundAt = (east: number, north: number) =>
+      groundHeight(city.ground, { x: x + east, y: y + north });
     const [around, place] = [
       buildMesh(model.around, { groundAt, reach: CLOSE_REACH }),
       buildMesh(model.place, { groundAt, reach: 1000, drape: ring }),
@@ -437,6 +458,7 @@ export function createCityRenderer(
       if (!block || shown.has(key)) continue;
       dropBuffer(block.places);
       dropBuffer(block.grounds);
+      dropBuffer(block.shades);
       small.delete(key);
     }
   };
@@ -464,9 +486,10 @@ export function createCityRenderer(
   return {
     /**
      * 描いて、市の中の位置を画面の位置（左上からの割合）にする関数を返す。
-     * goal は移っている先。通り道の分は読まず、着く所の分だけ読む
+     * goal は移っている先。通り道の分は読まず、着く所の分だけ読む。
+     * only を渡すと、その分け方の場所だけに色を付ける（keep の場所は、いつも色を付ける）
      */
-    draw(view: CityView, goal: CityView = view) {
+    draw(view: CityView, goal: CityView = view, only?: Timing, keep?: string) {
       const style = getComputedStyle(canvas);
       const color = (name: keyof typeof COLORS) =>
         toRgb(style.getPropertyValue(COLORS[name]));
@@ -490,7 +513,7 @@ export function createCityRenderer(
         // biome-ignore lint/correctness/useHookAtTopLevel: WebGL の命令で、React の hook ではない
         gl.useProgram(program);
         // 前の描き方の「1 棟ごとに進む」が残らないように
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 6; i++) {
           gl.disableVertexAttribArray(i);
           gl.vertexAttribDivisor(i, 0);
         }
@@ -579,7 +602,12 @@ export function createCityRenderer(
         gl.disable(gl.CULL_FACE);
         for (const [shape, name] of [
           [detail.around, "around"],
-          [detail.place, "place"],
+          [
+            detail.place,
+            only && only !== near.timing && near.id !== keep
+              ? "around"
+              : near.timing,
+          ],
         ] as const) {
           const onShape = start(shapes, name);
           gl.uniform2f(onShape("spot"), near.x, near.y);
@@ -613,7 +641,12 @@ export function createCityRenderer(
         detail ? COVER_REACH : 0
       );
       gl.uniform2f(onBuilding("origin"), x, y);
-      gl.uniform3fv(onBuilding("markColor"), color("place"));
+      gl.uniform3fv(
+        onBuilding("markColors"),
+        SHADES.flatMap((timing) =>
+          color(only && only !== timing ? "around" : timing)
+        )
+      );
       attribute(buildings, "corner", box, [3, gl.FLOAT, false, 24, 0]);
       attribute(buildings, "facing", box, [3, gl.FLOAT, false, 24, 12]);
       const drawBlock = (block: Block, first: number, count: number) => {
@@ -639,6 +672,13 @@ export function createCityRenderer(
           "ground",
           block.grounds,
           [1, gl.FLOAT, false, 4, first * 4],
+          1
+        );
+        attribute(
+          buildings,
+          "shade",
+          block.shades,
+          [1, byte, false, 1, first],
           1
         );
         gl.drawArraysInstanced(gl.TRIANGLES, 0, BOX_POINTS, count);

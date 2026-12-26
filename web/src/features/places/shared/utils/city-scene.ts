@@ -132,6 +132,33 @@ export function groundsOf(ground: CityModel["ground"], buildings: Uint8Array) {
   );
 }
 
+/**
+ * 議案の建物の印（向きの、いちばん下の桁）が付いた箱を、どの場所のものかで塗り分けるための番号。
+ * いちばん近い場所の shade を使う（印の無い箱は 0）
+ */
+export function shadesOf(
+  ground: CityModel["ground"],
+  buildings: Uint8Array,
+  spots: readonly (Meters & { shade: number })[]
+) {
+  const places = new DataView(
+    buildings.buffer,
+    buildings.byteOffset,
+    buildings.byteLength
+  );
+  return Uint8Array.from({ length: buildings.length / 8 }, (_, i) => {
+    if ((buildings[i * 8 + 6] & 1) === 0) return 0;
+    const x = ground.x + places.getUint16(i * 8, true) / 2;
+    const y = ground.y + places.getUint16(i * 8 + 2, true) / 2;
+    let best = { away: Number.POSITIVE_INFINITY, shade: 0 };
+    for (const spot of spots) {
+      const away = Math.hypot(spot.x - x, spot.y - y);
+      if (away < best.away) best = { away, shade: spot.shade };
+    }
+    return best.shade;
+  });
+}
+
 /** 区の形・場所の座標（東と南がプラス）を、m（東と北がプラス）に */
 export const toMeters = ([x, y]: readonly number[]): Meters => ({
   x: MAP_CENTER.x + x * MAP_UNIT,

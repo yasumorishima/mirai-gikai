@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import wardShapes from "@/features/bills/shared/data/ward-shapes.json";
-import { buildCityMap, clearOfPins, isOnTop, pinAt } from "./city-map";
+import { buildCityMap, isOnTop, pinAt } from "./city-map";
+import { clearOfPins } from "./clear-of-pins";
 import { PLACES } from "./places";
 
 type Ring = number[][];

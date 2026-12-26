@@ -2,8 +2,11 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
+import { TimingMark } from "../../shared/components/timing-mark";
+import { describeTiming } from "../../shared/utils/place-timing";
 import { latestBillOf, type Place } from "../../shared/utils/places";
 import type { PlaceBill } from "../loaders/get-place-bills";
+import { getPlaceTiming } from "../utils/city-parts";
 
 /** 市の全体の立体で場所を押したとき、絵の下の端に出す、その場所の議案 */
 export function PlaceBar({
@@ -13,6 +16,7 @@ export function PlaceBar({
   place: Place;
   bill: PlaceBill | undefined;
 }) {
+  const timing = getPlaceTiming(place);
   const others = place.billIds.length - 1;
   return (
     // 「詳しく」で題が変わったら、リンクごと作り直す（ふりがなが <a> の中を書き換えるため）
@@ -30,6 +34,10 @@ export function PlaceBar({
             {bill.title}
           </span>
         )}
+        <span className="flex items-center gap-1.5 text-sm">
+          <TimingMark timing={timing.timing} />
+          <span>{describeTiming(timing)}</span>
+        </span>
       </span>
       <ChevronRight
         className="size-5 shrink-0 text-primary-accent"

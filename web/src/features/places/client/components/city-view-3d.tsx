@@ -19,9 +19,14 @@ import {
   useRef,
   useState,
 } from "react";
-import { PRESS_CLASS } from "@/components/press-style";
+import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { PLACE_PARAM, routes, WARD_PARAM } from "@/lib/routes";
+import {
+  TIMING_LABELS,
+  TIMING_SHAPES,
+  TimingMark,
+} from "../../shared/components/timing-mark";
 import {
   between,
   type CityView,
@@ -36,7 +41,9 @@ import {
   wholeCity,
   withoutOverlap,
 } from "../../shared/utils/city-scene";
+import { clearOfPins } from "../../shared/utils/clear-of-pins";
 import { seenFrom } from "../../shared/utils/place-scene";
+import { TIMINGS, type Timing } from "../../shared/utils/place-timing";
 import type { CityRenderer } from "../utils/city-renderer";
 
 const MOVE_MS = 900;
@@ -83,6 +90,9 @@ export type CityPlace = {
   ring: boolean;
   /** いちばん新しい議案 */
   billId: string;
+  timing: Timing;
+  /** 契約の期限を書いた文 */
+  deadline: string;
   /** 選んだときに出す、その場所の議案。無ければ、議案へのリンクだけを出す */
   bar?: ReactNode;
 };
@@ -131,6 +141,9 @@ export function CityView3d({
   /** 選んだ区の名前か、場所の id */
   const [choice, setChoice] = useState("");
   const [announcement, setAnnouncement] = useState("");
+  /** この分け方の場所だけを出す（無しは全部） */
+  const [only, setOnly] = useState<Timing>();
+  const onlyNow = useRef<Timing | undefined>(undefined);
   const frameRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const northRef = useRef<HTMLDivElement>(null);
@@ -162,7 +175,12 @@ export function CityView3d({
     const canvas = canvasRef.current;
     const now = view.current;
     if (!renderer.current || !now || !canvas?.clientWidth) return;
-    const spot = renderer.current.draw(now, goal.current);
+    const spot = renderer.current.draw(
+      now,
+      goal.current,
+      onlyNow.current,
+      chosen.current
+    );
     const { clientWidth: width, clientHeight: height } = canvas;
     if (northRef.current) {
       northRef.current.style.transform = `rotate(${now.yaw}deg)`;
@@ -183,12 +201,15 @@ export function CityView3d({
       if (now.distance >= WARD_NAME_DISTANCE) return 0;
       return id === chosen.current ? top + PIN_ABOVE : PIN_HEIGHT;
     };
-    for (const { id, pin: at, top } of spots) {
+    for (const { id, pin: at, top, timing } of spots) {
       const p = onScreen(at, highOf(id, top));
       const pin = pins.current.get(id);
       if (!pin) continue;
-      pin.style.display = inside(p) ? "" : "none";
-      if (!inside(p)) continue;
+      const left =
+        !onlyNow.current || timing === onlyNow.current || id === chosen.current;
+      const seen = left && inside(p);
+      pin.style.display = seen ? "" : "none";
+      if (!seen) continue;
       pinAt.current.set(id, p);
       pin.style.left = `${p.x}px`;
       pin.style.top = `${p.y}px`;
@@ -227,12 +248,33 @@ export function CityView3d({
               ({ x, y, width: w }) =>
                 x > w / 2 && x < width - w / 2 && y > 10 && y < height - 10
             );
+    // 離れて見るときは、区の名前が印を隠さないように、近くへずらす
+    const clearLabels =
+      now.distance > WHOLE_DISTANCE
+        ? clearOfPins(
+            wardLabels.map((l) => ({
+              ...l,
+              name: l.key.slice(0, -1),
+              y: l.y + letter * 0.35,
+            })),
+            [...pinAt.current.values()],
+            letter,
+            letter * 0.5,
+            // となりの区まで離れないように
+            (label, middle) =>
+              Math.hypot(
+                middle.x - label.x,
+                middle.y - (label.y - letter * 0.35)
+              ) <
+              letter * 1.4
+          ).map((l) => ({ ...l, y: l.y - letter * 0.35 }))
+        : wardLabels;
     const shown = new Map(
       withoutOverlap([
         // 右上の「北」の所には、札を置かない
         { key: "", x: width - 30, y: 30, width: 48, height: 48 },
         ...named.filter((n) => n.key === chosen.current),
-        ...wardLabels,
+        ...clearLabels,
         // 枠から切れる札は出さない（印は出る）
         ...named.filter(
           (n) =>
@@ -319,7 +361,12 @@ export function CityView3d({
           city,
           photo,
           rings,
-          spots.map(({ id, at, ring }) => ({ id, ring, ...at })),
+          spots.map(({ id, at, ring, timing }) => ({
+            id,
+            ring,
+            timing,
+            ...at,
+          })),
           redraw
         );
         // 移っている途中で絵が消えていたら、着く所から出す
@@ -457,15 +504,23 @@ export function CityView3d({
     const query = key ? `?${new URLSearchParams({ [name]: key })}` : "";
     window.history.replaceState(null, "", window.location.pathname + query);
   };
+  const showOnly = (timing: Timing | undefined) => {
+    onlyNow.current = timing;
+    setOnly(timing);
+  };
   const go = (key: string) => {
     const to = viewOf(key);
     if (!to) return;
+    const picked = spots.find((p) => p.id === key);
+    // 出していない場所を選んだら、全部を出す
+    const released = only && picked && picked.timing !== only;
+    if (released) showOnly(undefined);
     remember(key);
     moveTo(to);
     const place = spots.find((p) => p.id === key);
     announce(
       place
-        ? `${place.ward}の${place.name}を見ています。${key === home ? "" : "議案は、絵のすぐあとのリンクで開けます"}`
+        ? `${released ? "しぼり込みをやめました。" : ""}${place.ward}の${place.name}を見ています。${key === home ? "" : "議案は、絵のすぐあとのリンクで開けます"}`
         : `${key}を見ています`
     );
   };
@@ -499,6 +554,20 @@ export function CityView3d({
     remember(home ?? "");
     moveTo(wholeCity(aspect()));
     announce("横浜市の全体を見ています");
+  };
+  /** 色の説明を押したら、その場所だけを、市の全体で見せる。もう一度押すと全部に戻す */
+  const pickTiming = (timing: Timing) => {
+    const next = only === timing ? undefined : timing;
+    showOnly(next);
+    showAll();
+    // 押した結果が見えるように、地図が切れていたら画面に入れる
+    frameRef.current?.scrollIntoView({ block: "nearest" });
+    const label = TIMINGS.find((t) => t.timing === next)?.label;
+    announce(
+      label
+        ? `${label}${spots.filter((p) => p.timing === next).length}か所にしぼりました`
+        : `${spots.length}か所を全部出しました`
+    );
   };
 
   const pointOf = (e: PointerEvent<HTMLCanvasElement>): Point => {
@@ -693,7 +762,7 @@ export function CityView3d({
           aria-hidden
           className={`pointer-events-none ${status === "ready" ? "" : "hidden"}`}
         >
-          {places.map(({ id, name }) => (
+          {places.map(({ id, name, timing }) => (
             <span
               key={id}
               ref={(el) => {
@@ -701,9 +770,15 @@ export function CityView3d({
               }}
               className="group absolute size-0 data-[chosen=true]:z-10"
             >
-              <span className="absolute top-0 hidden h-(--pole) w-0.5 -translate-x-1/2 bg-primary group-data-[chosen=true]:block" />
-              <span className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-primary group-data-[chosen=true]:size-5" />
-              <span className="absolute bottom-3 left-0 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground group-data-[named=true]:block">
+              <span
+                className={`absolute top-0 hidden h-(--pole) w-0.5 -translate-x-1/2 group-data-[chosen=true]:block ${TIMING_LABELS[timing]}`}
+              />
+              <span
+                className={`absolute size-3 -translate-x-1/2 -translate-y-1/2 border-2 border-white forced-color-adjust-none group-data-[chosen=true]:size-5 ${TIMING_SHAPES[timing]}`}
+              />
+              <span
+                className={`absolute bottom-3 left-0 hidden -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-sm font-bold text-primary-foreground group-data-[named=true]:block ${TIMING_LABELS[timing]}`}
+              >
                 {name}
               </span>
             </span>
@@ -746,7 +821,13 @@ export function CityView3d({
                 href={routes.placeOfBill(place.billId)}
                 className={`flex min-h-12 items-center justify-between gap-2 rounded-xl px-4 py-2 text-base font-bold ${PRESS_CLASS}`}
               >
-                <span>{`${place.name}の議案を見る`}</span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span>{`${place.name}の議案を見る`}</span>
+                  <span className="flex items-center gap-1.5 text-sm font-normal">
+                    <TimingMark timing={place.timing} />
+                    <span>{place.deadline}</span>
+                  </span>
+                </span>
                 <ChevronRight
                   className="size-5 shrink-0 text-primary-accent"
                   aria-hidden
@@ -798,6 +879,35 @@ export function CityView3d({
               <span>{label}</span>
             </Button>
           ))}
+        </div>
+      )}
+      {status === "ready" && (
+        <div className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-3">
+          <div className="text-base font-bold">
+            色の意味（押すと、しぼれます）
+          </div>
+          <div className="grid gap-2 md:grid-cols-2">
+            {TIMINGS.filter(({ timing }) =>
+              places.some((p) => p.timing === timing)
+            ).map(({ timing, label }) => (
+              <Button
+                key={timing}
+                variant="outline"
+                aria-pressed={only === timing}
+                onClick={() => pickTiming(timing)}
+                className={`h-auto min-h-11 justify-start whitespace-normal px-3 py-1.5 text-left ${only === timing ? PRESS_SELECTED_CLASS : ""}`}
+              >
+                <TimingMark timing={timing} />
+                <span className="flex-1">{label}</span>
+                <span className="shrink-0">
+                  {`${places.filter((p) => p.timing === timing).length}か所`}
+                </span>
+              </Button>
+            ))}
+          </div>
+          <div className="text-sm">
+            工事などの契約の、市会の議案や報告に書かれた期限で分けています。工事が終わったかどうかは分かりません。
+          </div>
         </div>
       )}
       {status === "ready" && hint}

@@ -2,8 +2,11 @@ import "server-only";
 import { getWards } from "@/features/bills/server/loaders/get-bill-wards";
 import wardShapes from "@/features/bills/shared/data/ward-shapes.json";
 import type { WardShape } from "@/features/bills/shared/utils/ward-map-3d";
+import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
+import { getWorks } from "@/features/works/server/loaders/get-works";
 import type { CityPlace, CityWard } from "../../client/components/city-view-3d";
 import { toMeters, wardSpot } from "../../shared/utils/city-scene";
+import { describeTiming, timingOf } from "../../shared/utils/place-timing";
 import {
   firstDistance,
   latestBillOf,
@@ -20,10 +23,15 @@ export function getCityWards(): CityWard[] {
   });
 }
 
+/** その場所の契約の期限が、これからか、過ぎたか（きょうの日付で決まる） */
+export const getPlaceTiming = (place: Place) =>
+  timingOf(place, getWorks(), todayInJapan());
+
 /** 市の全体の立体に出す、議案の場所 */
 export function toCityPlace(place: Place): CityPlace {
   const at = toMeters(place.at);
   const [east, north, top] = place.peak;
+  const timing = getPlaceTiming(place);
   return {
     id: place.id,
     ward: place.ward,
@@ -35,5 +43,7 @@ export function toCityPlace(place: Place): CityPlace {
     top,
     ring: place.shape === "spot",
     billId: latestBillOf(place),
+    timing: timing.timing,
+    deadline: describeTiming(timing),
   };
 }

@@ -1,8 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import {
+  type Contract,
+  toWork,
+} from "@/features/works/shared/utils/works-view";
 import billWards from "../../../../../../data/yokohama/bill-wards.json";
+import contracts from "../../../../../../data/yokohama/contracts.json";
 import { isPlaceModel } from "./place-scene";
+import { smallPicture, timingOf } from "./place-timing";
 import { findPlace, firstDistance, groupPlaces, PLACES } from "./places";
 
 const file = (name: string) =>
@@ -39,8 +45,25 @@ describe("PLACES", () => {
   });
 
   it("一覧に出す小さい絵がある", () => {
+    // 期限の前と後の、どちらの日に見ても絵があるように
+    const works = (contracts as readonly Contract[]).map(toWork);
+    const missing = PLACES.flatMap((place) =>
+      ["2019-01-01", "2999-01-01"].map((day) =>
+        smallPicture(place.id, timingOf(place, works, day).timing)
+      )
+    ).filter((path) => !existsSync(file(path.replace("/places/", ""))));
+    expect(missing).toEqual([]);
+  });
+
+  it("contracts.json に無い契約の議案がある場所には、その契約の期限を書いてある", () => {
+    const known = new Set(
+      (contracts as readonly Contract[]).flatMap((c) => [
+        c.billId,
+        ...c.changes.map((ch) => ch.billId),
+      ])
+    );
     const missing = PLACES.filter(
-      ({ id }) => !existsSync(file(`${id}-small.webp`))
+      ({ billIds, older }) => !older && billIds.some((id) => !known.has(id))
     );
     expect(missing.map((p) => p.id)).toEqual([]);
   });
@@ -55,7 +78,7 @@ describe("PLACES", () => {
   });
 });
 
-describe("青い輪", () => {
+describe("輪", () => {
   it("建物を決められない所だけ、同じ形の輪で示す", () => {
     const corners = (id: string) => {
       const model = JSON.parse(readFileSync(file(`${id}.json`), "utf8"));
