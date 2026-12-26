@@ -53,7 +53,7 @@ async function loadPlace(id: string) {
 export function PlaceView3d({
   place,
 }: {
-  place: Pick<Place, "id" | "name" | "label" | "yaw">;
+  place: Pick<Place, "id" | "name" | "label" | "yaw" | "distance">;
 }) {
   const [status, setStatus] = useState<Status>("waiting");
   const [attempt, setAttempt] = useState(0);
@@ -108,7 +108,7 @@ export function PlaceView3d({
         renderer.current = made;
         view.current ??= {
           yaw: place.yaw,
-          distance: firstDistance(made.top),
+          distance: place.distance ?? firstDistance(made.top),
         };
         goal.current = view.current;
         draw();
@@ -167,7 +167,7 @@ export function PlaceView3d({
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
     };
-  }, [place.id, place.yaw, attempt, draw]);
+  }, [place.id, place.yaw, place.distance, attempt, draw]);
 
   const moveTo = (to: PlaceView) => {
     const from = view.current;

@@ -24,6 +24,8 @@ export const workAnchor = (billId: string) => `work-${billId}` as const;
 export const PETITIONS_LIST_ANCHOR = "petitions-list";
 export const ORDINANCES_LIST_ANCHOR = "ordinances-list";
 export const FACILITIES_LIST_ANCHOR = "facilities-list";
+/** 議案のページの「まわりを、立体で見る」の id */
+export const PLACE_ANCHOR = "place-around";
 export const WORKS_LIST_ANCHOR = "works-list";
 
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
@@ -190,6 +192,10 @@ export const routes = {
     `/works?ward=${encodeURIComponent(ward)}` as const,
   /** 「市の工事」の中の、その契約の行 */
   workOfBill: (billId: string) => `/works#${workAnchor(billId)}` as const,
+  /** 立体で見られる市の建物 */
+  places: () => "/places" as const,
+  /** 議案のページの「まわりを、立体で見る」の欄 */
+  placeOfBill: (billId: string) => `/bills/${billId}#${PLACE_ANCHOR}` as const,
   /** これまでの請願 */
   petitions: () => "/petitions" as const,
   /** テーマか結果（採択・不採択など）と、年（西暦）で絞った請願の一覧 */

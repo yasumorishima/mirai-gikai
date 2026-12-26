@@ -1,6 +1,7 @@
 import {
   Bookmark,
   BookOpenText,
+  Box,
   Building2,
   CalendarCheck,
   CalendarDays,
@@ -70,6 +71,12 @@ export const WORKS_PAGE: LookPage = {
   label: "市の工事",
   gist: "学校や道路をいつまでに",
   icon: Hammer,
+};
+const PLACES_PAGE: LookPage = {
+  href: routes.places(),
+  label: "立体で見る市の建物",
+  gist: "学校やホールとそのまわり",
+  icon: Box,
 };
 export const FACILITIES_PAGE: LookPage = {
   href: routes.facilities(),
@@ -144,6 +151,7 @@ export const LOOK_GROUPS: readonly LookGroup[] = [
       MONEY_PAGE,
       WORKS_PAGE,
       FACILITIES_PAGE,
+      PLACES_PAGE,
     ],
   },
   {
