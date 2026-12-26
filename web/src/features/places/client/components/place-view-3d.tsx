@@ -1,14 +1,27 @@
 "use client";
 
-import { ArrowUp, RotateCcw, RotateCw, ZoomIn, ZoomOut } from "lucide-react";
 import {
+  ArrowUp,
+  Map as MapIcon,
+  RotateCcw,
+  RotateCw,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  type MouseEvent,
   type PointerEvent,
+  type ReactNode,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
+import { routes } from "@/lib/routes";
 import {
   firstDistance,
   isPlaceModel,
@@ -26,6 +39,8 @@ const MOVE_MS = 350;
 const DRAG_DEGREES = 0.45;
 /** これより動いたら、押したのではなく回したとみなす（px） */
 const DRAG_THRESHOLD = 6;
+/** これより長く押していたら、押したのではなく触れていただけとみなす */
+const LONG_PRESS_MS = 600;
 /** 端末が絵を捨てたあと、これだけ待っても戻らなければ「出せませんでした」にする */
 const RESTORE_MS = 3000;
 
@@ -52,9 +67,13 @@ async function loadPlace(id: string) {
  */
 export function PlaceView3d({
   place,
+  hint,
 }: {
   place: Pick<Place, "id" | "name" | "label" | "yaw" | "distance">;
+  /** 絵の見方。絵が出たときだけ添える */
+  hint: ReactNode;
 }) {
+  const router = useRouter();
   const [status, setStatus] = useState<Status>("waiting");
   const [attempt, setAttempt] = useState(0);
   const [announcement, setAnnouncement] = useState("");
@@ -71,6 +90,9 @@ export function PlaceView3d({
     | { id: number; x: number; y: number; yaw: number; moved: boolean }
     | undefined
   >(undefined);
+
+  /** 絵を押し始めた時。回したら消す（回したあとの click で、市の全体へ飛ばないように） */
+  const pressedAt = useRef<number | undefined>(undefined);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -222,10 +244,12 @@ export function PlaceView3d({
     // 2 本目の指が来たら、広げて拡大する操作なので回さない
     if (!e.isPrimary || e.button !== 0 || !view.current) {
       drag.current = undefined;
+      pressedAt.current = undefined;
       return;
     }
     cancelAnimationFrame(frame.current);
     goal.current = view.current;
+    pressedAt.current = e.timeStamp;
     drag.current = {
       id: e.pointerId,
       x: e.clientX,
@@ -242,6 +266,10 @@ export function PlaceView3d({
       return;
     }
     const dx = e.clientX - d.x;
+    // 縦や斜めに動かしただけのときも、絵を押したことにしない
+    if (Math.hypot(dx, e.clientY - d.y) >= DRAG_THRESHOLD) {
+      pressedAt.current = undefined;
+    }
     // 縦や斜めのスクロールでは回さない
     const sideways = Math.abs(dx) > Math.abs(e.clientY - d.y);
     if (!d.moved && (Math.abs(dx) < DRAG_THRESHOLD || !sideways)) return;
@@ -256,6 +284,12 @@ export function PlaceView3d({
   };
   const endDrag = () => {
     drag.current = undefined;
+  };
+
+  const onClick = (e: MouseEvent<HTMLCanvasElement>) => {
+    const from = pressedAt.current;
+    if (from === undefined || e.timeStamp - from > LONG_PRESS_MS) return;
+    router.push(routes.placeOnMap(place.id));
   };
 
   const controls = [
@@ -273,12 +307,14 @@ export function PlaceView3d({
         className="relative h-[min(100vw,26rem)] overflow-hidden rounded-xl border border-mirai-panel bg-mirai-surface-grouped"
       >
         {/* 一度止まった canvas は描き直せないので、読み直すたびに作り直す */}
+        {/* キーボードと読み上げでは、絵の左下の「横浜市の全体」を使う */}
         <canvas
           key={attempt}
           ref={canvasRef}
           role="img"
           aria-label={`${place.name}と、まわりの建物の立体の絵`}
-          className={`size-full touch-pan-y touch-pinch-zoom select-none ${status === "ready" ? "" : "invisible"}`}
+          className={`size-full cursor-pointer touch-pan-y touch-pinch-zoom select-none ${status === "ready" ? "" : "invisible"}`}
+          onClick={onClick}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
@@ -329,6 +365,17 @@ export function PlaceView3d({
             )}
           </div>
         )}
+        {/* 絵を出せない端末でも、市の全体へは行けるように、いつも出す */}
+        <Link
+          href={routes.placeOnMap(place.id)}
+          className={`absolute bottom-2 left-2 flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-bold ${PRESS_CLASS}`}
+        >
+          <MapIcon
+            className="size-4 shrink-0 text-primary-accent"
+            aria-hidden
+          />
+          <span>横浜市の全体</span>
+        </Link>
       </div>
       {status === "ready" && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 large-font:sm:grid-cols-2 large-font:md:grid-cols-4">
@@ -345,6 +392,7 @@ export function PlaceView3d({
           ))}
         </div>
       )}
+      {status === "ready" && hint}
       <div className="sr-only" aria-live="polite">
         {announcement}
       </div>

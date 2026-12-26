@@ -680,6 +680,7 @@ export type BillHeadline = {
   status: BillStatusEnum;
   status_note: string | null;
   bill_number: string | null;
+  council_session_id: string | null;
 };
 
 /**
@@ -699,7 +700,7 @@ export async function findPublishedBillHeadlines(
       const { data, error } = await supabase
         .from("bills")
         .select(
-          "id, name, status, status_note, bill_number, bill_contents!inner(title, summary)"
+          "id, name, status, status_note, bill_number, council_session_id, bill_contents!inner(title, summary)"
         )
         .in("id", chunk)
         .eq("publish_status", "published")
@@ -717,6 +718,7 @@ export async function findPublishedBillHeadlines(
     status: row.status,
     status_note: row.status_note,
     bill_number: row.bill_number,
+    council_session_id: row.council_session_id,
   }));
 }
 

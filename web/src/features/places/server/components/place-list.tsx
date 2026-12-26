@@ -7,11 +7,9 @@ import {
   School,
   TrafficCone,
 } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 import { FoldCard } from "@/components/fold-card";
 import { FoldMemory } from "@/components/fold-memory";
-import { PRESS_CLASS } from "@/components/press-style";
+import { TextLink } from "@/components/text-link";
 import { getWards } from "@/features/bills/server/loaders/get-bill-wards";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -19,10 +17,11 @@ import {
   groupPlaces,
   latestBillOf,
   PLACES,
-  type Place,
   type PlaceKind,
-  SHAPES,
 } from "../../shared/utils/places";
+import { getPlaceBills } from "../loaders/get-place-bills";
+import { CityMap } from "./city-map";
+import { PlaceCard } from "./place-card";
 import { PlaceCredits } from "./place-credits";
 
 const KIND_ICONS: Record<PlaceKind, LucideIcon> = {
@@ -34,7 +33,8 @@ const KIND_ICONS: Record<PlaceKind, LucideIcon> = {
 };
 
 /** 「立体で見る市の建物と工事」のページの中身。押すと、その場所の議案の立体の欄へ行く */
-export function PlaceList() {
+export async function PlaceList() {
+  const bills = await getPlaceBills(PLACES.map(latestBillOf));
   const groups = groupPlaces(PLACES, getWards());
   return (
     <div className="flex flex-col gap-6">
@@ -45,6 +45,8 @@ export function PlaceList() {
           <Phrased text="市会で決めた工事や契約の場所を、まわりの建物ごと、空から見た絵で見られます。押すと、その議案のページで絵を回せます。" />
         </p>
       </div>
+      <CityMap bills={bills} />
+      <h2 className="text-lg font-bold">種類ごとに見る</h2>
       {groups.map(({ kind, label, places }, i) => (
         <FoldCard
           key={kind}
@@ -57,11 +59,14 @@ export function PlaceList() {
           {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
           <div
             role="list"
-            className="grid grid-cols-2 gap-2 md:grid-cols-3 big-text:grid-cols-1 big-text:md:grid-cols-2"
+            className="grid grid-cols-2 gap-2 md:grid-cols-3 large-font:max-[499px]:grid-cols-1 big-text:grid-cols-1 big-text:md:grid-cols-2"
           >
             {places.map((place) => (
               <div role="listitem" key={place.id} className="flex">
-                <PlaceLink place={place} />
+                <PlaceCard
+                  place={place}
+                  bill={bills.get(latestBillOf(place))}
+                />
               </div>
             ))}
           </div>
@@ -80,38 +85,11 @@ export function PlaceList() {
           <Phrased text="絵は、おもに2020年に測った形です。そのあとに建ったり、なくなったりした建物は、いまとちがいます。" />
         </p>
         <PlaceCredits />
+        <p className="text-sm leading-relaxed">
+          <Phrased text="市の全体の地図の、区の形は国のデータを加工したものです。印の位置は、おおよその目安です。" />
+        </p>
+        <TextLink href={routes.photoCredits()}>写真と地図の出典</TextLink>
       </FoldCard>
     </div>
-  );
-}
-
-function PlaceLink({ place }: { place: Place }) {
-  const { short } = SHAPES[place.shape];
-  return (
-    <Link
-      href={routes.placeOfBill(latestBillOf(place))}
-      className={`flex w-full flex-col overflow-hidden rounded-xl ${PRESS_CLASS}`}
-    >
-      {/* 建物の名前はすぐ下にあるので、絵は読み上げない */}
-      <Image
-        src={`/places/${place.id}-small.webp`}
-        alt=""
-        width={480}
-        height={320}
-        unoptimized
-        className="aspect-3/2 w-full object-cover"
-      />
-      <span className="flex flex-col gap-0.5 px-2.5 py-2">
-        <span className="font-bold leading-snug">
-          <Phrased text={place.name} />
-        </span>
-        <span className="text-sm">{place.ward}</span>
-        {short && (
-          <span className="text-sm">
-            <Phrased text={short} />
-          </span>
-        )}
-      </span>
-    </Link>
   );
 }

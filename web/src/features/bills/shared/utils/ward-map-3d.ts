@@ -125,10 +125,13 @@ function paintOrder(shapes: readonly WardShape[], degrees: number): number[] {
 }
 
 /** 地面の上の位置を画面の位置に（端数を落として HTML を小さくする。長い辺が 1000 なので見た目は変わらない） */
-const toScreen = (p: Point): Point => ({
+export const toScreen = (p: Point): Point => ({
   x: Math.round(p.x),
   y: Math.round(p.y * TILT),
 });
+
+/** 高さの割合を、持ち上げる長さに */
+export const liftOf = (ratio: number) => Math.round(ratio * MAX_HEIGHT);
 
 /** 区の名前 → 高さの割合（0 で平ら・1 でいちばん高い） */
 export type WardHeights = ReadonlyMap<string, number>;
@@ -182,7 +185,7 @@ export function buildWardMap3d(
   const blocks = paintOrder(shapes, degrees).map((index) => {
     const { ward, rings } = shapes[index];
     const ratio = heights.get(ward) ?? 0;
-    const height = Math.round(ratio * MAX_HEIGHT);
+    const height = liftOf(ratio);
     const full = (reach.get(ward) ?? 0) * MAX_HEIGHT;
     const sides = { light: "", dark: "" };
     let top = "";

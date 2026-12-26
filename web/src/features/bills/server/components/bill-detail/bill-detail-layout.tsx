@@ -244,7 +244,13 @@ export async function BillDetailLayout({
 
           {place && (
             <div className="my-8">
-              <PlaceAround place={place} />
+              <PlaceAround
+                place={place}
+                bill={{
+                  id: bill.id,
+                  title: bill.bill_content?.title ?? bill.name,
+                }}
+              />
             </div>
           )}
 
