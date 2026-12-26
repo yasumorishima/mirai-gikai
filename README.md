@@ -1,6 +1,6 @@
 # みらい議会＠横浜市
 
-横浜市会の議案を、やさしい言葉で説明するサイトです。
+横浜市会の議案（令和元年〜）を、やさしい言葉で説明するサイトです。
 
 - サイト：https://mirai-gikai-yokohama.vercel.app
 - これは政党チームみらいが運営しているものではありません。運営は yasumorishima（個人）です
@@ -8,6 +8,31 @@
 - トップの天気（横浜駅のあたり）は [Open-Meteo](https://open-meteo.com/) の予報を、サーバーから 30 分ごとに読んで出しています
 - 問い合わせはサイトの「お問い合わせ」から
 - ライセンスは AGPL-3.0。元は [team-mirai/mirai-gikai](https://github.com/team-mirai/mirai-gikai) と、その地方議会版テンプレート（下の説明）です
+
+### 見られるもの
+
+| 知りたいこと | ページ |
+|---|---|
+| 議案を、言葉・テーマ・区・種類・結果・年で探す | [議案を探す](https://mirai-gikai-yokohama.vercel.app/search) |
+| 建物や工事の場所を、横浜市の全体の立体で動かして見る | [横浜市の全体を立体で見る](https://mirai-gikai-yokohama.vercel.app/places/city) |
+| 市会の日程と、これから変わること | [日程](https://mirai-gikai-yokohama.vercel.app/schedule)・[これから変わること](https://mirai-gikai-yokohama.vercel.app/changes) |
+| 会派ごとの賛否・請願・条例 | [会派の賛否](https://mirai-gikai-yokohama.vercel.app/factions)・[請願](https://mirai-gikai-yokohama.vercel.app/petitions)・[条例](https://mirai-gikai-yokohama.vercel.app/ordinances) |
+| 市の予算・工事・施設・区ごとのまとめ | [市のお金](https://mirai-gikai-yokohama.vercel.app/money)・[市の工事](https://mirai-gikai-yokohama.vercel.app/works)・[市の施設](https://mirai-gikai-yokohama.vercel.app/facilities)・[区ごと](https://mirai-gikai-yokohama.vercel.app/wards) |
+| 議案が決まるまでの流れと、市会のことば | [しくみ](https://mirai-gikai-yokohama.vercel.app/guide)・[ことば](https://mirai-gikai-yokohama.vercel.app/words) |
+
+ふりがな・大きな文字・暗い画面に切り替えられます。サイトの使い方は[英語・中国語・韓国語](https://mirai-gikai-yokohama.vercel.app/languages)でも案内しています。サイトの中で、見る人のために AI を動かすことはしていません。
+
+### 使っているデータ
+
+| もの | 出典 |
+|---|---|
+| 議案・結果・賛否・日程 | 横浜市会のサイト |
+| 立体の建物 | [3D都市モデル（横浜市・2024年度）](https://www.geospatial.jp/ckan/dataset/plateau-14100-yokohama-shi-2024)（国土交通省 PLATEAU、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を加工して作成 |
+| 立体の地面の写真 | [地理院タイル（全国最新写真）](https://maps.gsi.go.jp/development/ichiran.html)（国土地理院）を加工して作成 |
+| 区の形 | 国土交通省「[国土数値情報（行政区域データ）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2024.html)」（CC BY 4.0）を加工して作成 |
+| 天気 | [Open-Meteo](https://open-meteo.com/) |
+
+立体のデータは `web/public/places/`、議案と要約のデータは `data/yokohama/` にあります。
 
 ---
 

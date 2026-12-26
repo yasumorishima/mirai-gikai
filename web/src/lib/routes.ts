@@ -30,8 +30,6 @@ export const PLACE_ANCHOR = "place-around";
 export const CITY_MAP_ANCHOR = "city-map";
 export const PLACE_PARAM = "place";
 export const WARD_PARAM = "ward";
-/** 市の全体の立体を、選んだ場所へ寄らずに、全体が見える所から始める */
-export const WHOLE_PARAM = "whole";
 export const WORKS_LIST_ANCHOR = "works-list";
 
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
@@ -203,8 +201,8 @@ export const routes = {
   /** 市全体の地図。その場所に印を付けて開く */
   placeOnMap: (placeId: string) =>
     `/places?${PLACE_PARAM}=${placeId}#${CITY_MAP_ANCHOR}` as const,
-  /** 横浜市の全体の立体。区か場所を渡すと、そこから始める（whole を付けると、印だけ付けて全体から） */
-  city3d: (from: { ward?: string; place?: string; whole?: "1" } = {}) => {
+  /** 横浜市の全体の立体。区か場所を渡すと、そこから始める */
+  city3d: (from: { ward?: string; place?: string } = {}) => {
     const query = new URLSearchParams(
       Object.entries(from).filter(([, value]) => value)
     ).toString();

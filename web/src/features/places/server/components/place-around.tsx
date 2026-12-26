@@ -4,9 +4,10 @@ import { TextLink } from "@/components/text-link";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
 import { Phrased } from "@/lib/phrase/phrased";
 import { PLACE_ANCHOR, routes } from "@/lib/routes";
-import { PlaceView3d } from "../../client/components/place-view-3d";
-import { type Place, SHAPES } from "../../shared/utils/places";
+import { CityView3d } from "../../client/components/city-view-3d";
+import { PLACES, type Place, SHAPES } from "../../shared/utils/places";
 import { getPlaceBills } from "../loaders/get-place-bills";
+import { getCityWards, toCityPlace } from "../utils/city-parts";
 import { PlaceCredits } from "./place-credits";
 
 /** 議案の場所を、まわりごと立体で見る欄（開くまで、形も写真も読み込まない） */
@@ -18,7 +19,7 @@ export async function PlaceAround({
   /** いま見ている議案 */
   bill: { id: string; title: string };
 }) {
-  const { id, name, label, yaw, distance } = place;
+  const { id, name } = place;
   // 新しい議案から並べる
   const otherIds = place.billIds.filter((b) => b !== bill.id).reverse();
   const bills = await getPlaceBills(otherIds);
@@ -47,19 +48,27 @@ export async function PlaceAround({
       <p className="text-base">
         <Phrased text={place.around} />
       </p>
-      <PlaceView3d
-        place={{ id, name, label, yaw, distance }}
+      <CityView3d
+        // 印からほかの議案へ移ったら、その場所から始め直す
+        key={place.id}
+        home={place.id}
+        wards={getCityWards()}
+        places={PLACES.map((p) =>
+          p.id === place.id
+            ? { ...toCityPlace(p), name: p.label }
+            : toCityPlace(p)
+        )}
         hint={
-          <p className="text-base print:hidden">
+          <p className="text-base">
             <Phrased
-              text={`${SHAPES[place.shape].blue}横になぞると回り、絵を押すと、横浜市の全体の立体へ行きます。`}
+              text={`${SHAPES[place.shape].blue}2本の指で縮めるか「市の全体」を押すと、横浜市の全体が見えます。右上の「北」を押すと回ります。`}
             />
           </p>
         }
       />
       <p className="text-sm">
         <Phrased
-          text={`${SHAPES[place.shape].note}地面の写真とは時期がちがい、いまとちがう所もあります。土地の高い・低いは入れていません。`}
+          text={`${SHAPES[place.shape].note}地面の写真とは時期がちがい、いまとちがう所もあります。遠くの建物は箱の形で、離れて見るときは高さを実際より大きく描いています。`}
         />
       </p>
       {others.length > 0 && (

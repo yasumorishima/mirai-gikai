@@ -2,23 +2,26 @@
 
 import {
   ArrowUp,
+  ChevronRight,
+  MapPin,
   Maximize,
-  RotateCcw,
-  RotateCw,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import Link from "next/link";
 import {
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
-import { PLACE_PARAM, WARD_PARAM, WHOLE_PARAM } from "@/lib/routes";
+import { PLACE_PARAM, routes, WARD_PARAM } from "@/lib/routes";
 import {
   between,
   type CityView,
@@ -27,7 +30,7 @@ import {
   follow,
   groundUnder,
   type Meters,
-  NEAREST,
+  nearestAt,
   type Ring,
   readCity,
   wholeCity,
@@ -38,29 +41,27 @@ import type { CityRenderer } from "../utils/city-renderer";
 
 const MOVE_MS = 900;
 const TURN_STEP = 30;
+const COMPASS_STEP = 45;
 const ZOOM_STEP = 1.6;
 /** これより動いたら、押したのではなく動かしたとみなす（px） */
 const DRAG_THRESHOLD = 6;
 const LONG_PRESS_MS = 600;
 /** 印から、この距離までを押したら、その印とみなす（px） */
 const PIN_REACH = 26;
-/** 場所を選んだときの離れ方（m） */
-const PLACE_DISTANCE = 1150;
 /** 近くで見るときの、印の高さ（m） */
 const PIN_HEIGHT = 55;
-/** 選んだ場所の印の高さ（m）。塔にも重ならないように上げ、棒で地面とつなぐ */
-const CHOSEN_PIN_HEIGHT = 120;
+/** 選んだ場所の印を、建物のいちばん高い所からこれだけ上げる（m）。棒で地面とつなぐ */
+const PIN_ABOVE = 12;
 /** これより離れているときだけ、区の名前を出す（m） */
 const WARD_NAME_DISTANCE = 4500;
 /** これより近づいたら、選んでいない場所の名前も出す（m） */
 const PLACE_NAME_DISTANCE = 9000;
 /** これより離れていたら、市の全体を見ているとみなす（m） */
 const WHOLE_DISTANCE = 25000;
-/** 市の全体を札の上に出すとき、絵のまん中に置く所（枠の左上から） */
-const ABOVE_BAR = { x: 0.5, y: 0.64 };
 /** 端末が絵を捨てたあと、これだけ待っても戻らなければ「出せませんでした」にする */
 const RESTORE_MS = 3000;
 
+type CitySpots = Omit<CityPlace, "bar">[];
 type Status = "waiting" | "ready" | "failed";
 type Point = { x: number; y: number };
 export type CityWard = { ward: string } & Meters & { distance: number };
@@ -68,47 +69,63 @@ export type CityPlace = {
   id: string;
   ward: string;
   name: string;
+  /** 細かい形の、もとの点 */
   at: Meters;
+  /** 札を立てて、見る所 */
+  pin: Meters;
   /** 建物がよく見える向き */
   yaw: number;
-  /** 選んだときに出す、その場所の議案 */
-  bar: ReactNode;
+  /** 選んだときの離れ方（m） */
+  distance: number;
+  /** 建物のいちばん高い所（m） */
+  top: number;
+  /** 建物ではなく、輪で示す場所か */
+  ring: boolean;
+  /** いちばん新しい議案 */
+  billId: string;
+  /** 選んだときに出す、その場所の議案。無ければ、議案へのリンクだけを出す */
+  bar?: ReactNode;
 };
-
-/** 市の全体の見方。下の議案の札に隠れないよう、少し遠くから上に寄せる */
-function wholeAboveBar(aspect: number): CityView {
-  const all = wholeCity(aspect);
-  const far = clampView({ ...all, distance: all.distance * 1.15 });
-  return clampView({ ...far, ...groundUnder(far, aspect, ABOVE_BAR) });
-}
 
 async function loadCity() {
   const photo = new Image();
   photo.src = "/places/city/ground.webp";
-  const [city, { createCityRenderer }] = await Promise.all([
+  const [city, { createCityRenderer }, shapes] = await Promise.all([
     fetch("/places/city/city.bin").then(async (res) => {
       if (!res.ok) throw new Error(`市全体を読めません: ${res.status}`);
       return readCity(await res.arrayBuffer());
     }),
     import("../utils/city-renderer"),
+    import("@/features/bills/shared/data/ward-shapes.json"),
     photo.decode(),
   ]);
-  return { city, photo, create: createCityRenderer };
+  const rings = (shapes.default as { rings: Ring[] }[]).flatMap((s) => s.rings);
+  return { city, photo, rings, create: createCityRenderer };
 }
 
 /**
- * 横浜市の全体の立体。1 本の指で動かし、2 本で広げる・回す。
- * 指で動かせないときも、ボタンと「行きたい所を選ぶ」で同じ所へ行ける。
+ * 横浜市の全体の立体。1 本の指で動かし、2 本で広げる・縮める・回す。
+ * 議案のページでは、その場所（home）から始める。縮めれば、そのまま市の全体まで見える。
+ * 画面に入るまで、何も読み込まない。
  */
 export function CityView3d({
-  rings,
-  wards,
+  wards: givenWards,
   places,
+  home,
+  hint,
 }: {
-  rings: readonly Ring[];
   wards: readonly CityWard[];
   places: readonly CityPlace[];
+  /** 議案のページに出すときの、その議案の場所 */
+  home?: string;
+  /** 絵が出たときだけ、下に添える文 */
+  hint?: ReactNode;
 }) {
+  // 「詳しく」などでページが読み直されても、場所が同じなら絵を作り直さない
+  const wardsKey = JSON.stringify(givenWards);
+  const spotsKey = JSON.stringify(places.map(({ bar, ...spot }) => spot));
+  const wards = useMemo((): CityWard[] => JSON.parse(wardsKey), [wardsKey]);
+  const spots = useMemo((): CitySpots => JSON.parse(spotsKey), [spotsKey]);
   const [status, setStatus] = useState<Status>("waiting");
   const [attempt, setAttempt] = useState(0);
   /** 選んだ区の名前か、場所の id */
@@ -132,6 +149,8 @@ export function CityView3d({
   /** 触れている指（canvas の左上からの px） */
   const fingers = useRef(new Map<number, Point>());
   const grabbed = useRef<Meters | undefined>(undefined);
+  /** 1本の指を置いたときの見方。ページ送りに変わったら、ここへ戻す */
+  const before = useRef<CityView | undefined>(undefined);
   const pressed = useRef<{ at: Point; time: number } | undefined>(undefined);
 
   const aspect = () => {
@@ -143,7 +162,7 @@ export function CityView3d({
     const canvas = canvasRef.current;
     const now = view.current;
     if (!renderer.current || !now || !canvas?.clientWidth) return;
-    const spot = renderer.current.draw(now);
+    const spot = renderer.current.draw(now, goal.current);
     const { clientWidth: width, clientHeight: height } = canvas;
     if (northRef.current) {
       northRef.current.style.transform = `rotate(${now.yaw}deg)`;
@@ -160,12 +179,12 @@ export function CityView3d({
 
     pinAt.current.clear();
     // 近くでは、印が建物を隠さないように上に浮かせる
-    const highOf = (id: string) => {
+    const highOf = (id: string, top: number) => {
       if (now.distance >= WARD_NAME_DISTANCE) return 0;
-      return id === chosen.current ? CHOSEN_PIN_HEIGHT : PIN_HEIGHT;
+      return id === chosen.current ? top + PIN_ABOVE : PIN_HEIGHT;
     };
-    for (const { id, at } of places) {
-      const p = onScreen(at, highOf(id));
+    for (const { id, pin: at, top } of spots) {
+      const p = onScreen(at, highOf(id, top));
       const pin = pins.current.get(id);
       if (!pin) continue;
       pin.style.display = inside(p) ? "" : "none";
@@ -177,7 +196,7 @@ export function CityView3d({
       pin.style.setProperty("--pole", `${Math.max(0, pole)}px`);
     }
     // 札は、選んだ場所 → 区の名前 → ほかの場所の順に置き、重なるものは出さない
-    const named = places
+    const named = spots
       .filter(
         ({ id }) =>
           pinAt.current.has(id) &&
@@ -233,13 +252,13 @@ export function CityView3d({
       name.style.left = `${label.x}px`;
       name.style.top = `${label.y}px`;
     }
-    for (const { id } of places) {
+    for (const { id } of spots) {
       const pin = pins.current.get(id);
       if (!pin) continue;
       pin.dataset.named = String(shown.has(id));
       pin.dataset.chosen = String(id === chosen.current);
     }
-  }, [places, wards]);
+  }, [spots, wards]);
 
   const redraw = useCallback(() => {
     // 移っている途中は、次のひとこまで描かれる（ここで止めると、着く前に止まってしまう）
@@ -257,13 +276,13 @@ export function CityView3d({
   /** 選んだ区か場所の、見方 */
   const viewOf = useCallback(
     (key: string): CityView | undefined => {
-      const place = places.find((p) => p.id === key);
+      const place = spots.find((p) => p.id === key);
       if (place)
-        return { ...place.at, distance: PLACE_DISTANCE, yaw: place.yaw };
+        return { ...place.pin, distance: place.distance, yaw: place.yaw };
       const ward = wards.find((w) => w.ward === key);
       return ward && { x: ward.x, y: ward.y, distance: ward.distance, yaw: 0 };
     },
-    [places, wards]
+    [spots, wards]
   );
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: 「もう一度読み込む」で attempt が変わったら読み直す
@@ -280,24 +299,31 @@ export function CityView3d({
       setStatus("failed");
     };
     const start = async () => {
-      const { city, photo, create } = await loadCity();
+      const { city, photo, rings, create } = await loadCity();
       if (gone) return;
       const params = new URLSearchParams(window.location.search);
       const asked =
+        home ??
         [params.get(PLACE_PARAM), params.get(WARD_PARAM)].find(
           (key) => key && viewOf(key)
-        ) ?? "";
+        ) ??
+        "";
       const first = viewOf(asked);
-      const whole = params.has(WHOLE_PARAM);
       if (first && !view.current) {
         chosen.current = asked;
         setChoice(asked);
       }
       const make = () => {
-        renderer.current = create(canvas, city, photo, rings, redraw);
-        view.current ??=
-          (whole ? undefined : first) ??
-          (first ? wholeAboveBar(aspect()) : wholeCity(aspect()));
+        renderer.current = create(
+          canvas,
+          city,
+          photo,
+          rings,
+          spots.map(({ id, at, ring }) => ({ id, ring, ...at })),
+          redraw
+        );
+        // 移っている途中で絵が消えていたら、着く所から出す
+        view.current = goal.current ?? first ?? wholeCity(aspect());
         goal.current = view.current;
         draw();
       };
@@ -305,7 +331,15 @@ export function CityView3d({
       remake = make;
       setStatus("ready");
     };
-    start().catch(fail);
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        seen.disconnect();
+        start().catch(fail);
+      },
+      { rootMargin: "200px" }
+    );
+    seen.observe(canvas);
 
     const resized = new ResizeObserver(draw);
     resized.observe(canvas);
@@ -314,7 +348,7 @@ export function CityView3d({
     // ほかのアプリを使っている間に端末が絵を捨てることがある。戻ったら描き直す
     const onLost = (event: Event) => {
       event.preventDefault();
-      cancelAnimationFrame(frame.current);
+      halt();
       renderer.current?.stop();
       renderer.current = undefined;
       window.clearTimeout(giveUp);
@@ -335,13 +369,21 @@ export function CityView3d({
     // ページを動かさずに、地図だけを近づける・遠ざける（React の onWheel では止められない）
     const onWheel = (e: WheelEvent) => {
       if (!view.current) return;
+      // 議案のページでは、絵を押してからだけ。ページを送る途中で、地図が動かないように
+      if (home && document.activeElement !== canvas) return;
       e.preventDefault();
       halt();
       const at = { x: e.offsetX, y: e.offsetY };
       view.current = zoomedAt(view.current, Math.exp(e.deltaY * 0.0012), at);
       goal.current = view.current;
+      wandered.current = true;
       redraw();
     };
+    // 2本の指で動かしている間に、ページが動かないように
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+    };
+    canvas.addEventListener("touchmove", onTouchMove, { passive: false });
     canvas.addEventListener("wheel", onWheel, { passive: false });
     canvas.addEventListener("webglcontextlost", onLost);
     canvas.addEventListener("webglcontextrestored", onRestored);
@@ -350,14 +392,16 @@ export function CityView3d({
       renderer.current?.stop();
       renderer.current = undefined;
       window.clearTimeout(giveUp);
-      cancelAnimationFrame(frame.current);
+      halt();
+      seen.disconnect();
       resized.disconnect();
       recolored.disconnect();
+      canvas.removeEventListener("touchmove", onTouchMove);
       canvas.removeEventListener("wheel", onWheel);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
     };
-  }, [attempt, draw, redraw, halt, rings, viewOf]);
+  }, [attempt, draw, redraw, halt, home, spots, viewOf]);
 
   /** 画面のその点の地面を動かさずに、離れ方を変える */
   const zoomedAt = (from: CityView, by: number, at: Point): CityView => {
@@ -368,14 +412,17 @@ export function CityView3d({
       y: at.y / canvas.clientHeight,
     };
     const under = groundUnder(from, aspect(), part);
-    const next = clampView({ ...from, distance: from.distance * by });
+    const next = clampView(
+      { ...from, distance: from.distance * by },
+      nearestAt(spots, from)
+    );
     return follow(next, aspect(), under, part);
   };
 
   const moveTo = (to: CityView) => {
     const from = view.current;
     if (!from) return;
-    const end = clampView(to);
+    const end = clampView(to, nearestAt(spots, to));
     goal.current = end;
     halt();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -405,7 +452,8 @@ export function CityView3d({
     chosen.current = key;
     wandered.current = false;
     setChoice(key);
-    const name = places.some((p) => p.id === key) ? PLACE_PARAM : WARD_PARAM;
+    if (home) return;
+    const name = spots.some((p) => p.id === key) ? PLACE_PARAM : WARD_PARAM;
     const query = key ? `?${new URLSearchParams({ [name]: key })}` : "";
     window.history.replaceState(null, "", window.location.pathname + query);
   };
@@ -414,10 +462,10 @@ export function CityView3d({
     if (!to) return;
     remember(key);
     moveTo(to);
-    const place = places.find((p) => p.id === key);
+    const place = spots.find((p) => p.id === key);
     announce(
       place
-        ? `${place.ward}の${place.name}を見ています。議案は、絵のすぐあとのリンクで開けます`
+        ? `${place.ward}の${place.name}を見ています。${key === home ? "" : "議案は、絵のすぐあとのリンクで開けます"}`
         : `${key}を見ています`
     );
   };
@@ -441,12 +489,14 @@ export function CityView3d({
     }
     const distance = goal.current.distance * by;
     moveTo({ ...goal.current, distance });
-    if (distance < NEAREST) announce("いちばん近い所です");
+    if (distance < nearestAt(spots, goal.current))
+      announce("いちばん近い所です");
     else if (distance > FARTHEST) announce("いちばん遠い所です");
     else announce(by < 1 ? "近づきました" : "遠ざかりました");
   };
   const showAll = () => {
-    remember("");
+    // 議案のページでは、縮めても、その議案の場所に印を付けておく
+    remember(home ?? "");
     moveTo(wholeCity(aspect()));
     announce("横浜市の全体を見ています");
   };
@@ -481,6 +531,7 @@ export function CityView3d({
     e.currentTarget.setPointerCapture(e.pointerId);
     const at = pointOf(e);
     fingers.current.set(e.pointerId, at);
+    before.current = fingers.current.size === 1 ? view.current : undefined;
     pressed.current =
       fingers.current.size === 1 && e.button === 0
         ? { at, time: e.timeStamp }
@@ -505,11 +556,14 @@ export function CityView3d({
         turn: Math.atan2(p.y - other.y, p.x - other.x),
       }));
       const turned = ((after.turn - before.turn) * 180) / Math.PI;
-      next = clampView({
-        ...next,
-        distance: (next.distance * before.length) / after.length,
-        yaw: next.yaw + (((turned + 540) % 360) - 180),
-      });
+      next = clampView(
+        {
+          ...next,
+          distance: (next.distance * before.length) / after.length,
+          yaw: next.yaw + (((turned + 540) % 360) - 180),
+        },
+        nearestAt(spots, next)
+      );
     } else if (e.buttons & 2 || e.shiftKey) {
       // マウスの右ボタンか Shift を押しながらで回す
       next = { ...next, yaw: next.yaw - (at.x - last.x) * 0.35 };
@@ -527,6 +581,11 @@ export function CityView3d({
     fingers.current.delete(e.pointerId);
     const press = pressed.current;
     pressed.current = undefined;
+    if (e.type === "pointercancel" && before.current) {
+      view.current = before.current;
+      goal.current = view.current;
+      redraw();
+    }
     grab();
     if (
       e.type !== "pointerup" ||
@@ -550,7 +609,7 @@ export function CityView3d({
     if (near && near.away < PIN_REACH) go(near.id);
   };
 
-  /** キーボードの矢印で、画面の幅の 4 分の 1 ずつ動かす */
+  /** キーボードの矢印で、画面の幅の 4 分の 1 ずつ動かす。Shift と左右で回す */
   const onKeyDown = (e: KeyboardEvent<HTMLCanvasElement>) => {
     const to = {
       ArrowLeft: { x: 0.25, y: 0.5, way: "左" },
@@ -560,6 +619,10 @@ export function CityView3d({
     }[e.key];
     if (!to || !goal.current) return;
     e.preventDefault();
+    if (e.shiftKey && to.y === 0.5) {
+      turn(to.x < 0.5 ? TURN_STEP : -TURN_STEP);
+      return;
+    }
     wandered.current = true;
     moveTo({ ...goal.current, ...groundUnder(goal.current, aspect(), to) });
     announce(`${to.way}へ動きました`);
@@ -568,39 +631,44 @@ export function CityView3d({
   const controls = [
     { label: "近づく", icon: ZoomIn, onClick: () => zoom(1 / ZOOM_STEP) },
     { label: "遠ざかる", icon: ZoomOut, onClick: () => zoom(ZOOM_STEP) },
-    { label: "左へ回す", icon: RotateCw, onClick: () => turn(TURN_STEP) },
-    { label: "右へ回す", icon: RotateCcw, onClick: () => turn(-TURN_STEP) },
+    ...(home
+      ? [{ label: "この場所", icon: MapPin, onClick: () => go(home) }]
+      : []),
+    { label: "市の全体", icon: Maximize, onClick: showAll },
   ];
   const place = places.find((p) => p.id === choice);
+  const homeName = places.find((p) => p.id === home)?.name;
 
   return (
     <div className="flex flex-col gap-3 print:hidden">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <label htmlFor="city-3d-select" className="shrink-0 text-base">
-          <span>行きたい所を選ぶ</span>
-        </label>
-        <select
-          id="city-3d-select"
-          value={choice}
-          disabled={status !== "ready"}
-          onChange={(e) => (e.target.value ? go(e.target.value) : showAll())}
-          className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
-        >
-          <option value="">横浜市の全体</option>
-          {wards.map(({ ward }) => (
-            <optgroup key={ward} label={ward}>
-              <option value={ward}>{`${ward}の全体`}</option>
-              {places
-                .filter((p) => p.ward === ward)
-                .map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
-        </select>
-      </div>
+      {!home && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <label htmlFor="city-3d-select" className="shrink-0 text-base">
+            <span>行きたい所を選ぶ</span>
+          </label>
+          <select
+            id="city-3d-select"
+            value={choice}
+            disabled={status !== "ready"}
+            onChange={(e) => (e.target.value ? go(e.target.value) : showAll())}
+            className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
+          >
+            <option value="">横浜市の全体</option>
+            {wards.map(({ ward }) => (
+              <optgroup key={ward} label={ward}>
+                <option value={ward}>{`${ward}の全体`}</option>
+                {places
+                  .filter((p) => p.ward === ward)
+                  .map(({ id, name }) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+      )}
       <div
         ref={frameRef}
         tabIndex={-1}
@@ -611,10 +679,10 @@ export function CityView3d({
           key={attempt}
           ref={canvasRef}
           role="img"
-          aria-label="横浜市の全体の、土地と建物の立体の絵。矢印のキーと、下のボタンと、上の「行きたい所を選ぶ」で動かせます"
+          aria-label={`${homeName ? `${homeName}と、` : ""}横浜市の全体の、土地と建物の立体の絵。矢印のキーと、下のボタンで動かせます。Shift と左右の矢印で回ります`}
           tabIndex={0}
           onKeyDown={onKeyDown}
-          className={`size-full cursor-grab touch-none select-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary-accent active:cursor-grabbing ${status === "ready" ? "" : "invisible"}`}
+          className={`size-full cursor-grab ${home ? "touch-pan-y" : "touch-none"} select-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary-accent active:cursor-grabbing ${status === "ready" ? "" : "invisible"}`}
           onContextMenu={(e) => e.preventDefault()}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -652,18 +720,39 @@ export function CityView3d({
               {ward.replace(/区$/, "")}
             </span>
           ))}
-          <div
-            ref={northRef}
-            className="absolute top-2 right-2 flex size-11 flex-col items-center justify-center rounded-full border border-mirai-panel bg-white text-xs font-bold leading-none"
-          >
-            <ArrowUp className="size-4" aria-hidden />
-            <span>北</span>
-          </div>
         </div>
-        {status === "ready" && place && (
+        {status === "ready" && (
+          <Button
+            variant="outline"
+            aria-label="地図の向きを45度回す"
+            onClick={() => turn(COMPASS_STEP)}
+            className="absolute top-2 right-2 z-20 size-11 rounded-full p-0"
+          >
+            <div
+              ref={northRef}
+              aria-hidden
+              className="flex flex-col items-center text-xs font-bold leading-none"
+            >
+              <ArrowUp className="size-4" aria-hidden />
+              <span>北</span>
+            </div>
+          </Button>
+        )}
+        {status === "ready" && place && place.id !== home && (
           // 場所を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように）
           <div key={place.id} className="absolute inset-x-2 bottom-2 z-20">
-            {place.bar}
+            {place.bar ?? (
+              <Link
+                href={routes.placeOfBill(place.billId)}
+                className={`flex min-h-12 items-center justify-between gap-2 rounded-xl px-4 py-2 text-base font-bold ${PRESS_CLASS}`}
+              >
+                <span>{`${place.name}の議案を見る`}</span>
+                <ChevronRight
+                  className="size-5 shrink-0 text-primary-accent"
+                  aria-hidden
+                />
+              </Link>
+            )}
           </div>
         )}
         {status !== "ready" && (
@@ -695,7 +784,9 @@ export function CityView3d({
         )}
       </div>
       {status === "ready" && (
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 large-font:sm:grid-cols-2 large-font:md:grid-cols-5">
+        <div
+          className={`grid gap-2 ${home ? "grid-cols-2 sm:grid-cols-4 large-font:sm:max-md:grid-cols-2" : "grid-cols-3 large-font:max-[379px]:grid-cols-2"} big-text:grid-cols-1`}
+        >
           {controls.map(({ label, icon: Icon, onClick }) => (
             <Button
               key={label}
@@ -707,16 +798,9 @@ export function CityView3d({
               <span>{label}</span>
             </Button>
           ))}
-          <Button
-            variant="outline"
-            className="col-span-2 h-12 px-2 sm:col-span-1 large-font:sm:col-span-2 large-font:md:col-span-1"
-            onClick={showAll}
-          >
-            <Maximize aria-hidden />
-            <span>全体に戻す</span>
-          </Button>
         </div>
       )}
+      {status === "ready" && hint}
       <div role="status" className="sr-only">
         {announcement}
       </div>

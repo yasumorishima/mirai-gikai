@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import billWards from "../../../../../../data/yokohama/bill-wards.json";
 import { isPlaceModel } from "./place-scene";
-import { findPlace, groupPlaces, PLACES } from "./places";
+import { findPlace, firstDistance, groupPlaces, PLACES } from "./places";
 
 const file = (name: string) =>
   join(__dirname, "../../../../../public/places", name);
@@ -19,6 +19,23 @@ describe("PLACES", () => {
       const last = f.reduce((a, b) => Math.max(a, b), 0);
       expect(last).toBeLessThan(v.length / 3);
     }
+  });
+
+  it("札を立てる高さが、形のいちばん高い所と合う", () => {
+    for (const { id, peak } of PLACES) {
+      const { place } = JSON.parse(readFileSync(file(`${id}.json`), "utf8"));
+      const top = Math.max(
+        ...place.v.filter((_: number, i: number) => i % 3 === 2)
+      );
+      expect(Math.abs(peak[2] - top / 10), id).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("高い建物は、離れた所から見始める", () => {
+    const base = { ...PLACES[0], distance: undefined };
+    expect(firstDistance({ ...base, peak: [0, 0, 100] })).toBe(430);
+    expect(firstDistance({ ...base, peak: [0, 0, 20] })).toBe(320);
+    expect(firstDistance({ ...base, distance: 500 })).toBe(500);
   });
 
   it("一覧に出す小さい絵がある", () => {
