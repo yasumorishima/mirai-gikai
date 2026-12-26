@@ -6,6 +6,7 @@ import {
   findContract,
   groupByYear,
   pickWorkKind,
+  searchWorks,
   splitWorks,
   totalByKind,
   toWork,
@@ -136,6 +137,20 @@ describe("groupByYear・totalByKind・pickWorkKind", () => {
     expect(pickWorkKind(works, "road")).toBe("road");
     expect(pickWorkKind(works, "port")).toBeUndefined();
     expect(pickWorkKind(works, undefined)).toBeUndefined();
+  });
+});
+
+describe("searchWorks", () => {
+  it("題か議案の名前に、言葉が全部入っている契約だけ", () => {
+    const works = [
+      work({ title: "岸壁を直す工事", name: "大黒ふ頭岸壁工事" }),
+      work({ title: "学校を建て替える", name: "ＡＢ小学校建替工事" }),
+    ];
+    expect(searchWorks(works, "ab 小学校").map((w) => w.name)).toEqual([
+      "ＡＢ小学校建替工事",
+    ]);
+    expect(searchWorks(works, "小学校 ふ頭")).toEqual([]);
+    expect(searchWorks(works, "")).toEqual([]);
   });
 });
 

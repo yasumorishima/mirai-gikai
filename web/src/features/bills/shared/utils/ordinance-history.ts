@@ -1,4 +1,5 @@
 import type { BillStatusEnum } from "../types";
+import { NO_ORDINANCE_SOURCE, type OrdinanceSource } from "./ordinance-source";
 
 const PETITION = /^(令和(\d+|元)年度)?(請願|陳情)/;
 
@@ -39,6 +40,63 @@ export function ordinanceNamesOf(bill: {
   ];
 }
 
+export type OrdinanceAction =
+  | "つくる"
+  | "特例をつくる"
+  | "全部を作り直す"
+  | "なくす"
+  | "変える";
+
+export type BillOrdinance = {
+  /** 議案が出たときの名前 */
+  name: string;
+  /** いまの名前（変わっていなければ name と同じ） */
+  nameNow: string;
+  action: OrdinanceAction;
+  /** この議案で名前も変わるときの、新しい名前 */
+  newName?: string;
+  /** 議案の名前に、この条例の名前が出ているか（出ていなければ、いっしょに変わるもの） */
+  named: boolean;
+};
+
+/** 議案の名前の終わりの言葉から、条例をどうする議案か */
+export function ordinanceActionOf(billName: string): OrdinanceAction {
+  // もとの条例はそのままで、期間や人を限った別の決まりを足すもの
+  if (/条例の特例に関する条例の制定/.test(billName)) return "特例をつくる";
+  if (/条例の制定/.test(billName)) return "つくる";
+  if (/の全部改正/.test(billName)) return "全部を作り直す";
+  if (/の廃止/.test(billName)) return "なくす";
+  return "変える";
+}
+
+/** いくつもの条例を変えるためだけの条例。変わる条例が分かっていれば、この名前は出さない */
+const ONLY_TO_CHANGE = /条例の整備(?:等)?に関する条例$/;
+
+/** 議案がつくる・変える・なくす条例。名前に出ている条例が先で、あとは PDF に書かれた順 */
+export function ordinancesOfBill(
+  bill: { id: string; name: string; bill_number: string | null },
+  source: OrdinanceSource = NO_ORDINANCE_SOURCE
+): BillOrdinance[] {
+  const changes = source.changesOf(bill.id);
+  const names = ordinanceNamesOf(bill).filter(
+    (name) => changes.length === 0 || !ONLY_TO_CHANGE.test(name)
+  );
+  return [
+    ...names.map((name) => ({
+      name,
+      action: ordinanceActionOf(bill.name),
+      newName: changes.find((change) => change.name === name)?.newName,
+      named: true,
+    })),
+    ...changes
+      .filter(({ name }) => !names.includes(name))
+      .map((change) => ({ ...change, named: false })),
+  ].map((ordinance) => ({
+    ...ordinance,
+    nameNow: source.nameNow(ordinance.name),
+  }));
+}
+
 export type OrdinanceBill = {
   id: string;
   name: string;
@@ -55,20 +113,31 @@ export type OrdinanceHistoryItem = OrdinanceBill & {
   sessionName: string | null;
 };
 
+/** 議案の名前に出ている条例の、いまの名前 */
+export const namedOrdinances = (
+  bill: { id: string; name: string; bill_number: string | null },
+  source: OrdinanceSource
+): string[] => [
+  ...new Set(
+    ordinancesOfBill(bill, source).flatMap((o) => (o.named ? [o.nameNow] : []))
+  ),
+];
+
 /** 同じ定例会の中では、議案を先に、報告（市報など）をあとに */
 const isReport = (b: OrdinanceBill) => /報/.test(b.bill_number ?? "");
 
 /**
  * 同じ条例の、ほかの議案（いま見ている議案を除く）。新しい定例会から、同じ回は議案・報告・番号の順。
  * 名前の一部が同じだけの別の条例（「横浜市公園条例」と「横浜市都市公園条例」など）は入れない。
- * いま見ている議案が 2 つの条例を変えるときは、どちらかの条例の議案を並べる。
+ * いま見ている議案が 2 つの条例を変えるときは、どちらかの条例の議案を並べる（名前に出ていない条例の分は、数が多くなるので並べない）。
  */
 export function buildOrdinanceHistory(
   current: { id: string; name: string; bill_number: string | null },
   bills: readonly OrdinanceBill[],
-  sessions: readonly { id: string; name: string; start_date: string }[]
+  sessions: readonly { id: string; name: string; start_date: string }[],
+  source: OrdinanceSource = NO_ORDINANCE_SOURCE
 ): { ordinances: string[]; items: OrdinanceHistoryItem[] } | null {
-  const ordinances = ordinanceNamesOf(current);
+  const ordinances = namedOrdinances(current, source);
   if (ordinances.length === 0) return null;
   const byId = new Map(sessions.map((s) => [s.id, s]));
   const startOf = (b: OrdinanceBill) =>
@@ -77,7 +146,7 @@ export function buildOrdinanceHistory(
     .filter(
       (b) =>
         b.id !== current.id &&
-        ordinanceNamesOf(b).some((o) => ordinances.includes(o))
+        ordinancesOfBill(b, source).some((o) => ordinances.includes(o.nameNow))
     )
     .sort(
       (a, b) =>

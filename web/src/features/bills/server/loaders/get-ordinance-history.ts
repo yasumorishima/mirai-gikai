@@ -4,18 +4,25 @@ import { getAllCouncilSessions } from "@/features/council-sessions/server/loader
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import {
   buildOrdinanceHistory,
+  namedOrdinances,
   type OrdinanceBill,
-  ordinanceNamesOf,
 } from "../../shared/utils/ordinance-history";
 import { toIlikePattern } from "../../shared/utils/search-query";
-import { findBillsByNamePattern } from "../repositories/bill-repository";
+import {
+  findBillNamesByIds,
+  findBillsByNamePattern,
+} from "../repositories/bill-repository";
+import { ordinanceSource } from "./get-ordinance-changes";
 
-/** 条例の名前が入る議案（名前の形で絞る前のもの） */
+/** 条例の名前が入る議案と、まとめて変えた議案（名前の形で絞る前のもの） */
 const _getCachedBillsOfOrdinance = unstable_cache(
-  async (names: string[]): Promise<OrdinanceBill[]> => {
+  async (names: string[], ids: string[]): Promise<OrdinanceBill[]> => {
     const patterns = names.map(toIlikePattern);
     const rows = (
-      await Promise.all(patterns.map((p) => findBillsByNamePattern(p)))
+      await Promise.all([
+        ...patterns.map((p) => findBillsByNamePattern(p)),
+        findBillNamesByIds(ids),
+      ])
     ).flat();
     const byId = new Map(rows.map((r) => [r.id, r]));
     return [...byId.values()].map((r) => ({
@@ -28,7 +35,7 @@ const _getCachedBillsOfOrdinance = unstable_cache(
       published: r.publish_status === "published",
     }));
   },
-  ["bills-of-ordinance-nfkc"],
+  ["bills-of-ordinance-changes"],
   { revalidate: 600, tags: [CACHE_TAGS.BILLS] }
 );
 
@@ -38,14 +45,17 @@ export async function getOrdinanceHistory(bill: {
   name: string;
   bill_number: string | null;
 }) {
-  const ordinances = ordinanceNamesOf(bill);
+  const ordinances = namedOrdinances(bill, ordinanceSource);
   if (ordinances.length === 0) return null;
   // 名前は NFKC でそろえてあり、DB 側も NFKC の写し（name_search）を探すので、
   // 全角・半角が混ざった書き方の議案も 1 つの形で拾える
-  const names = [...ordinances].sort();
+  const names = ordinances
+    .flatMap((name) => [name, ...ordinanceSource.formerNames(name)])
+    .sort();
   const [bills, sessions] = await Promise.all([
-    _getCachedBillsOfOrdinance(names),
+    // id も渡す（キャッシュの鍵に入り、データが新しくなったら読み直す）
+    _getCachedBillsOfOrdinance(names, ordinanceSource.billIdsChanging(names)),
     getAllCouncilSessions(),
   ]);
-  return buildOrdinanceHistory(bill, bills, sessions);
+  return buildOrdinanceHistory(bill, bills, sessions, ordinanceSource);
 }

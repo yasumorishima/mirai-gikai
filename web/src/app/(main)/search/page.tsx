@@ -2,6 +2,7 @@ import { ArrowRight, Landmark, MapPin, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { Container } from "@/components/layouts/container";
@@ -13,6 +14,7 @@ import { SearchPageNav } from "@/features/bills/client/components/search-page-na
 import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
+import { OtherPageHits } from "@/features/bills/server/components/other-page-hits";
 import { ResultThemesNav } from "@/features/bills/server/components/result-themes-nav";
 import { SearchResultList } from "@/features/bills/server/components/search-result-list";
 import { YearBarsNav } from "@/features/bills/server/components/year-bars-nav";
@@ -401,6 +403,13 @@ export default async function SearchPage({ searchParams }: Props) {
             heading={kind ? "ほかの種類で探す" : "種類で探す"}
           />
         </div>
+
+        {/* 言葉が条例・施設・工事の一覧にもあれば、そこへ行けるようにする */}
+        {q && !year && (
+          <Suspense key={`other-${q}`} fallback={null}>
+            <OtherPageHits query={q} />
+          </Suspense>
+        )}
 
         {/* 何も選んでいないときだけ（結果を出しているときは結果を先に見せる） */}
         {!result && <WardMap3d chips={getWardChips()} years={wardYears} />}

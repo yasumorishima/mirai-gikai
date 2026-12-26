@@ -23,6 +23,8 @@ export const workAnchor = (billId: string) => `work-${billId}` as const;
 /** 請願の一覧・条例の一覧の見出しの id */
 export const PETITIONS_LIST_ANCHOR = "petitions-list";
 export const ORDINANCES_LIST_ANCHOR = "ordinances-list";
+export const FACILITIES_LIST_ANCHOR = "facilities-list";
+export const WORKS_LIST_ANCHOR = "works-list";
 
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
 export const feedPath = () => "/feed.xml" as const;
@@ -148,6 +150,8 @@ export const routes = {
     (kind ? `/facilities?kind=${kind}` : "/facilities") as
       | "/facilities"
       | `/facilities?${string}`,
+  facilitiesByWord: (word: string) =>
+    `/facilities?q=${encodeURIComponent(word)}#${FACILITIES_LIST_ANCHOR}` as const,
   facilitiesOfWard: (ward: string) =>
     `/facilities?ward=${encodeURIComponent(ward)}` as const,
   /** 区ごとの、議案・市の施設・工事のまとめ */
@@ -158,6 +162,8 @@ export const routes = {
   /** 市の工事（市会で決めた契約）。kind は種類 */
   works: (kind?: string) =>
     (kind ? `/works?kind=${kind}` : "/works") as "/works" | `/works?${string}`,
+  worksByWord: (word: string) =>
+    `/works?q=${encodeURIComponent(word)}#${WORKS_LIST_ANCHOR}` as const,
   worksOfWard: (ward: string) =>
     `/works?ward=${encodeURIComponent(ward)}` as const,
   /** 「市の工事」の中の、その契約の行 */
@@ -177,6 +183,11 @@ export const routes = {
   ordinances: () => "/ordinances" as const,
   ordinancesByTag: (tagId: string) =>
     `/ordinances?tag=${encodeURIComponent(tagId)}#${ORDINANCES_LIST_ANCHOR}` as const,
+  /** つくる・なくすなど、議案での扱いで絞った条例 */
+  ordinancesByAction: (action: string) =>
+    `/ordinances?action=${action}#${ORDINANCES_LIST_ANCHOR}` as const,
+  ordinancesByWord: (word: string) =>
+    `/ordinances?q=${encodeURIComponent(word)}#${ORDINANCES_LIST_ANCHOR}` as const,
   /** その条例の議案を、年の順に並べたもの */
   ordinance: (name: string) =>
     `/ordinances?name=${encodeURIComponent(name)}` as const,

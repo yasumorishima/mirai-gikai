@@ -81,6 +81,8 @@ export const pickWorkKind = (
 export type Work = {
   billId: string;
   title: string;
+  /** 議案の名前。言葉で探すときに見る */
+  name: string;
   kind: WorkKind;
   /** いまの額（あとで変えていれば、変えたあとの額） */
   yen: number;
@@ -112,6 +114,7 @@ export function toWork(contract: Contract): Work {
   return {
     billId,
     title: workTitle(title),
+    name,
     // 議案の名前で分からなければ、やさしい題で見る
     kind:
       workKindOf(name) === OTHER.kind ? workKindOf(title) : workKindOf(name),
@@ -121,6 +124,17 @@ export function toWork(contract: Contract): Work {
     firstYen: now.yen === contract.yen ? null : contract.yen,
     firstUntil: now.until === contract.until ? null : contract.until,
   };
+}
+
+/** 打った言葉（normalizeSearchQuery でそろえたもの）が、題か議案の名前に全部入っている契約 */
+export function searchWorks(works: readonly Work[], query: string): Work[] {
+  const flat = (text: string) => text.normalize("NFKC").toLowerCase();
+  const terms = flat(query).split(" ").filter(Boolean);
+  if (terms.length === 0) return [];
+  return works.filter(({ title, name }) => {
+    const text = flat(`${title}\n${name}`);
+    return terms.every((term) => text.includes(term));
+  });
 }
 
 /** 期限がまだの工事・過ぎた工事・まとめてまかせる契約に分ける（期限の早い順のまま。過ぎたものは新しい順） */

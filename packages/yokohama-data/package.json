@@ -12,6 +12,7 @@
     "build-budgets": "tsx src/budgets.ts",
     "build-contracts": "tsx src/contracts.ts",
     "build-managers": "tsx src/build-managers.ts",
+    "build-ordinance-changes": "tsx src/build-ordinance-changes.ts",
     "build-sync": "tsx src/build-sync.ts",
     "test": "vitest run",
     "test:coverage": "vitest run",

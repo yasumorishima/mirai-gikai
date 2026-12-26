@@ -12,6 +12,7 @@ import {
   Pointer,
   Recycle,
   School,
+  Search,
   Ship,
   ShoppingBasket,
   Signpost,
@@ -29,6 +30,7 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
+import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
 import {
   getBillWards,
   getWards,
@@ -39,12 +41,13 @@ import {
   formatOku,
 } from "@/features/money/shared/utils/budget-view";
 import { Phrased } from "@/lib/phrase/phrased";
-import { routes, workAnchor } from "@/lib/routes";
+import { routes, WORKS_LIST_ANCHOR, workAnchor } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
 import {
   describeRemaining,
   groupByYear,
   type KindTotal,
+  searchWorks,
   splitWorks,
   totalByKind,
   type Work,
@@ -54,8 +57,9 @@ import {
 import { getWorksInWard } from "../loaders/get-works";
 
 const KINDS_ID = "works-kinds";
+const SEARCH_ID = "works-search";
 const WARDS_ID = "works-wards";
-const LIST_ID = "works-list";
+const LIST_ID = WORKS_LIST_ANCHOR;
 
 const KIND_ICONS: Record<WorkKind, LucideIcon> = {
   school: School,
@@ -81,9 +85,12 @@ export function CityWorks({
   works,
   kind,
   ward,
+  query,
   today,
 }: {
   works: readonly Work[];
+  /** 打った言葉。無しは空 */
+  query: string;
   /** 絞っている種類 */
   kind?: WorkKind;
   /** 絞っている区 */
@@ -93,22 +100,29 @@ export function CityWorks({
   const all = splitWorks(works, today);
   const totals = totalByKind(all.ongoing);
   const { ongoing, past, longTerm } = splitWorks(
-    ward
-      ? getWorksInWard(works, ward)
-      : kind
-        ? works.filter((w) => w.kind === kind)
-        : works,
+    query
+      ? searchWorks(works, query)
+      : ward
+        ? getWorksInWard(works, ward)
+        : kind
+          ? works.filter((w) => w.kind === kind)
+          : works,
     today
   );
   const years = groupByYear(ongoing);
-  const what = ward
-    ? `${ward}の工事`
-    : kind
-      ? `${workKindLabel(kind)}の工事`
-      : "工事";
+  const found = ongoing.length + longTerm.length + past.length;
+  // 探した言葉の工事が、畳んだ中にしか無いときは、開いておく
+  const openRest = query !== "" && ongoing.length === 0;
+  const what = query
+    ? `「${query}」の工事`
+    : ward
+      ? `${ward}の工事`
+      : kind
+        ? `${workKindLabel(kind)}の工事`
+        : "工事";
   return (
     // 種類が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={ward ?? kind ?? "all"} className="flex flex-col gap-6">
+    <div key={`${query}:${ward ?? kind}`} className="flex flex-col gap-6">
       <FoldMemory />
       <div className="flex flex-col gap-3">
         <h1 className="text-2xl font-bold">市の工事</h1>
@@ -117,8 +131,28 @@ export function CityWorks({
         </p>
       </div>
 
-      {/* 図は市の全体の数なので、区で絞っているあいだは出さない */}
-      {!ward && (
+      <section
+        aria-labelledby={SEARCH_ID}
+        className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
+      >
+        <h2
+          id={SEARCH_ID}
+          tabIndex={-1}
+          className="text-lg font-bold outline-hidden"
+        >
+          <IconLabel icon={Search}>工事を探す</IconLabel>
+        </h2>
+        <PageSearchForm
+          id="work-q"
+          action={routes.works()}
+          label="建物や道の名前（例：小学校、斎場、ふ頭）"
+          title="探したい言葉を入れてください"
+          query={query}
+        />
+      </section>
+
+      {/* 図は市の全体の数なので、区や言葉で絞っているあいだは出さない */}
+      {!ward && !query && (
         <KindNav
           totals={totals}
           longTermCount={all.longTerm.length}
@@ -141,7 +175,7 @@ export function CityWorks({
           activeWard={ward}
           hrefOf={(w) => `${routes.worksOfWard(w)}#${LIST_ID}`}
         />
-        {ward && (
+        {(ward || query) && (
           <Link
             href={`${routes.works()}#${LIST_ID}` as Route}
             className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
@@ -159,13 +193,30 @@ export function CityWorks({
         >
           <IconLabel icon={CalendarClock}>
             <Phrased
-              text={`これから期限が来る${what}（${ongoing.length}件）`}
+              text={
+                query
+                  ? `「${query}」が入っている工事（${found}件）`
+                  : `これから期限が来る${what}（${ongoing.length}件）`
+              }
             />
           </IconLabel>
         </h2>
-        {ongoing.length === 0 && (
-          <p className="rounded-2xl border border-mirai-panel bg-white p-4">
-            <Phrased text={`これから期限が来る${what}は、いまはありません。`} />
+        {query && found > 0 && (
+          <p className="text-sm">
+            <Phrased
+              text={`これから期限が来るもの${ongoing.length}件・まとめてまかせる契約${longTerm.length}件・期限が過ぎたもの${past.length}件です。`}
+            />
+          </p>
+        )}
+        {(query ? found : ongoing.length) === 0 && (
+          <p className="rounded-2xl border border-mirai-panel bg-white p-4 leading-relaxed">
+            <Phrased
+              text={
+                query
+                  ? "見つかりませんでした。言葉を短くするか、ほかの言い方で探してください。"
+                  : `これから期限が来る${what}は、いまはありません。`
+              }
+            />
           </p>
         )}
         {years.map(({ year, works }, i) => (
@@ -173,7 +224,12 @@ export function CityWorks({
             key={year}
             id={`works-${year ?? "undated"}`}
             // 絞ったときは少ないので、全部開いておく
-            open={i === 0 || kind !== undefined || ward !== undefined}
+            open={
+              i === 0 ||
+              kind !== undefined ||
+              ward !== undefined ||
+              query !== ""
+            }
             className="rounded-2xl border border-mirai-panel bg-white"
           >
             <summary className={FOLD_SUMMARY_GIST_CLASS}>
@@ -196,14 +252,15 @@ export function CityWorks({
             <WorkRows works={works} today={today} className="px-3 pb-4" />
           </details>
         ))}
-        <JumpBackLink targetId={ward ? WARDS_ID : KINDS_ID}>
-          {ward ? "区を選び直す" : "種類や区を選び直す"}
+        <JumpBackLink targetId={query ? SEARCH_ID : ward ? WARDS_ID : KINDS_ID}>
+          {query ? "探し直す" : ward ? "区を選び直す" : "種類や区を選び直す"}
         </JumpBackLink>
       </section>
 
       {longTerm.length > 0 && (
         <details
           id="works-long"
+          open={openRest}
           className="rounded-2xl border border-mirai-panel bg-white"
         >
           <summary className={FOLD_SUMMARY_GIST_CLASS}>
@@ -233,6 +290,7 @@ export function CityWorks({
       {past.length > 0 && (
         <details
           id="works-past"
+          open={openRest}
           className="rounded-2xl border border-mirai-panel bg-white"
         >
           <summary className={FOLD_SUMMARY_GIST_CLASS}>
@@ -256,6 +314,7 @@ export function CityWorks({
               <details
                 key={year}
                 id={`works-past-${year}`}
+                open={openRest}
                 className="border-t border-mirai-border"
               >
                 <summary className={FOLD_SUMMARY_CLASS}>

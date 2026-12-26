@@ -1,3 +1,4 @@
+import { LOOK_GROUPS } from "@/components/look-pages";
 import { isPlaceholderUrl } from "@/config/is-placeholder-url";
 import { siteConfig } from "@/config/site.config";
 import { routes } from "@/lib/routes";
@@ -16,6 +17,12 @@ export type FooterPolicyLink = {
   external?: boolean;
 };
 
+/** 行き先のページ（トップ・メニューと同じ組と順） */
+export const linkGroups = LOOK_GROUPS.map(({ heading, pages }) => ({
+  heading,
+  links: pages.map(({ href, label }): FooterLink => ({ href, label })),
+}));
+
 export const primaryLinks: FooterLink[] = [
   {
     // 英語の飾りは使わず、行き先を日本語で書く
@@ -29,58 +36,6 @@ export const primaryLinks: FooterLink[] = [
   {
     label: "定例会の日程",
     href: routes.schedule(),
-  },
-  {
-    label: "これから変わること",
-    href: routes.upcomingChanges(),
-  },
-  {
-    label: "1年の市会",
-    href: routes.years(),
-  },
-  {
-    label: "これまでの定例会",
-    href: routes.sessions(),
-  },
-  {
-    label: "テーマの移り変わり",
-    href: routes.themes(),
-  },
-  {
-    label: "区のまとめ",
-    href: routes.wards(),
-  },
-  {
-    label: "請願（市民のお願い）",
-    href: routes.petitions(),
-  },
-  {
-    label: "条例（市のきまり）",
-    href: routes.ordinances(),
-  },
-  {
-    label: "会派の賛否",
-    href: routes.factions(),
-  },
-  {
-    label: "市のお金",
-    href: routes.money(),
-  },
-  {
-    label: "市の工事",
-    href: routes.works(),
-  },
-  {
-    label: "市の施設",
-    href: routes.facilities(),
-  },
-  {
-    label: "議案が決まるまで",
-    href: routes.guide(),
-  },
-  {
-    label: "市会のことば",
-    href: routes.words(),
   },
   {
     // 日本語が読みにくい人が見つけられるように、その言葉で書く

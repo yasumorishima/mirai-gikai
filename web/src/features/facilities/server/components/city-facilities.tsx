@@ -18,7 +18,6 @@ import {
   Volleyball,
 } from "lucide-react";
 import type { Route } from "next";
-import Form from "next/form";
 import Link from "next/link";
 import {
   FOLD_SUMMARY_CLASS,
@@ -29,12 +28,11 @@ import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
-import { Button } from "@/components/ui/button";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
-import { SEARCH_QUERY_MAX_LENGTH } from "@/features/bills/shared/utils/search-query";
+import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
 import { formatMan } from "@/features/money/shared/utils/budget-view";
 import { Phrased } from "@/lib/phrase/phrased";
-import { routes } from "@/lib/routes";
+import { FACILITIES_LIST_ANCHOR, routes } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
 import {
   changingFacilities,
@@ -56,7 +54,7 @@ import {
 type Row = PlacedFacility & { nextUnknown: boolean };
 
 const PICK_ID = "facilities-pick";
-const LIST_ID = "facilities-list";
+const LIST_ID = FACILITIES_LIST_ANCHOR;
 /** 一覧で、初めから見せる数 */
 const FIRST = 10;
 
@@ -129,7 +127,13 @@ export function CityFacilities({
         >
           <IconLabel icon={Search}>施設を探す</IconLabel>
         </h2>
-        <SearchForm query={query} />
+        <PageSearchForm
+          id="facility-q"
+          action={routes.facilities()}
+          label="施設・団体・区の名前（一部でも探せます）"
+          title="施設・団体・区の名前を入れてください"
+          query={query}
+        />
         {/* 言葉で探したときは、結果を先に見せる（種類の下だと、画面の外に出る） */}
         <WardChipNav
           heading={ward ? "ほかの区で探す" : "区で探す"}
@@ -280,37 +284,6 @@ export function CityFacilities({
         </ul>
       </details>
     </div>
-  );
-}
-
-function SearchForm({ query }: { query: string }) {
-  return (
-    <Form
-      action={routes.facilities()}
-      role="search"
-      className="flex flex-col gap-2"
-    >
-      <label htmlFor="facility-q" className="text-sm">
-        <Phrased text="施設・団体・区の名前（一部でも探せます）" />
-      </label>
-      <div className="flex flex-wrap gap-2">
-        <input
-          id="facility-q"
-          type="search"
-          name="q"
-          required
-          pattern=".*\S.*"
-          title="施設・団体・区の名前を入れてください"
-          defaultValue={query}
-          maxLength={SEARCH_QUERY_MAX_LENGTH}
-          // 16px 未満だと iPhone が入力時に拡大する
-          className="h-12 min-w-0 flex-1 basis-40 rounded-full border border-input bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
-        />
-        <Button type="submit" className="h-12 px-6 text-base">
-          探す
-        </Button>
-      </div>
-    </Form>
   );
 }
 

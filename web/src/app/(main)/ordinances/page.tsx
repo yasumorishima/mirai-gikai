@@ -8,12 +8,18 @@ import {
 } from "@/features/ordinances/server/components/ordinance-list";
 import { OrdinanceTimeline } from "@/features/ordinances/server/components/ordinance-timeline";
 import { getOrdinances } from "@/features/ordinances/server/loaders/get-ordinances";
+import { pickOrdinanceAction } from "@/features/ordinances/shared/utils/ordinance-view";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Value = string | string[] | undefined;
 type Props = {
-  searchParams: Promise<{ name?: Value; tag?: Value; q?: Value }>;
+  searchParams: Promise<{
+    name?: Value;
+    tag?: Value;
+    action?: Value;
+    q?: Value;
+  }>;
 };
 
 // 議案の数を DB から読む（ビルドのときには読まない）
@@ -21,11 +27,13 @@ export const dynamic = "force-dynamic";
 
 const first = (value: Value) => (Array.isArray(value) ? value[0] : value);
 
-/** 住所の name の条例。知らない名前なら一覧を出す */
+/** 住所の name の条例（前の名前でもよい）。知らない名前なら一覧を出す */
 async function readOrdinance(searchParams: Props["searchParams"]) {
   const name = first((await searchParams).name)?.normalize("NFKC");
   return name
-    ? (await getOrdinances()).find((o) => o.name === name)
+    ? (await getOrdinances()).find(
+        (o) => o.name === name || o.formerNames.includes(name)
+      )
     : undefined;
 }
 
@@ -50,7 +58,7 @@ export async function generateMetadata({
 
 export default async function Page({ searchParams }: Props) {
   const ordinance = await readOrdinance(searchParams);
-  const { tag, q } = await searchParams;
+  const { tag, action, q } = await searchParams;
   return (
     // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
     <Container className="pt-40 pb-8 md:pt-12">
@@ -62,6 +70,7 @@ export default async function Page({ searchParams }: Props) {
       ) : (
         <OrdinanceList
           tag={first(tag)}
+          action={pickOrdinanceAction(first(action))}
           query={normalizeSearchQuery(first(q)) ?? ""}
         />
       )}

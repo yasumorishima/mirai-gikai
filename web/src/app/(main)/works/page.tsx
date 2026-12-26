@@ -3,6 +3,7 @@ import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getWards } from "@/features/bills/server/loaders/get-bill-wards";
 import { findWard } from "@/features/bills/shared/utils/bill-wards";
+import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { CityWorks } from "@/features/works/server/components/city-works";
 import { getWorks } from "@/features/works/server/loaders/get-works";
@@ -14,16 +15,20 @@ import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Value = string | string[] | undefined;
-type Props = { searchParams: Promise<{ kind?: Value; ward?: Value }> };
+type Props = {
+  searchParams: Promise<{ kind?: Value; ward?: Value; q?: Value }>;
+};
 
 const first = (value: Value) => (Array.isArray(value) ? value[0] : value);
 
-/** 区・種類の順に見て、1 つだけ使う */
+/** 言葉・区・種類の順に見て、1 つだけ使う */
 async function readParams(searchParams: Props["searchParams"]) {
   const params = await searchParams;
-  const ward = findWard(getWards(), first(params.ward));
-  const kind = ward ? undefined : pickWorkKind(getWorks(), first(params.kind));
-  return { ward, kind };
+  const query = normalizeSearchQuery(first(params.q)) ?? "";
+  const ward = query ? undefined : findWard(getWards(), first(params.ward));
+  const kind =
+    query || ward ? undefined : pickWorkKind(getWorks(), first(params.kind));
+  return { query, ward, kind };
 }
 
 export async function generateMetadata({
