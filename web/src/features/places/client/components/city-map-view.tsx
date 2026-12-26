@@ -13,16 +13,18 @@ import {
   useState,
 } from "react";
 import { PRESS_CLASS } from "@/components/press-style";
+import { Button } from "@/components/ui/button";
 import {
   placeWardLabels,
   wardAtPoint,
   wardLabelSize,
 } from "@/features/bills/shared/utils/ward-map-3d";
 import { CITY_MAP_ANCHOR, PLACE_PARAM, routes, WARD_PARAM } from "@/lib/routes";
-import { TIMING_LABELS, TimingMark } from "../../shared/components/timing-mark";
+import { TIMING_LABELS } from "../../shared/components/timing-mark";
 import { type CityMap, isOnTop } from "../../shared/utils/city-map";
 import { clearOfPins } from "../../shared/utils/clear-of-pins";
 import { TIMINGS, type Timing } from "../../shared/utils/place-timing";
+import { TimingFilter } from "./timing-filter";
 
 /** 区の名前の字から、この距離までを押したら、その区とみなす（px。別の区の形の上／海など） */
 const LABEL_REACH = { shape: 7, outside: 28 };
@@ -53,6 +55,8 @@ export function CityMapView({
   const params = useSearchParams();
   const origin = places.find((p) => p.id === params.get(PLACE_PARAM));
   const ward = wards.find((w) => w === params.get(WARD_PARAM)) ?? origin?.ward;
+  /** この分け方の場所だけを出す（無しは全部） */
+  const [only, setOnly] = useState<Timing>();
   const [announcement, setAnnouncement] = useState("");
   const [frameSize, setFrameSize] = useState<{ width: number; rem: number }>();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -77,7 +81,11 @@ export function CityMapView({
   }, []);
 
   const { viewBox, ground } = map;
-  const inWard = (name: string) => places.filter((p) => p.ward === name);
+  // しぼっても、絵から来た場所は残す
+  const visible = places.filter(
+    (p) => !only || p.timing === only || p === origin
+  );
+  const inWard = (name: string) => visible.filter((p) => p.ward === name);
   const counts = Object.fromEntries(wards.map((w) => [w, inWard(w).length]));
   const labelSize = wardLabelSize(viewBox, frameSize?.width, frameSize?.rem);
   // 名前だけを描く（件数は、下の選ぶ欄と見出しに出す）
@@ -117,6 +125,24 @@ export function CityMapView({
     setAnnouncement(`${next}、${counts[next]}か所`);
   };
 
+  /** 色の説明を押したら、地図と一覧をその場所だけにする。もう一度押すと全部に戻す */
+  const pickTiming = (timing: Timing) => {
+    const next = only === timing ? undefined : timing;
+    setOnly(next);
+    // 押した結果が見えるように、地図が切れていたら画面に入れる
+    frameRef.current?.scrollIntoView({ block: "nearest" });
+    const label = TIMINGS.find((t) => t.timing === next)?.label;
+    const left = places.filter((p) => p.timing === next);
+    const inThisWard = ward
+      ? `。${ward}は${left.filter((p) => p.ward === ward).length}か所`
+      : "";
+    setAnnouncement(
+      label
+        ? `${label}${left.length}か所にしぼりました${inThisWard}`
+        : `${places.length}か所を全部出しました`
+    );
+  };
+
   const onMapClick = (e: MouseEvent<SVGSVGElement>) => {
     const matrix = e.currentTarget.getScreenCTM();
     if (!matrix) return;
@@ -128,7 +154,7 @@ export function CityMapView({
       matrix.inverse()
     );
     // 印を押したら、となりの区の字に重なっていても、その印の区
-    const pinned = places.find(
+    const pinned = visible.find(
       ({ pin }) => Math.hypot(pin.x - at.x, pin.y - at.y) < pinSize * 1.2
     );
     select(
@@ -212,7 +238,7 @@ export function CityMapView({
               {label.name}
             </text>
           ))}
-          {places.map(({ id, pin, timing }) => {
+          {visible.map(({ id, pin, timing }) => {
             const size = id === marked?.id ? pinSize * 1.8 : pinSize;
             return (
               <rect
@@ -250,18 +276,7 @@ export function CityMapView({
         )}
       </div>
 
-      <ul className="flex flex-col gap-1 text-base">
-        {TIMINGS.filter(({ timing }) =>
-          places.some((p) => p.timing === timing)
-        ).map(({ timing, label }) => (
-          <li key={timing} className="flex items-center gap-2">
-            <TimingMark timing={timing} />
-            <span>
-              {`${label}（${places.filter((p) => p.timing === timing).length}か所）`}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <TimingFilter places={places} only={only} onPick={pickTiming} />
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <label htmlFor="city-map-select" className="shrink-0 text-base">
@@ -277,7 +292,7 @@ export function CityMapView({
             区をえらぶ
           </option>
           {wards.map((name) => (
-            <option key={name} value={name}>
+            <option key={`${name}:${counts[name]}`} value={name}>
               {`${name}（${counts[name]}か所）`}
             </option>
           ))}
@@ -285,18 +300,29 @@ export function CityMapView({
       </div>
 
       {ward && (
-        // 区を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように）
-        <div key={ward} className="flex flex-col gap-2">
-          <h3 className="text-base font-bold">{`${ward}の${counts[ward]}か所`}</h3>
+        // 区やしぼり方を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように）
+        <div key={`${ward}:${only}`} className="flex flex-col gap-2">
+          <h3 className="text-base font-bold">{`${ward}の${counts[ward]}か所${only ? "（しぼり込み中）" : ""}`}</h3>
           <Link
             href={routes.city3d({ ward })}
-            className={`flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-bold ${PRESS_CLASS}`}
+            className={`flex min-h-12 items-center justify-center gap-2 rounded-3xl px-4 py-2 text-base font-bold ${PRESS_CLASS}`}
           >
             <Box className="size-5 shrink-0 text-primary-accent" aria-hidden />
-            <span>{`${ward}を立体で動かして見る`}</span>
+            <span className="min-w-0">
+              <span className="inline-block">{`${ward}を`}</span>
+              <span className="inline-block">立体で動かして見る</span>
+            </span>
           </Link>
+          {shown.length === 0 && only && (
+            <div className="flex flex-col gap-2 rounded-2xl border border-mirai-panel p-3 text-base">
+              <div>{`しぼり込みに合う場所は、${ward}にはありません。`}</div>
+              <Button variant="outline" onClick={() => pickTiming(only)}>
+                <span>全部の場所に戻す</span>
+              </Button>
+            </div>
+          )}
           <div
-            role="list"
+            role={shown.length > 0 ? "list" : undefined}
             className="grid grid-cols-2 gap-2 md:grid-cols-3 large-font:max-[499px]:grid-cols-1 big-text:grid-cols-1 big-text:md:grid-cols-2"
           >
             {shown.map((place) => (

@@ -1,4 +1,5 @@
 import {
+  Box,
   Building2,
   CalendarDays,
   FileText,
@@ -43,6 +44,7 @@ import {
   shortFacilityName,
 } from "@/features/facilities/shared/utils/facilities-view";
 import { formatMan } from "@/features/money/shared/utils/budget-view";
+import { WardPlaces } from "@/features/places/server/components/ward-places";
 import {
   getWorks,
   getWorksInWard,
@@ -217,6 +219,10 @@ async function WardContents({ ward }: { ward: string }) {
             </MoreLink>
           </>
         )}
+      </Section>
+
+      <Section icon={Box} id="ward-places" heading="立体で見る場所">
+        <WardPlaces ward={ward} />
       </Section>
 
       <WardYearsChart ward={ward} years={years} />
