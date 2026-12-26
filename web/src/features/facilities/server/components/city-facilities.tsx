@@ -1,7 +1,6 @@
 import {
   Anchor,
   ArrowDown,
-  ArrowRight,
   BriefcaseMedical,
   Building2,
   CircleParking,
@@ -28,6 +27,7 @@ import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
 import { formatMan } from "@/features/money/shared/utils/budget-view";
@@ -478,7 +478,7 @@ function FacilityLink({
           </span>
         )}
       </span>
-      <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />
+      <RowArrow />
     </Link>
   );
 }

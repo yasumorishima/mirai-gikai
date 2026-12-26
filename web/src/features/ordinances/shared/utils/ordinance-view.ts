@@ -169,3 +169,25 @@ export function searchOrdinances(
  * 「横浜市の…」「横浜市が…」「横浜市における…」は、省くと助詞から始まるので残す */
 export const shortOrdinanceName = (name: string) =>
   name.replace(/^横浜市(?!会|立|営|長|の|が(?!ん)|における)/, "");
+
+/**
+ * 年ごとの議案を、初めから見せる年と、畳む古い年に分ける（年の途中では分けない）。
+ * 畳む分が少ないときは分けない（畳んでも短くならない）
+ */
+export function splitOldYears<T extends { bills: readonly unknown[] }>(
+  /** 新しい年が先 */
+  years: readonly T[],
+  /** 初めから見せる議案の、およその数 */
+  first: number
+): { recent: T[]; old: T[] } {
+  let count = 0;
+  const cut = years.findIndex((year) => {
+    const full = count >= first;
+    count += year.bills.length;
+    return full;
+  });
+  const old = cut < 0 ? [] : years.slice(cut);
+  return old.reduce((sum, year) => sum + year.bills.length, 0) < 3
+    ? { recent: [...years], old: [] }
+    : { recent: years.slice(0, cut), old };
+}

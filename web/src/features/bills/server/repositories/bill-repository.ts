@@ -675,6 +675,8 @@ export async function findPublishedBillsByIds(
 export type BillHeadline = {
   id: string;
   title: string;
+  /** 要約の一言（まだ無ければ空） */
+  summary: string;
   status: BillStatusEnum;
   status_note: string | null;
   bill_number: string | null;
@@ -697,7 +699,7 @@ export async function findPublishedBillHeadlines(
       const { data, error } = await supabase
         .from("bills")
         .select(
-          "id, name, status, status_note, bill_number, bill_contents!inner(title)"
+          "id, name, status, status_note, bill_number, bill_contents!inner(title, summary)"
         )
         .in("id", chunk)
         .eq("publish_status", "published")
@@ -711,6 +713,7 @@ export async function findPublishedBillHeadlines(
   return pages.flat().map((row) => ({
     id: row.id,
     title: row.bill_contents[0]?.title || row.name,
+    summary: row.bill_contents[0]?.summary ?? "",
     status: row.status,
     status_note: row.status_note,
     bill_number: row.bill_number,

@@ -1,4 +1,4 @@
-import { ArrowRight, Pointer, Search } from "lucide-react";
+import { Pointer, Search } from "lucide-react";
 import Link from "next/link";
 import { FoldCard } from "@/components/fold-card";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
@@ -6,6 +6,7 @@ import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { TextLink } from "@/components/text-link";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
@@ -22,6 +23,7 @@ import { countThemes } from "@/features/council-sessions/shared/utils/theme-coun
 import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { ORDINANCES_LIST_ANCHOR, routes } from "@/lib/routes";
+import { YearStrip } from "../../client/components/year-strip";
 import {
   groupOrdinancesByYear,
   ORDINANCE_ACTIONS,
@@ -33,12 +35,14 @@ import {
 } from "../../shared/utils/ordinance-view";
 import { findOrdinances, getOrdinances } from "../loaders/get-ordinances";
 import { ACTION_ICONS } from "./action-icons";
-import { YearStrip } from "./year-strip";
 
 const SEARCH_ID = "ordinances-search";
 
 /** 年ごとに、初めに出す件数（ほかは畳む） */
 const FIRST = 8;
+
+/** 「残り」を 1 回開いたときに出す件数 */
+const STEP = 20;
 
 /** 「条例」のページの中身。市会で議案になった条例を、いちばん新しい議案の年ごとに並べる */
 export async function OrdinanceList({
@@ -159,17 +163,11 @@ export async function OrdinanceList({
             open={i === 0 || query !== ""}
           >
             <Rows ordinances={ordinances.slice(0, FIRST)} years={years} />
-            {ordinances.length > FIRST && (
-              <details id={`ordinances-${year}-more`}>
-                <summary className={FOLD_SUMMARY_CLASS}>
-                  <span className="font-bold">
-                    <Phrased text={`残りの${ordinances.length - FIRST}件`} />
-                  </span>
-                  <FoldMark />
-                </summary>
-                <Rows ordinances={ordinances.slice(FIRST)} years={years} />
-              </details>
-            )}
+            <MoreRows
+              id={`ordinances-${year}-more`}
+              ordinances={ordinances.slice(FIRST)}
+              years={years}
+            />
           </FoldCard>
         ))}
         <JumpBackLink targetId={SEARCH_ID}>探し直す</JumpBackLink>
@@ -283,6 +281,35 @@ function ActionNav({
   );
 }
 
+/** 「残りの◯件」。多いときは、開くたびに少しずつ出す（一度に出すと、終わりまでが遠い） */
+function MoreRows({
+  id,
+  ordinances,
+  years,
+}: {
+  id: string;
+  ordinances: readonly Ordinance[];
+  years: readonly number[];
+}) {
+  if (ordinances.length === 0) return null;
+  return (
+    <details id={id}>
+      <summary className={FOLD_SUMMARY_CLASS}>
+        <span className="font-bold">
+          <Phrased text={`残りの${ordinances.length}件`} />
+        </span>
+        <FoldMark />
+      </summary>
+      <Rows ordinances={ordinances.slice(0, STEP)} years={years} />
+      <MoreRows
+        id={`${id}-${STEP}`}
+        ordinances={ordinances.slice(STEP)}
+        years={years}
+      />
+    </details>
+  );
+}
+
 function Rows({
   ordinances,
   years,
@@ -307,10 +334,9 @@ function Row({
   years: readonly number[];
 }) {
   const latest = ordinance.bills[0];
-  const counts = new Map<number, number>();
-  for (const bill of ordinance.bills) {
-    counts.set(yearOf(bill), (counts.get(yearOf(bill)) ?? 0) + 1);
-  }
+  const counts = years.map(
+    (year) => ordinance.bills.filter((b) => yearOf(b) === year).length
+  );
   return (
     <div role="listitem" className="break-inside-avoid">
       <Link
@@ -328,10 +354,7 @@ function Row({
           </span>
           <YearStrip years={years} counts={counts} />
         </span>
-        <ArrowRight
-          className="size-5 shrink-0 text-primary-accent"
-          aria-hidden
-        />
+        <RowArrow />
       </Link>
     </div>
   );

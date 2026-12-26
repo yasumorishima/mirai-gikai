@@ -1,7 +1,7 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import type { BillOrdinance } from "../../../shared/utils/ordinance-history";
@@ -68,10 +68,7 @@ function Rows({ ordinances }: { ordinances: readonly BillOrdinance[] }) {
                 />
               </span>
             </span>
-            <ArrowRight
-              className="size-5 shrink-0 text-primary-accent"
-              aria-hidden
-            />
+            <RowArrow />
           </Link>
         </div>
       ))}

@@ -2,7 +2,7 @@ import "server-only";
 
 import { Children, Fragment, isValidElement, type ReactNode } from "react";
 import { groupTextRuns } from "./group-text-runs";
-import { splitPhrases } from "./split-phrases";
+import { phraseHtml } from "./phrase-html";
 
 /**
  * 日本語の文を文節の切れ目でだけ折り返す（「ありま／せん」のように語の途中で切らない）。
@@ -12,20 +12,12 @@ import { splitPhrases } from "./split-phrases";
  * 分け方の辞書が大きいので、サーバーで描く所だけで使う。
  */
 export function Phrased({ text }: { text: string }) {
-  let offset = 0;
   return (
-    <span className="[word-break:keep-all] [overflow-wrap:anywhere]">
-      {splitPhrases(text).map((phrase, i) => {
-        const key = offset;
-        offset += phrase.length;
-        return (
-          <Fragment key={key}>
-            {i > 0 && <wbr />}
-            {phrase}
-          </Fragment>
-        );
-      })}
-    </span>
+    <span
+      className="phrased"
+      // 切れ目を 1 つずつ要素にすると、同じ中身がページのデータにも大きく入り、一覧のページが何倍も重くなる
+      dangerouslySetInnerHTML={{ __html: phraseHtml(text) }}
+    />
   );
 }
 

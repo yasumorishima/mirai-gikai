@@ -1,5 +1,4 @@
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -21,8 +20,6 @@ type Props = {
   totalVotes: number;
   /** 下の一覧に出ている議案の id（1 件も出ていない会派の行は押せなくする） */
   listedIds: ReadonlySet<string>;
-  /** 議案の一覧が別のページにあるとき（押すと、そのページの一覧へ移る） */
-  away?: boolean;
 };
 
 /**
@@ -34,7 +31,6 @@ export function SessionFactionSides({
   factions,
   totalVotes,
   listedIds,
-  away = false,
 }: Props) {
   const others = factions.filter((f) => f.otherSide.length > 0);
   const same = factions.filter((f) => f.otherSide.length === 0 && f.voted > 0);
@@ -42,7 +38,6 @@ export function SessionFactionSides({
   const canPick = others.some((f) =>
     isResultListed({ bills: f.otherSide }, listedIds)
   );
-  const PickLink = away ? Link : SessionResultLink;
   return (
     <details className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 text-black md:px-6">
       <summary className={FOLD_SUMMARY_CLASS}>
@@ -57,13 +52,7 @@ export function SessionFactionSides({
         </p>
         {canPick && (
           <p className="print:hidden">
-            <Phrased
-              text={
-                away
-                  ? "会派を押すと、その議案だけの一覧のページへ移ります。"
-                  : "会派を押すと、その議案だけを下に出します。"
-              }
-            />
+            <Phrased text="会派を押すと、その議案だけを下に出します。" />
           </p>
         )}
         {/* <li> を使わない理由は session-results-summary.tsx と同じ（ふりがな） */}
@@ -71,7 +60,7 @@ export function SessionFactionSides({
           {others.map((f) => (
             <div role="listitem" key={f.name} className="break-inside-avoid">
               {isResultListed({ bills: f.otherSide }, listedIds) ? (
-                <PickLink
+                <SessionResultLink
                   href={routes.sessionBillsByFaction(slug, f.name)}
                   className={`flex min-h-12 items-center gap-2 rounded-xl px-3 py-2.5 ${PRESS_CLASS}`}
                 >
@@ -80,7 +69,7 @@ export function SessionFactionSides({
                     aria-hidden
                     className="size-5 shrink-0 text-primary-accent print:hidden"
                   />
-                </PickLink>
+                </SessionResultLink>
               ) : (
                 <div className="flex min-h-12 items-center rounded-xl border border-mirai-border px-3 py-2.5">
                   <RowBody faction={f} />

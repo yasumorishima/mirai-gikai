@@ -1,4 +1,4 @@
-import { ArrowRight, LayoutList } from "lucide-react";
+import { LayoutList } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
@@ -9,6 +9,7 @@ import {
   WORKS_PAGE,
 } from "@/components/look-pages";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { getFacilities } from "@/features/facilities/server/loaders/get-facilities";
 import { searchFacilities } from "@/features/facilities/shared/utils/facilities-view";
@@ -66,10 +67,7 @@ export async function OtherPageHits({ query }: { query: string }) {
               />
               <span className="min-w-0 flex-1 font-bold">{label}</span>
               <span className="shrink-0 text-sm">{count}件</span>
-              <ArrowRight
-                className="size-5 shrink-0 text-primary-accent"
-                aria-hidden
-              />
+              <RowArrow />
             </Link>
           </div>
         ))}

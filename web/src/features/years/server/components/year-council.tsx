@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Coins,
   Hammer,
   Landmark,
@@ -18,6 +17,7 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { KEEP_FOLDS } from "@/components/keep-folds";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { ThemeLabelText } from "@/features/bills/client/components/theme-label-text";
 import { eraYear } from "@/features/bills/shared/utils/ward-years";
 import { SessionRow } from "@/features/council-sessions/server/components/session-overview";
@@ -225,10 +225,7 @@ export function YearCouncilView({
               <Phrased text="基本的な仕事に使うお金（一般会計）の、4月から1年分です。何に使うかを図で見られます。" />
             </span>
           </span>
-          <ArrowRight
-            className="size-5 shrink-0 text-primary-accent"
-            aria-hidden
-          />
+          <RowArrow />
         </Link>
       )}
 
@@ -367,7 +364,7 @@ function NumberLink({
           <Phrased text={gist} />
         </span>
       </span>
-      <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />
+      <RowArrow />
     </Link>
   );
 }
@@ -457,10 +454,7 @@ function BillRows({ items }: { items: readonly YearItem[] }) {
               </span>
               {note && <span className="text-sm">{note}</span>}
             </span>
-            <ArrowRight
-              className="size-5 shrink-0 text-primary-accent"
-              aria-hidden
-            />
+            <RowArrow />
           </Link>
         </div>
       ))}

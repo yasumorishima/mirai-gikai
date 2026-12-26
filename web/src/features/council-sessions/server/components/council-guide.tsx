@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   CalendarClock,
   FilePen,
   Hand,
@@ -17,6 +16,7 @@ import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { getAllBillVotes } from "@/features/bills/server/loaders/get-bill-votes";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -342,7 +342,7 @@ function GuideLink({
       <IconLabel icon={icon}>
         <Phrased text={label} />
       </IconLabel>
-      <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />
+      <RowArrow />
     </Link>
   );
 }

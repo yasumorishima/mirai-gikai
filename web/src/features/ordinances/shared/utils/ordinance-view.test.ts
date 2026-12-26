@@ -9,6 +9,7 @@ import {
   pickOrdinanceAction,
   searchOrdinances,
   shortOrdinanceName,
+  splitOldYears,
 } from "./ordinance-view";
 
 const bill = (
@@ -195,5 +196,31 @@ describe("shortOrdinanceName", () => {
     expect(shortOrdinanceName("横浜市がん撲滅対策推進条例")).toBe(
       "がん撲滅対策推進条例"
     );
+  });
+});
+
+describe("splitOldYears", () => {
+  const year = (n: number, count: number) => ({
+    year: n,
+    bills: Array.from({ length: count }),
+  });
+  const split = (counts: number[], first = 6) => {
+    const { recent, old } = splitOldYears(
+      counts.map((count, i) => year(2026 - i, count)),
+      first
+    );
+    return [recent.length, old.length];
+  };
+
+  it("初めの数に届いた年までを見せ、古い年を畳む", () => {
+    expect(split([4, 3, 5, 6])).toEqual([2, 2]);
+    expect(split([10, 5])).toEqual([1, 1]);
+  });
+
+  it("畳む分が 2 件までなら、畳まない", () => {
+    expect(split([4, 3, 2])).toEqual([3, 0]);
+    expect(split([4, 3, 2, 1])).toEqual([2, 2]);
+    expect(split([1, 1])).toEqual([2, 0]);
+    expect(split([])).toEqual([0, 0]);
   });
 });

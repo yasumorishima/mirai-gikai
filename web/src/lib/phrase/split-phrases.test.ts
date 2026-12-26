@@ -48,4 +48,11 @@ describe("splitPhrases", () => {
   it("空の文は空の配列", () => {
     expect(splitPhrases("")).toEqual([]);
   });
+
+  it("数の途中では分けない（「令和1／3年」と読み違えないように）", () => {
+    const text = "期間は令和9年から令和13年までです";
+    const phrases = splitPhrases(text);
+    expect(phrases.join("")).toBe(text);
+    expect(phrases.join("|")).toContain("令和13年まで");
+  });
 });
