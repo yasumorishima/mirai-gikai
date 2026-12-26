@@ -2,28 +2,18 @@ import { Info } from "lucide-react";
 import { FoldCard } from "@/components/fold-card";
 import { FoldMemory } from "@/components/fold-memory";
 import { TextLink } from "@/components/text-link";
-import { getWards } from "@/features/bills/server/loaders/get-bill-wards";
-import wardShapes from "@/features/bills/shared/data/ward-shapes.json";
-import type { WardShape } from "@/features/bills/shared/utils/ward-map-3d";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { CityView3d } from "../../client/components/city-view-3d";
-import { toMeters, wardSpot } from "../../shared/utils/city-scene";
 import { latestBillOf, PLACES } from "../../shared/utils/places";
 import { getPlaceBills } from "../loaders/get-place-bills";
+import { getCityWards, toCityPlace } from "../utils/city-parts";
 import { PlaceBar } from "./place-bar";
 import { PlaceCredits } from "./place-credits";
-
-const SHAPES = wardShapes as WardShape[];
-const RINGS = SHAPES.flatMap(({ rings }) => rings);
 
 /** 「横浜市の全体を立体で見る」のページの中身 */
 export async function City3d() {
   const bills = await getPlaceBills(PLACES.map(latestBillOf));
-  const wards = getWards().flatMap((ward) => {
-    const shape = SHAPES.find((s) => s.ward === ward);
-    return shape ? [{ ward, ...wardSpot(shape.rings) }] : [];
-  });
   return (
     <div className="flex flex-col gap-4">
       <FoldMemory />
@@ -34,14 +24,9 @@ export async function City3d() {
         </p>
       </div>
       <CityView3d
-        rings={RINGS}
-        wards={wards}
+        wards={getCityWards()}
         places={PLACES.map((place) => ({
-          id: place.id,
-          ward: place.ward,
-          name: place.name,
-          at: toMeters(place.at),
-          yaw: place.yaw,
+          ...toCityPlace(place),
           bar: <PlaceBar place={place} bill={bills.get(latestBillOf(place))} />,
         }))}
       />
@@ -55,10 +40,10 @@ export async function City3d() {
         <div className="flex flex-col gap-3">
           <ul className="flex list-disc flex-col gap-1 pl-5 text-base leading-relaxed">
             <li>
-              パソコンでは、マウスのホイールで近づき、右のボタンを押しながら動かすと回ります。
+              パソコンでは、マウスのホイールで近づき、右のボタンを押しながら動かすと回ります。スマホでは、2本の指をひねるか、右上の「北」を押すと回ります。
             </li>
             <li>
-              建物は、1つずつを箱の形に直しています。屋根の形や細かい出っ張りはありません。
+              議案の場所に近づくと、まわりの建物が細かい形になり、地面の写真もはっきりします。ほかの所の建物は、箱の形に直したものです。
             </li>
             <li>
               離れて見るときは、大きい建物だけを出し、高さを実際より大きく（最大6倍）描いています。近づくと小さい建物も出て、もっと近づくと実際の高さになります。

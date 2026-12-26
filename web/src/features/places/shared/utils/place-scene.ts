@@ -5,21 +5,9 @@ export type Vec3 = readonly [number, number, number];
 
 /** 地面の写真の、中心から端まで（m） */
 export const GROUND_REACH = 260;
-export const TURN_STEP = 30;
-export const ZOOM_STEP = 1.3;
-
 const SCALE = 0.1;
 /** となり合う面がこれより平らなら、間に線を引かない（向きの内積） */
 const FLAT_ENOUGH = 0.9;
-/** 見下ろす角度（ラジアン） */
-const PITCH = 0.62;
-/** 縦に見える広さの半分（ラジアン） */
-const HALF_VIEW = 0.36;
-const NEAR = 10;
-const FAR = 1200;
-const NEAREST = 130;
-const FARTHEST = 620;
-
 const minus = (a: Vec3, b: Vec3): Vec3 => [
   a[0] - b[0],
   a[1] - b[1],
@@ -57,19 +45,149 @@ export const isPlaceModel = (value: unknown): value is PlaceModel => {
   return isShape(around) && isShape(place) && place.f.length > 0;
 };
 
-/** 面（位置と向き）と、角に引く線にする */
-export function buildMesh({ v, f }: PlaceShape) {
+/** つながった形（1棟ずつ）に分け、頂点ごとに、その形の番号を返す */
+function partsOf({ v, f }: PlaceShape): number[] {
+  const parent = Array.from({ length: v.length / 3 }, (_, i) => i);
+  const rootOf = (i: number) => {
+    let root = i;
+    while (parent[root] !== root) root = parent[root];
+    let at = i;
+    while (parent[at] !== root) [parent[at], at] = [root, parent[at]];
+    return root;
+  };
+  for (let i = 0; i < f.length; i += 3) {
+    parent[rootOf(f[i + 1])] = rootOf(f[i]);
+    parent[rootOf(f[i + 2])] = rootOf(f[i]);
+  }
+  return parent.map((_, i) => rootOf(i));
+}
+
+/** 頂点ごとに、その棟の真ん中を返す */
+export function middlesOf(shape: PlaceShape): (readonly [number, number])[] {
+  const { v } = shape;
+  const parts = partsOf(shape);
+  const sums = new Map<number, [number, number, number]>();
+  parts.forEach((part, i) => {
+    const sum = sums.get(part) ?? [0, 0, 0];
+    sum[0] += v[i * 3] * SCALE;
+    sum[1] += v[i * 3 + 1] * SCALE;
+    sum[2] += 1;
+    sums.set(part, sum);
+  });
+  const middles = new Map(
+    [...sums].map(([root, [x, y, n]]) => [root, [x / n, y / n] as const])
+  );
+  return parts.map((part) => middles.get(part) ?? [0, 0]);
+}
+
+type Spot = readonly [number, number];
+const crossOf = (o: Spot, a: Spot, b: Spot) =>
+  (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+
+/** 点を全部囲む、へこみの無い形（左回り） */
+function hullOf(points: readonly Spot[]): Spot[] {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = (list: readonly Spot[]) => {
+    const line: Spot[] = [];
+    for (const p of list) {
+      while (
+        line.length > 1 &&
+        crossOf(line[line.length - 2], line[line.length - 1], p) <= 0
+      ) {
+        line.pop();
+      }
+      line.push(p);
+    }
+    return line.slice(0, -1);
+  };
+  return [...half(sorted), ...half(sorted.reverse())];
+}
+
+/** 細かい形のある所を記す範囲（真ん中からの m）と、升目の数（1 辺） */
+export const COVER_REACH = 420;
+export const COVER_SIZE = 280;
+
+/**
+ * 細かい形の建物がある所を 255 にした升目（南西の角から東へ、北へ）。
+ * 箱の形は、ここに真ん中がある分だけ描かない。細かい形の無い建物は、箱のまま残る
+ */
+export function coverOf(
+  shapes: readonly { shape: PlaceShape; reach: number }[]
+) {
+  const cover = new Uint8Array(COVER_SIZE * COVER_SIZE);
+  const cell = (COVER_REACH * 2) / COVER_SIZE;
+  const cellOf = (m: number) => Math.floor((m + COVER_REACH) / cell);
+  const metersOf = (i: number) => (i + 0.5) * cell - COVER_REACH;
+  const inCover = (i: number) => i >= 0 && i < COVER_SIZE;
+  for (const { shape, reach } of shapes) {
+    const middles = middlesOf(shape);
+    const parts = new Map<number, Spot[]>();
+    partsOf(shape).forEach((part, i) => {
+      if (Math.hypot(...middles[i]) >= reach) return;
+      const points = parts.get(part) ?? [];
+      points.push([shape.v[i * 3] * SCALE, shape.v[i * 3 + 1] * SCALE]);
+      parts.set(part, points);
+    });
+    for (const [part, points] of parts) {
+      const hull = hullOf(points);
+      const [columns, rows] = [0, 1].map((k) =>
+        points.map((p) => cellOf(p[k]))
+      );
+      for (let j = Math.min(...rows); j <= Math.max(...rows); j++) {
+        for (let i = Math.min(...columns); i <= Math.max(...columns); i++) {
+          if (!inCover(i) || !inCover(j)) continue;
+          const at: Spot = [metersOf(i), metersOf(j)];
+          const inside = hull.every(
+            (p, k) => crossOf(p, hull[(k + 1) % hull.length], at) >= 0
+          );
+          if (inside) cover[j * COVER_SIZE + i] = 255;
+        }
+      }
+      // 升目より小さい建物も落とさない
+      const [i, j] = middles[part].map(cellOf);
+      if (inCover(i) && inCover(j)) cover[j * COVER_SIZE + i] = 255;
+    }
+  }
+  return cover;
+}
+
+/** 坂の下の側が浮かないように、足元を埋める深さ（m） */
+const FOOT = 6;
+
+/**
+ * 面（位置と向き）と、角に引く線にする。
+ * groundAt を渡すと、1棟ずつ（輪は頂点ごとに）その所の地面の高さに置き、reach より外の棟は除く
+ */
+export function buildMesh(
+  shape: PlaceShape,
+  {
+    groundAt = () => 0,
+    reach = Number.POSITIVE_INFINITY,
+    drape = false,
+  }: {
+    groundAt?: (x: number, y: number) => number;
+    reach?: number;
+    drape?: boolean;
+  } = {}
+) {
+  const { v } = shape;
+  const middles = middlesOf(shape);
+  const f = shape.f.filter((_, i) => {
+    const [x, y] = middles[shape.f[i - (i % 3)]];
+    return Math.hypot(x, y) < reach;
+  });
   const points = new Float32Array(f.length * 3);
   const normals = new Float32Array(f.length * 3);
   const edges = new Map<
     string,
     { from: number; to: number; normal: Vec3; flat: boolean }
   >();
-  const at = (i: number): Vec3 => [
-    v[i * 3] * SCALE,
-    v[i * 3 + 1] * SCALE,
-    v[i * 3 + 2] * SCALE,
-  ];
+  const at = (i: number): Vec3 => {
+    const [x, y, z] = [0, 1, 2].map((k) => v[i * 3 + k] * SCALE);
+    if (drape) return [x, y, z + groundAt(x, y)];
+    const foot = Number.isFinite(reach) && z < 0.3 ? -FOOT : 0;
+    return [x, y, z + foot + groundAt(...middles[i])];
+  };
   for (let i = 0; i < f.length; i += 3) {
     const corners = [f[i], f[i + 1], f[i + 2]];
     const [a, b, c] = corners.map(at);
@@ -90,63 +208,6 @@ export function buildMesh({ v, f }: PlaceShape) {
     .filter((edge) => !edge.flat)
     .flatMap(({ from, to }) => [...at(from), ...at(to)]);
   return { points, normals, lines: new Float32Array(lines) };
-}
-
-/** いちばん高い所（札を立てる所） */
-export function topOf({ v }: PlaceShape): Vec3 {
-  let top: Vec3 = [0, 0, 0];
-  for (let i = 0; i < v.length; i += 3) {
-    if (v[i + 2] * SCALE > top[2]) {
-      top = [v[i] * SCALE, v[i + 1] * SCALE, v[i + 2] * SCALE];
-    }
-  }
-  return top;
-}
-
-export type PlaceView = { yaw: number; distance: number };
-
-/** 高い建物は、上まで入るように離れて見る */
-export const firstDistance = (top: Vec3) => (top[2] > 60 ? 430 : 300);
-
-/** 見つめる高さ。高い建物に近づいたら、上のほうが枠から出ないように見上げる */
-export const lookHeight = (top: Vec3, distance: number) =>
-  Math.max(Math.min(top[2] * 0.45, 45), top[2] - distance * 0.24);
-
-export const zoomed = (distance: number, by: number) =>
-  Math.min(FARTHEST, Math.max(NEAREST, distance * by));
-
-/** 見る向きと離れ方から、画面に写すための行列（列が先） */
-export function viewMatrix(
-  { yaw, distance }: PlaceView,
-  top: Vec3,
-  aspect: number
-): Float32Array {
-  const turn = (yaw * Math.PI) / 180;
-  const [cy, sy] = [Math.cos(turn), Math.sin(turn)];
-  const [cp, sp] = [Math.cos(PITCH), Math.sin(PITCH)];
-  const right: Vec3 = [cy, sy, 0];
-  const up: Vec3 = [-sy * sp, cy * sp, cp];
-  const back: Vec3 = [sy * cp, -cy * cp, sp];
-  const eye: Vec3 = [
-    top[0] * 0.6 + back[0] * distance,
-    top[1] * 0.6 + back[1] * distance,
-    lookHeight(top, distance) + back[2] * distance,
-  ];
-  const f = 1 / Math.tan(HALF_VIEW);
-  const depth = (FAR + NEAR) / (NEAR - FAR);
-  const move = [-dot(right, eye), -dot(up, eye), -dot(back, eye)];
-  return new Float32Array([
-    ...[0, 1, 2].flatMap((i) => [
-      (f / aspect) * right[i],
-      f * up[i],
-      depth * back[i],
-      -back[i],
-    ]),
-    (f / aspect) * move[0],
-    f * move[1],
-    depth * move[2] + (2 * FAR * NEAR) / (NEAR - FAR),
-    -move[2],
-  ]);
 }
 
 /** 画面の左上からの割合（0〜1） */

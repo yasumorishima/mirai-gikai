@@ -18,12 +18,16 @@ const MAP_CENTER = { x: 2285.5, y: 279 };
 const HEAD_BYTES = 24;
 const TILE_BYTES = 8;
 
-export const NEAREST = 700;
+export const NEAREST = 220;
 export const FARTHEST = 60000;
 /** これより近づいたら、小さい建物も読む（m） */
 export const DETAIL_DISTANCE = 6500;
 /** 小さい建物まで描く升目の数。端末が重くならないように、見ている所に近いものだけ */
 export const DETAIL_TILES = 14;
+/** これより近づいたら、議案の場所のまわりを細かい形と写真に替える（m） */
+export const CLOSE_DISTANCE = 2500;
+/** 細かい形に替える範囲（場所の真ん中からの m） */
+export const CLOSE_REACH = 235;
 /** 縦に見える広さの半分（ラジアン） */
 const HALF_VIEW = 0.36;
 
@@ -144,17 +148,30 @@ export const heightScale = (distance: number) => 1 + farness(distance) * 5;
 /** 見下ろす角度（ラジアン）。離れるほど、少し真上に近づける */
 export const pitchOf = (distance: number) => 0.6 + farness(distance) * 0.12;
 
-export const clampView = (view: CityView): CityView => ({
-  x: Math.min(14100, Math.max(-9530, view.x)),
-  y: Math.min(15820, Math.max(-15260, view.y)),
-  distance: Math.min(FARTHEST, Math.max(NEAREST, view.distance)),
-  yaw: view.yaw,
-});
+/** 市の全体を見るときの、まん中 */
+const WHOLE_CENTER = { x: MAP_CENTER.x, y: MAP_CENTER.y - 1500 };
+/** まん中から動かせる幅（m） */
+const ROOM = { x: 11815, y: 15530 };
+
+/** 見られる範囲に収める。離れるほどまん中に寄せ、縮めきると市の全体がまん中に来る */
+export function clampView(view: CityView, nearest = NEAREST): CityView {
+  const distance = Math.min(FARTHEST, Math.max(nearest, view.distance));
+  const free = Math.min(1, Math.max(0.1, (38000 - distance) / 24000));
+  const near = (v: number, middle: number, room: number) =>
+    Math.min(middle + room, Math.max(middle - room, v));
+  // 近くでは市の端まで、遠くでは市のまん中だけ
+  const middle = { x: MAP_CENTER.x, y: MAP_CENTER.y - 1500 * (1 - free) };
+  return {
+    x: near(view.x, middle.x, ROOM.x * free),
+    y: near(view.y, middle.y, ROOM.y * free),
+    distance,
+    yaw: view.yaw,
+  };
+}
 
 /** 市の全体が入る見方。枠が細いほど離れる */
 export const wholeCity = (aspect: number): CityView => ({
-  x: MAP_CENTER.x,
-  y: MAP_CENTER.y - 1500,
+  ...WHOLE_CENTER,
   distance: Math.min(FARTHEST, Math.max(33000, 34500 / Math.min(aspect, 1))),
   yaw: 0,
 });
@@ -178,7 +195,8 @@ function axesOf({ yaw, distance }: CityView) {
  */
 export function cityMatrix(view: CityView, look: number, aspect: number) {
   const { right, up, back } = axesOf(view);
-  const near = view.distance * 0.2;
+  // 近くでは、手前の高い建物が切れないように、すぐ前から描く
+  const near = view.distance * (view.distance < 3000 ? 0.05 : 0.2);
   const far = view.distance * 3;
   const f = 1 / Math.tan(HALF_VIEW);
   const depth = (far + near) / (near - far);
@@ -233,6 +251,57 @@ export function follow(
     x: view.x + grabbed.x - under.x,
     y: view.y + grabbed.y - under.y,
   });
+}
+
+/** 見ている所にいちばん近い、細かく見せる場所 */
+export function closeSpot<T extends Meters>(
+  spots: readonly T[],
+  view: CityView
+): T | undefined {
+  if (view.distance > CLOSE_DISTANCE) return undefined;
+  const away = ({ x, y }: Meters) => Math.hypot(x - view.x, y - view.y);
+  const [nearest] = [...spots].sort((a, b) => away(a) - away(b));
+  return nearest && away(nearest) < view.distance + CLOSE_REACH
+    ? nearest
+    : undefined;
+}
+
+/** そこで、いちばん近づける離れ方。高い塔は、上と札が枠に残る所まで */
+export function nearestAt(
+  spots: readonly { pin: Meters; top: number }[],
+  { x, y }: Meters
+) {
+  const tops = spots
+    .filter(({ pin }) => Math.hypot(pin.x - x, pin.y - y) < 150)
+    .map(({ top }) => top * 4);
+  return Math.max(NEAREST, ...tops);
+}
+
+/** 起伏に沿わせる、四角い敷物（真ん中からの m と、地面の高さ） */
+export function buildPatch(
+  ground: CityModel["ground"],
+  center: Meters,
+  reach: number
+) {
+  const parts = 26;
+  const step = (reach * 2) / parts;
+  const at = (i: number, j: number): Vec3 => {
+    const [x, y] = [i * step - reach, j * step - reach];
+    return [x, y, groundHeight(ground, { x: center.x + x, y: center.y + y })];
+  };
+  const points: number[] = [];
+  for (let j = 0; j < parts; j++) {
+    for (let i = 0; i < parts; i++) {
+      const [a, b, c, d] = [
+        at(i, j),
+        at(i + 1, j),
+        at(i + 1, j + 1),
+        at(i, j + 1),
+      ];
+      points.push(...a, ...b, ...c, ...a, ...c, ...d);
+    }
+  }
+  return new Float32Array(points);
 }
 
 /** 画面の外でも、背の高い建物の先が見えるかもしれない幅（m） */

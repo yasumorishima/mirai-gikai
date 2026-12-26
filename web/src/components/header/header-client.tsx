@@ -91,7 +91,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
                   key={link.href}
                   href={link.href}
                   aria-current={current ? "page" : undefined}
-                  className={`flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm font-bold ${
+                  className={`${link.wideOnly ? "hidden @min-[82rem]:flex" : "flex"} min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm font-bold ${
                     current ? PRESS_SELECTED_CLASS : PRESS_CLASS
                   }`}
                 >

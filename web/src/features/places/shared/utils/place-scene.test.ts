@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   buildMesh,
-  firstDistance,
+  COVER_REACH,
+  COVER_SIZE,
+  coverOf,
   isPlaceModel,
+  middlesOf,
   seenFrom,
-  topOf,
   toRgb,
-  toScreen,
-  viewMatrix,
-  zoomed,
 } from "./place-scene";
 
 /** 10m 四方の平らな屋根（高さ 5m）と、南の壁 */
@@ -32,6 +31,53 @@ describe("buildMesh", () => {
   });
 });
 
+/** 離れた 2 枚の三角形。2 枚目は東へ 100m */
+const two = {
+  v: [0, 0, 0, 30, 0, 0, 0, 30, 60, 1000, 0, 0, 1030, 0, 0, 1000, 30, 60],
+  f: [0, 1, 2, 3, 4, 5],
+};
+
+describe("middlesOf", () => {
+  it("つながった形ごとの真ん中を返す", () => {
+    const middles = middlesOf(two);
+    expect(middles[0]).toEqual(middles[2]);
+    expect(middles[0][0]).toBeCloseTo(1);
+    expect(middles[4][0]).toBeCloseTo(101);
+  });
+});
+
+describe("buildMesh（地面に置く）", () => {
+  const groundAt = (x: number) => (x > 50 ? 20 : 10);
+  it("棟ごとに地面の高さに置き、足元を埋める", () => {
+    const { points } = buildMesh(two, { groundAt, reach: 1000 });
+    expect([points[2], points[8], points[11], points[17]]).toEqual([
+      4, 16, 14, 26,
+    ]);
+  });
+  it("範囲の外の棟は除く", () => {
+    expect(buildMesh(two, { groundAt, reach: 50 }).points).toHaveLength(9);
+  });
+  it("輪は、頂点ごとに地面に沿わせる", () => {
+    const { points } = buildMesh(two, { groundAt, drape: true });
+    expect([points[2], points[11]]).toEqual([10, 20]);
+  });
+});
+
+describe("coverOf", () => {
+  const at = (cover: Uint8Array, x: number, y: number) => {
+    const cell = (m: number) =>
+      Math.floor(((m + COVER_REACH) / (COVER_REACH * 2)) * COVER_SIZE);
+    return cover[cell(y) * COVER_SIZE + cell(x)];
+  };
+  it("建物のある所だけに印を付け、範囲の外の棟は除く", () => {
+    const cover = coverOf([{ shape: two, reach: 1000 }]);
+    expect([at(cover, 1, 1), at(cover, 101, 1), at(cover, 50, 0)]).toEqual([
+      255, 255, 0,
+    ]);
+    expect(at(coverOf([{ shape: two, reach: 50 }]), 101, 1)).toBe(0);
+  });
+});
+
 describe("isPlaceModel", () => {
   it("形のデータだけを受け付ける", () => {
     expect(isPlaceModel({ around: shape, place: shape })).toBe(true);
@@ -40,47 +86,6 @@ describe("isPlaceModel", () => {
     );
     expect(isPlaceModel({ around: shape })).toBe(false);
     expect(isPlaceModel(null)).toBe(false);
-  });
-});
-
-describe("topOf / firstDistance / zoomed", () => {
-  it("いちばん高い所と、離れ方", () => {
-    expect(topOf(shape)).toEqual([0, 0, 5]);
-    expect(firstDistance([0, 0, 100])).toBeGreaterThan(
-      firstDistance([0, 0, 10])
-    );
-    expect(zoomed(300, 0.01)).toBe(130);
-    expect(zoomed(300, 100)).toBe(620);
-  });
-});
-
-describe("viewMatrix / toScreen", () => {
-  const top = [0, 0, 0] as const;
-  it("見ている所が画面のまん中に来る", () => {
-    const at = toScreen(viewMatrix({ yaw: 40, distance: 300 }, top, 1), top);
-    expect(at.x).toBeCloseTo(0.5);
-    expect(at.y).toBeCloseTo(0.5);
-  });
-
-  it("南から見ると、東が右、北が上（奥）", () => {
-    const matrix = viewMatrix({ yaw: 0, distance: 300 }, top, 1);
-    expect(toScreen(matrix, [50, 0, 0]).x).toBeGreaterThan(0.5);
-    expect(toScreen(matrix, [0, 50, 0]).y).toBeLessThan(0.5);
-  });
-
-  it("東から見ると、北が右", () => {
-    const matrix = viewMatrix({ yaw: 90, distance: 300 }, top, 1);
-    expect(toScreen(matrix, [0, 50, 0]).x).toBeGreaterThan(0.5);
-  });
-});
-
-describe("lookHeight", () => {
-  it("高い塔に、どの向きからいちばん近づいても、先が枠に入る", () => {
-    const tower = [10, 5, 103] as const;
-    for (let yaw = 0; yaw < 360; yaw += 30) {
-      const matrix = viewMatrix({ yaw, distance: zoomed(1, 1) }, tower, 1);
-      expect(toScreen(matrix, tower).y).toBeGreaterThan(0.12);
-    }
   });
 });
 

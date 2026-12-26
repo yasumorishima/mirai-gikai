@@ -2,15 +2,18 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   between,
+  buildPatch,
   type CityView,
   cityMatrix,
   clampView,
+  closeSpot,
   FARTHEST,
   follow,
   groundHeight,
   groundUnder,
   heightScale,
   NEAREST,
+  nearestAt,
   project,
   readCity,
   tilesInView,
@@ -93,7 +96,10 @@ describe("見方", () => {
   });
   it("近すぎ・遠すぎ・市の外には行かない", () => {
     const far = clampView({ x: 1e6, y: -1e6, distance: 1e9, yaw: 0 });
-    expect(far).toMatchObject({ x: 14100, y: -15260, distance: FARTHEST });
+    expect(far.distance).toBe(FARTHEST);
+    const edge = clampView({ x: 1e6, y: -1e6, distance: 2000, yaw: 0 });
+    expect(edge.x).toBeCloseTo(14100, -1);
+    expect(edge.y).toBeCloseTo(-15251, -1);
     expect(clampView({ ...view, distance: 1 }).distance).toBe(NEAREST);
   });
   it("画面の真ん中の地面は、見ている所", () => {
@@ -158,5 +164,53 @@ describe("withoutOverlap", () => {
       label(0),
       label(20),
     ]);
+  });
+});
+
+describe("closeSpot", () => {
+  const spots = [
+    { id: "a", x: 0, y: 0 },
+    { id: "b", x: 1000, y: 0 },
+  ];
+  const view = { x: 700, y: 0, distance: 400, yaw: 0 };
+  it("近づいたときだけ、いちばん近い場所を返す", () => {
+    expect(closeSpot(spots, view)?.id).toBe("b");
+    expect(closeSpot(spots, { ...view, distance: 9000 })).toBeUndefined();
+    expect(closeSpot(spots, { ...view, x: 5000 })).toBeUndefined();
+  });
+});
+
+describe("buildPatch", () => {
+  it("真ん中から同じ広さで、地面の高さに沿う", () => {
+    const ground = {
+      columns: 2,
+      rows: 2,
+      x: -500,
+      y: -500,
+      cell: 1000,
+      heights: new Uint8Array([0, 100, 0, 100]),
+    };
+    const points = buildPatch(ground, { x: 0, y: 0 }, 260);
+    expect([...points.slice(0, 3)].map(Math.round)).toEqual([-260, -260, 24]);
+    expect(Math.max(...points)).toBeCloseTo(260);
+  });
+});
+
+describe("clampView（縮めたとき）", () => {
+  it("縮めきると、どこを見ていても市のまん中の近くに寄る", () => {
+    const whole = wholeCity(0.8);
+    const far = clampView({ ...whole, x: 14000, y: 15000 });
+    expect(Math.abs(far.x - whole.x)).toBeLessThan(1500);
+    expect(Math.abs(far.y - whole.y)).toBeLessThan(1900);
+    const near = clampView({ x: 14000, y: 15000, distance: 3000, yaw: 0 });
+    expect([near.x, near.y]).toEqual([14000, 15000]);
+  });
+});
+
+describe("nearestAt", () => {
+  it("高い塔のそばだけ、離れて止まる", () => {
+    const tower = { pin: { x: 0, y: 0 }, top: 100 };
+    expect(nearestAt([tower], { x: 10, y: 0 })).toBeCloseTo(400);
+    expect(nearestAt([tower], { x: 500, y: 0 })).toBe(NEAREST);
   });
 });
