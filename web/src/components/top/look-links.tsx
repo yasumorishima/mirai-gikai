@@ -1,26 +1,41 @@
 import { Eye } from "lucide-react";
 import Link from "next/link";
+import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { LOOK_GROUPS } from "@/components/look-pages";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 
-/** 図や一覧で市会を見るページへの入口（トップ用）。知りたいことで分けて並べる */
+/** 図や一覧で市会を見るページへの入口（トップ用）。知りたいことで分け、畳んでおく */
 export function LookLinks() {
   return (
     <nav
       aria-labelledby="look-links-heading"
-      className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
+      className="flex flex-col rounded-2xl border border-mirai-panel bg-white px-4 pt-4 pb-1"
     >
       <h2 id="look-links-heading" className="text-base font-bold">
         <IconLabel icon={Eye}>見て分かる市会</IconLabel>
       </h2>
-      {LOOK_GROUPS.map(({ heading, pages }) => (
-        <section key={heading} className="flex flex-col gap-2">
-          <h3 className="text-sm font-bold">{heading}</h3>
+      {LOOK_GROUPS.map(({ id, heading, gist, icon, pages }) => (
+        <details
+          key={id}
+          id={id}
+          className="border-b border-mirai-border last:border-b-0"
+        >
+          <summary className={`${FOLD_SUMMARY_GIST_CLASS} px-0`}>
+            <h3 className="text-base font-bold">
+              <IconLabel icon={icon}>{heading}</IconLabel>
+            </h3>
+            <span className="row-span-2">
+              <FoldMark />
+            </span>
+            <span className="text-sm text-mirai-text">
+              <Phrased text={gist} />
+            </span>
+          </summary>
           <div
             role="list"
-            className="grid grid-cols-2 gap-2 md:grid-cols-3 big-text:grid-cols-1 large-font:max-[359px]:grid-cols-1"
+            className="grid grid-cols-2 gap-2 pb-4 md:grid-cols-3 big-text:grid-cols-1 large-font:max-[359px]:grid-cols-1"
           >
             {pages.map(({ href, label, gist, icon: Icon }) => (
               <div
@@ -48,7 +63,7 @@ export function LookLinks() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       ))}
     </nav>
   );
