@@ -132,7 +132,9 @@ export function CityWorks({
         <p className="leading-relaxed">
           <Phrased text="学校の建て替えや道路づくりなど、市会で契約を決めた大きな工事です。いまの金額と、いつまでの工事かが分かります。" />
         </p>
-        <TextLink href={routes.places()}>立体で見られる建物の一覧</TextLink>
+        <TextLink href={routes.places()}>
+          立体で見られる建物と工事の一覧
+        </TextLink>
       </div>
 
       <section

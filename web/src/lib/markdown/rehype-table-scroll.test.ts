@@ -184,3 +184,37 @@ describe("rehypeTableScroll", () => {
     expect(classes[7]).toEqual(["min-w-[8.5em]", "print:min-w-0"]);
   });
 });
+
+describe("空の見出し", () => {
+  const heads = (rows: string[][]) => {
+    const root: Root = { type: "root", children: [table(rows)] };
+    rehypeTableScroll()(root);
+    return cellText({
+      type: "element",
+      tagName: "div",
+      properties: {},
+      children: root.children as Element[],
+    });
+  };
+  it("番号の列は「番号」、ほかは「項目」。書いてある見出しは変えない", () => {
+    expect(
+      heads([
+        ["", "会社"],
+        ["1（代表者）", "A"],
+        ["2", "B"],
+      ])
+    ).toBe("番号会社1（代表者）A2B");
+    expect(
+      heads([
+        ["", "金額"],
+        ["変える前", "5円"],
+      ])
+    ).toBe("項目金額変える前5円");
+    expect(
+      heads([
+        ["名前", "金額"],
+        ["", "5円"],
+      ])
+    ).toBe("名前金額5円");
+  });
+});

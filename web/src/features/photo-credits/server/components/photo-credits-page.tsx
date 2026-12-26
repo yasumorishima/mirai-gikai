@@ -84,7 +84,7 @@ export function PhotoCreditsPage() {
         </section>
 
         <section className="space-y-4">
-          <LegalSectionTitle>市の建物の立体の絵</LegalSectionTitle>
+          <LegalSectionTitle>市の建物と工事の立体の絵</LegalSectionTitle>
           <LegalParagraph>
             トップの大きな絵と、議案のページや一覧に出している立体の絵です。トップの絵は、中区のマリンタワーのまわりです。
           </LegalParagraph>

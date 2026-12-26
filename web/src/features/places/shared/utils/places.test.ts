@@ -38,6 +38,19 @@ describe("PLACES", () => {
   });
 });
 
+describe("青い輪", () => {
+  it("建物を決められない所だけ、同じ形の輪で示す", () => {
+    const corners = (id: string) => {
+      const model = JSON.parse(readFileSync(file(`${id}.json`), "utf8"));
+      return model.place.v.length / 3;
+    };
+    // 輪は 48 に分けた 4 つの角と、札の柱の 8 つの角
+    const rings = PLACES.filter((p) => corners(p.id) === 48 * 4 + 8);
+    const spots = PLACES.filter((p) => p.shape === "spot");
+    expect(rings.map((p) => p.id)).toEqual(spots.map((p) => p.id));
+  });
+});
+
 describe("groupPlaces", () => {
   it("種類ごとに分け、中は区の順。1 か所も落とさない", () => {
     const wards = ["中区", "西区"];

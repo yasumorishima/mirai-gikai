@@ -192,7 +192,7 @@ export const routes = {
     `/works?ward=${encodeURIComponent(ward)}` as const,
   /** 「市の工事」の中の、その契約の行 */
   workOfBill: (billId: string) => `/works#${workAnchor(billId)}` as const,
-  /** 立体で見られる市の建物 */
+  /** 立体で見られる市の建物と工事 */
   places: () => "/places" as const,
   /** 議案のページの「まわりを、立体で見る」の欄 */
   placeOfBill: (billId: string) => `/bills/${billId}#${PLACE_ANCHOR}` as const,

@@ -74,8 +74,8 @@ export const WORKS_PAGE: LookPage = {
 };
 const PLACES_PAGE: LookPage = {
   href: routes.places(),
-  label: "立体で見る市の建物",
-  gist: "学校やホールとそのまわり",
+  label: "立体で見る市の建物と工事",
+  gist: "学校や橋とそのまわり",
   icon: Box,
 };
 export const FACILITIES_PAGE: LookPage = {
