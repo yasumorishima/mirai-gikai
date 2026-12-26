@@ -14,8 +14,8 @@ export function scheduleSessionAnchor(slug: string) {
 /** 日程のページの「本会議を見るには」の見出しの id */
 export const WATCH_COUNCIL_ANCHOR = "watch-council-heading";
 
-/** 探すページの、年ごとの棒の欄の id */
-export const YEAR_BARS_ANCHOR = "year-bars";
+/** 探すページの「しぼる」の欄の id */
+export const BILL_FILTERS_ANCHOR = "bill-filters";
 
 /** 「市の工事」の一覧の、その契約の行の id */
 export const workAnchor = (billId: string) => `work-${billId}` as const;
@@ -34,8 +34,28 @@ export function plenaryCalendarPath(slug: string) {
   return `/schedule/calendar.ics?session=${encodeURIComponent(slug)}`;
 }
 
-/** 探すページで、何で探しているか（住所の ? の名前） */
-type SearchKey = "q" | "tag" | "ward" | "kind";
+/** 探すページの条件（住所の ? の名前。この順に並べる） */
+type SearchConditions = {
+  q?: string;
+  tag?: string;
+  ward?: string;
+  kind?: string;
+  result?: string;
+  /** 西暦 */
+  year?: number;
+};
+
+/** 条件を ? のあとの文字にする。条件が無ければ空 */
+function searchQuery(
+  { q, tag, ward, kind, result, year }: SearchConditions,
+  more: { page?: number; all?: number } = {}
+): string {
+  const query = Object.entries({ q, tag, ward, kind, result, year, ...more })
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+    .join("&");
+  return query && `?${query}`;
+}
 
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
@@ -114,23 +134,25 @@ export const routes = {
   /** その種類の議案（請願・予算・賛否が分かれた議案など） */
   searchByKind: (kind: string) =>
     `/search?kind=${encodeURIComponent(kind)}` as const,
-  /** 言葉・テーマ・区で探した議案を年で絞る（年の棒とその下の結果が見える所へ飛ぶ） */
-  searchByYear: (key: SearchKey, value: string, year?: number) =>
-    `/search?${key}=${encodeURIComponent(value)}${
-      year ? `&year=${year}` : ""
-    }#${YEAR_BARS_ANCHOR}` as const,
+  /** 条件（言葉・テーマ・区・種類・結果・年）の全部に合う議案 */
+  searchBy: (conditions: SearchConditions) =>
+    `/search${searchQuery(conditions)}` as "/search" | `/search?${string}`,
+  /** 条件を変えた結果（「しぼる」の欄と、その下の結果が見える所へ飛ぶ） */
+  searchFiltered: (conditions: SearchConditions) =>
+    (searchQuery(conditions)
+      ? `/search${searchQuery(conditions)}#${BILL_FILTERS_ANCHOR}`
+      : "/search") as "/search" | `/search?${string}`,
   /** 探した結果のそのページ（結果の先頭へ飛ぶ） */
   searchPage: (
-    key: SearchKey,
-    value: string,
+    conditions: SearchConditions,
     page: number,
-    year?: number,
     /** 1 ページ目で、畳んである続きも開いて出す */
     all = false
   ) =>
-    `/search?${key}=${encodeURIComponent(value)}${year ? `&year=${year}` : ""}${
-      page > 1 ? `&page=${page}` : ""
-    }${all ? "&all=1" : ""}#results` as const,
+    `/search${searchQuery(conditions, {
+      page: page > 1 ? page : undefined,
+      all: all ? 1 : undefined,
+    })}#results` as `/search${string}`,
 
   // ── その他 ────────────────────────────────────────
   /** これから変わること（議案の始まる日の一覧） */

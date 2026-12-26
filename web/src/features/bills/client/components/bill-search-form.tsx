@@ -1,8 +1,8 @@
-import Form from "next/form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import { SEARCH_QUERY_MAX_LENGTH } from "../../shared/utils/search-query";
+import { SearchForm } from "./filter-link";
 
 const EXAMPLE_WORDS = ["保育", "道路", "公園"];
 
@@ -17,15 +17,20 @@ const EXAMPLE_WORDS = ["保育", "道路", "公園"];
  */
 export function BillSearchForm({
   defaultValue = "",
+  keep = {},
 }: {
   defaultValue?: string;
+  /** 言葉のほかに付いている条件（探したあとも付けたままにする） */
+  keep?: Readonly<Record<string, string | number | undefined>>;
 }) {
+  // 例は新しく探し直すリンクなので、ほかの条件が付いているときは出さない（条件が消えてしまう）
+  const fresh = !Object.values(keep).some(Boolean);
   return (
-    <Form
-      action={routes.search()}
-      role="search"
-      className="flex flex-col gap-1.5"
-    >
+    <SearchForm defaultValue={defaultValue} className="flex flex-col gap-1.5">
+      {Object.entries(keep).map(
+        ([name, value]) =>
+          value && <input key={name} type="hidden" name={name} value={value} />
+      )}
       <label htmlFor="bill-search-q" className="sr-only">
         議案を言葉で探す
       </label>
@@ -48,18 +53,20 @@ export function BillSearchForm({
           探す
         </Button>
       </div>
-      <div className="flex flex-wrap items-center gap-x-1 px-4 text-sm">
-        <span>例の言葉で探す：</span>
-        {EXAMPLE_WORDS.map((word) => (
-          <Link
-            key={word}
-            href={routes.searchByWord(word)}
-            className="inline-flex min-h-11 items-center px-2 font-bold text-primary-accent underline underline-offset-4"
-          >
-            {word}
-          </Link>
-        ))}
-      </div>
-    </Form>
+      {fresh && (
+        <div className="flex flex-wrap items-center gap-x-1 px-4 text-sm">
+          <span>例の言葉で探す：</span>
+          {EXAMPLE_WORDS.map((word) => (
+            <Link
+              key={word}
+              href={routes.searchByWord(word)}
+              className="inline-flex min-h-11 items-center px-2 font-bold text-primary-accent underline underline-offset-4"
+            >
+              {word}
+            </Link>
+          ))}
+        </div>
+      )}
+    </SearchForm>
   );
 }

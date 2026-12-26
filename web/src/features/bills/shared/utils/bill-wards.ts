@@ -14,13 +14,6 @@ export function findWard(
   return wards.find((w) => w === v);
 }
 
-/** その区に場所がある議案の id（並びは id の順。表示の並びは呼び出し側で決める） */
-export function billIdsInWard(billWards: BillWards, ward: string): string[] {
-  return Object.keys(billWards)
-    .filter((id) => billWards[id].includes(ward))
-    .sort();
-}
-
 /** 区ごとの議案の数（区の並びは市の並びの順のまま。0 件の区も入れる） */
 export function countBillsByWard(
   billWards: BillWards,

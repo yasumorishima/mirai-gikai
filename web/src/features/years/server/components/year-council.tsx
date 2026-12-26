@@ -161,7 +161,7 @@ export function YearCouncilView({
         about="条例は、市のきまりです。一部だけを直す議案は、ここには入れていません。"
         groups={summary.rules}
         more={{
-          href: routes.searchByYear("kind", "ordinance", year),
+          href: routes.searchFiltered({ kind: "ordinance", year }),
           label: `${name}の条例の議案を全部見る`,
         }}
       />
@@ -311,7 +311,7 @@ function Numbers({
         </div>
         {petitions > 0 && (
           <NumberLink
-            href={routes.searchByYear("kind", "petition", year)}
+            href={routes.searchFiltered({ kind: "petition", year })}
             label="請願（市民などからのお願い）"
             count={petitions}
             gist={petitionResults}
@@ -319,7 +319,7 @@ function Numbers({
         )}
         {split > 0 && (
           <NumberLink
-            href={routes.searchByYear("kind", "split", year)}
+            href={routes.searchFiltered({ result: "split", year })}
             label="賛否が分かれた議案"
             count={split}
             gist={

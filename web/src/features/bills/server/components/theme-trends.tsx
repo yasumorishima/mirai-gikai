@@ -92,7 +92,12 @@ function ThemeTrendCard({ trend, max }: { trend: ThemeTrend; max: number }) {
           >
             {y.count > 0 ? (
               <Link
-                href={routes.searchByYear("tag", trend.id, y.year) as Route}
+                href={
+                  routes.searchFiltered({
+                    tag: trend.id,
+                    year: y.year,
+                  }) as Route
+                }
                 className="flex w-full flex-col overflow-hidden rounded-lg border border-mirai-press-border bg-mirai-press pt-1 transition-colors hover:bg-mirai-press-hover"
               >
                 <span className="sr-only">{text}</span>

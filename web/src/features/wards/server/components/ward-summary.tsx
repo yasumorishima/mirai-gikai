@@ -27,7 +27,7 @@ import {
 } from "@/features/bills/server/loaders/get-bill-wards";
 import { getWardThemes } from "@/features/bills/server/loaders/get-ward-themes";
 import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
-import { listPublishedBillsByWard } from "@/features/bills/server/loaders/search-published-bills";
+import { findBills } from "@/features/bills/server/loaders/search-published-bills";
 import wardShapes from "@/features/bills/shared/data/ward-shapes.json";
 import { formatWardPlace } from "@/features/bills/shared/utils/bill-wards";
 import {
@@ -167,7 +167,7 @@ async function WardContents({ ward }: { ward: string }) {
   const today = todayInJapan();
   const billWards = getAllBillWards();
   const [bills, themes, wardYears] = await Promise.all([
-    listPublishedBillsByWard(ward, 1),
+    findBills({ ward }, 1),
     getWardThemes(ward),
     getWardYears(),
   ]);
@@ -224,9 +224,7 @@ async function WardContents({ ward }: { ward: string }) {
       <ResultThemesNav
         heading="この区の議案のテーマ"
         themes={themes}
-        hrefOf={(id) =>
-          `${routes.searchByWard(ward)}${id ? `&theme=${id}` : ""}`
-        }
+        hrefOf={(id) => routes.searchFiltered({ ward, tag: id })}
       />
 
       <Section
@@ -339,7 +337,7 @@ function WardYearsChart({
           <div role="listitem" key={y.year} className="flex min-w-7 flex-1">
             {y.count > 0 ? (
               <Link
-                href={routes.searchByYear("ward", ward, y.year) as Route}
+                href={routes.searchFiltered({ ward, year: y.year }) as Route}
                 className={`flex w-full flex-col overflow-hidden rounded-lg pt-1 ${PRESS_CLASS}`}
               >
                 <YearBar {...y} max={max} short />

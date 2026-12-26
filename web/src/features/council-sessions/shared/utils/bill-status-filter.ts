@@ -2,6 +2,7 @@ import type {
   BillWithContent,
   ComingSoonBill,
 } from "@/features/bills/shared/types";
+import { resultGroupOf } from "@/features/bills/shared/utils/bill-filters";
 
 /** 会期の議案一覧の、結果での絞り込み */
 export type StatusFilterType =
@@ -12,27 +13,6 @@ export type StatusFilterType =
   | "opposed"
   | "other";
 
-type ResultGroup = "pending" | "approved" | "rejected" | "other";
-
-/** 結果のまとまり。請願の採択・趣旨採択は、不採択と対になるように可決の側に入れる */
-function resultGroup(status: BillWithContent["status"]): ResultGroup {
-  switch (status) {
-    case "preparing":
-    case "submitted":
-    case "in_committee":
-    case "plenary_session":
-      return "pending";
-    case "approved":
-    case "adopted":
-    case "partially_adopted":
-      return "approved";
-    case "rejected":
-      return "rejected";
-    default:
-      return "other";
-  }
-}
-
 export function filterBillsByStatus(
   bills: BillWithContent[],
   filter: StatusFilterType
@@ -40,7 +20,7 @@ export function filterBillsByStatus(
   if (filter === "all") return bills;
   // 賛否が分かれた（反対・賛成が少ない側にいた）議案
   if (filter === "opposed") return bills.filter((b) => b.opposition_note);
-  return bills.filter((b) => resultGroup(b.status) === filter);
+  return bills.filter((b) => resultGroupOf(b) === filter);
 }
 
 /** 図の行を押したときの議案だけにする */
@@ -59,7 +39,7 @@ export function filterComingSoonByStatus(
   if (filter === "all") return bills;
   // 要約がまだの議案は、カードに賛否を出していないので絞り込みにも入れない
   if (filter === "opposed") return [];
-  return bills.filter((b) => resultGroup(b.status) === filter);
+  return bills.filter((b) => resultGroupOf(b) === filter);
 }
 
 const FILTER_LABELS: { key: StatusFilterType; label: string }[] = [
@@ -67,7 +47,7 @@ const FILTER_LABELS: { key: StatusFilterType; label: string }[] = [
   { key: "approved", label: "可決・採択など" },
   { key: "rejected", label: "否決・不採択など" },
   { key: "opposed", label: "賛否が分かれた議案" },
-  { key: "other", label: "報告の了承" },
+  { key: "other", label: "了承・撤回など" },
 ];
 
 /**

@@ -851,39 +851,3 @@ export async function findPublishedBillCandidatesByIds(
   }
   return found;
 }
-
-/**
- * テーマが付いた公開議案の候補（並べ替えと件数のため。説明は後で取る）。
- * 言葉で探すときと同じく、いま選ばれている説明（やさしい／詳しい）がある議案だけ。
- */
-export async function findPublishedBillCandidatesByTag(
-  tagId: string,
-  difficultyLevel: DifficultyLevelEnum
-): Promise<CandidateRow[]> {
-  const supabase = createAdminClient();
-  const rows = await readAllPages((from, to, count) =>
-    supabase
-      .from("bills_tags")
-      .select(
-        "bill_id, bills!inner(id, name, council_session_id, bill_contents!inner(id))",
-        { count }
-      )
-      .eq("tag_id", tagId)
-      .eq("bills.publish_status", "published")
-      .eq("bills.bill_contents.difficulty_level", difficultyLevel)
-      .order("bill_id", { ascending: true })
-      .range(from, to)
-  );
-  const found: CandidateRow[] = [];
-  for (const row of rows) {
-    const bill = Array.isArray(row.bills) ? row.bills[0] : row.bills;
-    if (bill) {
-      found.push({
-        id: bill.id,
-        name: bill.name,
-        council_session_id: bill.council_session_id,
-      });
-    }
-  }
-  return found;
-}

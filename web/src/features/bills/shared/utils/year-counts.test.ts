@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   countYears,
-  findYear,
   mostYearNote,
   partialYearNote,
   yearBarHeight,
@@ -26,19 +25,6 @@ describe("countYears", () => {
 
   it("何も無ければ空", () => {
     expect(countYears([], [])).toEqual([]);
-  });
-});
-
-describe("findYear", () => {
-  it("議案のある年だけを受け付ける", () => {
-    const years = [
-      { year: 2025, count: 0 },
-      { year: 2026, count: 3 },
-    ];
-    expect(findYear(years, "2026")).toBe(2026);
-    for (const value of ["2025", "9999", "02026", "2026a", "", undefined]) {
-      expect(findYear(years, value)).toBeUndefined();
-    }
   });
 });
 
