@@ -42,6 +42,7 @@ import {
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { LanguageLinks } from "@/features/languages/server/components/language-links";
+import { PlacesBanner } from "@/features/places/server/components/places-banner";
 import { MyWardLink } from "@/features/wards/client/components/my-ward-link";
 import {
   WeatherStrip,
@@ -125,7 +126,7 @@ export default async function Home() {
       <h1 className="sr-only">
         {siteConfig.siteName}：横浜市会の議案をやさしい言葉で
       </h1>
-      {/* 本日の定例会（本家と同じく、背景画像は置かずこのカードから始める） */}
+      {/* 本日の定例会 */}
       {/* 横浜駅のあたりの天気の帯（ページを待たせないよう後から出す。読めないときは出さない） */}
       <CurrentCouncilSession
         scheduledSession={findOpenSession(schedule)}
@@ -144,6 +145,11 @@ export default async function Home() {
             <Suspense fallback={<WeatherStripSkeleton />}>
               <WeatherStrip />
             </Suspense>
+            <Container>
+              <div className="pb-4">
+                <PlacesBanner />
+              </div>
+            </Container>
           </>
         }
       />

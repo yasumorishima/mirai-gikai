@@ -26,7 +26,7 @@ type CurrentCouncilSessionProps = {
   nextPlenary: NextPlenary | null;
   /** 開会中の回の議案を、このサイトに 1 件でも載せているか */
   hasSessionBills: boolean;
-  /** カードの上に出すもの（トップの、いろいろな言葉での案内と天気の帯） */
+  /** カードの上に出すもの（トップの、いろいろな言葉での案内・天気の帯・立体の絵） */
   above?: ReactNode;
 };
 

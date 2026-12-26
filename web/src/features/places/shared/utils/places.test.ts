@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import contracts from "../../../../../../data/yokohama/contracts.json";
+import billWards from "../../../../../../data/yokohama/bill-wards.json";
 import { isPlaceModel } from "./place-scene";
-import { findPlace, PLACES } from "./places";
+import { findPlace, groupPlaces, PLACES } from "./places";
 
 const file = (name: string) =>
   join(__dirname, "../../../../../public/places", name);
@@ -21,11 +21,33 @@ describe("PLACES", () => {
     }
   });
 
-  it("どの議案も、市会で決めた契約の議案で、2 か所に重ならない", () => {
+  it("一覧に出す小さい絵がある", () => {
+    const missing = PLACES.filter(
+      ({ id }) => !existsSync(file(`${id}-small.webp`))
+    );
+    expect(missing.map((p) => p.id)).toEqual([]);
+  });
+
+  it("どの議案も、その区の議案で、2 か所に重ならない", () => {
     const ids = PLACES.flatMap((p) => p.billIds);
     expect(new Set(ids).size).toBe(ids.length);
-    const known = new Set(contracts.map((c) => c.billId));
-    expect(ids.filter((id) => !known.has(id))).toEqual([]);
+    const wards = billWards as Record<string, readonly string[]>;
+    for (const { billIds, ward } of PLACES) {
+      for (const id of billIds) expect(wards[id]).toContain(ward);
+    }
+  });
+});
+
+describe("groupPlaces", () => {
+  it("種類ごとに分け、中は区の順。1 か所も落とさない", () => {
+    const wards = ["中区", "西区"];
+    const [civic] = groupPlaces(
+      PLACES.filter((p) => ["museum", "marine"].includes(p.id)),
+      wards
+    );
+    expect(civic.places.map((p) => p.id)).toEqual(["marine", "museum"]);
+    const all = groupPlaces(PLACES, wards).flatMap((g) => g.places);
+    expect(all).toHaveLength(PLACES.length);
   });
 });
 

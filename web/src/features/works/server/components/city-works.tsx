@@ -1,4 +1,5 @@
 import {
+  Box,
   Building2,
   CalendarClock,
   Hammer,
@@ -29,6 +30,7 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
+import { TextLink } from "@/components/text-link";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
 import {
@@ -40,6 +42,7 @@ import {
   formatMan,
   formatOku,
 } from "@/features/money/shared/utils/budget-view";
+import { findPlace } from "@/features/places/shared/utils/places";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes, WORKS_LIST_ANCHOR, workAnchor } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
@@ -129,6 +132,7 @@ export function CityWorks({
         <p className="leading-relaxed">
           <Phrased text="学校の建て替えや道路づくりなど、市会で契約を決めた大きな工事です。いまの金額と、いつまでの工事かが分かります。" />
         </p>
+        <TextLink href={routes.places()}>立体で見られる建物の一覧</TextLink>
       </div>
 
       <section
@@ -543,6 +547,12 @@ function WorkLink({
                 .filter(Boolean)
                 .join("、")}`}
             />
+          </span>
+        )}
+        {findPlace(work.billId) && (
+          <span className="flex items-center gap-1 text-sm">
+            <Box className="size-4 shrink-0 text-primary-accent" aria-hidden />
+            <span>立体で見られる</span>
           </span>
         )}
       </span>
