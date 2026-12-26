@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         routes.money(),
         routes.works(),
         routes.places(),
+        routes.city3d(),
         routes.facilities(),
         routes.wards(),
         routes.petitions(),

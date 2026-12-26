@@ -101,6 +101,7 @@ describe("seenFrom", () => {
 describe("toRgb", () => {
   it("色の値を 0〜1 にし、読めなければ灰色", () => {
     expect(toRgb(" #ff0033")).toEqual([1, 0, 0.2]);
+    expect(toRgb("#f03")).toEqual([1, 0, 0.2]);
     expect(toRgb("")).toEqual([0.5, 0.5, 0.5]);
   });
 });

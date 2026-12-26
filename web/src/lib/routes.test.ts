@@ -173,6 +173,10 @@ describe("routes", () => {
       "/search?tag=t&year=2026&page=2#results"
     );
     expect(routes.placeOnMap("market")).toBe("/places?place=market#city-map");
+    expect(routes.city3d()).toBe("/places/city");
+    expect(routes.city3d({ place: "market" })).toBe(
+      "/places/city?place=market"
+    );
     expect(routes.searchByWard("a", 2026)).toBe("/search?ward=a&year=2026");
     expect(routes.searchPage({ year: 2026, ward: "a" }, 2)).toBe(
       "/search?ward=a&year=2026&page=2#results"

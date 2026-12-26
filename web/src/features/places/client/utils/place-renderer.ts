@@ -8,6 +8,7 @@ import {
   toScreen,
   viewMatrix,
 } from "../../shared/utils/place-scene";
+import { link } from "./webgl";
 
 /** 端は空の色に溶かす（切り出した所の切れ目を見せない） */
 const FADE = `precision mediump float;
@@ -52,25 +53,6 @@ const COLORS = {
   place: "--mirai-place-building",
   line: "--mirai-place-line",
 } as const;
-
-function link(gl: WebGLRenderingContext, vertex: string, fragment: string) {
-  const program = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) throw new Error("立体の準備ができませんでした");
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program) ?? "立体を描けません");
-  }
-  return program;
-}
 
 /** canvas に、議案の場所とまわりの建物を描く。使えない端末では Error を投げる */
 export function createPlaceRenderer(

@@ -166,9 +166,12 @@ const SIDES = ["南", "南東", "東", "北東", "北", "北西", "西", "南西
 export const seenFrom = (yaw: number) =>
   SIDES[((Math.round(yaw / 45) % 8) + 8) % 8];
 
-/** 「#rrggbb」を 0〜1 の 3 つの数にする */
+/** 「#rrggbb」（縮めた「#rgb」も）を 0〜1 の 3 つの数にする */
 export function toRgb(hex: string): Vec3 {
-  const n = Number.parseInt(hex.trim().replace("#", ""), 16);
+  const digits = hex.trim().replace("#", "");
+  // CSS を小さくするときに、#ffffff は #fff に縮められる
+  const full = digits.length === 3 ? digits.replace(/./g, "$&$&") : digits;
+  const n = Number.parseInt(full, 16);
   if (!Number.isFinite(n)) return [0.5, 0.5, 0.5];
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
