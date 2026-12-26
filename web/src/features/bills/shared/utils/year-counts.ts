@@ -7,7 +7,7 @@ export type YearCount = {
 };
 
 /** 載せている議案の最初の年。5 月に始まった第2回定例会からなので、1 年分より少ない */
-const FIRST_YEAR = 2019;
+export const FIRST_YEAR = 2019;
 
 /**
  * 年ごとの数（古い年が先）。間の年と、range の中で 1 件も無い年は 0 件で入れる。
@@ -38,13 +38,6 @@ export function mostYearNote(years: readonly YearCount[]): string {
     ? `いちばん多いのは${eraYear(most[0].year)}の${max.toLocaleString()}件`
     : "";
 }
-
-/** URL の year。議案のある年だけを受け付ける */
-export const findYear = (
-  years: readonly YearCount[],
-  value: string | undefined
-): number | undefined =>
-  years.find((y) => y.count > 0 && String(y.year) === value)?.year;
 
 /** 棒の高さ（いちばん多い年を 100 とした割合）。1 件でもあれば、見えるように 3 より低くしない */
 export function yearBarHeight(count: number, max: number): number {

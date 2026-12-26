@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  billIdsInWard,
-  countBillsByWard,
-  findWard,
-  formatWardPlace,
-} from "./bill-wards";
+import { countBillsByWard, findWard, formatWardPlace } from "./bill-wards";
 
 const wards = ["鶴見区", "西区", "中区", "南区", "港南区"];
 const billWards = {
@@ -21,13 +16,6 @@ describe("findWard", () => {
     expect(findWard(wards, "川崎区")).toBeUndefined();
     expect(findWard(wards, undefined)).toBeUndefined();
     expect(findWard(wards, "")).toBeUndefined();
-  });
-});
-
-describe("billIdsInWard", () => {
-  it("その区がある議案の id を id の順で返す", () => {
-    expect(billIdsInWard(billWards, "中区")).toEqual(["b1", "b2"]);
-    expect(billIdsInWard(billWards, "南区")).toEqual([]);
   });
 });
 

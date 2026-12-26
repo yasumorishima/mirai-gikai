@@ -11,10 +11,8 @@ import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
-import { KindChipNav } from "@/features/bills/client/components/kind-chip-nav";
-import { ThemeChipNav } from "@/features/bills/client/components/theme-chip-nav";
-import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
+import { SearchNavs } from "@/features/bills/server/components/bill-search";
 import {
   CURRENT_SESSION_BILLS_ID,
   CurrentSessionBillsSection,
@@ -22,7 +20,6 @@ import {
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
 import { SummaryProgressSection } from "@/features/bills/server/components/summary-progress-section";
-import { getKindChips } from "@/features/bills/server/loaders/get-bill-kinds";
 import { getWardChips } from "@/features/bills/server/loaders/get-bill-wards";
 import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
 import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
@@ -95,7 +92,6 @@ export default async function Home() {
     allSessions,
     wardYears,
     upcomingSessions,
-    kindChips,
   ] = await Promise.all([
     getCurrentCouncilSession(today),
     getDifficultyLevel(),
@@ -103,7 +99,6 @@ export default async function Home() {
     getAllCouncilSessions(),
     getWardYears(),
     getUpcomingSessions(),
-    getKindChips(),
   ]);
   const schedule = buildScheduleView(upcomingSessions, today);
 
@@ -192,9 +187,7 @@ export default async function Home() {
               </h2>
               <BillSearchForm />
             </div>
-            <ThemeChipNav chips={themeChips} />
-            <WardChipNav chips={wardChips} />
-            <KindChipNav chips={kindChips} />
+            <SearchNavs themes={themeChips} />
             <SessionYearNav sessions={allSessions} />
           </div>
         </div>

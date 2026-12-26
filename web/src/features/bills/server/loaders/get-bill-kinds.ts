@@ -3,7 +3,6 @@ import { cache } from "react";
 import {
   isOfKind,
   SEARCH_KINDS,
-  type SearchKind,
   type SearchKindInfo,
 } from "../../shared/utils/search-kinds";
 import { getBillFacts } from "./get-bill-facts";
@@ -19,8 +18,3 @@ export const getKindChips = cache(async (): Promise<KindChip[]> => {
     count: bills.filter((b) => isOfKind(b, info.kind, isSplitVote)).length,
   })).filter(({ count }) => count > 0);
 });
-
-/** その種類の公開議案 */
-export const getBillsOfKind = cache(async (kind: SearchKind) =>
-  (await getBillFacts()).filter((b) => isOfKind(b, kind, isSplitVote))
-);

@@ -116,11 +116,13 @@ describe("routes", () => {
   });
 
   it("探した結果のページの住所を作る（1 ページ目は page を付けない）", () => {
-    expect(routes.searchPage("q", "保育 料金", 2)).toBe(
+    expect(routes.searchPage({ q: "保育 料金" }, 2)).toBe(
       `/search?q=${encodeURIComponent("保育 料金")}&page=2#results`
     );
-    expect(routes.searchPage("tag", "abc", 1)).toBe("/search?tag=abc#results");
-    expect(routes.searchPage("tag", "abc", 1, undefined, true)).toBe(
+    expect(routes.searchPage({ tag: "abc" }, 1)).toBe(
+      "/search?tag=abc#results"
+    );
+    expect(routes.searchPage({ tag: "abc" }, 1, true)).toBe(
       "/search?tag=abc&all=1#results"
     );
   });
@@ -150,21 +152,28 @@ describe("routes", () => {
     );
   });
 
+  it("条件を組み合わせて探す（順はいつも同じ・無い条件は付けない）", () => {
+    expect(routes.searchBy({})).toBe("/search");
+    expect(
+      routes.searchFiltered({
+        year: 2026,
+        result: "split",
+        q: "保育 A&B",
+        ward: undefined,
+      })
+    ).toBe(
+      `/search?q=${encodeURIComponent("保育 A&B")}&result=split&year=2026#bill-filters`
+    );
+  });
+
   it("区・テーマで探すときは年でも絞れる", () => {
     expect(routes.searchByTag("t")).toBe("/search?tag=t");
     expect(routes.searchByTag("t", 2026)).toBe("/search?tag=t&year=2026");
-    expect(routes.searchPage("tag", "t", 2, 2026)).toBe(
+    expect(routes.searchPage({ tag: "t", year: 2026 }, 2)).toBe(
       "/search?tag=t&year=2026&page=2#results"
     );
     expect(routes.searchByWard("a", 2026)).toBe("/search?ward=a&year=2026");
-    expect(routes.searchByYear("ward", "中区", 2026)).toBe(
-      `/search?ward=${encodeURIComponent("中区")}&year=2026#year-bars`
-    );
-    expect(routes.searchByYear("q", "保育", 2026)).toBe(
-      `/search?q=${encodeURIComponent("保育")}&year=2026#year-bars`
-    );
-    expect(routes.searchByYear("tag", "t")).toBe("/search?tag=t#year-bars");
-    expect(routes.searchPage("ward", "a", 2, 2026)).toBe(
+    expect(routes.searchPage({ year: 2026, ward: "a" }, 2)).toBe(
       "/search?ward=a&year=2026&page=2#results"
     );
   });

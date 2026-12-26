@@ -28,7 +28,6 @@ import {
   findPreviousSessionBills,
   findPublishedBillById,
   findPublishedBillCandidatesByBody,
-  findPublishedBillCandidatesByTag,
   findPublishedBillCandidatesByTerm,
   findPublishedBillsByDietSession,
   findPublishedBillsForSitemap,
@@ -476,53 +475,6 @@ describe("bill-repository 統合テスト", () => {
       const result = await findPublishedBillTagLinks();
 
       expect(result.filter((r) => r.tag_id === tag.id)).toHaveLength(1);
-    });
-  });
-
-  // ============================================================
-  // findPublishedBillCandidatesByTag
-  // ============================================================
-
-  describe("findPublishedBillCandidatesByTag", () => {
-    it("テーマが付いた公開議案を、選んだ説明があるものだけ返す", async () => {
-      const session = await createTestDietSession();
-      councilSessionIds.push(session.id);
-      const tag = await createTestTag({ label: `tag-cand-${Date.now()}` });
-      tagIds.push(tag.id);
-
-      const withNormal = await createTestBill({
-        publish_status: "published",
-        council_session_id: session.id,
-        published_at: new Date().toISOString(),
-      });
-      billIds.push(withNormal.id);
-      await createTestBillContent(withNormal.id, {
-        difficulty_level: "normal",
-      });
-      await createTestBillTag(withNormal.id, tag.id);
-
-      const hardOnly = await createTestBill({
-        publish_status: "published",
-        published_at: new Date().toISOString(),
-      });
-      billIds.push(hardOnly.id);
-      await createTestBillContent(hardOnly.id, { difficulty_level: "hard" });
-      await createTestBillTag(hardOnly.id, tag.id);
-
-      const draft = await createTestBill({ publish_status: "draft" });
-      billIds.push(draft.id);
-      await createTestBillContent(draft.id, { difficulty_level: "normal" });
-      await createTestBillTag(draft.id, tag.id);
-
-      const result = await findPublishedBillCandidatesByTag(tag.id, "normal");
-
-      expect(result).toEqual([
-        {
-          id: withNormal.id,
-          name: withNormal.name,
-          council_session_id: session.id,
-        },
-      ]);
     });
   });
 

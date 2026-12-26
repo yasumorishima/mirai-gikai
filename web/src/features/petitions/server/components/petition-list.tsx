@@ -110,6 +110,9 @@ export async function PetitionList({
         <TextLink href={routes.guide()}>
           議案と請願が決まるまでを、くわしく見る
         </TextLink>
+        <TextLink href={routes.searchByKind("petition")}>
+          年・結果・テーマを組み合わせて、請願を探す
+        </TextLink>
       </div>
 
       <ResultNav results={results} current={picked} />
