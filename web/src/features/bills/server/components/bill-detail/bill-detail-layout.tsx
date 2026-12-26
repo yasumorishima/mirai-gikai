@@ -46,11 +46,13 @@ import {
   isBeforeVoteRecords,
 } from "../../../shared/utils/bill-vote-summary";
 import { findNeighborBills } from "../../../shared/utils/neighbor-bills";
+import { ordinancesOfBill } from "../../../shared/utils/ordinance-history";
 import { getBillSources } from "../../loaders/get-bill-sources";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
 import { getBillWards } from "../../loaders/get-bill-wards";
 import { getBillsByCouncilSession } from "../../loaders/get-bills-by-council-session";
+import { ordinanceSource } from "../../loaders/get-ordinance-changes";
 import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { getThemeNeighbors } from "../../loaders/search-published-bills";
 import { BillShareButtons } from "../share/bill-share-buttons";
@@ -58,6 +60,7 @@ import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
 import { BillOrdinanceHistory } from "./bill-ordinance-history";
+import { BILL_ORDINANCES_ID, BillOrdinances } from "./bill-ordinances";
 import { BillSourcesCard } from "./bill-sources-card";
 import { BillThemeNeighbors, THEME_NEIGHBORS_ID } from "./bill-theme-neighbors";
 import { BillVoteCard } from "./bill-vote-card";
@@ -86,6 +89,9 @@ export async function BillDetailLayout({
   // 賛否が無い議案だけ、会期の始まりの日で「一覧がまだ無い時期か」を見る
   const sessionStartDate =
     votes.length === 0 ? (session?.start_date ?? null) : null;
+
+  // いくつもの条例が変わる議案なら、その条例を並べる
+  const ordinances = ordinancesOfBill(bill, ordinanceSource);
 
   // 同じ条例のほかの議案（読めなくてもページは出す。欄を出さないだけ）
   const ordinanceHistoryPromise = getOrdinanceHistory(bill).catch((e) => {
@@ -167,6 +173,9 @@ export async function BillDetailLayout({
       ? [{ id: "bill-votes", label: "会派の賛否" }]
       : []),
     ...(sources ? [{ id: "bill-sources", label: "もとの資料" }] : []),
+    ...(ordinances.length > 1
+      ? [{ id: BILL_ORDINANCES_ID, label: "この議案で変わる条例" }]
+      : []),
     ...(ordinanceHistory
       ? [{ id: "ordinance-history-heading", label: "同じ条例のほかの議案" }]
       : []),
@@ -275,6 +284,11 @@ export async function BillDetailLayout({
         {sources && (
           <div className="my-8">
             <BillSourcesCard sources={sources} />
+          </div>
+        )}
+        {ordinances.length > 1 && (
+          <div className="my-8">
+            <BillOrdinances ordinances={ordinances} />
           </div>
         )}
         {ordinanceHistory && (

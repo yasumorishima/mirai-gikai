@@ -6,10 +6,10 @@ import {
   findPublishedBillFacts,
 } from "../repositories/bill-repository";
 
-/** 公開議案ぜんぶの、名前・番号・定例会・テーマ。読めなかったときは投げる（空をキャッシュに残さない） */
+/** 公開議案ぜんぶの、名前・番号・結果・定例会・テーマ。読めなかったときは投げる（空をキャッシュに残さない） */
 export const getBillFacts = unstable_cache(
   () => findPublishedBillFacts(),
-  ["published-bill-facts"],
+  ["published-bill-facts-status"],
   {
     revalidate: 600, // 10分
     tags: [CACHE_TAGS.BILLS],

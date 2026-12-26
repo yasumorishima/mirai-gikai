@@ -741,21 +741,26 @@ export type BillFacts = {
   id: string;
   name: string;
   bill_number: string | null;
+  status: BillStatusEnum;
+  status_note: string | null;
   council_session_id: string | null;
   tags: { id: string }[];
 };
 
 /**
- * 公開議案の、名前・番号・出された定例会・テーマ（回・年・種類ごとの数を数えるため）
+ * 公開議案の、名前・番号・結果・出された定例会・テーマ（回・年・種類ごとの数を数えるため）
  */
 export async function findPublishedBillFacts(): Promise<BillFacts[]> {
   const supabase = createAdminClient();
   const rows = await readAllPages((from, to, count) =>
     supabase
       .from("bills")
-      .select("id, name, bill_number, council_session_id, bills_tags(tag_id)", {
-        count,
-      })
+      .select(
+        "id, name, bill_number, status, status_note, council_session_id, bills_tags(tag_id)",
+        {
+          count,
+        }
+      )
       .eq("publish_status", "published")
       .order("id", { ascending: true })
       .range(from, to)
@@ -764,6 +769,8 @@ export async function findPublishedBillFacts(): Promise<BillFacts[]> {
     id: row.id,
     name: row.name,
     bill_number: row.bill_number,
+    status: row.status,
+    status_note: row.status_note,
     council_session_id: row.council_session_id,
     tags: row.bills_tags.map(({ tag_id }) => ({ id: tag_id })),
   }));
@@ -786,6 +793,29 @@ export async function findBillsByNamePattern(pattern: string) {
       .order("id", { ascending: true })
       .range(from, to)
   );
+}
+
+/** id で選んだ議案の、名前と結果。URL が長くなりすぎないよう、100 件ずつ読む */
+export async function findBillNamesByIds(ids: readonly string[]) {
+  const supabase = createAdminClient();
+  const chunks = Array.from({ length: Math.ceil(ids.length / 100) }, (_, i) =>
+    ids.slice(i * 100, (i + 1) * 100)
+  );
+  const pages = await Promise.all(
+    chunks.map(async (chunk) => {
+      const { data, error } = await supabase
+        .from("bills")
+        .select(
+          "id, name, bill_number, status, status_note, council_session_id, publish_status"
+        )
+        .in("id", chunk);
+      if (error) {
+        throw new Error(`Failed to fetch bills by ids: ${error.message}`);
+      }
+      return data;
+    })
+  );
+  return pages.flat();
 }
 
 /**

@@ -9,7 +9,12 @@ import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
-import { policyLinks, primaryLinks } from "./footer.config";
+import {
+  type FooterLink,
+  linkGroups,
+  policyLinks,
+  primaryLinks,
+} from "./footer.config";
 
 interface FooterProps {
   /** 非公式運営時の断り書き（サーバーで描いたもの。footer-disclaimer.tsx） */
@@ -60,27 +65,42 @@ function FooterLogoSection() {
 
 function FooterPrimaryLinks() {
   return (
-    <nav aria-label="主要リンク" className="w-full mb-5 print:hidden">
-      <ul
-        className="
-      flex flex-wrap justify-center gap-x-5 text-[0.875rem] font-semibold text-slate-800
-      "
-      >
-        {primaryLinks.map((link) => (
-          <li key={link.label} translate={link.untranslated ? "no" : undefined}>
-            <Link
-              href={link.href as Route}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noreferrer" : undefined}
-              className="inline-block py-3 underline underline-offset-4 transition-colors hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-            >
-              {link.label}
-              {link.external && <NewTabNote />}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <nav
+      aria-label="主要リンク"
+      className="mb-5 flex w-full flex-col gap-3 print:hidden"
+    >
+      <FooterLinkList links={primaryLinks} />
+      {linkGroups.map(({ heading, links }) => (
+        <section
+          key={heading}
+          className="border-t border-slate-900/25 pt-3"
+          aria-label={heading}
+        >
+          <h2 className="text-[0.875rem] font-bold">{heading}</h2>
+          <FooterLinkList links={links} />
+        </section>
+      ))}
     </nav>
+  );
+}
+
+function FooterLinkList({ links }: { links: readonly FooterLink[] }) {
+  return (
+    <ul className="flex flex-wrap justify-center gap-x-5 text-[0.875rem] font-semibold text-slate-800">
+      {links.map((link) => (
+        <li key={link.label} translate={link.untranslated ? "no" : undefined}>
+          <Link
+            href={link.href as Route}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noreferrer" : undefined}
+            className="inline-block py-3 underline underline-offset-4 transition-colors hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            {link.label}
+            {link.external && <NewTabNote />}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

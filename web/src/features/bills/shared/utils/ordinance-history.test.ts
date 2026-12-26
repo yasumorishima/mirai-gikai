@@ -2,9 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   buildOrdinanceHistory,
   type OrdinanceBill,
+  ordinanceActionOf,
   ordinanceNamesOf,
+  ordinancesOfBill,
   rawOrdinanceNamesOf,
 } from "./ordinance-history";
+import {
+  createOrdinanceSource,
+  type OrdinanceChange,
+} from "./ordinance-source";
 
 const names = (name: string, bill_number: string | null = "市第1号議案") =>
   ordinanceNamesOf({ name, bill_number });
@@ -201,5 +207,104 @@ describe("buildOrdinanceHistory", () => {
         sessions
       )
     ).toBeNull();
+  });
+});
+
+describe("ordinanceActionOf", () => {
+  it("議案の名前から、条例をどうするかを決める", () => {
+    expect(ordinanceActionOf("横浜市A条例の制定")).toBe("つくる");
+    expect(ordinanceActionOf("横浜市A条例の特例に関する条例の制定")).toBe(
+      "特例をつくる"
+    );
+    expect(ordinanceActionOf("横浜市A条例の全部改正")).toBe("全部を作り直す");
+    expect(ordinanceActionOf("横浜市A条例の廃止")).toBe("なくす");
+    expect(ordinanceActionOf("横浜市A条例等の一部改正")).toBe("変える");
+    expect(ordinanceActionOf("横浜市会委員会条例の一部を改正する条例")).toBe(
+      "変える"
+    );
+  });
+});
+
+describe("ordinancesOfBill", () => {
+  const bill = (name: string) => ({
+    id: "1",
+    name,
+    bill_number: "市第1号議案",
+  });
+  const source = (...changes: OrdinanceChange[]) =>
+    createOrdinanceSource([{ billId: "1", changes }]);
+
+  it("名前に出ている条例を先に、PDF から読んだほかの条例を足す", () => {
+    expect(
+      ordinancesOfBill(
+        bill("横浜市A条例等の一部改正"),
+        source(
+          { name: "横浜市A条例", action: "変える", newName: "横浜市新A条例" },
+          { name: "横浜市B条例", action: "なくす" }
+        )
+      )
+    ).toEqual([
+      {
+        name: "横浜市A条例",
+        nameNow: "横浜市新A条例",
+        newName: "横浜市新A条例",
+        action: "変える",
+        named: true,
+      },
+      {
+        name: "横浜市B条例",
+        nameNow: "横浜市B条例",
+        action: "なくす",
+        named: false,
+      },
+    ]);
+  });
+
+  it("条例を変えるためだけの条例は、変わる条例が分かっていれば出さない", () => {
+    const name = "地方公務員法の一部改正に伴う関係条例の整備に関する条例の制定";
+    expect(
+      ordinancesOfBill(
+        bill(name),
+        source({ name: "横浜市B条例", action: "変える" })
+      ).map((o) => o.name)
+    ).toEqual(["横浜市B条例"]);
+    expect(ordinancesOfBill(bill(name))[0].named).toBe(true);
+  });
+});
+
+describe("buildOrdinanceHistory（PDF から読んだ条例）", () => {
+  it("名前に出ていなくても、前の名前のときでも、その条例を変えた議案を並べる", () => {
+    const row = (id: string, name: string): OrdinanceBill => ({
+      id,
+      name,
+      bill_number: `市第${id}号議案`,
+      status: "approved",
+      status_note: null,
+      council_session_id: "s",
+      published: true,
+    });
+    const history = buildOrdinanceHistory(
+      row("1", "横浜市B条例の一部改正"),
+      [
+        row("2", "横浜市A条例等の一部改正"),
+        row("3", "横浜市C条例の制定"),
+        row("4", "横浜市旧B条例の全部改正"),
+      ],
+      [{ id: "s", name: "第1回", start_date: "2026-01-01" }],
+      createOrdinanceSource([
+        { billId: "2", changes: [{ name: "横浜市B条例", action: "変える" }] },
+        {
+          billId: "4",
+          changes: [
+            {
+              name: "横浜市旧B条例",
+              action: "全部を作り直す",
+              newName: "横浜市B条例",
+            },
+          ],
+        },
+      ])
+    );
+    expect(history?.items.map((i) => i.id)).toEqual(["2", "4"]);
   });
 });

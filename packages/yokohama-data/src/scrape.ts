@@ -19,6 +19,7 @@ import { writeBillVotes } from "./bill-votes";
 import { writeBudgets } from "./budgets";
 import { writeContracts } from "./contracts";
 import { writeManagers } from "./managers";
+import { writeOrdinanceChanges } from "./ordinance-changes";
 import {
   mergePeriods,
   parsePastPeriods,
@@ -180,6 +181,19 @@ async function main() {
   } catch (e) {
     errors.push(
       `施設をまかせる相手: ${e instanceof Error ? e.message : String(e)}`
+    );
+  }
+  try {
+    // 条例の議案の要約ができると、サイトの「条例」に載る（ordinance-changes.json）
+    summary.push(
+      await writeOrdinanceChanges(async (url) => {
+        await sleep(WAIT_MS);
+        return fetchBytes(url);
+      })
+    );
+  } catch (e) {
+    errors.push(
+      `議案で変わる条例: ${e instanceof Error ? e.message : String(e)}`
     );
   }
   try {

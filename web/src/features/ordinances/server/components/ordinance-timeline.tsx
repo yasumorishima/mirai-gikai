@@ -1,11 +1,4 @@
-import {
-  FilePenLine,
-  FilePlus2,
-  FileX2,
-  type LucideIcon,
-  Pointer,
-  RefreshCw,
-} from "lucide-react";
+import { Pointer } from "lucide-react";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS } from "@/components/press-style";
@@ -26,21 +19,12 @@ import { routes } from "@/lib/routes";
 import {
   isAlreadyDecided,
   type Ordinance,
-  type OrdinanceAction,
-  ordinanceActionOf,
   yearOf,
 } from "../../shared/utils/ordinance-view";
+import { ACTION_ICONS } from "./action-icons";
 
 const TITLE_ID = "ordinance-name";
 const yearId = (year: number) => `ordinance-${year}`;
-
-const ACTION_ICONS: Record<OrdinanceAction, LucideIcon> = {
-  つくる: FilePlus2,
-  特例をつくる: FilePlus2,
-  全部を作り直す: RefreshCw,
-  なくす: FileX2,
-  変える: FilePenLine,
-};
 
 /** 1 つの条例の議案を、新しい年から線でつないで並べる */
 export async function OrdinanceTimeline({
@@ -51,7 +35,7 @@ export async function OrdinanceTimeline({
   /** 棒を並べる年（どの条例も同じ幅にする） */
   years: readonly number[];
 }) {
-  const { name, bills } = ordinance;
+  const { name, formerNames, bills } = ordinance;
   const [titles, level] = await Promise.all([
     getBillHeadlines(bills.map((b) => b.id)),
     getDifficultyLevel(),
@@ -75,12 +59,16 @@ export async function OrdinanceTimeline({
         </h1>
         <p className="leading-relaxed">
           <Phrased
-            text={`令和元年の第2回定例会からあとに、この条例の名前で市会に出された議案は${bills.length}件です。`}
+            text={`令和元年の第2回定例会からあとに、この条例をつくる・変える・なくす議案は、${bills.length}件出されました。`}
           />
         </p>
-        <p className="text-sm">
-          <Phrased text="ほかの条例とまとめて変えた議案は、入っていないことがあります。" />
-        </p>
+        {formerNames.length > 0 && (
+          <p className="text-sm leading-relaxed">
+            <Phrased
+              text={`名前を変える議案が出された条例です。前の名前${formerNames.map((n) => `「${n}」`).join("")}の議案も入れています。`}
+            />
+          </p>
+        )}
       </div>
 
       {byYear.length > 1 && (
@@ -144,8 +132,7 @@ export async function OrdinanceTimeline({
               {bills.map((bill) => {
                 const headline = titles.get(bill.id);
                 if (!headline) return null;
-                const action = ordinanceActionOf(bill.name);
-                const Icon = ACTION_ICONS[action];
+                const Icon = ACTION_ICONS[bill.action];
                 return (
                   <div
                     role="presentation"
@@ -160,8 +147,14 @@ export async function OrdinanceTimeline({
                     </span>
                     <BillLinkRow
                       bill={headline}
-                      meta={`${action}・${bill.sessionName}・${bill.bill_number ?? ""}`}
+                      meta={`${bill.action}・${bill.sessionName}・${bill.bill_number ?? ""}`}
                       notes={[
+                        ...(bill.together > 1
+                          ? [`あわせて${bill.together}本の条例が変わる議案`]
+                          : []),
+                        ...(bill.newName
+                          ? [`条例の名前を「${bill.newName}」に変えるもの`]
+                          : []),
                         ...(isAlreadyDecided(bill.name)
                           ? ["市長が先に決めて、あとで市会に出したもの"]
                           : []),

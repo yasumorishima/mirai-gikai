@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { createOrdinanceSource } from "@/features/bills/shared/utils/ordinance-source";
 import {
   buildOrdinances,
   groupOrdinancesByYear,
   isAlreadyDecided,
   type OrdinanceBill,
-  ordinanceActionOf,
+  ordinancesWithAction,
+  pickOrdinanceAction,
   searchOrdinances,
   shortOrdinanceName,
 } from "./ordinance-view";
@@ -17,6 +19,8 @@ const bill = (
 ): OrdinanceBill => ({
   id,
   name,
+  status: "approved" as const,
+  status_note: null,
   bill_number: `市第${id}号議案`,
   sessionName: "",
   startDate,
@@ -28,21 +32,6 @@ const BILLS = [
   bill("2", "横浜市手数料条例及び横浜市公園条例の一部改正", "2026-02-01"),
   bill("3", "横浜市港湾施設条例の一部改正", "2025-02-01"),
 ];
-
-describe("ordinanceActionOf", () => {
-  it("議案の名前から、条例をどうするかを決める", () => {
-    expect(ordinanceActionOf("横浜市A条例の制定")).toBe("つくる");
-    expect(ordinanceActionOf("横浜市A条例の特例に関する条例の制定")).toBe(
-      "特例をつくる"
-    );
-    expect(ordinanceActionOf("横浜市A条例の全部改正")).toBe("全部を作り直す");
-    expect(ordinanceActionOf("横浜市A条例の廃止")).toBe("なくす");
-    expect(ordinanceActionOf("横浜市A条例等の一部改正")).toBe("変える");
-    expect(ordinanceActionOf("横浜市会委員会条例の一部を改正する条例")).toBe(
-      "変える"
-    );
-  });
-});
 
 describe("isAlreadyDecided", () => {
   it("専決処分の報告を見分ける", () => {
@@ -62,6 +51,53 @@ describe("buildOrdinances", () => {
       ["横浜市港湾施設条例", ["3"]],
     ]);
     expect(found[0].tags).toEqual([{ id: "t" }, { id: "park" }]);
+  });
+
+  it("PDF から読んだ条例も入れ、テーマは名前の出ている議案で決める", () => {
+    const found = buildOrdinances(
+      BILLS,
+      createOrdinanceSource([
+        {
+          billId: "3",
+          changes: [
+            { name: "横浜市港湾施設条例", action: "変える" },
+            { name: "横浜市旧公園条例", action: "なくす" },
+            { name: "横浜市駐車場条例", action: "変える" },
+          ],
+        },
+        {
+          billId: "9",
+          changes: [
+            {
+              name: "横浜市旧公園条例",
+              action: "変える",
+              newName: "横浜市公園条例",
+            },
+          ],
+        },
+      ])
+    );
+    const park = found.find((o) => o.name === "横浜市公園条例");
+    expect(
+      park?.bills.map((b) => [b.id, b.action, b.named, b.together])
+    ).toEqual([
+      ["2", "変える", true, 2],
+      ["3", "なくす", false, 3],
+      ["1", "変える", true, 1],
+    ]);
+    // 前の名前でも探せる
+    expect(park?.formerNames).toEqual(["横浜市旧公園条例"]);
+    expect(
+      searchOrdinances(found, "旧公園", () => "").map((o) => o.name)
+    ).toEqual(["横浜市公園条例"]);
+    expect(park?.tags).toEqual([{ id: "t" }, { id: "park" }]);
+    expect(found.find((o) => o.name === "横浜市駐車場条例")?.tags).toEqual([
+      { id: "t" },
+    ]);
+    // まとめた議案の題は、名前の出ている条例だけを探すのに使う
+    expect(
+      searchOrdinances(found, "桟橋", () => "桟橋の料金").map((o) => o.name)
+    ).not.toContain("横浜市駐車場条例");
   });
 
   it("請願は入れない", () => {
@@ -87,6 +123,43 @@ describe("groupOrdinancesByYear", () => {
       [2026, 2],
       [2025, 1],
     ]);
+  });
+});
+
+describe("groupOrdinancesByYear（扱いで絞ったとき）", () => {
+  it("その扱いの議案の年で分ける", () => {
+    const all = buildOrdinances([
+      bill("1", "横浜市A条例の制定", "2023-02-01"),
+      bill("2", "横浜市A条例の一部改正", "2026-02-01"),
+      bill("3", "横浜市B条例の制定", "2025-02-01"),
+    ]);
+    expect(
+      groupOrdinancesByYear(all, pickOrdinanceAction("make")).map((g) => [
+        g.year,
+        g.ordinances.map((o) => o.name),
+      ])
+    ).toEqual([
+      [2025, ["横浜市B条例"]],
+      [2023, ["横浜市A条例"]],
+    ]);
+  });
+});
+
+describe("ordinancesWithAction", () => {
+  it("その扱いの議案がある条例だけ。知らない名前では絞らない", () => {
+    const all = buildOrdinances([
+      ...BILLS,
+      bill("4", "横浜市公園条例の廃止", "2026-06-01"),
+      bill("5", "横浜市A条例の特例に関する条例の制定", "2026-06-01"),
+    ]);
+    const namesOf = (id: string) => {
+      const action = pickOrdinanceAction(id);
+      return action && ordinancesWithAction(all, action).map((o) => o.name);
+    };
+    expect(namesOf("end")).toEqual(["横浜市公園条例"]);
+    expect(namesOf("make")).toEqual([]);
+    expect(namesOf("change")).toContain("横浜市公園条例");
+    expect(pickOrdinanceAction("x")).toBeUndefined();
   });
 });
 

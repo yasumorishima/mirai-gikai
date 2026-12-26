@@ -1,54 +1,74 @@
-import { ordinanceNamesOf } from "@/features/bills/shared/utils/ordinance-history";
-
-export type OrdinanceAction =
-  | "つくる"
-  | "特例をつくる"
-  | "全部を作り直す"
-  | "なくす"
-  | "変える";
+import type { BillStatusEnum } from "@/features/bills/shared/types";
+import {
+  type OrdinanceAction,
+  ordinancesOfBill,
+} from "@/features/bills/shared/utils/ordinance-history";
+import {
+  NO_ORDINANCE_SOURCE,
+  type OrdinanceSource,
+} from "@/features/bills/shared/utils/ordinance-source";
 
 export type OrdinanceBill = {
   id: string;
   name: string;
   bill_number: string | null;
+  status: BillStatusEnum;
+  status_note: string | null;
   sessionName: string;
   /** 出された定例会の始まりの日 */
   startDate: string;
   tags: readonly { id: string }[];
 };
 
-export type Ordinance = {
-  name: string;
-  /** 新しい回が先 */
-  bills: OrdinanceBill[];
-  tags: { id: string }[];
+/** 1 つの条例から見た議案 */
+export type OrdinanceChangeBill = OrdinanceBill & {
+  action: OrdinanceAction;
+  /** この議案で条例の名前も変わるときの、新しい名前 */
+  newName?: string;
+  /** 議案の名前に、この条例の名前が出ているか */
+  named: boolean;
+  /** 同じ議案で変わる条例の数（この条例も入れる） */
+  together: number;
 };
 
-/** 議案の名前の終わりの言葉から、条例をどうする議案か */
-export function ordinanceActionOf(billName: string): OrdinanceAction {
-  // もとの条例はそのままで、期間や人を限った別の決まりを足すもの
-  if (/条例の特例に関する条例の制定/.test(billName)) return "特例をつくる";
-  if (/条例の制定/.test(billName)) return "つくる";
-  if (/の全部改正/.test(billName)) return "全部を作り直す";
-  if (/の廃止/.test(billName)) return "なくす";
-  return "変える";
-}
+export type Ordinance = {
+  /** いちばん新しい名前 */
+  name: string;
+  /** 前の名前（新しい順）。その名前のときの議案も bills に入れる */
+  formerNames: string[];
+  /** 新しい回が先 */
+  bills: OrdinanceChangeBill[];
+  tags: { id: string }[];
+};
 
 /** 急ぐなどの理由で市長が先に決め、あとで市会に出したもの（専決処分）か */
 export const isAlreadyDecided = (billName: string) =>
   billName.includes("専決処分");
 
 /** 議案を条例の名前ごとにまとめる。新しく議案になった条例が先、同じ回は名前の順 */
-export function buildOrdinances(bills: readonly OrdinanceBill[]): Ordinance[] {
-  const byName = new Map<string, OrdinanceBill[]>();
+export function buildOrdinances(
+  bills: readonly OrdinanceBill[],
+  /** 議案の PDF から読んだ、変わる条例 */
+  source: OrdinanceSource = NO_ORDINANCE_SOURCE
+): Ordinance[] {
+  const byName = new Map<string, OrdinanceChangeBill[]>();
   for (const bill of bills) {
-    for (const name of ordinanceNamesOf(bill)) {
-      byName.set(name, [...(byName.get(name) ?? []), bill]);
+    const own = ordinancesOfBill(bill, source);
+    for (const { nameNow, action, newName, named } of own) {
+      const change = {
+        ...bill,
+        action,
+        newName,
+        named,
+        together: own.length,
+      };
+      byName.set(nameNow, [...(byName.get(nameNow) ?? []), change]);
     }
   }
   return [...byName]
     .map(([name, own]) => ({
       name,
+      formerNames: source.formerNames(name),
       bills: own.sort(
         (a, b) =>
           b.startDate.localeCompare(a.startDate) ||
@@ -56,9 +76,7 @@ export function buildOrdinances(bills: readonly OrdinanceBill[]): Ordinance[] {
             numeric: true,
           })
       ),
-      tags: [
-        ...new Set(own.flatMap((bill) => bill.tags.map(({ id }) => id))),
-      ].map((id) => ({ id })),
+      tags: tagsOf(own),
     }))
     .sort(
       (a, b) =>
@@ -67,23 +85,64 @@ export function buildOrdinances(bills: readonly OrdinanceBill[]): Ordinance[] {
     );
 }
 
+/** まとめて変えた議案のテーマは、ほかの条例のものかもしれないので、名前の出ている議案があればそちらで決める */
+function tagsOf(bills: readonly OrdinanceChangeBill[]): { id: string }[] {
+  const named = bills.filter((bill) => bill.named);
+  const from = named.length > 0 ? named : bills;
+  return [
+    ...new Set(from.flatMap((bill) => bill.tags.map(({ id }) => id))),
+  ].map((id) => ({ id }));
+}
+
 export const yearOf = (bill: { startDate: string }) =>
   Number(bill.startDate.slice(0, 4));
 
-/** いちばん新しい議案の年（西暦）ごとにまとめる */
+/** いちばん新しい議案の年（西暦）ごとにまとめる。扱いで絞っていれば、その扱いの議案の年で分ける */
 export function groupOrdinancesByYear(
   /** 新しい条例が先 */
-  ordinances: readonly Ordinance[]
+  ordinances: readonly Ordinance[],
+  action?: OrdinanceActionFilter
 ): { year: number; ordinances: Ordinance[] }[] {
   const byYear = new Map<number, Ordinance[]>();
   for (const ordinance of ordinances) {
-    const year = yearOf(ordinance.bills[0]);
+    const year = yearOf(
+      ordinance.bills.find((b) => action?.actions.includes(b.action)) ??
+        ordinance.bills[0]
+    );
     byYear.set(year, [...(byYear.get(year) ?? []), ordinance]);
   }
-  return [...byYear].map(([year, own]) => ({ year, ordinances: own }));
+  return [...byYear]
+    .sort(([a], [b]) => b - a)
+    .map(([year, own]) => ({ year, ordinances: own }));
 }
 
-/** 打った言葉のどれも、条例の名前か議案の題名に入っている条例 */
+/** 「つくる」などの絞り込み。住所の ?action= に使う名前 */
+export const ORDINANCE_ACTIONS: readonly {
+  id: string;
+  label: string;
+  actions: readonly OrdinanceAction[];
+}[] = [
+  { id: "make", label: "つくる", actions: ["つくる"] },
+  { id: "change", label: "変える", actions: ["変える", "特例をつくる"] },
+  { id: "remake", label: "全部を作り直す", actions: ["全部を作り直す"] },
+  { id: "end", label: "なくす", actions: ["なくす"] },
+];
+
+export type OrdinanceActionFilter = (typeof ORDINANCE_ACTIONS)[number];
+
+export const pickOrdinanceAction = (
+  id: string | undefined
+): OrdinanceActionFilter | undefined =>
+  ORDINANCE_ACTIONS.find((a) => a.id === id);
+
+/** その扱いの議案が 1 件でも出された条例 */
+export const ordinancesWithAction = (
+  ordinances: readonly Ordinance[],
+  { actions }: OrdinanceActionFilter
+): Ordinance[] =>
+  ordinances.filter((o) => o.bills.some((b) => actions.includes(b.action)));
+
+/** 打った言葉のどれも、条例の名前か、その条例の名前が出ている議案の題名に入っている条例 */
 export function searchOrdinances(
   ordinances: readonly Ordinance[],
   /** normalizeSearchQuery でそろえた言葉 */
@@ -94,7 +153,10 @@ export function searchOrdinances(
   return ordinances.filter((ordinance) => {
     const text = [
       ordinance.name,
-      ...ordinance.bills.map((bill) => titleOf(bill.id) ?? ""),
+      ...ordinance.formerNames,
+      ...ordinance.bills.map((bill) =>
+        bill.named ? (titleOf(bill.id) ?? "") : ""
+      ),
     ]
       .join("\n")
       .normalize("NFKC")

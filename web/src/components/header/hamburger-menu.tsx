@@ -5,21 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
-import {
-  FACILITIES_PAGE,
-  FACTIONS_PAGE,
-  GUIDE_PAGE,
-  MONEY_PAGE,
-  ORDINANCES_PAGE,
-  PETITIONS_PAGE,
-  SAVED_PAGE,
-  SESSIONS_PAGE,
-  THEMES_PAGE,
-  WARDS_PAGE,
-  WORDS_PAGE,
-  WORKS_PAGE,
-  YEARS_PAGE,
-} from "@/components/look-pages";
+import { LOOK_GROUPS } from "@/components/look-pages";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import {
@@ -39,21 +25,11 @@ interface HamburgerMenuProps {
   sessions: CouncilSession[];
 }
 
-const MENU_PAGES = [
-  SAVED_PAGE,
-  WARDS_PAGE,
-  PETITIONS_PAGE,
-  ORDINANCES_PAGE,
-  FACTIONS_PAGE,
-  MONEY_PAGE,
-  WORKS_PAGE,
-  FACILITIES_PAGE,
-  YEARS_PAGE,
-  SESSIONS_PAGE,
-  THEMES_PAGE,
-  GUIDE_PAGE,
-  WORDS_PAGE,
-];
+/** 上に並べた主なページは、組の中ではくり返さない */
+const MENU_GROUPS = LOOK_GROUPS.map(({ heading, pages }) => ({
+  heading,
+  pages: pages.filter((page) => !MAIN_LINKS.some((m) => m.href === page.href)),
+}));
 
 /** メニューの行。押せると分かる色にする */
 const MENU_ROW_CLASS = `flex min-h-12 items-center rounded-xl px-3 py-2 text-base font-semibold ${PRESS_CLASS}`;
@@ -136,15 +112,20 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
               </ul>
             </details>
           )}
-          {MENU_PAGES.map((page) => (
-            <Link
-              key={page.href}
-              href={page.href}
-              onClick={close}
-              className={MENU_ROW_CLASS}
-            >
-              <IconLabel icon={page.icon}>{page.label}</IconLabel>
-            </Link>
+          {MENU_GROUPS.map(({ heading, pages }) => (
+            <section key={heading} className="flex flex-col gap-2 pt-1">
+              <h2 className="text-sm font-bold">{heading}</h2>
+              {pages.map((page) => (
+                <Link
+                  key={page.href}
+                  href={page.href}
+                  onClick={close}
+                  className={MENU_ROW_CLASS}
+                >
+                  <IconLabel icon={page.icon}>{page.label}</IconLabel>
+                </Link>
+              ))}
+            </section>
           ))}
           <Link
             href={routes.contact()}
