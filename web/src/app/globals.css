@@ -269,6 +269,12 @@
   --mirai-ward-3: #78b2e6;
   --mirai-ward-4: #4390d2;
   --mirai-ward-5: #1769b5;
+  /* 議案の場所の立体（空・地面・まわりの建物・議案の建物・角の線）。canvas で読む */
+  --mirai-place-sky: #dcebf7;
+  --mirai-place-ground: #fffffa;
+  --mirai-place-around: #fbf9f2;
+  --mirai-place-building: #1f72db;
+  --mirai-place-line: #40546b;
   --mirai-highlight: #f4ff5f;
   --mirai-badge-yellow: #fffd96;
   --mirai-info-blue: #b2d3e8;
@@ -392,6 +398,11 @@
   --mirai-ward-3: #4f86bb;
   --mirai-ward-4: #7db0de;
   --mirai-ward-5: #bcdcf6;
+  --mirai-place-sky: #1b2836;
+  --mirai-place-ground: #0b1118;
+  --mirai-place-around: #7d8894;
+  --mirai-place-building: #6fb6ff;
+  --mirai-place-line: #0b1118;
   --mirai-progress-track: #3a3f45;
   --mirai-info-blue: #2c4a63;
   --mirai-badge-yellow: #4a4520;
