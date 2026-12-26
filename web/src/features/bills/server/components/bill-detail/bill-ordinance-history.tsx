@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { TextLink } from "@/components/text-link";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -102,6 +103,11 @@ export function BillOrdinanceHistory({
           </div>
         </details>
       )}
+      {ordinances.map((name) => (
+        <TextLink key={name} href={routes.ordinance(name)}>
+          {`「${name}」の議案を年の順に見る`}
+        </TextLink>
+      ))}
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { FileText } from "lucide-react";
 import { ExternalButton } from "@/components/external-button";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { SideRail } from "@/components/layouts/side-rail";
+import { TextLink } from "@/components/text-link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { siteConfig } from "@/config/site.config";
 import {
@@ -15,6 +16,7 @@ import type {
 } from "@/features/bills/shared/types";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
+import { routes } from "@/lib/routes";
 import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
 import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
@@ -124,6 +126,11 @@ export function CouncilSessionBillList({
           totalVotes={results?.voted ?? 0}
           listedIds={listedIds}
         />
+      )}
+      {session.slug && results && results.split > 0 && (
+        <TextLink href={routes.factions(session.slug)}>
+          この回の、会派ごとの賛否をくわしく見る
+        </TextLink>
       )}
 
       {/* ほかの回・ほかの年へ */}

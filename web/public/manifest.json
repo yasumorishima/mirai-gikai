@@ -4,8 +4,8 @@
   "description": "横浜市会に出された議案を、わかりやすい言葉で伝えるサイト",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7F4F0",
-  "theme_color": "#1d5a94",
+  "background_color": "#fbf9f4",
+  "theme_color": "#1769b5",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -16,13 +16,13 @@
  */
 export const brandColors = {
   /** globals.css の --primary と一致させる */
-  primary: "#1d5a94",
+  primary: "#1769b5",
   /** globals.css の --primary-accent と一致させる */
-  primaryAccent: "#143f69",
+  primaryAccent: "#0f4f8c",
   /** globals.css の --color-mirai-gradient-start と一致させる */
-  gradientStart: "#a9d3ee",
+  gradientStart: "#b6def7",
   /** globals.css の --color-mirai-gradient-end と一致させる */
-  gradientEnd: "#f4ddcb",
+  gradientEnd: "#fbe4d1",
 } as const;
 
 /** OGP 画像等で使うブランドグラデーション（CSS の linear-gradient 文字列） */

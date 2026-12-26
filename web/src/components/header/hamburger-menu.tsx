@@ -7,8 +7,11 @@ import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import {
   FACILITIES_PAGE,
+  FACTIONS_PAGE,
   GUIDE_PAGE,
   MONEY_PAGE,
+  ORDINANCES_PAGE,
+  PETITIONS_PAGE,
   SAVED_PAGE,
   SESSIONS_PAGE,
   THEMES_PAGE,
@@ -39,6 +42,9 @@ interface HamburgerMenuProps {
 const MENU_PAGES = [
   SAVED_PAGE,
   WARDS_PAGE,
+  PETITIONS_PAGE,
+  ORDINANCES_PAGE,
+  FACTIONS_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,
   FACILITIES_PAGE,

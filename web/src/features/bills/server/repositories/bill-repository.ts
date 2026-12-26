@@ -2,7 +2,7 @@ import "server-only";
 import { createAdminClient } from "@mirai-gikai/supabase";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { readAllPages } from "@/lib/supabase/read-all-pages";
-import type { MiraiStance } from "../../shared/types";
+import type { BillStatusEnum, MiraiStance } from "../../shared/types";
 import { isRowNotFound } from "../../shared/utils/is-row-not-found";
 
 // ============================================================
@@ -669,6 +669,52 @@ export async function findPublishedBillsByIds(
   }
 
   return data;
+}
+
+/** 一覧の行に出す、議案の要約の題名と結果 */
+export type BillHeadline = {
+  id: string;
+  title: string;
+  status: BillStatusEnum;
+  status_note: string | null;
+  bill_number: string | null;
+};
+
+/**
+ * id で選んだ公開議案の、一覧の行に出す分だけ。
+ * id が多くても URL が長くなりすぎないよう、100 件ずつ読む。
+ */
+export async function findPublishedBillHeadlines(
+  ids: readonly string[],
+  difficultyLevel: DifficultyLevelEnum
+): Promise<BillHeadline[]> {
+  const supabase = createAdminClient();
+  const chunks = Array.from({ length: Math.ceil(ids.length / 100) }, (_, i) =>
+    ids.slice(i * 100, (i + 1) * 100)
+  );
+  const pages = await Promise.all(
+    chunks.map(async (chunk) => {
+      const { data, error } = await supabase
+        .from("bills")
+        .select(
+          "id, name, status, status_note, bill_number, bill_contents!inner(title)"
+        )
+        .in("id", chunk)
+        .eq("publish_status", "published")
+        .eq("bill_contents.difficulty_level", difficultyLevel);
+      if (error) {
+        throw new Error(`Failed to fetch bill headlines: ${error.message}`);
+      }
+      return data;
+    })
+  );
+  return pages.flat().map((row) => ({
+    id: row.id,
+    title: row.bill_contents[0]?.title || row.name,
+    status: row.status,
+    status_note: row.status_note,
+    bill_number: row.bill_number,
+  }));
 }
 
 /**

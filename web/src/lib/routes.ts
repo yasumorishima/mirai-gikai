@@ -20,6 +20,10 @@ export const YEAR_BARS_ANCHOR = "year-bars";
 /** 「市の工事」の一覧の、その契約の行の id */
 export const workAnchor = (billId: string) => `work-${billId}` as const;
 
+/** 請願の一覧・条例の一覧の見出しの id */
+export const PETITIONS_LIST_ANCHOR = "petitions-list";
+export const ORDINANCES_LIST_ANCHOR = "ordinances-list";
+
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
 export const feedPath = () => "/feed.xml" as const;
 
@@ -158,6 +162,29 @@ export const routes = {
     `/works?ward=${encodeURIComponent(ward)}` as const,
   /** 「市の工事」の中の、その契約の行 */
   workOfBill: (billId: string) => `/works#${workAnchor(billId)}` as const,
+  /** これまでの請願 */
+  petitions: () => "/petitions" as const,
+  /** テーマか結果（採択・不採択など）と、年（西暦）で絞った請願の一覧 */
+  petitionsBy: (by: { tag?: string; result?: string; year?: number }) => {
+    const params = new URLSearchParams(
+      Object.entries(by).flatMap(([key, value]) =>
+        value ? [[key, String(value)]] : []
+      )
+    );
+    return `/petitions${params.size > 0 ? `?${params}` : ""}#${PETITIONS_LIST_ANCHOR}` as const;
+  },
+  /** 市会で議案になった条例の一覧 */
+  ordinances: () => "/ordinances" as const,
+  ordinancesByTag: (tagId: string) =>
+    `/ordinances?tag=${encodeURIComponent(tagId)}#${ORDINANCES_LIST_ANCHOR}` as const,
+  /** その条例の議案を、年の順に並べたもの */
+  ordinance: (name: string) =>
+    `/ordinances?name=${encodeURIComponent(name)}` as const,
+  /** 会派ごとの賛否。session は定例会（無しはいちばん新しい回） */
+  factions: (session?: string) =>
+    (session
+      ? `/factions?session=${encodeURIComponent(session)}`
+      : "/factions") as "/factions" | `/factions?${string}`,
   /** しおりをはさんだ議案 */
   savedBills: () => "/saved" as const,
   faq: () => "/faq" as const,
