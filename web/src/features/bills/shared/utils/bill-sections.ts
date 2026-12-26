@@ -6,6 +6,8 @@ export type BillSection = { id: string; label: string };
 
 /** 目次（このページの中身）の id */
 export const BILL_CONTENTS_ID = "bill-contents";
+/** 議案のページの、題と要約のある所の id（下の欄から戻るため） */
+export const BILL_TOP_ID = "bill-top";
 
 /** 本文の n 番目（1 から）の見出しの id。rehype-section-ids が同じ順に付ける */
 export const billSectionId = (n: number) => `section-${n}`;

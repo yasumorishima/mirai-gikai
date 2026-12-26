@@ -249,6 +249,7 @@ export async function BillDetailLayout({
                 bill={{
                   id: bill.id,
                   title: bill.bill_content?.title ?? bill.name,
+                  summary: bill.bill_content?.summary,
                 }}
               />
             </div>

@@ -1,7 +1,9 @@
 import { Box } from "lucide-react";
 import { FoldCard } from "@/components/fold-card";
+import { JumpBackLink } from "@/components/jump-back-link";
 import { TextLink } from "@/components/text-link";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
+import { BILL_TOP_ID } from "@/features/bills/shared/utils/bill-sections";
 import { Phrased } from "@/lib/phrase/phrased";
 import { PLACE_ANCHOR, routes } from "@/lib/routes";
 import { CityView3d } from "../../client/components/city-view-3d";
@@ -17,7 +19,7 @@ export async function PlaceAround({
 }: {
   place: Place;
   /** いま見ている議案 */
-  bill: { id: string; title: string };
+  bill: { id: string; title: string; summary?: string | null };
 }) {
   const { id, name } = place;
   // 新しい議案から並べる
@@ -34,8 +36,8 @@ export async function PlaceAround({
       heading="まわりを、立体で見る"
       gist={name}
     >
-      {/* 一覧から来ると、上の題名を見ないままここが開く */}
-      <div className="flex flex-col gap-1 rounded-xl bg-mirai-surface-grouped px-3 py-2.5">
+      {/* 一覧や地図から来ると、上の題名と要約を見ないままここが開く */}
+      <div className="flex flex-col gap-1.5 rounded-xl bg-mirai-surface-grouped px-3 py-2.5">
         <span className="text-sm">いま見ている議案</span>
         <span
           key={bill.title}
@@ -44,10 +46,17 @@ export async function PlaceAround({
         >
           <Phrased text={bill.title} />
         </span>
+        {bill.summary && (
+          <span
+            key={bill.summary}
+            data-difficulty-content
+            className="text-base leading-relaxed"
+          >
+            <Phrased text={bill.summary} />
+          </span>
+        )}
+        <JumpBackLink targetId={BILL_TOP_ID}>この議案の説明を読む</JumpBackLink>
       </div>
-      <p className="text-base">
-        <Phrased text={place.around} />
-      </p>
       <CityView3d
         // 印からほかの議案へ移ったら、その場所から始め直す
         key={place.id}
@@ -66,6 +75,9 @@ export async function PlaceAround({
           </p>
         }
       />
+      <p className="text-base">
+        <Phrased text={place.around} />
+      </p>
       <p className="text-sm">
         <Phrased
           text={`${SHAPES[place.shape].note}地面の写真とは時期がちがい、いまとちがう所もあります。遠くの建物は箱の形で、離れて見るときは高さを実際より大きく描いています。`}
