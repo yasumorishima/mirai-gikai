@@ -1,0 +1,191 @@
+import {
+  FilePenLine,
+  FilePlus2,
+  FileX2,
+  type LucideIcon,
+  Pointer,
+  RefreshCw,
+} from "lucide-react";
+import { IconLabel } from "@/components/icon-label";
+import { JumpBackLink } from "@/components/jump-back-link";
+import { PRESS_CLASS } from "@/components/press-style";
+import { TextLink } from "@/components/text-link";
+import { siteConfig } from "@/config/site.config";
+import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
+import { PageShareButton } from "@/features/bills/client/components/share/page-share-button";
+import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
+import { YearBar } from "@/features/bills/server/components/year-bars-nav";
+import { getBillHeadlines } from "@/features/bills/server/loaders/get-bill-headlines";
+import { getBillStarts } from "@/features/bills/server/loaders/get-bill-starts";
+import { formatStartLine } from "@/features/bills/shared/utils/bill-start-dates";
+import { eraYear } from "@/features/bills/shared/utils/ward-years";
+import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { env } from "@/lib/env";
+import { Phrased } from "@/lib/phrase/phrased";
+import { routes } from "@/lib/routes";
+import {
+  isAlreadyDecided,
+  type Ordinance,
+  type OrdinanceAction,
+  ordinanceActionOf,
+  yearOf,
+} from "../../shared/utils/ordinance-view";
+
+const TITLE_ID = "ordinance-name";
+const yearId = (year: number) => `ordinance-${year}`;
+
+const ACTION_ICONS: Record<OrdinanceAction, LucideIcon> = {
+  つくる: FilePlus2,
+  特例をつくる: FilePlus2,
+  全部を作り直す: RefreshCw,
+  なくす: FileX2,
+  変える: FilePenLine,
+};
+
+/** 1 つの条例の議案を、新しい年から線でつないで並べる */
+export async function OrdinanceTimeline({
+  ordinance,
+  years,
+}: {
+  ordinance: Ordinance;
+  /** 棒を並べる年（どの条例も同じ幅にする） */
+  years: readonly number[];
+}) {
+  const { name, bills } = ordinance;
+  const [titles, level] = await Promise.all([
+    getBillHeadlines(bills.map((b) => b.id)),
+    getDifficultyLevel(),
+  ]);
+  const byYear = [...new Set(bills.map(yearOf))].map((year) => ({
+    year,
+    bills: bills.filter((b) => yearOf(b) === year),
+  }));
+  const max = Math.max(...byYear.map((y) => y.bills.length));
+  return (
+    // 説明の詳しさが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
+    <div key={`${name}:${level}`} className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <TextLink href={routes.ordinances()}>条例の一覧へ</TextLink>
+        <h1
+          id={TITLE_ID}
+          tabIndex={-1}
+          className="text-2xl font-bold outline-hidden"
+        >
+          <Phrased text={name} />
+        </h1>
+        <p className="leading-relaxed">
+          <Phrased
+            text={`令和元年の第2回定例会からあとに、この条例の名前で市会に出された議案は${bills.length}件です。`}
+          />
+        </p>
+        <p className="text-sm">
+          <Phrased text="ほかの条例とまとめて変えた議案は、入っていないことがあります。" />
+        </p>
+      </div>
+
+      {byYear.length > 1 && (
+        <nav
+          aria-labelledby="ordinance-years"
+          className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
+        >
+          <h2 id="ordinance-years" className="text-base font-bold">
+            <IconLabel icon={Pointer}>
+              <Phrased text="年を押すと、その年へ進みます" />
+            </IconLabel>
+          </h2>
+          {/* relative：読み上げ用の「件」（absolute）で、ページが横に動くのを防ぐ */}
+          <div
+            role="list"
+            className="relative flex gap-1 overflow-x-auto large-font:max-[359px]:grid large-font:max-[359px]:grid-cols-4"
+          >
+            {years.map((year) => {
+              const count =
+                byYear.find((y) => y.year === year)?.bills.length ?? 0;
+              const bar = <YearBar year={year} count={count} max={max} short />;
+              return (
+                <div
+                  role="listitem"
+                  key={year}
+                  className="flex min-w-[1.6rem] flex-1"
+                >
+                  {count > 0 ? (
+                    <a
+                      href={`#${yearId(year)}`}
+                      className={`w-full rounded-lg pt-1 ${PRESS_CLASS}`}
+                    >
+                      {bar}
+                    </a>
+                  ) : (
+                    <span className="w-full rounded-lg border border-dashed border-mirai-border pt-1">
+                      {bar}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+
+      <section aria-label="議案（新しい年から）" className="flex flex-col">
+        {byYear.map(({ year, bills }) => (
+          <div key={year} className="flex flex-col">
+            <h2
+              id={yearId(year)}
+              tabIndex={-1}
+              className="py-2 text-lg font-bold outline-hidden"
+            >
+              {withWesternYear(eraYear(year))}
+            </h2>
+            <div
+              role="list"
+              className="ml-5 flex flex-col gap-4 border-l-2 border-mirai-mark pb-4 pl-7"
+            >
+              {bills.map((bill) => {
+                const headline = titles.get(bill.id);
+                if (!headline) return null;
+                const action = ordinanceActionOf(bill.name);
+                const Icon = ACTION_ICONS[action];
+                return (
+                  <div
+                    role="presentation"
+                    key={bill.id}
+                    className="relative flex flex-col gap-1"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 -left-[3.0625rem] flex size-10 items-center justify-center rounded-full border-2 border-mirai-mark bg-white"
+                    >
+                      <Icon className="size-5 text-primary-accent" />
+                    </span>
+                    <BillLinkRow
+                      bill={headline}
+                      meta={`${action}・${bill.sessionName}・${bill.bill_number ?? ""}`}
+                      notes={[
+                        ...(isAlreadyDecided(bill.name)
+                          ? ["市長が先に決めて、あとで市会に出したもの"]
+                          : []),
+                        // 否決・撤回になった議案は始まらない
+                        ...(headline.status === "rejected"
+                          ? []
+                          : getBillStarts(bill.id).map(
+                              (start) => `始まる日：${formatStartLine(start)}`
+                            )),
+                      ]}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <JumpBackLink targetId={TITLE_ID}>この条例の上に戻る</JumpBackLink>
+      <PageShareButton
+        shareMessage={`「${name}」の議案（年の順）｜${siteConfig.siteName}`}
+        shareUrl={new URL(routes.ordinance(name), env.webUrl).toString()}
+      />
+    </div>
+  );
+}

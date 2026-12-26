@@ -51,6 +51,18 @@ export const primaryLinks: FooterLink[] = [
     href: routes.wards(),
   },
   {
+    label: "請願（市民のお願い）",
+    href: routes.petitions(),
+  },
+  {
+    label: "条例（市のきまり）",
+    href: routes.ordinances(),
+  },
+  {
+    label: "会派の賛否",
+    href: routes.factions(),
+  },
+  {
     label: "市のお金",
     href: routes.money(),
   },

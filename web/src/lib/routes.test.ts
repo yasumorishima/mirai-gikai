@@ -137,6 +137,13 @@ describe("routes", () => {
     );
   });
 
+  it("請願は、テーマか結果と年で絞った住所を作る", () => {
+    expect(routes.petitionsBy({ result: "採択", year: 2025 })).toBe(
+      `/petitions?result=${encodeURIComponent("採択")}&year=2025#petitions-list`
+    );
+    expect(routes.petitionsBy({})).toBe("/petitions#petitions-list");
+  });
+
   it("言葉で探した結果へのリンクは、言葉を URL に使える形にする", () => {
     expect(routes.searchByWord("保育 A&B")).toBe(
       `/search?q=${encodeURIComponent("保育 A&B")}`

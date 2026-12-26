@@ -12,6 +12,20 @@ export function getSessionResult(slug: string | null): SessionResult | null {
   return (sessionResults as Record<string, SessionResult>)[slug] ?? null;
 }
 
+/** 本会議の採決の賛否が分かる回の、slug と結果（古い回が先） */
+export const getVotedSessions = (): { slug: string; result: SessionResult }[] =>
+  Object.entries(sessionResults as Record<string, SessionResult>)
+    .filter(([, result]) => result.voted > 0)
+    .map(([slug, result]) => ({ slug, result }));
+
+/** 議案の id → 結果の言葉（結果の出ていない議案は入らない） */
+export const getResultLabels = (): ReadonlyMap<string, string> =>
+  new Map(
+    Object.values(sessionResults as Record<string, SessionResult>)
+      .flatMap((r) => r.results)
+      .flatMap(({ label, bills }) => bills.map((id) => [id, label] as const))
+  );
+
 /** 採択された請願の id */
 export const getAdoptedPetitionIds = (): ReadonlySet<string> =>
   new Set(

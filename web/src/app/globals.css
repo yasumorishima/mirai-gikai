@@ -165,7 +165,7 @@
   --font-noto-sans-jp: "Noto Sans JP Variable", system-ui, sans-serif;
   --font-lexend-giga: "Lexend Giga", system-ui, sans-serif;
   --radius: 0.625rem;
-  --background: #f7f4ee;
+  --background: #fbf9f4;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -178,8 +178,8 @@
    * theme_color も合わせて更新すること。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
-  --primary: #1d5a94;
-  --primary-accent: #143f69;
+  --primary: #1769b5;
+  --primary-accent: #0f4f8c;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -209,10 +209,10 @@
   /* 色の値（.dark で入れ替える。@theme inline からは var で参照する） */
   --gray-300: #c7c7cc;
   --mirai-text: #1f2937;
-  --mirai-ticker: #143f69;
+  --mirai-ticker: #12599c;
   --mirai-on-ticker: #ffffff;
   --mirai-ticker-icon: #ffd66b;
-  --mirai-ticker-line: #4a86c5;
+  --mirai-ticker-line: #7ab6ee;
   --mirai-text-secondary: #404040;
   /* 灰色の地（#f2f2f7）でも色の差 4.5 以上。元は #8e8e93 で 2.9 */
   --mirai-text-muted: #636366;
@@ -220,22 +220,22 @@
   --mirai-text-note: #4c4c4c;
   --mirai-text-subtle: #666666;
   --mirai-text-close: #9f9b9b;
-  --mirai-surface: #ece6dc;
-  --mirai-surface-light: #eeeeee;
-  --mirai-surface-grouped: #f2f2f7;
+  --mirai-surface: #fbf9f4;
+  --mirai-surface-light: #fbf9f4;
+  --mirai-surface-grouped: #f3f5f9;
   /* 種別・テーマの絵の地の色（絵のまわりの余白を同じ色で塗る） */
   --mirai-picture: #eff4fb;
-  --mirai-surface-muted: #e5e5ea;
+  --mirai-surface-muted: #eef1f5;
   --mirai-surface-tag: #e8e8e8;
-  --mirai-surface-warm: #eae6dd;
+  --mirai-surface-warm: #f5f1e8;
   --mirai-border: #b8b8bd;
   --mirai-border-light: #b1b1b1;
   /* 欄の枠：白い欄ともページの地とも 3:1 以上 */
-  --mirai-panel: #857d71;
+  --mirai-panel: #7f8b99;
   /* 押せる所：枠は白い地にも薄い青の地にも 3:1 以上 */
-  --mirai-press: #e2eefa;
-  --mirai-press-hover: #cfe2f5;
-  --mirai-press-border: #2f6ca8;
+  --mirai-press: #e8f3fe;
+  --mirai-press-hover: #d8eafc;
+  --mirai-press-border: #3a80c2;
   /* 件数の印（●□）と棒：押せる所の地と 3:1 以上 */
   --mirai-mark: var(--primary);
   --mirai-border-muted: #bebcbc;
@@ -246,32 +246,32 @@
   /* 入力の誤り・送れなかった知らせの文字。明るい地でも暗い地でも色の差 4.5 以上 */
   --mirai-error: #b91c1c;
   /* キーボードで選んでいる所の枠。背景・白・面の色に 3:1 以上 */
-  --mirai-focus: #1d5a94;
+  --mirai-focus: #1769b5;
   --stance-against-light: #d23c3f;
   --stance-against-bg: #fff1f1;
   --stance-against-badge-bg: #ffeaea;
   --stance-neutral: #805f34;
   /* 本会議の賛成・反対の印。よい・悪いに見えないよう、緑と赤は使わない */
-  --vote-for: #1d5a94;
-  --vote-against: #c2570c;
+  --vote-for: #1769b5;
+  --vote-against: #cc5d0c;
   --stance-neutral-badge-bg: #f7e8db;
   --mirai-reaction-active: #dd425f;
   --mirai-star: #ff9500;
   /* 区の立体地図（少ない → 多い）。1 つの色の濃さで分ける */
-  --mirai-ward-1: #cfe3f5;
-  --mirai-ward-2: #a3c8e8;
-  --mirai-ward-3: #74a9d8;
-  --mirai-ward-4: #4585c0;
-  --mirai-ward-5: #1d5a94;
+  --mirai-ward-1: #d6eafb;
+  --mirai-ward-2: #abd1f2;
+  --mirai-ward-3: #78b2e6;
+  --mirai-ward-4: #4390d2;
+  --mirai-ward-5: #1769b5;
   --mirai-highlight: #f4ff5f;
   --mirai-badge-yellow: #fffd96;
   --mirai-info-blue: #b2d3e8;
   --mirai-progress-track: #d9d9d9;
   --mirai-progress-fill: #a9e89d;
-  --mirai-gradient-start: #a9d3ee;
-  --mirai-gradient-end: #f4ddcb;
-  --mirai-light-gradient-start: #eaf3fa;
-  --mirai-light-gradient-end: #fbf1e8;
+  --mirai-gradient-start: #b6def7;
+  --mirai-gradient-end: #fbe4d1;
+  --mirai-light-gradient-start: #eef7fe;
+  --mirai-light-gradient-end: #fef5ec;
   /* 読み込み中に画面の上に出る線（NextTopLoader）。ダークでは明るい青にする */
   --mirai-loader: var(--primary);
 }

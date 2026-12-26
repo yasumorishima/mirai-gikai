@@ -8,10 +8,13 @@ import {
   ChartNoAxesColumn,
   Coins,
   Hammer,
+  HandHelping,
   type LucideIcon,
   MapPin,
   Route as RouteIcon,
   Scale,
+  ScrollText,
+  Vote,
 } from "lucide-react";
 import type { Route } from "next";
 import { routes } from "@/lib/routes";
@@ -78,6 +81,24 @@ export const WARDS_PAGE: LookPage = {
   gist: "議案・施設・工事",
   icon: MapPin,
 };
+export const PETITIONS_PAGE: LookPage = {
+  href: routes.petitions(),
+  label: "請願",
+  gist: "市民のお願いと、その結果",
+  icon: HandHelping,
+};
+export const ORDINANCES_PAGE: LookPage = {
+  href: routes.ordinances(),
+  label: "条例",
+  gist: "市のきまりが変わった年",
+  icon: ScrollText,
+};
+export const FACTIONS_PAGE: LookPage = {
+  href: routes.factions(),
+  label: "会派の賛否",
+  gist: "どの会派が賛成・反対か",
+  icon: Vote,
+};
 export const SAVED_PAGE: LookPage = {
   href: routes.savedBills(),
   label: "しおり",
@@ -102,6 +123,9 @@ export const LOOK_PAGES: readonly LookPage[] = [
   CHANGES_PAGE,
   WARDS_PAGE,
   YEARS_PAGE,
+  PETITIONS_PAGE,
+  ORDINANCES_PAGE,
+  FACTIONS_PAGE,
   MONEY_PAGE,
   WORKS_PAGE,
   FACILITIES_PAGE,

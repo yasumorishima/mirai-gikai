@@ -68,7 +68,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // 指で広げて拡大できるようにする（maximumScale: 1 だと Android で拡大できない）
   /** globals.css の --primary と揃えること（FORK_GUIDELINES 4. カラーテーマの変更） */
-  themeColor: "#1d5a94",
+  themeColor: "#1769b5",
 };
 
 export default function RootLayout({

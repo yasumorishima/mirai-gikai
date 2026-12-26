@@ -183,7 +183,7 @@ export function CouncilGuide() {
           <Steps steps={PETITION_STEPS} />
           <PetitionResults />
           <GuideLink
-            href={routes.searchByKind("petition")}
+            href={routes.petitions()}
             icon={Search}
             label="これまでの請願を見る"
           />
@@ -243,6 +243,11 @@ function VoteShare() {
         href={routes.searchByKind("split")}
         icon={Hand}
         label="賛否が分かれた議案と請願を見る"
+      />
+      <GuideLink
+        href={routes.factions()}
+        icon={UsersRound}
+        label="会派ごとの賛否を、定例会ごとに見る"
       />
     </section>
   );
