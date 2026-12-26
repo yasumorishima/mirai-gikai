@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Link from "next/link";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { routes } from "@/lib/routes";
 import { parseMyWard } from "../../shared/utils/my-ward";
 import { useMyWard } from "../hooks/use-my-ward";
@@ -26,7 +27,7 @@ export function MyWardLink({ wards }: { wards: readonly string[] }) {
           議案・市の施設・工事
         </span>
       </span>
-      <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />
+      <RowArrow />
     </Link>
   );
 }

@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   CalendarSync,
   Coins,
   FileText,
@@ -16,6 +15,7 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { KEEP_FOLDS } from "@/components/keep-folds";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import {
@@ -135,10 +135,7 @@ export function CityMoney({
         <IconLabel icon={FileText}>
           <Phrased text={`${year}の予算の議案を読む`} />
         </IconLabel>
-        <ArrowRight
-          className="size-5 shrink-0 text-primary-accent"
-          aria-hidden
-        />
+        <RowArrow />
       </Link>
 
       <details
@@ -469,10 +466,7 @@ function Settled({
           <IconLabel icon={FileText}>
             <Phrased text={`${year}の決算の議案を読む`} />
           </IconLabel>
-          <ArrowRight
-            className="size-5 shrink-0 text-primary-accent"
-            aria-hidden
-          />
+          <RowArrow />
         </Link>
       </div>
     </details>

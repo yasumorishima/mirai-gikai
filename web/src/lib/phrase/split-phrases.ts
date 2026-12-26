@@ -8,6 +8,10 @@ const NOT_AT_LINE_START = /^[：:、。，．！？・ー）)」』】〕》〉]
 /** 行の終わりに残ると読みにくい記号（次の文節に付ける） */
 const NOT_AT_LINE_END = /[（(「『【〔《〈]+$/;
 
+/** 数の途中（「令和1／3年」「1,／000円」）か */
+const isInsideNumber = (before: string, after: string) =>
+  /[\d０-９][,，.．]?$/.test(before) && /^[,，.．]?[\d０-９]/.test(after);
+
 /**
  * 日本語の文を、折り返してよい切れ目（文節）で分ける。
  * 分けた文字をつなぐと元の文に戻る。空の文は空の配列。
@@ -16,6 +20,11 @@ export function splitPhrases(text: string): string[] {
   if (text === "") return [];
   const phrases: string[] = [];
   for (const phrase of parser.parse(text)) {
+    const last = phrases.at(-1);
+    if (last !== undefined && isInsideNumber(last, phrase)) {
+      phrases[phrases.length - 1] += phrase;
+      continue;
+    }
     const mark = NOT_AT_LINE_START.exec(phrase)?.[0] ?? "";
     if (mark === "" || phrases.length === 0) {
       phrases.push(phrase);

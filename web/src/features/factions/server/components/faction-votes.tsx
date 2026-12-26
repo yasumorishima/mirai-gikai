@@ -1,12 +1,13 @@
-import { ArrowRight, CalendarDays, Hand, HandHelping } from "lucide-react";
+import { CalendarDays, Hand, HandHelping, Users } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { FoldCard } from "@/components/fold-card";
-import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
+import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { TextLink } from "@/components/text-link";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
@@ -17,11 +18,17 @@ import {
   isSplitVote,
 } from "@/features/bills/server/loaders/get-bill-votes";
 import type { BillHeadline } from "@/features/bills/server/repositories/bill-repository";
+import type { BillVote } from "@/features/bills/shared/types/bill-vote";
 import { voteHeadline } from "@/features/bills/shared/utils/bill-vote-summary";
-import { SessionFactionSides } from "@/features/council-sessions/server/components/session-faction-sides";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import type { SessionResult } from "@/features/council-sessions/shared/types/session-result";
-import { buildFactionSides } from "@/features/council-sessions/shared/utils/faction-sides";
+import {
+  buildFactionSides,
+  type FactionSides,
+  factionNameLabel,
+  factionSidesLabel,
+  sameSideNames,
+} from "@/features/council-sessions/shared/utils/faction-sides";
 import {
   groupSessionsByYear,
   withWesternYear,
@@ -29,24 +36,23 @@ import {
 import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
-import {
-  lastMainVote,
-  type SplitVote,
-  splitVoteSides,
-} from "../../shared/utils/split-votes";
+import { FactionCells } from "../../client/components/faction-cells";
+import { buildFactionCells } from "../../shared/utils/faction-cells";
+import { lastMainVote } from "../../shared/utils/split-votes";
+import { groupVotes, type VoteGroup } from "../../shared/utils/vote-groups";
 
 const TITLE_ID = "factions-session";
 const PICK_ID = "factions-sessions";
 
-/** 初めから見せる数（ほかは畳む） */
-const FIRST = 10;
+/** 1 つの分かれ方で、初めから見せる議案の数（ほかは畳む） */
+const FIRST = 2;
 
 export type VotedSession = CouncilSession & {
   slug: string;
   result: SessionResult;
 };
 
-type SplitBill = { bill: BillHeadline; result: string; sides: SplitVote };
+type SplitBill = { bill: BillHeadline; vote: BillVote };
 
 const isPetition = ({ bill }: { bill: BillHeadline }) =>
   /請願/.test(bill.bill_number ?? "");
@@ -74,9 +80,7 @@ export async function FactionVotes({
     )
     .flatMap((bill): SplitBill[] => {
       const vote = lastMainVote(getBillVotes(bill.id));
-      return vote
-        ? [{ bill, result: voteHeadline(vote), sides: splitVoteSides(vote) }]
-        : [];
+      return vote ? [{ bill, vote }] : [];
     });
   const name = withWesternYear(session.name);
   return (
@@ -119,12 +123,11 @@ export async function FactionVotes({
         </JumpBackLink>
       </section>
 
-      <SessionFactionSides
+      <FactionRows
         slug={slug}
         factions={buildFactionSides(result.results, getBillVotes)}
         totalVotes={result.voted}
-        listedIds={new Set(ids)}
-        away
+        votes={split.map((b) => b.vote)}
       />
 
       <SplitBills
@@ -137,7 +140,7 @@ export async function FactionVotes({
         id="factions-petitions"
         icon={HandHelping}
         heading="賛否が分かれた請願"
-        note="請願は、多くが委員会の報告（採択・不採択）に賛成か反対かで採決します。「不採択」に反対した会派は、採択を求めた会派です。"
+        note="請願は、多くが委員会の報告（採択・不採択）に賛成か反対かで採決します。「不採択」に反対した会派は、採択を求めた会派です。会派の分かれ方が同じものは、1つの欄にまとめています。棒は、左の青が賛成、右のオレンジが反対の人数です。"
         bills={split.filter(isPetition)}
       />
 
@@ -185,99 +188,204 @@ function SplitBills({
   bills: readonly SplitBill[];
 }) {
   if (bills.length === 0) return null;
-  // 残りが 1 件だけなら、畳んでも短くならない
-  const first = bills.length === FIRST + 1 ? bills.length : FIRST;
-  const rest = bills.slice(first);
+  const groups = groupVotes(bills);
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
       <h2 id={id} className="text-lg font-bold">
         <IconLabel icon={icon}>{`${heading}（${bills.length}件）`}</IconLabel>
       </h2>
-      <p className="text-sm">
+      <p className="text-sm leading-relaxed">
         <Phrased
-          text={`${note ?? ""}棒は、左の青が賛成、右のオレンジが反対の人数です。開くと、会派の名前が出ます。`}
+          text={
+            note ??
+            "賛成した会派と反対した会派が同じものを、1つの欄にまとめています。棒は、左の青が賛成、右のオレンジが反対の人数です。"
+          }
         />
       </p>
-      {bills.slice(0, first).map((b) => (
-        <SplitCard key={b.bill.id} {...b} />
+      {groups.map(({ key, ...group }) => (
+        <GroupCard
+          key={key}
+          id={`${id}-${group.items[0].bill.id}`}
+          {...group}
+        />
       ))}
-      {rest.length > 0 && (
-        <FoldCard
-          id={`${id}-rest`}
-          level={3}
-          heading={`あと${rest.length}件`}
-          gist="続きの採決"
-        >
-          {rest.map((b) => (
-            <SplitCard key={b.bill.id} {...b} />
-          ))}
-        </FoldCard>
-      )}
     </section>
   );
 }
 
-function SplitCard({ bill, result, sides }: SplitBill) {
+/** 賛否の分かれ方が同じ議案の欄 */
+function GroupCard({
+  id,
+  minorityLabel,
+  minority,
+  majority,
+  sides,
+  yesPeople,
+  noPeople,
+  minorityVaries,
+  majorityVaries,
+  othersNote,
+  items,
+}: Omit<VoteGroup<SplitBill>, "key"> & { id: string }) {
   const total = sides.yes.people + sides.no.people;
+  // 残りが 1 件だけなら、畳んでも短くならない
+  const first = items.length === FIRST + 1 ? items.length : FIRST;
+  const rest = items.slice(first);
+  const peopleVary = `${yesPeople}${noPeople}`.includes("〜");
   return (
-    <details
-      id={`split-${bill.id}`}
-      className="break-inside-avoid rounded-2xl border border-mirai-panel bg-white"
-    >
-      <summary className={FOLD_SUMMARY_GIST_CLASS}>
-        <h3 className="flex flex-col gap-0.5 text-base font-bold leading-snug">
-          <span className="text-sm font-normal">{bill.bill_number}</span>
-          <span data-difficulty-content>
-            <Phrased text={bill.title} />
-          </span>
-        </h3>
-        <span className="row-span-2">
-          <FoldMark />
+    <div className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4">
+      <h3 className="flex flex-col gap-0.5 leading-snug">
+        <span className="text-sm font-normal">{minorityLabel}</span>
+        <span className="text-base font-bold">
+          <Phrased text={minority.factions.join("、")} />
         </span>
-        <span className="flex flex-col gap-1 self-stretch text-sm text-mirai-text">
-          <span>
-            <Phrased text={result} />
-          </span>
-          {/* 数は上の文にもあるので読み上げない。色だけでなく、すき間と並びでも分かる */}
-          <span aria-hidden="true" className="flex h-3 w-full gap-1">
-            <span
-              className="rounded-l-full bg-vote-for [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
-              style={{ width: `${(sides.yes.people / total) * 100}%` }}
-            />
-            <span className="flex-1 rounded-r-full bg-vote-against [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]" />
-          </span>
-        </span>
-      </summary>
-      <div className="flex flex-col gap-3 px-4 pb-4">
-        {[
-          { side: sides.yes, line: "border-vote-for" },
-          { side: sides.no, line: "border-vote-against" },
-        ].map(({ side, line }) => (
-          <div key={side.label} className={`border-l-4 pl-3 ${line}`}>
-            <p className="font-bold">
-              <Phrased text={`${side.label}：${side.people}人`} />
-            </p>
-            <p className="text-sm leading-relaxed">
-              <Phrased text={side.factions.join("、")} />
-            </p>
-          </div>
-        ))}
-        <Link
-          href={`${routes.billDetail(bill.id)}` as Route}
-          className={`flex min-h-12 items-center justify-between gap-3 rounded-xl px-3 py-2 font-bold ${PRESS_CLASS}`}
-        >
+      </h3>
+      {/* 数は下の文にもあるので読み上げない。色だけでなく、すき間と並びでも分かる */}
+      <span aria-hidden="true" className="flex h-3 w-full gap-1">
+        <span
+          className="rounded-l-full bg-vote-for [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+          style={{ width: `${(sides.yes.people / total) * 100}%` }}
+        />
+        <span className="flex-1 rounded-r-full bg-vote-against [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]" />
+      </span>
+      <p className="text-sm">
+        <Phrased
+          text={`${sides.yes.label}${yesPeople}人・反対${noPeople}人${minorityVaries ? "（会派の人数は、議案によって少し違います）" : ""}`}
+        />
+      </p>
+      <BillLinks items={items.slice(0, first)} withPeople={peopleVary} />
+      <details id={id}>
+        <summary className={FOLD_SUMMARY_CLASS}>
           <span>
             <Phrased
-              text={`この${isPetition({ bill }) ? "請願" : "議案"}の中身を見る`}
+              text={
+                rest.length > 0
+                  ? `あと${rest.length}件（${othersNote}）`
+                  : othersNote
+              }
             />
           </span>
-          <ArrowRight
-            className="size-5 shrink-0 text-primary-accent"
-            aria-hidden
-          />
-        </Link>
+          <FoldMark />
+        </summary>
+        <div className="flex flex-col gap-3">
+          <BillLinks items={rest} withPeople={peopleVary} />
+          <p className="text-sm leading-relaxed">
+            <Phrased
+              text={`${minority === sides.no ? sides.yes.label : "反対"}した会派：${majority.factions.join("、")}${majorityVaries ? "。人数は、議案によって少し違います" : ""}`}
+            />
+          </p>
+        </div>
+      </details>
+    </div>
+  );
+}
+
+function BillLinks({
+  items,
+  withPeople,
+}: {
+  items: readonly SplitBill[];
+  /** 人数も書くか（欄の上の人数と違う採決があるとき） */
+  withPeople: boolean;
+}) {
+  if (items.length === 0) return null;
+  return (
+    <div role="list" className="flex flex-col gap-2">
+      {items.map(({ bill, vote }) => (
+        <div role="listitem" key={bill.id} className="break-inside-avoid">
+          <Link
+            href={`${routes.billDetail(bill.id)}` as Route}
+            className={`flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
+          >
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-sm">
+                <Phrased
+                  text={`${bill.bill_number}・${withPeople ? voteHeadline(vote) : vote.result}`}
+                />
+              </span>
+              <span data-difficulty-content className="font-bold leading-snug">
+                <Phrased text={bill.title} />
+              </span>
+            </span>
+            <RowArrow />
+          </Link>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** 会派ごとの行。賛否が分かれた採決を四角で並べ、決まった結果と違う側だったものを塗る */
+function FactionRows({
+  slug,
+  factions,
+  totalVotes,
+  votes,
+}: {
+  slug: string;
+  factions: readonly FactionSides[];
+  totalVotes: number;
+  votes: readonly BillVote[];
+}) {
+  const others = factions.filter((f) => f.otherSide.length > 0);
+  const same = factions.filter((f) => f.otherSide.length === 0 && f.voted > 0);
+  if (others.length === 0) return null;
+  const cells = buildFactionCells(votes);
+  const all = others.map((f) => cells.get(f.name) ?? "").join("");
+  const legend = [
+    { cell: "o", text: "決まった結果と違う側" },
+    { cell: "p", text: "一部の議員だけ違う側" },
+    { cell: "s", text: "同じ側" },
+    { cell: "-", text: "加わらなかった" },
+  ].filter(({ cell }) => all.includes(cell));
+  return (
+    <FoldCard
+      id="factions-rows"
+      icon={Users}
+      heading="会派ごとに見る"
+      gist="四角1つが、賛否の分かれた採決1件。議案の番号の順です"
+      open
+    >
+      <div role="list" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {legend.map(({ cell, text }) => (
+          <div role="listitem" key={cell} className="flex items-center gap-1.5">
+            <FactionCells cells={cell} />
+            <span>{text}</span>
+          </div>
+        ))}
       </div>
-    </details>
+      <p className="text-sm leading-relaxed">
+        <Phrased text="どの会派も、同じ位置の四角が同じ採決です。「違う側」は、可決した議案に反対した、不採択の請願の採択を求めた、などです。会派を押すと、その議案の一覧へ移ります。" />
+      </p>
+      <div role="list" className="flex flex-col gap-2">
+        {others.map((f) => (
+          <div role="listitem" key={f.name} className="break-inside-avoid">
+            <Link
+              href={routes.sessionBillsByFaction(slug, f.name)}
+              className={`flex min-h-12 items-center gap-2 rounded-xl px-3 py-2.5 ${PRESS_CLASS}`}
+            >
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="font-bold">
+                  <Phrased text={factionNameLabel(f)} />
+                </span>
+                <span className="text-sm">
+                  <Phrased text={factionSidesLabel(f)} />
+                </span>
+                <FactionCells cells={cells.get(f.name) ?? ""} />
+              </span>
+              <RowArrow />
+            </Link>
+          </div>
+        ))}
+      </div>
+      {same.length > 0 && (
+        <p className="text-sm leading-relaxed">
+          <Phrased
+            text={`加わった採決のすべてで、決まった結果と同じ側だった会派：${sameSideNames(same, totalVotes)}`}
+          />
+        </p>
+      )}
+    </FoldCard>
   );
 }
 
@@ -286,18 +394,21 @@ function SplitBar({
   voted,
   split,
   max,
+  selected = false,
 }: {
   voted: number;
   split: number;
   max: number;
+  /** 濃い青の地に置くか（同じ青だと塗りが見えないので、白で描く） */
+  selected?: boolean;
 }) {
   return (
     <span
-      className="flex h-3.5 overflow-hidden rounded-r-full border border-mirai-mark bg-white"
+      className={`flex h-3.5 overflow-hidden rounded-r-full border ${selected ? "border-current" : "border-mirai-mark bg-white"}`}
       style={{ width: `${(voted / max) * 100}%` }}
     >
       <span
-        className="block h-full bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+        className={`block h-full [print-color-adjust:exact] forced-colors:bg-[CanvasText] ${selected ? "bg-current" : "bg-mirai-mark"}`}
         style={{ width: `${(split / voted) * 100}%` }}
       />
     </span>
@@ -325,7 +436,7 @@ function SplitLegend() {
   );
 }
 
-/** 定例会を選ぶ。それぞれの採決の数を棒で見せ、いま見ている年だけ開く */
+/** 定例会を選ぶ。それぞれの採決の数を棒で見せ、いま見ている年だけを出し、ほかの年は畳む */
 function SessionPicker({
   sessions,
   current,
@@ -335,6 +446,47 @@ function SessionPicker({
 }) {
   const bySlug = new Map(sessions.map((s) => [s.slug, s]));
   const max = Math.max(...sessions.map((s) => s.result.voted));
+  const years = groupSessionsByYear([...sessions]);
+  const now = years.find((y) => y.sessions.some((s) => s.slug === current));
+  const others = years.filter((y) => y !== now);
+  const card = (group: (typeof years)[number]) => (
+    <FoldCard
+      key={group.year}
+      id={`factions-${group.sessions[0].slug.slice(0, 3)}`}
+      level={3}
+      heading={withWesternYear(group.year)}
+      gist={`${group.sessions.length}回`}
+      open={group === now}
+    >
+      <div role="list" className="flex flex-col gap-2">
+        {group.sessions.map(({ slug, label }) => {
+          const result = bySlug.get(slug)?.result;
+          if (!result) return null;
+          return (
+            <div role="listitem" key={slug}>
+              <Link
+                href={`${routes.factions(slug)}` as Route}
+                aria-current={slug === current ? "page" : undefined}
+                className={`flex min-h-12 flex-col gap-1 rounded-xl px-3 py-2.5 ${
+                  slug === current ? PRESS_SELECTED_CLASS : PRESS_CLASS
+                }`}
+              >
+                <span className="font-bold">{label}</span>
+                <span className="text-sm">
+                  <Phrased
+                    text={`採決${result.voted}件・分かれたのは${result.split}件`}
+                  />
+                </span>
+                <span aria-hidden="true">
+                  <SplitBar {...result} max={max} selected={slug === current} />
+                </span>
+              </Link>
+            </div>
+          );
+        })}
+      </div>
+    </FoldCard>
+  );
   return (
     <nav aria-labelledby={PICK_ID} className="flex flex-col gap-3 print:hidden">
       <h2
@@ -345,44 +497,17 @@ function SessionPicker({
         <IconLabel icon={CalendarDays}>定例会を選ぶ</IconLabel>
       </h2>
       <SplitLegend />
-      {groupSessionsByYear([...sessions]).map((group) => (
+      {now && card(now)}
+      {others.length > 0 && (
         <FoldCard
-          key={group.year}
-          id={`factions-${group.sessions[0].slug.slice(0, 3)}`}
+          id="factions-other-years"
           level={3}
-          heading={withWesternYear(group.year)}
-          gist={`${group.sessions.length}回`}
-          open={group.sessions.some((s) => s.slug === current)}
+          heading="ほかの年の定例会"
+          gist={`${others[others.length - 1].year}から${others[0].year}まで`}
         >
-          <div role="list" className="flex flex-col gap-2">
-            {group.sessions.map(({ slug, label }) => {
-              const result = bySlug.get(slug)?.result;
-              if (!result) return null;
-              return (
-                <div role="listitem" key={slug}>
-                  <Link
-                    href={`${routes.factions(slug)}` as Route}
-                    aria-current={slug === current ? "page" : undefined}
-                    className={`flex min-h-12 flex-col gap-1 rounded-xl px-3 py-2.5 ${
-                      slug === current ? PRESS_SELECTED_CLASS : PRESS_CLASS
-                    }`}
-                  >
-                    <span className="font-bold">{label}</span>
-                    <span className="text-sm">
-                      <Phrased
-                        text={`採決${result.voted}件・分かれたのは${result.split}件`}
-                      />
-                    </span>
-                    <span aria-hidden="true">
-                      <SplitBar {...result} max={max} />
-                    </span>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
+          {others.map(card)}
         </FoldCard>
-      ))}
+      )}
     </nav>
   );
 }

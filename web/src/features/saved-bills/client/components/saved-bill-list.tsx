@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowRight, Bookmark, Search, X } from "lucide-react";
+import { Bookmark, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import type { SavedBill } from "../../shared/utils/saved-bills";
@@ -46,10 +47,7 @@ export function SavedBillList() {
             className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
           >
             <IconLabel icon={Search}>議案を探す</IconLabel>
-            <ArrowRight
-              className="size-5 shrink-0 text-primary-accent"
-              aria-hidden
-            />
+            <RowArrow />
           </Link>
         </>
       )}
@@ -93,7 +91,7 @@ export function BillRowLink({ bill }: { bill: SavedBill }) {
         <span className="font-bold leading-relaxed">{bill.title}</span>
         {bill.session && <span className="text-sm">{bill.session}</span>}
       </span>
-      <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />
+      <RowArrow />
     </Link>
   );
 }

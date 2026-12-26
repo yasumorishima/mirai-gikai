@@ -34,6 +34,12 @@
   }
 }
 
+/* 文節の切れ目（<wbr>）でだけ折り返す。1 つの文節が行より長いときだけ、その中で折り返す */
+@utility phrased {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 @theme inline {
   --breakpoint-sm: 500px;
   --breakpoint-md: 700px;

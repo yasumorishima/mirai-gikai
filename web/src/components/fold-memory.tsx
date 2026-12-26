@@ -7,6 +7,14 @@ const STATE_KEY = "openFolds";
 /** KEEP_FOLDS のリンクを押したときに開いていた折りたたみ（次のページで 1 回だけ使う） */
 let kept: string[] | null = null;
 
+/**
+ * 同じページのまま作り直されたとき（「詳しく」の切り替え）に、直前に開いていた折りたたみ。
+ * 消える側が書き、同じ描き直しの中で新しく出る側が 1 回だけ使う
+ */
+let remade: { path: string; ids: string[] } | null = null;
+
+const currentPath = () => window.location.pathname + window.location.search;
+
 const openIds = () =>
   folds()
     .filter((fold) => fold.open)
@@ -30,6 +38,13 @@ function foldsOfHash(hash: string): HTMLDetailsElement[] {
 export function FoldMemory() {
   // 戻ったときの位置合わせより先に開く
   useLayoutEffect(() => {
+    const path = currentPath();
+    const before = remade;
+    remade = null;
+    if (before?.path === path) {
+      for (const fold of folds()) fold.open = before.ids.includes(fold.id);
+      return;
+    }
     const carried = kept;
     kept = null;
     const saved: unknown = window.history.state?.[STATE_KEY];
@@ -50,6 +65,18 @@ export function FoldMemory() {
         ?.focus({ preventScroll: true });
     }, 50);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  // 作り直される前の形を渡す（ほかのページへ移るときは path が変わるので使われない）
+  useLayoutEffect(() => {
+    const path = currentPath();
+    return () => {
+      const left = { path, ids: openIds() };
+      remade = left;
+      window.setTimeout(() => {
+        if (remade === left) remade = null;
+      }, 0);
+    };
   }, []);
 
   useEffect(() => {

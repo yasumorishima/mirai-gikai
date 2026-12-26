@@ -1,4 +1,4 @@
-import { ArrowRight, Landmark, MapPin, Search } from "lucide-react";
+import { Landmark, MapPin, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { Container } from "@/components/layouts/container";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { siteConfig } from "@/config/site.config";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { KindChipNav } from "@/features/bills/client/components/kind-chip-nav";
@@ -289,10 +290,7 @@ export default async function SearchPage({ searchParams }: Props) {
             <span className="min-w-0 flex-1">
               <Phrased text={`${ward}の市の施設と工事も見る`} />
             </span>
-            <ArrowRight
-              className="size-5 shrink-0 text-primary-accent"
-              aria-hidden
-            />
+            <RowArrow />
           </Link>
         )}
 
@@ -367,10 +365,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 text={`いちばん新しい${withWesternYear(newest.session.name)}の議案を見る（${newest.count}件）`}
               />
             </span>
-            <ArrowRight
-              className="size-5 shrink-0 text-primary-accent"
-              aria-hidden
-            />
+            <RowArrow />
           </Link>
         )}
 

@@ -9,7 +9,7 @@ import {
 
 const _getCachedHeadlines = unstable_cache(
   findPublishedBillHeadlines,
-  ["published-bill-headlines"],
+  ["published-bill-headlines-with-summary"],
   { revalidate: 600, tags: [CACHE_TAGS.BILLS] }
 );
 

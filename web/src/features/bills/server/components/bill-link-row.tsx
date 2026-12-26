@@ -1,6 +1,6 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { BillStatusBadge } from "../../client/components/bill-list/bill-status-badge";
@@ -12,12 +12,15 @@ export function BillLinkRow({
   bill,
   meta,
   notes = [],
+  withSummary = false,
 }: {
   bill: BillHeadline;
   /** 題名の上に小さく出す、いつ・何番か */
   meta: string;
   /** 題名の下に添える事実 */
   notes?: readonly string[];
+  /** 要約の一言も出すか */
+  withSummary?: boolean;
 }) {
   return (
     <div role="listitem" className="break-inside-avoid">
@@ -32,6 +35,11 @@ export function BillLinkRow({
           <span data-difficulty-content className="font-bold leading-snug">
             <Phrased text={bill.title} />
           </span>
+          {withSummary && bill.summary && (
+            <span data-difficulty-content className="text-sm leading-relaxed">
+              <Phrased text={bill.summary} />
+            </span>
+          )}
           <BillStatusBadge
             status={bill.status}
             resultLabel={getResultLabel(bill)}
@@ -42,10 +50,7 @@ export function BillLinkRow({
             </span>
           ))}
         </span>
-        <ArrowRight
-          className="size-5 shrink-0 text-primary-accent"
-          aria-hidden
-        />
+        <RowArrow />
       </Link>
     </div>
   );

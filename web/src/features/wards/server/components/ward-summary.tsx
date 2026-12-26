@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Building2,
   CalendarDays,
   FileText,
@@ -14,6 +13,7 @@ import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { siteConfig } from "@/config/site.config";
 import { PageShareButton } from "@/features/bills/client/components/share/page-share-button";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
@@ -453,10 +453,7 @@ function RowLink({
             </span>
           ))}
         </span>
-        <ArrowRight
-          className="size-5 shrink-0 text-primary-accent"
-          aria-hidden
-        />
+        <RowArrow />
       </Link>
     </div>
   );

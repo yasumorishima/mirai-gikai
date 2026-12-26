@@ -1,7 +1,8 @@
-import { ArrowRight, Building2 } from "lucide-react";
+import { Building2 } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RowArrow } from "@/components/row-arrow";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import {
@@ -25,7 +26,7 @@ export function FacilityListLink({ kind }: { kind: FacilityKind }) {
           <Phrased text={`${facilityKindLabel(kind)}を、まとめて見る`} />
         </span>
       </span>
-      <ArrowRight className="size-5 shrink-0 text-primary-accent" aria-hidden />
+      <RowArrow />
     </Link>
   );
 }
