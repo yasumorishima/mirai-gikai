@@ -163,6 +163,28 @@ export function groupByYear(
   return groups;
 }
 
+export type DeadlineYear = { year: number; ahead: number; past: number };
+
+/** 期限の年ごとの、これからと過ぎたものの数。間の空いた年も 0 で入れる（日付の無いものは数えない） */
+export function deadlineYears(
+  ongoing: readonly Pick<Work, "until">[],
+  past: readonly Pick<Work, "until">[]
+): DeadlineYear[] {
+  const yearsOf = (works: readonly Pick<Work, "until">[]) =>
+    works.flatMap(({ until }) => (until ? [Number(until.slice(0, 4))] : []));
+  const [aheadYears, pastYears] = [yearsOf(ongoing), yearsOf(past)];
+  const all = [...aheadYears, ...pastYears];
+  if (all.length === 0) return [];
+  const first = Math.min(...all);
+  const countIn = (years: readonly number[], year: number) =>
+    years.filter((y) => y === year).length;
+  return Array.from({ length: Math.max(...all) - first + 1 }, (_, i) => ({
+    year: first + i,
+    ahead: countIn(aheadYears, first + i),
+    past: countIn(pastYears, first + i),
+  }));
+}
+
 export type KindTotal = {
   kind: WorkKind;
   label: string;

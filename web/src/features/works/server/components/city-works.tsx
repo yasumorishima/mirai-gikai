@@ -19,6 +19,7 @@ import {
   Siren,
 } from "lucide-react";
 import type { Route } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   FOLD_SUMMARY_CLASS,
@@ -42,7 +43,9 @@ import {
   formatMan,
   formatOku,
 } from "@/features/money/shared/utils/budget-view";
-import { findPlace } from "@/features/places/shared/utils/places";
+import { TimingMark } from "@/features/places/shared/components/timing-mark";
+import { smallPicture } from "@/features/places/shared/utils/place-timing";
+import { findPlace, SHAPES } from "@/features/places/shared/utils/places";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes, WORKS_LIST_ANCHOR, workAnchor } from "@/lib/routes";
 import { formatDateJa } from "@/lib/utils/date";
@@ -58,6 +61,7 @@ import {
   workKindLabel,
 } from "../../shared/utils/works-view";
 import { getWorksInWard } from "../loaders/get-works";
+import { DeadlineYears, worksYearId } from "./deadline-years";
 
 const KINDS_ID = "works-kinds";
 const SEARCH_ID = "works-search";
@@ -113,6 +117,9 @@ export function CityWorks({
     today
   );
   const years = groupByYear(ongoing);
+  const pastYears = groupByYear(past);
+  const pastCountIn = (year: number | null) =>
+    pastYears.find((y) => y.year === year)?.works.length ?? 0;
   const found = ongoing.length + longTerm.length + past.length;
   // 探した言葉の工事が、畳んだ中にしか無いときは、開いておく
   const openRest = query !== "" && ongoing.length === 0;
@@ -191,6 +198,13 @@ export function CityWorks({
         )}
       </div>
 
+      <DeadlineYears
+        ongoing={ongoing}
+        past={past}
+        longTermCount={longTerm.length}
+        thisYear={Number(today.slice(0, 4))}
+      />
+
       <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
         <h2
           id={LIST_ID}
@@ -228,7 +242,7 @@ export function CityWorks({
         {years.map(({ year, works }, i) => (
           <details
             key={year}
-            id={`works-${year ?? "undated"}`}
+            id={worksYearId(year)}
             // 絞ったときは少ないので、全部開いておく
             open={
               i === 0 ||
@@ -256,6 +270,15 @@ export function CityWorks({
               </span>
             </summary>
             <WorkRows works={works} today={today} className="px-3 pb-4" />
+            {pastCountIn(year) > 0 && (
+              // 同じ年で、もう過ぎたものは下の別の欄にあるので、行き方を出す
+              <a
+                href={`#${worksYearId(year, true)}`}
+                className="mx-4 mb-3 flex min-h-11 items-center text-base font-bold text-primary-accent underline underline-offset-4"
+              >
+                <span>{`この年に期限が過ぎた${pastCountIn(year)}件を見る`}</span>
+              </a>
+            )}
           </details>
         ))}
         <JumpBackLink targetId={query ? SEARCH_ID : ward ? WARDS_ID : KINDS_ID}>
@@ -316,10 +339,10 @@ export function CityWorks({
             <p className="pb-3 text-sm">
               <Phrased text="議案からは、工事が終わったかどうかは分かりません。" />
             </p>
-            {groupByYear(past).map(({ year, works }) => (
+            {pastYears.map(({ year, works }) => (
               <details
                 key={year}
-                id={`works-past-${year}`}
+                id={worksYearId(year, true)}
                 open={openRest}
                 className="border-t border-mirai-border"
               >
@@ -509,16 +532,31 @@ function WorkLink({
     (ward) => !work.title.includes(ward)
   );
   const firstYen = work.firstYen !== null && formatMan(work.firstYen);
+  const place = findPlace(work.billId);
+  const shape = place && SHAPES[place.shape].short;
+  const isPast = work.until !== null && work.until < today;
   const remaining = work.until && describeRemaining(work.until, today);
   return (
     <Link
       href={routes.billDetail(work.billId)}
       className={`flex break-inside-avoid items-center gap-3 rounded-xl px-3 py-3 ${PRESS_CLASS}`}
     >
-      <Icon
-        className="size-7 shrink-0 self-start text-primary-accent"
-        aria-hidden
-      />
+      {place ? (
+        // 建物の名前は題にあるので、絵は読み上げない
+        <Image
+          src={smallPicture(place.id, isPast ? "past" : "ahead")}
+          alt=""
+          width={480}
+          height={320}
+          unoptimized
+          className="aspect-square w-20 shrink-0 self-start rounded-lg object-cover max-[379px]:w-12 large-font:max-[499px]:w-12 big-text:w-12"
+        />
+      ) : (
+        <Icon
+          className="size-7 shrink-0 self-start text-primary-accent"
+          aria-hidden
+        />
+      )}
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <Heading className="font-bold leading-snug">
           <Phrased text={work.title} />
@@ -530,10 +568,13 @@ function WorkLink({
           <span className="whitespace-nowrap text-lg font-bold">
             {formatMan(work.yen)}
           </span>
-          <span className="whitespace-nowrap">
-            {work.until
-              ? `${formatDateJa(work.until)}まで`
-              : "期限の日付は未定"}
+          <span className="flex items-center gap-1">
+            {work.until && <TimingMark timing={isPast ? "past" : "ahead"} />}
+            <span>
+              {work.until
+                ? `${formatDateJa(work.until)}まで`
+                : "期限の日付は未定"}
+            </span>
           </span>
           {remaining && (
             <span className="whitespace-nowrap font-bold">{remaining}</span>
@@ -551,10 +592,12 @@ function WorkLink({
             />
           </span>
         )}
-        {findPlace(work.billId) && (
+        {place && (
           <span className="flex items-center gap-1 text-sm">
             <Box className="size-4 shrink-0 text-primary-accent" aria-hidden />
-            <span>立体で見られる</span>
+            <span>
+              {shape ? `立体で見られる（絵は、${shape}）` : "立体で見られる"}
+            </span>
           </span>
         )}
       </span>

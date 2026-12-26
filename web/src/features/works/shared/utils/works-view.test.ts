@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import contracts from "../../../../../../data/yokohama/contracts.json";
 import {
   type Contract,
+  deadlineYears,
   describeRemaining,
   findContract,
   groupByYear,
@@ -28,6 +29,25 @@ const contract = (over: Partial<Contract> = {}): Contract => ({
   ...over,
 });
 const work = (over: Partial<Contract> = {}) => toWork(contract(over));
+
+describe("deadlineYears", () => {
+  const at = (until: string | null) => ({ until });
+  it("過ぎた年からこれからの年まで、間の空いた年も入れて数える", () => {
+    expect(
+      deadlineYears(
+        [at("2026-12-28"), at("2028-03-31"), at(null)],
+        [at("2026-06-30"), at("2026-01-15")]
+      )
+    ).toEqual([
+      { year: 2026, ahead: 1, past: 2 },
+      { year: 2027, ahead: 0, past: 0 },
+      { year: 2028, ahead: 1, past: 0 },
+    ]);
+  });
+  it("日付のあるものが無ければ空", () => {
+    expect(deadlineYears([at(null)], [])).toEqual([]);
+  });
+});
 
 describe("workKindOf", () => {
   it.each([

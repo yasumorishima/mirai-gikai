@@ -14,12 +14,19 @@ export const TIMING_LABELS: Record<Timing, string> = {
   none: "bg-mirai-pin-none",
 };
 
+/** 暗い画面の地では、明るい色のほうにして沈まないようにする */
+const DARK_MARKS: Record<Timing, string> = {
+  ahead: "dark:bg-mirai-place-ahead",
+  past: "dark:bg-mirai-place-past",
+  none: "dark:bg-mirai-place-none",
+};
+
 /** 文の前に置く、地図の印と同じ色と形 */
 export function TimingMark({ timing }: { timing: Timing }) {
   return (
     <span
       aria-hidden
-      className={`inline-block size-3.5 shrink-0 border-2 border-white forced-color-adjust-none ${TIMING_SHAPES[timing]}`}
+      className={`inline-block size-3.5 shrink-0 border-2 border-white forced-color-adjust-none ${TIMING_SHAPES[timing]} ${DARK_MARKS[timing]}`}
     />
   );
 }

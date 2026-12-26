@@ -19,7 +19,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { PLACE_PARAM, routes, WARD_PARAM } from "@/lib/routes";
 import {
@@ -45,6 +45,7 @@ import { clearOfPins } from "../../shared/utils/clear-of-pins";
 import { seenFrom } from "../../shared/utils/place-scene";
 import { TIMINGS, type Timing } from "../../shared/utils/place-timing";
 import type { CityRenderer } from "../utils/city-renderer";
+import { TimingFilter } from "./timing-filter";
 
 const MOVE_MS = 900;
 const TURN_STEP = 30;
@@ -882,33 +883,7 @@ export function CityView3d({
         </div>
       )}
       {status === "ready" && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-3">
-          <div className="text-base font-bold">
-            色の意味（押すと、しぼれます）
-          </div>
-          <div className="grid gap-2 md:grid-cols-2">
-            {TIMINGS.filter(({ timing }) =>
-              places.some((p) => p.timing === timing)
-            ).map(({ timing, label }) => (
-              <Button
-                key={timing}
-                variant="outline"
-                aria-pressed={only === timing}
-                onClick={() => pickTiming(timing)}
-                className={`h-auto min-h-11 justify-start whitespace-normal px-3 py-1.5 text-left ${only === timing ? PRESS_SELECTED_CLASS : ""}`}
-              >
-                <TimingMark timing={timing} />
-                <span className="flex-1">{label}</span>
-                <span className="shrink-0">
-                  {`${places.filter((p) => p.timing === timing).length}か所`}
-                </span>
-              </Button>
-            ))}
-          </div>
-          <div className="text-sm">
-            工事などの契約の、市会の議案や報告に書かれた期限で分けています。工事が終わったかどうかは分かりません。
-          </div>
-        </div>
+        <TimingFilter places={places} only={only} onPick={pickTiming} />
       )}
       {status === "ready" && hint}
       <div role="status" className="sr-only">
