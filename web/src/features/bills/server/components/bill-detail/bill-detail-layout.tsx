@@ -23,6 +23,8 @@ import {
   getPublicReportsByBillId,
   type PublicInterviewReport,
 } from "@/features/interview-report/server/loaders/get-public-reports-by-bill-id";
+import { PlaceAround } from "@/features/places/server/components/place-around";
+import { findPlace } from "@/features/places/shared/utils/places";
 import { RecordRecentBill } from "@/features/saved-bills/client/components/record-recent-bill";
 import { SaveBillButton } from "@/features/saved-bills/client/components/save-bill-button";
 import { ContractNow } from "@/features/works/server/components/contract-now";
@@ -76,6 +78,7 @@ export async function BillDetailLayout({
 }: BillDetailLayoutProps) {
   const votes = getBillVotes(bill.id);
   const contract = getContractOfBill(bill.id);
+  const place = findPlace(bill.id);
   const facilityKind = getFacilityKindOfBill(bill.id);
   // 議案が出た定例会（パンくずと、賛否の欄で使う。ヘッダーと同じキャッシュ）
   // 読めなくてもページは出す（パンくずの定例会を省くだけ）
@@ -236,6 +239,12 @@ export async function BillDetailLayout({
           {contract && (
             <div className="my-8 empty:hidden">
               <ContractNow contract={contract} billId={bill.id} />
+            </div>
+          )}
+
+          {place && (
+            <div className="my-8">
+              <PlaceAround place={place} />
             </div>
           )}
 
