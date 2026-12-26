@@ -7,9 +7,11 @@ import { BILL_TOP_ID } from "@/features/bills/shared/utils/bill-sections";
 import { Phrased } from "@/lib/phrase/phrased";
 import { PLACE_ANCHOR, routes } from "@/lib/routes";
 import { CityView3d } from "../../client/components/city-view-3d";
+import { TimingMark } from "../../shared/components/timing-mark";
+import { describeTiming } from "../../shared/utils/place-timing";
 import { PLACES, type Place, SHAPES } from "../../shared/utils/places";
 import { getPlaceBills } from "../loaders/get-place-bills";
-import { getCityWards, toCityPlace } from "../utils/city-parts";
+import { getCityWards, getPlaceTiming, toCityPlace } from "../utils/city-parts";
 import { PlaceCredits } from "./place-credits";
 
 /** 議案の場所を、まわりごと立体で見る欄（開くまで、形も写真も読み込まない） */
@@ -22,6 +24,7 @@ export async function PlaceAround({
   bill: { id: string; title: string; summary?: string | null };
 }) {
   const { id, name } = place;
+  const timing = getPlaceTiming(place);
   // 新しい議案から並べる
   const otherIds = place.billIds.filter((b) => b !== bill.id).reverse();
   const bills = await getPlaceBills(otherIds);
@@ -70,11 +73,17 @@ export async function PlaceAround({
         hint={
           <p className="text-base">
             <Phrased
-              text={`${SHAPES[place.shape].blue}2本の指で縮めるか「市の全体」を押すと、横浜市の全体が見えます。右上の「北」を押すと回ります。`}
+              text={`${SHAPES[place.shape].subject}2本の指で縮めるか「市の全体」を押すと、横浜市の全体が見えます。右上の「北」を押すと回ります。`}
             />
           </p>
         }
       />
+      <div className="flex items-center gap-2 text-base">
+        <TimingMark timing={timing.timing} />
+        <span>
+          <Phrased text={describeTiming(timing)} />
+        </span>
+      </div>
       <p className="text-base">
         <Phrased text={place.around} />
       </p>

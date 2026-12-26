@@ -116,6 +116,9 @@
   /* 押せる所の地と枠（components/press-style.ts） */
   --color-mirai-press: var(--mirai-press);
   --color-mirai-place-sky: var(--mirai-place-sky);
+  --color-mirai-pin-ahead: var(--mirai-pin-ahead);
+  --color-mirai-pin-past: var(--mirai-pin-past);
+  --color-mirai-pin-none: var(--mirai-pin-none);
   --color-mirai-press-hover: var(--mirai-press-hover);
   --color-mirai-press-border: var(--mirai-press-border);
   --color-mirai-mark: var(--mirai-mark);
@@ -274,7 +277,14 @@
   --mirai-place-sky: #dcebf7;
   --mirai-place-ground: #fffffa;
   --mirai-place-around: #fbf9f2;
-  --mirai-place-building: #1f72db;
+  /* 議案の建物。契約の期限で分ける（これから・過ぎた・期限の分かる契約がない） */
+  --mirai-place-ahead: #f07a1a;
+  --mirai-place-past: #1f72db;
+  --mirai-place-none: #59626e;
+  /* 同じ分け方の、印と札の地（白い字を置く） */
+  --mirai-pin-ahead: #b34d06;
+  --mirai-pin-past: #1769b5;
+  --mirai-pin-none: #59626e;
   --mirai-place-line: #40546b;
   /* 市の全体の立体の、区の境目と、市の端の厚み */
   --mirai-city-border: #ffffff;
@@ -405,7 +415,12 @@
   --mirai-place-sky: #1b2836;
   --mirai-place-ground: #0b1118;
   --mirai-place-around: #7d8894;
-  --mirai-place-building: #6fb6ff;
+  --mirai-place-ahead: #ffa250;
+  --mirai-place-past: #6fb6ff;
+  --mirai-place-none: #e3e8ee;
+  --mirai-pin-ahead: #b8560f;
+  --mirai-pin-past: #2f72b0;
+  --mirai-pin-none: #656e79;
   --mirai-place-line: #0b1118;
   --mirai-city-border: #0b1118;
   --mirai-city-edge: #3a4652;
@@ -769,7 +784,6 @@ html[data-difficulty-changed] [data-difficulty-content] {
     -1px 1px 2px var(--color-white);
 }
 .city-map-pin {
-  fill: var(--mirai-place-building);
   stroke: var(--color-white);
   pointer-events: none;
 }

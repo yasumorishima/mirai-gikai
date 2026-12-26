@@ -20,7 +20,7 @@ export type Place = {
   /** その場所の契約を決める・変える議案、古い順（変更の報告は、ほかの工事とまとめたページなので入れない） */
   billIds: readonly string[];
   name: string;
-  /** 絵の中で、青い建物や輪に付ける札 */
+  /** 絵の中で、議案の建物や輪に付ける札 */
   label: string;
   /** どんな所か（絵が見えなくても分かるように、文でも書く） */
   around: string;
@@ -30,31 +30,39 @@ export type Place = {
   yaw: number;
   /** 札を立てる所（at からの東・北と、いちばん高い所の高さ。m） */
   peak: readonly [number, number, number];
+  /**
+   * 平成に結んだ契約の期限と、できたあとの手入れまでまとめてまかせる契約か。
+   * 「市の工事」の元（contracts.json）は令和に結んだ契約だけなので、変更の議案の要約に書かれた「契約期間」「完成期限」を写す。
+   * 変更の議案で期限が変わったら、ここも直す
+   */
+  older?: { until: string; longTerm: boolean };
   /** 初めの離れ方（m）。広い敷地で、はみ出すときだけ決める */
   distance?: number;
 };
 
-/** 絵の建物が、いまの建物とどうちがうか。short は一覧に、blue は絵の下に添える言葉 */
+/** 絵の建物が、いまの建物とどうちがうか。short は一覧に、subject は絵の下に添える言葉 */
 export const SHAPES: Record<
   PlaceShapeState,
-  { short?: string; blue: string; note: string }
+  { short?: string; subject: string; note: string }
 > = {
   kept: {
-    blue: "札の付いた青い建物が、この議案の場所です。",
+    subject: "札の付いた建物が、この議案の場所です。",
     note: "絵は、おもに2020年に測った形です。",
   },
   rebuilt: {
     short: "建て替える前の形",
-    blue: "札の付いた青い建物が、この議案の場所にあった、建て替える前のものです。",
+    subject:
+      "札の付いた建物が、この議案の場所にあった、建て替える前のものです。",
     note: "絵は、おもに2020年に測った、建て替える前の形です。新しい建物の形は入っていません。",
   },
   extended: {
     short: "建物を増やす前の形",
-    blue: "札の付いた青い建物は、増やす前からある校舎です。",
+    subject: "札の付いた建物は、増やす前からある校舎です。",
     note: "絵は、おもに2020年に測った、建物を増やす前の形です。新しい建物の形は入っていません。",
   },
   spot: {
-    blue: "札の付いた青い輪のあたりが、この議案の場所です。輪は目安で、工事の範囲ではありません。",
+    subject:
+      "札の付いた輪のあたりが、この議案の場所です。輪は目安で、工事の範囲ではありません。",
     note: "まわりの建物は、2020年に測った形です。工事のあとの形は入っていません。",
   },
 };
@@ -65,7 +73,7 @@ export const firstDistance = ({ distance, peak }: Place) =>
 
 /**
  * 議案に書かれた住所を地図と空からの写真で見て、1 か所ずつ確かめたもの。
- * 建物を 1 つに決められるものは青く塗り、道や橋・建て替える所・建物を決めきれない所は青い輪で囲む（shape: "spot"）
+ * 建物を 1 つに決められるものは色を付け、道や橋・建て替える所・建物を決めきれない所は輪で囲む（shape: "spot"）
  */
 export const PLACES: readonly Place[] = [
   {
@@ -180,6 +188,7 @@ export const PLACES: readonly Place[] = [
       "f97ea8f6-f78c-52a0-91a1-d078d944a300",
       "6db9965a-4b1e-5487-bc93-7fa5c77f9d68",
     ],
+    older: { until: "2040-03-31", longTerm: true },
     name: "みなとみらいの会議・展示施設",
     label: "会議・展示施設",
     around:
@@ -200,6 +209,7 @@ export const PLACES: readonly Place[] = [
       "81cfa5cf-272a-5f31-bc78-1eea68e73d7d",
       "41f792a4-6e4d-542d-a775-a96cd3e36501",
     ],
+    older: { until: "2027-03-31", longTerm: true },
     name: "戸塚区総合庁舎",
     label: "戸塚区総合庁舎",
     around: "戸塚区戸塚町。戸塚駅のすぐ西の、ビルが多い所です。",
@@ -213,6 +223,7 @@ export const PLACES: readonly Place[] = [
     ward: "瀬谷区",
     at: [-281.67, -48.34],
     billIds: ["d7a8d9c0-521f-584d-8e60-8a6813851ccd"],
+    older: { until: "2026-03-31", longTerm: true },
     name: "瀬谷区総合庁舎",
     label: "瀬谷区総合庁舎",
     around: "瀬谷区二ツ橋町。三ツ境駅の南西の、公園のとなりです。",
@@ -260,6 +271,7 @@ export const PLACES: readonly Place[] = [
     ward: "鶴見区",
     at: [243.14, -163.66],
     billIds: ["8c7538ac-fcfa-5769-a7b9-6cbd5cfa90c3"],
+    older: { until: "2021-03-31", longTerm: true },
     name: "横浜サイエンスフロンティア高校",
     label: "市立の高校",
     around: "鶴見区小野町。鶴見川のそばの、鶴見小野駅の北西です。",
@@ -434,6 +446,7 @@ export const PLACES: readonly Place[] = [
     ward: "緑区",
     at: [-235.96, -243.04],
     billIds: ["a0f51953-ca38-5084-97ff-151e2ab7c673"],
+    older: { until: "2020-03-31", longTerm: true },
     name: "十日市場小学校",
     label: "十日市場小学校",
     around: "緑区十日市場町。十日市場駅の南の、団地の中です。",
@@ -573,6 +586,7 @@ export const PLACES: readonly Place[] = [
       "8dd84279-6848-5ae2-9751-c28b98bd792c",
       "475ec726-f7b2-57fb-bb4d-89a962b3e69e",
     ],
+    older: { until: "2029-03-30", longTerm: false },
     name: "末吉橋",
     label: "末吉橋",
     around:

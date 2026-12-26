@@ -3,8 +3,12 @@ import Link from "next/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { formatDateJa } from "@/lib/utils/date";
+import { TimingMark } from "../../shared/components/timing-mark";
+import { smallPicture } from "../../shared/utils/place-timing";
 import { latestBillOf, type Place, SHAPES } from "../../shared/utils/places";
 import type { PlaceBill } from "../loaders/get-place-bills";
+import { getPlaceTiming } from "../utils/city-parts";
 
 /** 立体で見られる 1 か所。何の議案かを書き、押すと、その議案の立体の欄へ行く */
 export function PlaceCard({
@@ -16,6 +20,7 @@ export function PlaceCard({
   bill: PlaceBill | undefined;
 }) {
   const { short } = SHAPES[place.shape];
+  const timing = getPlaceTiming(place);
   const others = place.billIds.length - 1;
   return (
     // 「詳しく」で題が変わったら、リンクごと作り直す（ふりがなが <a> の中を書き換えるため）
@@ -26,7 +31,7 @@ export function PlaceCard({
     >
       {/* 建物の名前はすぐ下にあるので、絵は読み上げない */}
       <Image
-        src={`/places/${place.id}-small.webp`}
+        src={smallPicture(place.id, timing.timing)}
         alt=""
         width={480}
         height={320}
@@ -38,6 +43,12 @@ export function PlaceCard({
           <Phrased text={place.name} />
         </span>
         <span className="text-sm">{place.ward}</span>
+        {timing.until && (
+          <span className="flex items-center gap-1.5 text-sm">
+            <TimingMark timing={timing.timing} />
+            <span>{`期限 ${formatDateJa(timing.until).replace(/\d+日$/, "")}`}</span>
+          </span>
+        )}
         {short && (
           <span className="text-sm">
             <Phrased text={short} />

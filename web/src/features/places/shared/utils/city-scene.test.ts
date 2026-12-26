@@ -16,6 +16,7 @@ import {
   nearestAt,
   project,
   readCity,
+  shadesOf,
   tilesInView,
   toMeters,
   wardSpot,
@@ -212,5 +213,32 @@ describe("nearestAt", () => {
     const tower = { pin: { x: 0, y: 0 }, top: 100 };
     expect(nearestAt([tower], { x: 10, y: 0 })).toBeCloseTo(400);
     expect(nearestAt([tower], { x: 500, y: 0 })).toBe(NEAREST);
+  });
+});
+
+describe("shadesOf", () => {
+  it("印の付いた箱だけ、いちばん近い場所の番号にする", () => {
+    const ground = {
+      columns: 2,
+      rows: 2,
+      x: 0,
+      y: 0,
+      cell: 1000,
+      heights: new Uint8Array(4),
+    };
+    const box = (x: number, marked: number) => {
+      const place = new Uint16Array([x * 2, 0]);
+      return [...new Uint8Array(place.buffer), 9, 9, 40 + marked, 9];
+    };
+    const buildings = new Uint8Array([
+      ...box(10, 1),
+      ...box(900, 1),
+      ...box(900, 0),
+    ]);
+    const spots = [
+      { x: 0, y: 0, shade: 1 },
+      { x: 1000, y: 0, shade: 2 },
+    ];
+    expect([...shadesOf(ground, buildings, spots)]).toEqual([1, 2, 0]);
   });
 });

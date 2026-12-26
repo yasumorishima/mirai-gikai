@@ -19,11 +19,10 @@ import {
   wardLabelSize,
 } from "@/features/bills/shared/utils/ward-map-3d";
 import { CITY_MAP_ANCHOR, PLACE_PARAM, routes, WARD_PARAM } from "@/lib/routes";
-import {
-  type CityMap,
-  clearOfPins,
-  isOnTop,
-} from "../../shared/utils/city-map";
+import { TIMING_LABELS, TimingMark } from "../../shared/components/timing-mark";
+import { type CityMap, isOnTop } from "../../shared/utils/city-map";
+import { clearOfPins } from "../../shared/utils/clear-of-pins";
+import { TIMINGS, type Timing } from "../../shared/utils/place-timing";
 
 /** 区の名前の字から、この距離までを押したら、その区とみなす（px。別の区の形の上／海など） */
 const LABEL_REACH = { shape: 7, outside: 28 };
@@ -33,6 +32,7 @@ export type CityMapPlace = {
   ward: string;
   label: string;
   pin: { x: number; y: number };
+  timing: Timing;
   card: ReactNode;
 };
 
@@ -150,7 +150,7 @@ export function CityMapView({
         地図で、区から選ぶ
       </h2>
       <p className="text-base">
-        青い印が、立体で見られる{places.length}か所です。
+        色の付いた印が、立体で見られる{places.length}か所です。
       </p>
       <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold">
         <Pointer className="size-6 shrink-0 text-primary-accent" aria-hidden />
@@ -163,7 +163,7 @@ export function CityMapView({
         {/* biome-ignore lint/a11y/useKeyWithClickEvents: キーボードと読み上げでは、下の「区の名前で選ぶ」を使う（地図は 1 枚の絵として読む） */}
         <svg
           role="img"
-          aria-label={`横浜市の18区を空から見た地図。立体で見られる${places.length}か所に青い印があります。区ごとの場所は、下の「区の名前で選ぶ」で出せます。`}
+          aria-label={`横浜市の18区を空から見た地図。立体で見られる${places.length}か所に印があります。区ごとの場所は、下の「区の名前で選ぶ」で出せます。`}
           viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
           className="h-auto w-full select-none"
           onClick={onMapClick}
@@ -212,22 +212,33 @@ export function CityMapView({
               {label.name}
             </text>
           ))}
-          {places.map(({ id, pin }) => (
-            <circle
-              key={id}
-              cx={pin.x}
-              cy={pin.y}
-              r={id === marked?.id ? pinSize * 1.8 : pinSize}
-              className="city-map-pin"
-              strokeWidth={pinSize * 0.45}
-            />
-          ))}
+          {places.map(({ id, pin, timing }) => {
+            const size = id === marked?.id ? pinSize * 1.8 : pinSize;
+            return (
+              <rect
+                key={id}
+                x={pin.x - size}
+                y={pin.y - size}
+                width={size * 2}
+                height={size * 2}
+                rx={timing === "past" ? size : size * 0.2}
+                transform={
+                  timing === "ahead"
+                    ? `rotate(45 ${pin.x} ${pin.y})`
+                    : undefined
+                }
+                className="city-map-pin"
+                style={{ fill: `var(--mirai-pin-${timing})` }}
+                strokeWidth={pinSize * 0.45}
+              />
+            );
+          })}
         </svg>
         {marked && (
           <span
             key={marked.id}
             aria-hidden
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-[calc(100%+0.6rem)] whitespace-nowrap rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground"
+            className={`pointer-events-none absolute -translate-x-1/2 -translate-y-[calc(100%+0.6rem)] whitespace-nowrap rounded-full px-3 py-1 text-sm font-bold text-primary-foreground ${TIMING_LABELS[marked.timing]}`}
             style={{
               // 端の場所でも、札が枠からはみ出さないように
               left: `clamp(4.5rem, ${((marked.pin.x - viewBox.x) / viewBox.width) * 100}%, calc(100% - 4.5rem))`,
@@ -238,6 +249,19 @@ export function CityMapView({
           </span>
         )}
       </div>
+
+      <ul className="flex flex-col gap-1 text-base">
+        {TIMINGS.filter(({ timing }) =>
+          places.some((p) => p.timing === timing)
+        ).map(({ timing, label }) => (
+          <li key={timing} className="flex items-center gap-2">
+            <TimingMark timing={timing} />
+            <span>
+              {`${label}（${places.filter((p) => p.timing === timing).length}か所）`}
+            </span>
+          </li>
+        ))}
+      </ul>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <label htmlFor="city-map-select" className="shrink-0 text-base">
