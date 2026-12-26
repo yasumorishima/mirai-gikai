@@ -32,6 +32,7 @@ import { getBillShareData } from "../../../client/utils/share";
 import type { BillWithContent } from "../../../shared/types";
 import type { BillStart } from "../../../shared/types/bill-start";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
+import { BILL_TOP_ID } from "../../../shared/utils/bill-sections";
 import { readingMinutes } from "../../../shared/utils/reading-minutes";
 import { findSearchKind, kindOfBill } from "../../../shared/utils/search-kinds";
 import { getBillImage } from "../../../shared/utils/theme-photo";
@@ -132,6 +133,7 @@ export async function BillDetailHeader({
       />
 
       <div
+        id={BILL_TOP_ID}
         key={`title-${difficulty}`}
         data-difficulty-content
         className="px-4 sm:px-6 lg:px-8 pt-4 mb-3"
