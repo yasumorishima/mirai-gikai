@@ -9,6 +9,8 @@ import {
   Coins,
   Hammer,
   HandHelping,
+  House,
+  Landmark,
   type LucideIcon,
   MapPin,
   Route as RouteIcon,
@@ -119,14 +121,22 @@ const SPLIT_PAGE: LookPage = {
 };
 
 export type LookGroup = {
+  /** トップの折りたたみの id（開け閉めを覚えておく） */
+  id: string;
   heading: string;
+  /** 閉じたままでも、何が見られるか分かる一言（トップ用） */
+  gist: string;
+  icon: LucideIcon;
   pages: readonly LookPage[];
 };
 
 /** 行き先のページを、知りたいことで分けたもの。トップ・メニュー・下の案内で同じ順に並べる */
 export const LOOK_GROUPS: readonly LookGroup[] = [
   {
+    id: "look-life",
     heading: "くらしと市の仕事",
+    gist: "これから変わること、市のお金、工事",
+    icon: House,
     pages: [
       CHANGES_PAGE,
       WARDS_PAGE,
@@ -137,11 +147,17 @@ export const LOOK_GROUPS: readonly LookGroup[] = [
     ],
   },
   {
+    id: "look-bills",
     heading: "議案と賛否",
+    gist: "請願と結果、会派ごとの賛成・反対",
+    icon: Scale,
     pages: [PETITIONS_PAGE, FACTIONS_PAGE, SPLIT_PAGE, THEMES_PAGE, SAVED_PAGE],
   },
   {
+    id: "look-council",
     heading: "市会を知る",
+    gist: "決まるまでの流れ、言葉の意味",
+    icon: Landmark,
     pages: [YEARS_PAGE, SESSIONS_PAGE, GUIDE_PAGE, WORDS_PAGE],
   },
 ];

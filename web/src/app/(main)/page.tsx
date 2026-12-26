@@ -1,6 +1,7 @@
 import { ArrowDown, Search } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
 import { PRESS_CLASS } from "@/components/press-style";
@@ -196,6 +197,7 @@ export default async function Home() {
       {/* 図や一覧で市会を見るページへの入口 */}
       <Container>
         <div className="pt-4">
+          <FoldMemory />
           <LookLinks />
         </div>
       </Container>
