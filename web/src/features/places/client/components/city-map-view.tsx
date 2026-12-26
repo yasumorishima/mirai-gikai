@@ -1,6 +1,7 @@
 "use client";
 
-import { Pointer } from "lucide-react";
+import { Box, Pointer } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   type CSSProperties,
@@ -11,12 +12,13 @@ import {
   useRef,
   useState,
 } from "react";
+import { PRESS_CLASS } from "@/components/press-style";
 import {
   placeWardLabels,
   wardAtPoint,
   wardLabelSize,
 } from "@/features/bills/shared/utils/ward-map-3d";
-import { CITY_MAP_ANCHOR, PLACE_PARAM } from "@/lib/routes";
+import { CITY_MAP_ANCHOR, PLACE_PARAM, routes, WARD_PARAM } from "@/lib/routes";
 import {
   type CityMap,
   clearOfPins,
@@ -25,8 +27,6 @@ import {
 
 /** 区の名前の字から、この距離までを押したら、その区とみなす（px。別の区の形の上／海など） */
 const LABEL_REACH = { shape: 7, outside: 28 };
-
-const WARD_PARAM = "ward";
 
 export type CityMapPlace = {
   id: string;
@@ -152,6 +152,15 @@ export function CityMapView({
       <p className="text-base">
         青い印が、立体で見られる{places.length}か所です。
       </p>
+      <Link
+        href={routes.city3d(
+          marked ? { place: marked.id } : ward ? { ward } : {}
+        )}
+        className={`flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-bold ${PRESS_CLASS}`}
+      >
+        <Box className="size-5 shrink-0 text-primary-accent" aria-hidden />
+        <span>市の全体を立体で動かして見る</span>
+      </Link>
       <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold">
         <Pointer className="size-6 shrink-0 text-primary-accent" aria-hidden />
         <span>

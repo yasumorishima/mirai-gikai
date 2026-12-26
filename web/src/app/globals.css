@@ -275,6 +275,9 @@
   --mirai-place-around: #fbf9f2;
   --mirai-place-building: #1f72db;
   --mirai-place-line: #40546b;
+  /* 市の全体の立体の、区の境目と、市の端の厚み */
+  --mirai-city-border: #ffffff;
+  --mirai-city-edge: #9aa9b8;
   --mirai-highlight: #f4ff5f;
   --mirai-badge-yellow: #fffd96;
   --mirai-info-blue: #b2d3e8;
@@ -403,6 +406,8 @@
   --mirai-place-around: #7d8894;
   --mirai-place-building: #6fb6ff;
   --mirai-place-line: #0b1118;
+  --mirai-city-border: #0b1118;
+  --mirai-city-edge: #3a4652;
   --mirai-progress-track: #3a3f45;
   --mirai-info-blue: #2c4a63;
   --mirai-badge-yellow: #4a4520;
@@ -752,6 +757,15 @@ html[data-difficulty-changed] [data-difficulty-content] {
 }
 .city-map-ward-on {
   fill: color-mix(in srgb, var(--mirai-star) 45%, transparent);
+}
+.city-3d-ward {
+  color: var(--color-mirai-text);
+  text-shadow:
+    0 0 3px var(--color-white),
+    1px 1px 2px var(--color-white),
+    -1px -1px 2px var(--color-white),
+    1px -1px 2px var(--color-white),
+    -1px 1px 2px var(--color-white);
 }
 .city-map-pin {
   fill: var(--mirai-place-building);

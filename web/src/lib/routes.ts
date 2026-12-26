@@ -29,6 +29,7 @@ export const PLACE_ANCHOR = "place-around";
 /** 「立体で見る市の建物と工事」の、市全体の地図 */
 export const CITY_MAP_ANCHOR = "city-map";
 export const PLACE_PARAM = "place";
+export const WARD_PARAM = "ward";
 export const WORKS_LIST_ANCHOR = "works-list";
 
 /** 新しく要約を載せた議案の RSS（ページではないので routes には入れない） */
@@ -200,6 +201,15 @@ export const routes = {
   /** 市全体の地図。その場所に印を付けて開く */
   placeOnMap: (placeId: string) =>
     `/places?${PLACE_PARAM}=${placeId}#${CITY_MAP_ANCHOR}` as const,
+  /** 横浜市の全体の立体。区か場所を渡すと、そこから始める */
+  city3d: (from: { ward?: string; place?: string } = {}) => {
+    const query = new URLSearchParams(
+      Object.entries(from).filter(([, value]) => value)
+    ).toString();
+    return `/places/city${query && `?${query}`}` as
+      | "/places/city"
+      | `/places/city?${string}`;
+  },
   /** 議案のページの「まわりを、立体で見る」の欄 */
   placeOfBill: (billId: string) => `/bills/${billId}#${PLACE_ANCHOR}` as const,
   /** これまでの請願 */
