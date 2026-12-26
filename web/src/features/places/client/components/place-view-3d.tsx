@@ -289,7 +289,7 @@ export function PlaceView3d({
   const onClick = (e: MouseEvent<HTMLCanvasElement>) => {
     const from = pressedAt.current;
     if (from === undefined || e.timeStamp - from > LONG_PRESS_MS) return;
-    router.push(routes.placeOnMap(place.id));
+    router.push(routes.city3d({ place: place.id, whole: "1" }));
   };
 
   const controls = [
@@ -307,7 +307,7 @@ export function PlaceView3d({
         className="relative h-[min(100vw,26rem)] overflow-hidden rounded-xl border border-mirai-panel bg-mirai-surface-grouped"
       >
         {/* 一度止まった canvas は描き直せないので、読み直すたびに作り直す */}
-        {/* キーボードと読み上げでは、絵の左下の「横浜市の全体」を使う */}
+        {/* キーボードと読み上げでは、絵の左下の「横浜市の全体を見る」を使う */}
         <canvas
           key={attempt}
           ref={canvasRef}
@@ -367,14 +367,14 @@ export function PlaceView3d({
         )}
         {/* 絵を出せない端末でも、市の全体へは行けるように、いつも出す */}
         <Link
-          href={routes.placeOnMap(place.id)}
+          href={routes.city3d({ place: place.id, whole: "1" })}
           className={`absolute bottom-2 left-2 flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-bold ${PRESS_CLASS}`}
         >
           <MapIcon
             className="size-4 shrink-0 text-primary-accent"
             aria-hidden
           />
-          <span>横浜市の全体</span>
+          <span>横浜市の全体を見る</span>
         </Link>
       </div>
       {status === "ready" && (

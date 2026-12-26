@@ -42,7 +42,7 @@ import {
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { LanguageLinks } from "@/features/languages/server/components/language-links";
-import { PlacesBanner } from "@/features/places/server/components/places-banner";
+import { CityBanner } from "@/features/places/server/components/city-banner";
 import { MyWardLink } from "@/features/wards/client/components/my-ward-link";
 import {
   WeatherStrip,
@@ -147,7 +147,7 @@ export default async function Home() {
             </Suspense>
             <Container>
               <div className="pb-4">
-                <PlacesBanner />
+                <CityBanner />
               </div>
             </Container>
           </>

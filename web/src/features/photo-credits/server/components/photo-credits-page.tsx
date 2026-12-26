@@ -88,7 +88,7 @@ export function PhotoCreditsPage() {
             市の建物と工事の立体の絵・市全体の地図
           </LegalSectionTitle>
           <LegalParagraph>
-            トップの大きな絵と、議案のページや一覧に出している立体の絵です。トップの絵は、中区のマリンタワーのまわりです。
+            トップの大きな絵と、市の全体・議案のページ・一覧に出している立体の絵です。トップの絵は、「横浜市の全体を立体で見る」の絵に、議案の場所の印を付けたものです。
           </LegalParagraph>
           <PlaceCredits />
         </section>

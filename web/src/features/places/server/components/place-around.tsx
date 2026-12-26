@@ -52,7 +52,7 @@ export async function PlaceAround({
         hint={
           <p className="text-base print:hidden">
             <Phrased
-              text={`${SHAPES[place.shape].blue}横になぞると回り、絵を押すと横浜市の全体の地図へ行きます。`}
+              text={`${SHAPES[place.shape].blue}横になぞると回り、絵を押すと、横浜市の全体の立体へ行きます。`}
             />
           </p>
         }
@@ -80,7 +80,7 @@ export async function PlaceAround({
         </div>
       )}
       <PlaceCredits />
-      <TextLink href={routes.places()}>ほかの場所も立体で見る</TextLink>
+      <TextLink href={routes.placeOnMap(id)}>ほかの場所も立体で見る</TextLink>
     </FoldCard>
   );
 }

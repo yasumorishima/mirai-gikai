@@ -147,20 +147,11 @@ export function CityMapView({
       className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
     >
       <h2 id="city-map-heading" className="text-lg font-bold">
-        横浜市の全体で見る
+        地図で、区から選ぶ
       </h2>
       <p className="text-base">
         青い印が、立体で見られる{places.length}か所です。
       </p>
-      <Link
-        href={routes.city3d(
-          marked ? { place: marked.id } : ward ? { ward } : {}
-        )}
-        className={`flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-bold ${PRESS_CLASS}`}
-      >
-        <Box className="size-5 shrink-0 text-primary-accent" aria-hidden />
-        <span>市の全体を立体で動かして見る</span>
-      </Link>
       <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold">
         <Pointer className="size-6 shrink-0 text-primary-accent" aria-hidden />
         <span>
@@ -273,6 +264,13 @@ export function CityMapView({
         // 区を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように）
         <div key={ward} className="flex flex-col gap-2">
           <h3 className="text-base font-bold">{`${ward}の${counts[ward]}か所`}</h3>
+          <Link
+            href={routes.city3d({ ward })}
+            className={`flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-bold ${PRESS_CLASS}`}
+          >
+            <Box className="size-5 shrink-0 text-primary-accent" aria-hidden />
+            <span>{`${ward}を立体で動かして見る`}</span>
+          </Link>
           <div
             role="list"
             className="grid grid-cols-2 gap-2 md:grid-cols-3 large-font:max-[499px]:grid-cols-1 big-text:grid-cols-1 big-text:md:grid-cols-2"

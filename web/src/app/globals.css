@@ -115,6 +115,7 @@
   --color-mirai-panel: var(--mirai-panel);
   /* 押せる所の地と枠（components/press-style.ts） */
   --color-mirai-press: var(--mirai-press);
+  --color-mirai-place-sky: var(--mirai-place-sky);
   --color-mirai-press-hover: var(--mirai-press-hover);
   --color-mirai-press-border: var(--mirai-press-border);
   --color-mirai-mark: var(--mirai-mark);

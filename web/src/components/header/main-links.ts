@@ -1,6 +1,7 @@
 import {
   CalendarClock,
   CalendarDays,
+  Earth,
   type LucideIcon,
   Search,
 } from "lucide-react";
@@ -14,6 +15,8 @@ export type MainLink = {
   /** 幅の広い画面で、ヘッダーに並べるときの短い文字 */
   shortLabel: string;
   icon: LucideIcon;
+  /** ヘッダーには、特に幅が広いときだけ並べる */
+  wideOnly?: boolean;
 };
 
 /** メニューとヘッダーの両方に出す、主なページ */
@@ -35,5 +38,12 @@ export const MAIN_LINKS: readonly MainLink[] = [
     label: "これから変わること",
     shortLabel: "これから変わること",
     icon: CalendarDays,
+  },
+  {
+    href: routes.city3d(),
+    label: "横浜市の全体を立体で見る",
+    shortLabel: "立体の横浜市",
+    icon: Earth,
+    wideOnly: true,
   },
 ];

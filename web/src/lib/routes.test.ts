@@ -177,6 +177,9 @@ describe("routes", () => {
     expect(routes.city3d({ place: "market" })).toBe(
       "/places/city?place=market"
     );
+    expect(routes.city3d({ place: "market", whole: "1" })).toBe(
+      "/places/city?place=market&whole=1"
+    );
     expect(routes.searchByWard("a", 2026)).toBe("/search?ward=a&year=2026");
     expect(routes.searchPage({ year: 2026, ward: "a" }, 2)).toBe(
       "/search?ward=a&year=2026&page=2#results"

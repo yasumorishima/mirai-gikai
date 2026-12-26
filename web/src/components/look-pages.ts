@@ -8,6 +8,7 @@ import {
   ChartBarBig,
   ChartNoAxesColumn,
   Coins,
+  Earth,
   Hammer,
   HandHelping,
   House,
@@ -77,6 +78,12 @@ const PLACES_PAGE: LookPage = {
   label: "立体で見る市の建物と工事",
   gist: "学校や橋とそのまわり",
   icon: Box,
+};
+const CITY_PAGE: LookPage = {
+  href: routes.city3d(),
+  label: "横浜市の全体を立体で見る",
+  gist: "動かせる立体の地図",
+  icon: Earth,
 };
 export const FACILITIES_PAGE: LookPage = {
   href: routes.facilities(),
@@ -151,6 +158,7 @@ export const LOOK_GROUPS: readonly LookGroup[] = [
       MONEY_PAGE,
       WORKS_PAGE,
       FACILITIES_PAGE,
+      CITY_PAGE,
       PLACES_PAGE,
     ],
   },

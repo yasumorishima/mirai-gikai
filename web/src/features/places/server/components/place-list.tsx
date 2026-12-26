@@ -20,6 +20,7 @@ import {
   type PlaceKind,
 } from "../../shared/utils/places";
 import { getPlaceBills } from "../loaders/get-place-bills";
+import { CityBanner } from "./city-banner";
 import { CityMap } from "./city-map";
 import { PlaceCard } from "./place-card";
 import { PlaceCredits } from "./place-credits";
@@ -45,6 +46,7 @@ export async function PlaceList() {
           <Phrased text="市会で決めた工事や契約の場所を、まわりの建物ごと、空から見た絵で見られます。押すと、その議案のページで絵を回せます。" />
         </p>
       </div>
+      <CityBanner />
       <CityMap bills={bills} />
       <h2 className="text-lg font-bold">種類ごとに見る</h2>
       {groups.map(({ kind, label, places }, i) => (

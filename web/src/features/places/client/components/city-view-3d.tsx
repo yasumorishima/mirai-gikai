@@ -18,7 +18,7 @@ import {
   useState,
 } from "react";
 import { Button } from "@/components/ui/button";
-import { PLACE_PARAM, WARD_PARAM } from "@/lib/routes";
+import { PLACE_PARAM, WARD_PARAM, WHOLE_PARAM } from "@/lib/routes";
 import {
   between,
   type CityView,
@@ -54,6 +54,10 @@ const CHOSEN_PIN_HEIGHT = 120;
 const WARD_NAME_DISTANCE = 4500;
 /** これより近づいたら、選んでいない場所の名前も出す（m） */
 const PLACE_NAME_DISTANCE = 9000;
+/** これより離れていたら、市の全体を見ているとみなす（m） */
+const WHOLE_DISTANCE = 25000;
+/** 市の全体を札の上に出すとき、絵のまん中に置く所（枠の左上から） */
+const ABOVE_BAR = { x: 0.5, y: 0.64 };
 /** 端末が絵を捨てたあと、これだけ待っても戻らなければ「出せませんでした」にする */
 const RESTORE_MS = 3000;
 
@@ -70,6 +74,13 @@ export type CityPlace = {
   /** 選んだときに出す、その場所の議案 */
   bar: ReactNode;
 };
+
+/** 市の全体の見方。下の議案の札に隠れないよう、少し遠くから上に寄せる */
+function wholeAboveBar(aspect: number): CityView {
+  const all = wholeCity(aspect);
+  const far = clampView({ ...all, distance: all.distance * 1.15 });
+  return clampView({ ...far, ...groundUnder(far, aspect, ABOVE_BAR) });
+}
 
 async function loadCity() {
   const photo = new Image();
@@ -116,6 +127,8 @@ export function CityView3d({
   const frame = useRef(0);
   /** 選んだ所へ移っている途中か */
   const moving = useRef(false);
+  /** 所を選んだあとに、自分で動かしたか */
+  const wandered = useRef(false);
   /** 触れている指（canvas の左上からの px） */
   const fingers = useRef(new Map<number, Point>());
   const grabbed = useRef<Meters | undefined>(undefined);
@@ -275,13 +288,16 @@ export function CityView3d({
           (key) => key && viewOf(key)
         ) ?? "";
       const first = viewOf(asked);
+      const whole = params.has(WHOLE_PARAM);
       if (first && !view.current) {
         chosen.current = asked;
         setChoice(asked);
       }
       const make = () => {
         renderer.current = create(canvas, city, photo, rings, redraw);
-        view.current ??= first ?? wholeCity(aspect());
+        view.current ??=
+          (whole ? undefined : first) ??
+          (first ? wholeAboveBar(aspect()) : wholeCity(aspect()));
         goal.current = view.current;
         draw();
       };
@@ -387,6 +403,7 @@ export function CityView3d({
   /** 選んだ所を URL に残す（議案を見て「戻る」を押しても、同じ所が開くように） */
   const remember = (key: string) => {
     chosen.current = key;
+    wandered.current = false;
     setChoice(key);
     const name = places.some((p) => p.id === key) ? PLACE_PARAM : WARD_PARAM;
     const query = key ? `?${new URLSearchParams({ [name]: key })}` : "";
@@ -412,6 +429,16 @@ export function CityView3d({
   };
   const zoom = (by: number) => {
     if (!goal.current) return;
+    // 全体を見ている間に「近づく」を押したら、選んである所へ寄る（自分で動かしたあとは、見ている所へ近づく）
+    if (
+      by < 1 &&
+      goal.current.distance > WHOLE_DISTANCE &&
+      choice &&
+      !wandered.current
+    ) {
+      go(choice);
+      return;
+    }
     const distance = goal.current.distance * by;
     moveTo({ ...goal.current, distance });
     if (distance < NEAREST) announce("いちばん近い所です");
@@ -469,6 +496,7 @@ export function CityView3d({
       if (Math.hypot(at.x - x, at.y - y) < DRAG_THRESHOLD) return;
       pressed.current = undefined;
     }
+    wandered.current = true;
     let next = view.current;
     const other = [...fingers.current].find(([id]) => id !== e.pointerId)?.[1];
     if (other) {
@@ -532,6 +560,7 @@ export function CityView3d({
     }[e.key];
     if (!to || !goal.current) return;
     e.preventDefault();
+    wandered.current = true;
     moveTo({ ...goal.current, ...groundUnder(goal.current, aspect(), to) });
     announce(`${to.way}へ動きました`);
   };
@@ -633,7 +662,7 @@ export function CityView3d({
         </div>
         {status === "ready" && place && (
           // 場所を変えたら作り直す（ふりがなが付いた文字を React が書き換えないように）
-          <div key={place.id} className="absolute inset-x-2 bottom-2">
+          <div key={place.id} className="absolute inset-x-2 bottom-2 z-20">
             {place.bar}
           </div>
         )}
