@@ -18,6 +18,7 @@ import { getWorks } from "@/features/works/server/loaders/get-works";
 import { searchWorks } from "@/features/works/shared/utils/works-view";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 
 /** 探した言葉が、条例・市の施設・市の工事の一覧にもあるときの行き先（どこにも無ければ出さない） */
 export async function OtherPageHits({ query }: { query: string }) {
@@ -59,6 +60,7 @@ export async function OtherPageHits({ query }: { query: string }) {
           <div role="listitem" key={label}>
             <Link
               href={href}
+              rel={crawlRel(href)}
               className={`flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
             >
               <Icon

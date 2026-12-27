@@ -5,6 +5,7 @@ import { getAllCouncilSessions } from "@/features/council-sessions/server/loader
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { ThemeLabelText } from "../../client/components/theme-label-text";
 import { splitThemeLabel } from "../../shared/utils/theme-label";
 import {
@@ -66,6 +67,8 @@ export async function ThemeTrends() {
 function ThemeTrendCard({ trend, max }: { trend: ThemeTrend; max: number }) {
   const { text } = splitThemeLabel(trend.label);
   const headingId = `theme-${trend.id}`;
+  const yearHref = (year: number) =>
+    routes.searchFiltered({ tag: trend.id, year });
   return (
     <section
       aria-labelledby={headingId}
@@ -92,12 +95,8 @@ function ThemeTrendCard({ trend, max }: { trend: ThemeTrend; max: number }) {
           >
             {y.count > 0 ? (
               <Link
-                href={
-                  routes.searchFiltered({
-                    tag: trend.id,
-                    year: y.year,
-                  }) as Route
-                }
+                href={yearHref(y.year) as Route}
+                rel={crawlRel(yearHref(y.year))}
                 className="flex w-full flex-col overflow-hidden rounded-lg border border-mirai-press-border bg-mirai-press pt-1 transition-colors hover:bg-mirai-press-hover"
               >
                 <span className="sr-only">{text}</span>

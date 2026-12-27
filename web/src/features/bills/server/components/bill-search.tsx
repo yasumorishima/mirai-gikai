@@ -14,6 +14,7 @@ import { SearchedWordNote } from "@/features/words/server/components/council-wor
 import { findCouncilWord } from "@/features/words/shared/utils/find-council-word";
 import { Phrased } from "@/lib/phrase/phrased";
 import { BILL_FILTERS_ANCHOR, routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { BillSearchForm } from "../../client/components/bill-search-form";
 import { FilterFocus } from "../../client/components/filter-link";
 import { KindChipNav } from "../../client/components/kind-chip-nav";
@@ -275,6 +276,7 @@ async function NotFound({
                 <div role="listitem" key={word}>
                   <Link
                     href={routes.searchByWord(word)}
+                    rel={crawlRel(routes.searchByWord(word))}
                     className={`flex min-h-11 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${PRESS_CLASS}`}
                   >
                     <span>

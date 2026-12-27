@@ -9,6 +9,7 @@ import {
   type ThemeCount,
 } from "@/features/council-sessions/shared/utils/theme-counts";
 import { Phrased } from "@/lib/phrase/phrased";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { ThemeLabelText } from "../../client/components/theme-label-text";
 
 /** テーマごとの数を棒で見せ、押すとそのテーマだけに絞る（請願・条例の一覧で使う）。畳んでおく */
@@ -59,6 +60,7 @@ export function ThemeCountNav({
                 <div role="listitem" key={tag.id}>
                   <Link
                     href={hrefOf(tag.id) as Route}
+                    rel={crawlRel(hrefOf(tag.id))}
                     aria-current={active ? "page" : undefined}
                     className={`flex min-h-12 flex-col justify-center gap-1 rounded-xl px-3 py-2 text-sm font-bold ${
                       active ? PRESS_SELECTED_CLASS : PRESS_CLASS

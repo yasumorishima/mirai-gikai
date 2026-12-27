@@ -26,6 +26,7 @@ import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import wardShapes from "../../shared/data/ward-shapes.json";
 import type { WardChip } from "../../shared/utils/bill-wards";
 import {
@@ -564,6 +565,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
             <Link
               key={`${selected}-${year}`}
               href={routes.searchByWard(selected, year) as Route}
+              rel={crawlRel(routes.searchByWard(selected, year))}
               className={`flex min-h-14 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
             >
               <span>

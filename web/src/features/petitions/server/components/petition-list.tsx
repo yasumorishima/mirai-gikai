@@ -36,6 +36,7 @@ import { countThemes } from "@/features/council-sessions/shared/utils/theme-coun
 import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { PETITIONS_LIST_ANCHOR, routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import {
   countResults,
   groupPetitionsByYear,
@@ -248,6 +249,7 @@ function YearNav({
             {y.count > 0 ? (
               <Link
                 href={hrefOf(y.year) as Route}
+                rel={crawlRel(hrefOf(y.year))}
                 aria-current={y.year === current ? "page" : undefined}
                 className={`w-full overflow-hidden rounded-lg border border-mirai-press-border pt-1 ${
                   y.year === current

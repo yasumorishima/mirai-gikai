@@ -5,6 +5,7 @@ import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import type { WardChip } from "../../shared/utils/bill-wards";
 
 interface WardChipNavProps {
@@ -60,6 +61,7 @@ export function WardChipNav({
                 ) : (
                   <Link
                     href={hrefOf(ward) as Route}
+                    rel={crawlRel(hrefOf(ward))}
                     aria-current={active ? "page" : undefined}
                     className={`${box} ${
                       active ? PRESS_SELECTED_CLASS : PRESS_CLASS

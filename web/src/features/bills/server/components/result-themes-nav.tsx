@@ -5,6 +5,7 @@ import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { ThemeLabelText } from "../../client/components/theme-label-text";
 import { splitThemeLabel } from "../../shared/utils/theme-label";
 import type { ThemeCount } from "../../shared/utils/ward-themes";
@@ -55,6 +56,7 @@ export function ResultThemesNav({
               <div role="listitem" key={id}>
                 <Link
                   href={hrefOf(id) as Route}
+                  rel={crawlRel(hrefOf(id))}
                   className={`flex min-h-12 flex-col justify-center gap-1 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
                 >
                   <span className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-bold">

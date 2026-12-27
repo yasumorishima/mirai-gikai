@@ -53,6 +53,7 @@ import { splitWorks } from "@/features/works/shared/utils/works-view";
 import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { formatDateJa } from "@/lib/utils/date";
 import { MyWardButton } from "../../client/components/my-ward-button";
 import {
@@ -344,6 +345,7 @@ function WardYearsChart({
             {y.count > 0 ? (
               <Link
                 href={routes.searchFiltered({ ward, year: y.year }) as Route}
+                rel={crawlRel(routes.searchFiltered({ ward, year: y.year }))}
                 className={`flex w-full flex-col overflow-hidden rounded-lg pt-1 ${PRESS_CLASS}`}
               >
                 <YearBar {...y} max={max} short />
@@ -445,6 +447,7 @@ function RowLink({
     <div role="listitem">
       <Link
         href={href as Route}
+        rel={crawlRel(href)}
         className={`flex min-h-12 break-inside-avoid items-center gap-3 rounded-xl px-3 py-2.5 ${PRESS_CLASS}`}
       >
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -467,6 +470,7 @@ function MoreLink({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href as Route}
+      rel={crawlRel(href)}
       className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4 print:hidden"
     >
       <span>

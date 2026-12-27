@@ -7,6 +7,7 @@ import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import {
   COUNCIL_WORD_GROUPS,
   type CouncilWord,
@@ -137,6 +138,7 @@ function WordItem({
       {searchable && (
         <Link
           href={routes.searchByWord(word) as Route}
+          rel={crawlRel(routes.searchByWord(word))}
           className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary-accent underline underline-offset-4 print:hidden"
         >
           <Search className="size-4 shrink-0" aria-hidden />
