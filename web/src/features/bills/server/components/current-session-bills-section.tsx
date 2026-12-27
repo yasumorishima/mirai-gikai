@@ -5,6 +5,7 @@ import { PRESS_CLASS } from "@/components/press-style";
 import { Card, CardContent } from "@/components/ui/card";
 import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import type { BillWithContent } from "../../shared/types";
 import { excludeFeaturedBills } from "../../shared/utils/exclude-featured-bills";
@@ -54,7 +55,7 @@ export function CurrentSessionBillsSection({
             tabIndex={-1}
             className="text-[1.375rem] font-bold text-black leading-[1.48]"
           >
-            {withWesternYear(sessionName)}の議案
+            <Phrased text={`${withWesternYear(sessionName)}の議案`} />
           </h2>
           <Link
             href={
@@ -93,7 +94,9 @@ export function CurrentSessionBillsSection({
           <Card className={`${PRESS_CLASS} cursor-pointer`}>
             <CardContent className="flex items-center justify-between py-4 px-5">
               <span className="font-bold text-base text-black">
-                {withWesternYear(sessionName)}の議案をすべて見る
+                <Phrased
+                  text={`${withWesternYear(sessionName)}の議案をすべて見る`}
+                />
               </span>
               <ChevronRight className="h-5 w-5 text-primary-accent flex-shrink-0" />
             </CardContent>

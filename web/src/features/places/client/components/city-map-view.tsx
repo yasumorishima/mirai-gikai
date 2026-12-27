@@ -89,7 +89,9 @@ export function CityMapView({
   const counts = Object.fromEntries(wards.map((w) => [w, inWard(w).length]));
   const labelSize = wardLabelSize(viewBox, frameSize?.width, frameSize?.rem);
   // 名前だけを描く（件数は、下の選ぶ欄と見出しに出す）
-  const pinSize = labelSize * 0.3;
+  // 狭い画面で字を大きくしたときは、印が区の名前を隠すほど混むので、印を小さくし、名前を印の上に描く
+  const crowded = labelSize > Math.max(viewBox.width, viewBox.height) * 0.055;
+  const pinSize = labelSize * (crowded ? 0.22 : 0.3);
   const labels = useMemo(
     () =>
       clearOfPins(
@@ -166,6 +168,47 @@ export function CityMapView({
     );
   };
 
+  const names = (
+    <g key="names">
+      {labels.map((label) => (
+        <text
+          key={label.ward}
+          x={label.x}
+          y={label.y}
+          textAnchor="middle"
+          className="ward-label font-bold"
+          fontSize={labelSize}
+          strokeWidth={labelSize * 0.24}
+        >
+          {label.name}
+        </text>
+      ))}
+    </g>
+  );
+  const pins = (
+    <g key="pins">
+      {visible.map(({ id, pin, timing }) => {
+        const size = id === marked?.id ? pinSize * 1.8 : pinSize;
+        return (
+          <rect
+            key={id}
+            x={pin.x - size}
+            y={pin.y - size}
+            width={size * 2}
+            height={size * 2}
+            rx={timing === "past" ? size : size * 0.2}
+            transform={
+              timing === "ahead" ? `rotate(45 ${pin.x} ${pin.y})` : undefined
+            }
+            className="city-map-pin"
+            style={{ fill: `var(--mirai-pin-${timing})` }}
+            strokeWidth={pinSize * 0.45}
+          />
+        );
+      })}
+    </g>
+  );
+
   return (
     <section
       id={CITY_MAP_ANCHOR}
@@ -225,40 +268,7 @@ export function CityMapView({
               className={`city-map-ward ${block.ward === ward ? "city-map-ward-on" : ""}`}
             />
           ))}
-          {labels.map((label) => (
-            <text
-              key={label.ward}
-              x={label.x}
-              y={label.y}
-              textAnchor="middle"
-              className="ward-label font-bold"
-              fontSize={labelSize}
-              strokeWidth={labelSize * 0.24}
-            >
-              {label.name}
-            </text>
-          ))}
-          {visible.map(({ id, pin, timing }) => {
-            const size = id === marked?.id ? pinSize * 1.8 : pinSize;
-            return (
-              <rect
-                key={id}
-                x={pin.x - size}
-                y={pin.y - size}
-                width={size * 2}
-                height={size * 2}
-                rx={timing === "past" ? size : size * 0.2}
-                transform={
-                  timing === "ahead"
-                    ? `rotate(45 ${pin.x} ${pin.y})`
-                    : undefined
-                }
-                className="city-map-pin"
-                style={{ fill: `var(--mirai-pin-${timing})` }}
-                strokeWidth={pinSize * 0.45}
-              />
-            );
-          })}
+          {crowded ? [pins, names] : [names, pins]}
         </svg>
         {marked && (
           <span

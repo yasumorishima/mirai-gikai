@@ -557,6 +557,35 @@
     }
   }
 
+  /* 金額の並ぶ一覧の棒（rehype-amount-bars.ts）。色の決まりは「市のお金」の棒と同じ */
+  .markdown-content .amount-bar {
+    display: block;
+    height: 0.625rem;
+    /* とても小さい額でも、枠だけかどうかが分かるように */
+    min-width: 0.4375rem;
+    margin-top: 0.375rem;
+    border: 2px solid var(--mirai-mark);
+    border-radius: 0 999px 999px 0;
+    background-color: var(--mirai-mark);
+    print-color-adjust: exact;
+  }
+  .markdown-content .amount-bar-less {
+    background-color: transparent;
+  }
+  .markdown-content .amount-note {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+  }
+  @media (forced-colors: active) {
+    .markdown-content .amount-bar {
+      border-color: CanvasText;
+      background-color: CanvasText;
+    }
+    .markdown-content .amount-bar-less {
+      background-color: Canvas;
+    }
+  }
+
   .bg-mirai-gradient {
     background-image: linear-gradient(
       to bottom right,

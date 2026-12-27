@@ -116,10 +116,10 @@ export function CurrentCouncilSession({
               ) : (
                 <>
                   <span className="inline-block">
-                    {`次の本会議は${nextPlenary.dateLabel}`}
+                    {`次の本会議は${nextPlenary.dateLabel}・`}
                   </span>
                   <span className="inline-block">
-                    {`・あと${nextPlenary.daysLeft}日`}
+                    {`あと${nextPlenary.daysLeft}日`}
                   </span>
                 </>
               )}

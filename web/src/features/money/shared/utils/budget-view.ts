@@ -266,6 +266,51 @@ export function comparableBudget(
   return names(before) === names(budget) ? before : null;
 }
 
+export type GroupTrend = {
+  label: string;
+  /** 年度の古い順 */
+  years: {
+    fiscalYear: number;
+    yen: number;
+    /** 棒の高さ（この分野のいちばん多い年度を 100 とする） */
+    percent: number;
+    /** 表の分け方が変わって、すぐ前の年度とそのままは比べられないか */
+    isNewTable: boolean;
+  }[];
+};
+
+/** 分野ごとの、年度の初めの予算の移り変わり。いちばん新しい年度の額の大きい順 */
+export function groupTrends(budgets: readonly Budget[]): GroupTrend[] {
+  const sorted = [...budgets].sort((a, b) => a.fiscalYear - b.fiscalYear);
+  const years = sorted.map((budget, i) => ({
+    fiscalYear: budget.fiscalYear,
+    isNewTable: i > 0 && comparableBudget(budgets, budget) === null,
+    yen: new Map(
+      groupRows(budget.spending, SPENDING_GROUPS, budget.total).map((g) => [
+        g.label,
+        g.yen,
+      ])
+    ),
+  }));
+  const newest = years.at(-1);
+  if (!newest) return [];
+  return [...newest.yen.keys()].map((label) => {
+    const max = Math.max(...years.map((y) => y.yen.get(label) ?? 0));
+    return {
+      label,
+      years: years.map(({ fiscalYear, isNewTable, yen }) => {
+        const value = yen.get(label) ?? 0;
+        return {
+          fiscalYear,
+          isNewTable,
+          yen: value,
+          percent: (value / max) * 100,
+        };
+      }),
+    };
+  });
+}
+
 type AccountDef = { name: string; label: string; note: string };
 type AccountGroupDef = { label: string; accounts: readonly AccountDef[] };
 

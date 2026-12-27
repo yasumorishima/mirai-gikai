@@ -33,6 +33,17 @@ describe("splitPhrases", () => {
     }
   });
 
+  it("「第」「令和」と、すぐ後の数の間で分けない", () => {
+    for (const text of [
+      "令和8年（2026年）第4回定例会の議案をすべて見る",
+      "令和2年度横浜市公共事業用地費会計歳入歳出決算",
+    ]) {
+      const phrases = splitPhrases(text);
+      expect(phrases.join("")).toBe(text);
+      expect(phrases.filter((p) => /(?:第|令和)$/.test(p))).toEqual([]);
+    }
+  });
+
   it("始めかっこを、行の終わりに残さない", () => {
     for (const text of [
       "外側の護岸の地盤を固める工事（その16）",
