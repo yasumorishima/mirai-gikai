@@ -12,6 +12,7 @@ import {
   formatYen,
   groupAccounts,
   groupRows,
+  groupTrends,
   INCOME_GROUPS,
   pickBudget,
   SPENDING_GROUPS,
@@ -181,5 +182,40 @@ describe("findBudgetPlace", () => {
       "accounts"
     );
     expect(findBudgetPlace(all, "x")).toBeNull();
+  });
+});
+
+describe("groupTrends", () => {
+  const trends = groupTrends(all);
+
+  it("どの分野も全部の年度を古い順に持ち、いちばん多い年度を 100 にする", () => {
+    const fiscalYears = all.map((b) => b.fiscalYear).sort((a, b) => a - b);
+    expect(trends.length).toBeGreaterThanOrEqual(SPENDING_GROUPS.length);
+    for (const { years } of trends) {
+      expect(years.map((y) => y.fiscalYear)).toEqual(fiscalYears);
+      expect(Math.max(...years.map((y) => y.percent))).toBe(100);
+      expect(years.every((y) => y.yen > 0)).toBe(true);
+    }
+  });
+
+  it("年度ごとに足すと、その年度の総額になる", () => {
+    for (const { fiscalYear, total } of all) {
+      const sum = trends.reduce(
+        (acc, t) =>
+          acc + (t.years.find((y) => y.fiscalYear === fiscalYear)?.yen ?? 0),
+        0
+      );
+      expect(Math.abs(sum - total)).toBeLessThan(1e6);
+    }
+  });
+
+  it("表の分け方が変わったのは、令和6年度だけ", () => {
+    expect(
+      trends[0].years.filter((y) => y.isNewTable).map((y) => y.fiscalYear)
+    ).toEqual([2024]);
+  });
+
+  it("予算が無ければ空", () => {
+    expect(groupTrends([])).toEqual([]);
   });
 });

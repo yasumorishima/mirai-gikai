@@ -12,6 +12,10 @@ const NOT_AT_LINE_END = /[（(「『【〔《〈]+$/;
 const isInsideNumber = (before: string, after: string) =>
   /[\d０-９][,，.．]?$/.test(before) && /^[,，.．]?[\d０-９]/.test(after);
 
+/** 数の頭に付く語と数の間（「第／4回」「令和／2年度」）か */
+const isBeforeNumber = (before: string, after: string) =>
+  /(?:第|令和|平成|昭和|約|西暦)$/.test(before) && /^[\d０-９]/.test(after);
+
 /**
  * 日本語の文を、折り返してよい切れ目（文節）で分ける。
  * 分けた文字をつなぐと元の文に戻る。空の文は空の配列。
@@ -21,7 +25,10 @@ export function splitPhrases(text: string): string[] {
   const phrases: string[] = [];
   for (const phrase of parser.parse(text)) {
     const last = phrases.at(-1);
-    if (last !== undefined && isInsideNumber(last, phrase)) {
+    if (
+      last !== undefined &&
+      (isInsideNumber(last, phrase) || isBeforeNumber(last, phrase))
+    ) {
       phrases[phrases.length - 1] += phrase;
       continue;
     }

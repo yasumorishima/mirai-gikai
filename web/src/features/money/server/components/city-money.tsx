@@ -1,5 +1,6 @@
 import {
   CalendarSync,
+  ChartColumn,
   Coins,
   FileText,
   HandCoins,
@@ -28,8 +29,10 @@ import {
   fiscalYearName,
   formatDiff,
   formatOku,
+  type GroupTrend,
   groupAccounts,
   groupRows,
+  groupTrends,
   INCOME_GROUPS,
   type Settlement,
   SPENDING_GROUPS,
@@ -96,6 +99,8 @@ export function CityMoney({
         <Groups groups={spending} yenBefore={yenBefore} />
         <JumpBackLink targetId={YEARS_ID}>年度を選び直す</JumpBackLink>
       </section>
+
+      <Trends trends={groupTrends(budgets)} />
 
       <details
         id="money-income"
@@ -260,6 +265,94 @@ function Bar({
         style={{ width: `${Math.max(ratio * 100, 1)}%` }}
       />
     </span>
+  );
+}
+
+/** 分野ごとに、年度の初めの予算を年の順に並べた小さな棒の図 */
+function Trends({ trends }: { trends: readonly GroupTrend[] }) {
+  const years = trends[0]?.years ?? [];
+  if (years.length < 2) return null;
+  const [first, last] = [years[0], years[years.length - 1]];
+  const newTable = years.find((y) => y.isNewTable);
+  return (
+    <details
+      id="money-trends"
+      className="rounded-2xl border border-mirai-panel bg-white"
+    >
+      <summary className={FOLD_SUMMARY_GIST_CLASS}>
+        <h2 className="text-lg font-bold">
+          <IconLabel icon={ChartColumn}>
+            <Phrased text="分野ごとの移り変わり" />
+          </IconLabel>
+        </h2>
+        <span className="row-span-2">
+          <FoldMark />
+        </span>
+        <span className="text-sm text-mirai-text">
+          <Phrased
+            text={`${fiscalYearName(first.fiscalYear)}から${fiscalYearName(last.fiscalYear)}まで`}
+          />
+        </span>
+      </summary>
+      <div className="flex flex-col gap-4 px-4 pb-4 md:px-6">
+        <div className="flex flex-col gap-1 text-sm leading-relaxed">
+          <p>
+            <Phrased text="年度の初めの予算です。棒の上の数は、億円です。棒の高さは、それぞれの分野の中で比べたものです。" />
+          </p>
+          {newTable && (
+            <p>
+              <Phrased
+                text={`点線の所（${fiscalYearName(newTable.fiscalYear)}）で、市の組織と表の分け方が変わりました。点線の左と右は、そのままは比べられません。`}
+              />
+            </p>
+          )}
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {trends.map(({ label, years }) => (
+            <section
+              key={label}
+              className="flex break-inside-avoid flex-col gap-2 border-t border-mirai-border pt-3"
+            >
+              <h3 className="font-bold">{label}</h3>
+              <ol className="flex items-stretch text-xs large-font:max-[499px]:text-[0.625rem] big-text:max-[499px]:text-[0.625rem]">
+                {years.map((y) => (
+                  <li
+                    key={y.fiscalYear}
+                    // 上から数・棒・年度。読み上げは「令和8年度 4,433億円」の順になるよう、並びを逆に書く
+                    className={`flex min-w-0 flex-1 flex-col-reverse items-center gap-1 ${
+                      y.isNewTable
+                        ? "border-l-2 border-dashed border-mirai-panel"
+                        : ""
+                    }`}
+                  >
+                    <span className="whitespace-nowrap">
+                      <span className="sr-only">
+                        {fiscalYearName(y.fiscalYear)}
+                      </span>
+                      <span aria-hidden="true">{`${y.fiscalYear - 2018}年度`}</span>
+                    </span>
+                    <span className="flex h-20 w-full flex-col items-center justify-end border-b border-mirai-panel">
+                      <span className="font-bold tabular-nums">
+                        {Math.round(y.yen / 1e8).toLocaleString()}
+                        <span className="sr-only">億円</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="w-3/5 max-w-10 rounded-t-sm bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+                        style={{ height: `${Math.max(y.percent * 0.75, 1)}%` }}
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+        <p className="text-sm leading-relaxed">
+          <Phrased text="「経済・文化・スポーツ」が令和3・4年度に多いのは、ほとんどが議案の表の「経済費」の増えた分です。この2つの年度は、市が貸したお金の返済として入る額も多くなっています。" />
+        </p>
+      </div>
+    </details>
   );
 }
 

@@ -228,7 +228,7 @@ export async function BillDetailHeader({
         </div>
 
         <p className="text-sm text-muted-foreground font-medium mb-4">
-          {bill.name}
+          <Phrased text={bill.name} />
         </p>
         {opinionCount != null && opinionCount > 0 && (
           <Link

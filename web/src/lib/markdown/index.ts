@@ -12,6 +12,7 @@ import { LongPressSection } from "@/features/bills/client/components/bill-detail
 import { TableScroll } from "@/features/bills/client/components/bill-detail/table-scroll";
 import { DifficultyInfoCard } from "@/features/bills/server/components/bill-detail/difficulty-info-card";
 import { WORDS_TO_EXPLAIN } from "@/features/words/shared/utils/find-council-word";
+import { rehypeAmountBars } from "./rehype-amount-bars";
 import { rehypeDropLeadingH1 } from "./rehype-drop-leading-h1";
 import { rehypeEmbedYouTube } from "./rehype-embed-youtube";
 import { rehypeExternalLinks } from "./rehype-external-links";
@@ -85,6 +86,8 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     // 「ことばの説明」の語を本文からリンクする（id を消されないよう sanitize の後）
     // 本文に出てくる市会の言葉で、説明の無いものも足す
     .use(rehypeGlossaryLinks, { extraWords: WORDS_TO_EXPLAIN })
+    // 金額の並ぶ一覧に棒を付ける（class と style を消されないよう sanitize の後）
+    .use(rehypeAmountBars)
     // 目次から移る先（id を消されないよう sanitize の後）
     .use(rehypeSectionIds)
     // 表を横に送れるようにする（class を消されないよう sanitize の後、
