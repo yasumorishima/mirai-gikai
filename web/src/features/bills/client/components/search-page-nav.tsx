@@ -5,6 +5,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import {
   type SearchPageRange,
   searchPageRange,
@@ -55,6 +56,7 @@ export function SearchPageNav({
         >
           <Link
             href={prevHref as Route}
+            rel={crawlRel(prevHref)}
             onNavigate={() => {
               pressedPage = range.page - 1;
             }}
@@ -72,6 +74,7 @@ export function SearchPageNav({
         >
           <Link
             href={nextHref as Route}
+            rel={crawlRel(nextHref)}
             onNavigate={() => {
               pressedPage = range.page + 1;
             }}

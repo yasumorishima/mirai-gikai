@@ -5,6 +5,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { type ReactNode, useEffect } from "react";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 
 /** 押して移っている途中の行き先（戻る・進むでは入らない） */
 let pressedHref: string | null = null;
@@ -15,8 +16,6 @@ interface FilterLinkProps {
   href: string;
   /** いま選んでいる物か */
   current?: boolean;
-  /** 検索エンジンにたどらせない（組み合わせは数がとても多い） */
-  nofollow?: boolean;
   className: string;
   children: ReactNode;
 }
@@ -25,7 +24,6 @@ interface FilterLinkProps {
 export function FilterLink({
   href,
   current = false,
-  nofollow = false,
   className,
   children,
 }: FilterLinkProps) {
@@ -33,7 +31,7 @@ export function FilterLink({
     <Link
       href={href as Route}
       aria-current={current ? "true" : undefined}
-      rel={nofollow ? "nofollow" : undefined}
+      rel={crawlRel(href)}
       // 数が多いので、押す前に読みに行かない
       prefetch={false}
       onNavigate={() => {

@@ -36,6 +36,7 @@ import {
 import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { FactionCells } from "../../client/components/faction-cells";
 import { buildFactionCells } from "../../shared/utils/faction-cells";
 import { lastMainVote } from "../../shared/utils/split-votes";
@@ -362,6 +363,7 @@ function FactionRows({
           <div role="listitem" key={f.name} className="break-inside-avoid">
             <Link
               href={routes.sessionBillsByFaction(slug, f.name)}
+              rel={crawlRel(routes.sessionBillsByFaction(slug, f.name))}
               className={`flex min-h-12 items-center gap-2 rounded-xl px-3 py-2.5 ${PRESS_CLASS}`}
             >
               <span className="flex min-w-0 flex-1 flex-col gap-1">

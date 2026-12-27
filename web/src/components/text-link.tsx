@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { Phrased } from "@/lib/phrase/phrased";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 
 /** 下線つきの、1 行のリンク（ほかの一覧や、絞るのをやめるとき） */
 export function TextLink({
@@ -13,6 +14,7 @@ export function TextLink({
   return (
     <Link
       href={href as Route}
+      rel={crawlRel(href)}
       className="flex min-h-11 items-center self-start px-1 text-base font-bold text-primary-accent underline underline-offset-4 print:hidden"
     >
       <span>

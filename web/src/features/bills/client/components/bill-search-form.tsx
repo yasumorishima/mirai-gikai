@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { SEARCH_QUERY_MAX_LENGTH } from "../../shared/utils/search-query";
 import { SearchForm } from "./filter-link";
 
@@ -60,6 +61,7 @@ export function BillSearchForm({
             <Link
               key={word}
               href={routes.searchByWord(word)}
+              rel={crawlRel(routes.searchByWord(word))}
               className="inline-flex min-h-11 items-center px-2 font-bold text-primary-accent underline underline-offset-4"
             >
               {word}

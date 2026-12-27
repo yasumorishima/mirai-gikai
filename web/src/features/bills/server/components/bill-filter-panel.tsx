@@ -21,7 +21,6 @@ import {
   type BillFilters,
   type FacetCounts,
   type FacetKey,
-  isIndexable,
   RESULT_FILTERS,
 } from "../../shared/utils/bill-filters";
 import {
@@ -102,7 +101,6 @@ export function BillFilterPanel({
           <FilterLink
             key={key}
             href={routes.searchFiltered(without)}
-            nofollow={!isIndexable(without)}
             className={`inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full py-1.5 pr-3 pl-4 text-sm font-bold ${PRESS_SELECTED_CLASS}`}
           >
             <span className="min-w-0 [overflow-wrap:anywhere]">
@@ -220,13 +218,8 @@ function Facet({
   const current = options.find(({ value }) => value === selected);
   const box =
     "flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug";
-  const hrefOf = (value?: string) => {
-    const next = { ...filters, [facetKey]: value };
-    return {
-      href: routes.searchFiltered(next),
-      nofollow: !isIndexable(next),
-    };
-  };
+  const hrefOf = (value?: string) =>
+    routes.searchFiltered({ ...filters, [facetKey]: value });
   return (
     <details
       name="bill-filter"
@@ -260,7 +253,7 @@ function Facet({
         >
           {selected && (
             <div role="listitem" className="flex">
-              <FilterLink {...hrefOf()} className={`${box} ${PRESS_CLASS}`}>
+              <FilterLink href={hrefOf()} className={`${box} ${PRESS_CLASS}`}>
                 <span>すべて</span>
               </FilterLink>
             </div>
@@ -286,7 +279,7 @@ function Facet({
                   </span>
                 ) : (
                   <FilterLink
-                    {...hrefOf(value)}
+                    href={hrefOf(value)}
                     current={active}
                     className={`${box} ${
                       active ? PRESS_SELECTED_CLASS : PRESS_CLASS

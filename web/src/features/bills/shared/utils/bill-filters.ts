@@ -167,9 +167,9 @@ export function countFacets(
 export const countFilters = (filters: BillFilters): number =>
   Object.values(filters).filter((v) => v !== undefined && v !== "").length;
 
-/** 検索エンジンに載せるか。条件 1 つか、それを年で絞ったものだけ（組み合わせは数が多く、中身も重なる） */
+/** 検索エンジンに載せるか。条件 1 つだけ（組み合わせはたどらせない。lib/seo/crawl-rules.ts と揃える） */
 export const isIndexable = (filters: BillFilters): boolean =>
-  !filters.q && countFilters({ ...filters, year: undefined }) <= 1;
+  !filters.q && countFilters(filters) <= 1;
 
 type Named = { theme?: { label: string }; kind?: SearchKindInfo };
 

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { PageShareButton } from "./page-share-button";
 
 interface BillShareButtonsClientProps {
@@ -50,7 +51,12 @@ export function BillShareButtonsClient({
           className="rounded-full px-6 py-3 h-auto whitespace-normal text-center font-bold text-base"
         >
           {isOwnForm ? (
-            <Link href={routes.contactAboutBill(billId)}>{reportLabel}</Link>
+            <Link
+              href={routes.contactAboutBill(billId)}
+              rel={crawlRel(routes.contactAboutBill(billId))}
+            >
+              {reportLabel}
+            </Link>
           ) : (
             <a href={reportUrl} target="_blank" rel="noopener noreferrer">
               {reportLabel}

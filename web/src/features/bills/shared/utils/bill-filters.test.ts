@@ -127,8 +127,9 @@ describe("activeConditions", () => {
 });
 
 describe("isIndexable", () => {
-  it("条件 1 つか、それを年で絞ったものだけを検索エンジンに載せる", () => {
-    expect(isIndexable({ tag: "t", year: 2025 })).toBe(true);
+  it("条件 1 つのものだけを検索エンジンに載せる", () => {
+    expect(isIndexable({ tag: "t" })).toBe(true);
+    expect(isIndexable({ tag: "t", year: 2025 })).toBe(false);
     expect(isIndexable({ year: 2025 })).toBe(true);
     expect(isIndexable({ tag: "t", ward: "中区" })).toBe(false);
     expect(isIndexable({ q: "学校" })).toBe(false);

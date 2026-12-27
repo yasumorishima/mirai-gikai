@@ -3,6 +3,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { SESSION_RESULT_SELECT } from "../../shared/utils/session-result-event";
 
 type Props = {
@@ -19,6 +20,7 @@ export function SessionResultLink({ href, className, children }: Props) {
   return (
     <Link
       href={href as Route}
+      rel={crawlRel(href)}
       scroll={false}
       // onNavigate は、同じタブで移るときだけ呼ばれる（別のタブで開くときは動かさない）
       onNavigate={() => window.dispatchEvent(new Event(SESSION_RESULT_SELECT))}

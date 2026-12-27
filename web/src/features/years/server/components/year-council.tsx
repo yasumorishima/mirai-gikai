@@ -30,6 +30,7 @@ import {
 } from "@/features/money/shared/utils/budget-view";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 import { describeGroups } from "../../shared/utils/year-view";
 import {
   getYear,
@@ -133,6 +134,7 @@ export function YearCouncilView({
             <div role="listitem" key={tag.id}>
               <Link
                 href={routes.searchByTag(tag.id, year) as Route}
+                rel={crawlRel(routes.searchByTag(tag.id, year))}
                 className={`flex min-h-12 flex-col justify-center gap-1 rounded-xl px-3 py-2 text-sm font-bold ${PRESS_CLASS}`}
               >
                 <span className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -353,6 +355,7 @@ function NumberLink({
   return (
     <Link
       href={href as Route}
+      rel={crawlRel(href)}
       className={`flex items-center gap-3 rounded-2xl p-4 ${PRESS_CLASS}`}
     >
       <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -466,6 +469,7 @@ function MoreLink({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href as Route}
+      rel={crawlRel(href)}
       className="flex min-h-11 items-center self-start px-1 text-base font-bold text-primary-accent underline underline-offset-4 print:hidden"
     >
       <span>
