@@ -55,7 +55,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
     <header
       ref={headerRef}
       className={`px-3 max-md:px-0 fixed top-4 max-md:top-0 left-0 right-0 z-40 max-w-[1440px] mx-auto print:hidden big-text:relative big-text:top-0 big-text:px-2 big-text:max-md:px-0 big-text:pt-4 big-text:max-md:pt-0 ${
-        switchesInPage ? "big-text:max-md:-mb-21" : "big-text:max-md:-mb-36"
+        switchesInPage ? "big-text:max-md:-mb-20" : "big-text:max-md:-mb-36"
       } big-text:md:-mt-20 big-text:md:mb-4`}
     >
       <div className="@container rounded-2xl max-md:rounded-none border max-md:border-x-0 max-md:border-t-0 border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 big-text:px-3 sm:px-6 lg:px-8">

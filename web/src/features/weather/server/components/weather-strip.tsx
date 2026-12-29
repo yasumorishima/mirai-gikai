@@ -91,7 +91,7 @@ function Detail({ weather }: { weather: StationWeather }) {
 }
 
 /**
- * トップに出す、横浜駅のあたりの天気の帯。
+ * トップのいちばん上に出す、横浜駅のあたりの天気の帯。
  * 画面の端から端までの濃い紺の地に、いま・今日・明日を 1 行で横に流す。
  * 止めると、日ごとのカードと、押して選んだ日の 3 時間ごとを見やすく並べる。天気が読めないときは何も出さない
  */
@@ -112,7 +112,7 @@ export async function WeatherStrip() {
 export function WeatherStripSkeleton() {
   return (
     <div
-      className="mb-4 min-h-12 border-t-2 border-mirai-ticker-line bg-mirai-ticker print:hidden"
+      className="min-h-12 border-t-2 border-mirai-ticker-line bg-mirai-ticker print:hidden"
       aria-hidden
     />
   );
