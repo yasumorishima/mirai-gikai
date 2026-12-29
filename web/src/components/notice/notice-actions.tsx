@@ -23,7 +23,7 @@ export function NoticeActions({ onRetry }: NoticeActionsProps) {
         asChild
         variant="outline"
         size="lg"
-        className="h-12 w-[240px] rounded-full border-mirai-text bg-white text-base font-bold hover:bg-gray-50"
+        className="h-12 w-[240px] rounded-full text-base font-bold"
       >
         <Link href={routes.home()}>トップページへ</Link>
       </Button>

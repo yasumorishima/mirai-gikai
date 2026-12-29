@@ -49,7 +49,7 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
       {item.published ? (
         <Link
           href={routes.billDetail(item.id) as Route}
-          className={`${box} border-mirai-press-border bg-white transition-colors hover:bg-mirai-press`}
+          className={`${box} border-mirai-press-border bg-white transition-colors hover:bg-mirai-press-hover`}
         >
           {body}
         </Link>

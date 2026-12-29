@@ -185,7 +185,7 @@ function ChangeDays({
                 role="listitem"
                 key={`${item.billId}-${item.what ?? ""}-${item.title}`}
                 data-difficulty-content
-                className="relative flex items-center gap-3 rounded-2xl border border-mirai-press-border bg-white p-4 transition-colors hover:bg-mirai-press"
+                className="relative flex items-center gap-3 rounded-2xl border border-mirai-press-border bg-white p-4 transition-colors hover:bg-mirai-press-hover"
               >
                 <div className="min-w-0 flex-1">
                   {/* 一部だけが始まる議案は、題だけ読むと全部が始まると思えるので、その部分を先に出す */}

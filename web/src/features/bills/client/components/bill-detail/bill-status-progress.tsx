@@ -32,6 +32,7 @@ interface BillStatusProgressProps {
 
 interface StatusBadgeProps {
   message: string;
+  status: BillStatusEnum;
 }
 
 interface ProgressStepProps {
@@ -63,23 +64,41 @@ const STATUS_LABELS: Record<BillStatusEnum, string> = {
   reported: "了承",
 };
 
+/** 色の決まりは議案の札（BillStatusBadge）と同じ：決まったら塗り、否決などは枠だけ、まだなら黄 */
+function resultClass(status: BillStatusEnum): { box: string; tip: string } {
+  if (isUndecided(status)) {
+    return {
+      box: "border-mirai-key bg-mirai-key text-mirai-on-key",
+      tip: "border-t-mirai-key",
+    };
+  }
+  if (status === "rejected") {
+    return {
+      box: "border-mirai-main text-mirai-main",
+      tip: "border-t-mirai-main",
+    };
+  }
+  return {
+    box: "border-mirai-main bg-mirai-main text-mirai-on-main",
+    tip: "border-t-mirai-main",
+  };
+}
+
 // ステータスバッジコンポーネント
-function StatusBadge({ message }: StatusBadgeProps) {
+function StatusBadge({ message, status }: StatusBadgeProps) {
   if (!message) return null;
+  const { box, tip } = resultClass(status);
 
   return (
     <div className="w-full max-w-md relative">
-      <div className="w-full text-center bg-mirai-gradient rounded-lg px-4 py-3.5">
-        <span className="text-base font-medium text-black">{message}</span>
+      <div
+        className={`w-full rounded-lg border-2 px-4 py-2.5 text-center ${box}`}
+      >
+        <span className="text-lg font-bold">{message}</span>
       </div>
       {/* 下向き三角形 */}
       <div
-        className="absolute left-1/2 -translate-x-1/2 w-0 h-0"
-        style={{
-          borderLeft: "7.5px solid transparent",
-          borderRight: "7.5px solid transparent",
-          borderTop: "7.5px solid var(--color-mirai-progress-fill)",
-        }}
+        className={`absolute left-1/2 h-0 w-0 -translate-x-1/2 border-x-8 border-t-8 border-x-transparent ${tip}`}
       />
     </div>
   );
@@ -101,13 +120,13 @@ function ProgressStep({
       <div
         className={`w-3 h-3 rounded-full border transition-all duration-300 ${
           isActive
-            ? "bg-primary border-primary forced-colors:bg-[CanvasText]"
+            ? "bg-mirai-mark border-mirai-mark forced-colors:bg-[CanvasText]"
             : "bg-gray-300 border-gray-300"
         }`}
       >
         {/* 現在のステップを強調 */}
         {isCurrentStep && (
-          <div className="w-5 h-5 bg-primary forced-colors:bg-[CanvasText] rounded-full -mt-[5px] -ml-[5px]" />
+          <div className="w-5 h-5 bg-mirai-mark forced-colors:bg-[CanvasText] rounded-full -mt-[5px] -ml-[5px]" />
         )}
       </div>
 
@@ -158,7 +177,7 @@ export function BillStatusProgress({
       <div className="bg-white rounded-lg border px-4 py-5 [print-color-adjust:exact] md:p-6">
         <div className="flex flex-col items-center gap-5 md:gap-7">
           {/* ステータスメッセージバッジ */}
-          <StatusBadge message={statusMessage} />
+          <StatusBadge message={statusMessage} status={status} />
           {/* ステータス備考 */}
           {note && (
             <p className="text-sm text-gray-600 text-center -mt-4">{note}</p>
@@ -181,7 +200,7 @@ export function BillStatusProgress({
             {/* アクティブライン */}
             {!isPreparing && currentStep > 0 && (
               <div
-                className="absolute top-[5px] left-0 h-0.5 bg-primary forced-colors:bg-[CanvasText] transition-all duration-300"
+                className="absolute top-[5px] left-0 h-0.5 bg-mirai-mark forced-colors:bg-[CanvasText] transition-all duration-300"
                 style={{ width: `${Math.min(progressWidth, 100)}%` }}
               />
             )}

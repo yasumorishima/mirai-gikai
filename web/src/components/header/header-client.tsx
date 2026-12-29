@@ -58,7 +58,7 @@ export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
         switchesInPage ? "big-text:max-md:-mb-20" : "big-text:max-md:-mb-36"
       } big-text:md:-mt-20 big-text:md:mb-4`}
     >
-      <div className="@container rounded-2xl max-md:rounded-none border max-md:border-x-0 max-md:border-t-0 border-mirai-panel bg-white shadow-sm mx-auto px-4 max-[360px]:px-3 big-text:px-3 sm:px-6 lg:px-8">
+      <div className="@container rounded-2xl max-md:rounded-none border max-md:border-x-0 max-md:border-t-0 border-transparent bg-mirai-header mirai-on-dark shadow-sm mx-auto px-4 max-[360px]:px-3 big-text:px-3 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 max-md:h-14 big-text:h-auto big-text:max-md:h-auto big-text:min-h-16 big-text:flex-wrap big-text:gap-2 big-text:py-2">
           {/* Logo / Site Title */}
           <div className="flex items-center">

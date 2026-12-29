@@ -21,52 +21,52 @@ export type ThemePhoto = {
 export const THEME_PHOTOS: readonly ThemePhoto[] = [
   {
     theme: "港・経済",
-    src: "/images/themes/port-2.webp",
+    src: "/images/themes/port-3.webp",
     description: "コンテナ船とクレーンの絵",
   },
   {
     theme: "まちづくり・道路",
-    src: "/images/themes/town-2.webp",
+    src: "/images/themes/town-3.webp",
     description: "街並みと信号の絵",
   },
   {
     theme: "環境・ごみ・公園",
-    src: "/images/themes/park-3.webp",
+    src: "/images/themes/park-4.webp",
     description: "ごみの収集車と分別の箱の絵",
   },
   {
     theme: "文化・スポーツ",
-    src: "/images/themes/culture-2.webp",
+    src: "/images/themes/culture-3.webp",
     description: "競技場とボールの絵",
   },
   {
     theme: "子育て・教育",
-    src: "/images/themes/kids-2.webp",
+    src: "/images/themes/kids-3.webp",
     description: "学校の校舎の絵",
   },
   {
     theme: "市役所・市会のしくみ",
-    src: "/images/themes/cityhall.webp",
+    src: "/images/themes/cityhall-2.webp",
     description: "役所の建物の絵",
   },
   {
     theme: "交通",
-    src: "/images/themes/transport.webp",
+    src: "/images/themes/transport-2.webp",
     description: "電車とバスの絵",
   },
   {
     theme: "防災・防犯",
-    src: "/images/themes/safety.webp",
+    src: "/images/themes/safety-2.webp",
     description: "消防車と家の絵",
   },
   {
     theme: "福祉・医療",
-    src: "/images/themes/welfare.webp",
+    src: "/images/themes/welfare-2.webp",
     description: "病院の建物の絵",
   },
   {
     theme: "予算・税・料金",
-    src: "/images/themes/budget.webp",
+    src: "/images/themes/budget-2.webp",
     description: "お金と電卓の絵",
   },
 ];

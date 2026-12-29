@@ -54,8 +54,8 @@ export default function UIPreviewPage() {
             <Badge variant="destructive">Destructive</Badge>
             <Badge variant="outline">Outline</Badge>
             <Badge variant="muted">Muted</Badge>
-            <Badge variant="dark">Dark</Badge>
-            <Badge variant="light">Light</Badge>
+            <Badge variant="frame">Frame</Badge>
+            <Badge variant="key">Key</Badge>
           </div>
         </PreviewSection>
       </ComponentShowcase>

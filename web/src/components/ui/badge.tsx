@@ -11,7 +11,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-mirai-gradient text-black [a&]:hover:opacity-90",
+          "border-2 border-mirai-main bg-mirai-main font-bold text-mirai-on-main [print-color-adjust:exact] [a&]:hover:opacity-90",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
         destructive:
@@ -20,9 +20,11 @@ const badgeVariants = cva(
           "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         muted:
           "border-muted-foreground/50 bg-white text-muted-foreground [a&]:hover:bg-gray-50",
-        dark: "border-transparent bg-gray-300 text-black [a&]:hover:bg-gray-400",
-        light:
-          "border-primary bg-transparent text-primary dark:border-primary-accent dark:text-primary-accent [a&]:hover:opacity-90",
+        // 塗らずに枠だけ（否決・不採択など）
+        frame:
+          "border-2 border-mirai-main bg-transparent font-bold text-mirai-main [a&]:hover:opacity-90",
+        // 黄（まだ決まっていない）
+        key: "border-2 border-mirai-key bg-mirai-key font-bold text-mirai-on-key [print-color-adjust:exact] forced-colors:border-[CanvasText] [a&]:hover:opacity-90",
       },
     },
     defaultVariants: {

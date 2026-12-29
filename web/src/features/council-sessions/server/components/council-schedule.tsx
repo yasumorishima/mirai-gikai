@@ -2,6 +2,7 @@ import { CalendarDays, CalendarPlus, ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import { KeyMark } from "@/components/key-mark";
 import { PRESS_CLASS } from "@/components/press-style";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
@@ -305,7 +306,9 @@ function NextPlenaryNote({ next }: { next: NextPlenary }) {
       <p className="flex flex-col">
         <span className="text-sm">{`次の本会議は ${next.dateLabel}`}</span>
         <span className="text-2xl font-bold">
-          {next.daysLeft === 0 ? "今日です" : `あと${next.daysLeft}日`}
+          <KeyMark>
+            {next.daysLeft === 0 ? "今日です" : `あと${next.daysLeft}日`}
+          </KeyMark>
         </span>
       </p>
     </div>
