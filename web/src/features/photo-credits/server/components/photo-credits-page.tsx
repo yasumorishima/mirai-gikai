@@ -34,7 +34,7 @@ function Gallery({ items }: { items: GalleryItem[] }) {
               // 下に同じ説明を書いているので、絵は読み上げで飛ばす
               alt=""
               fill
-              className="object-cover"
+              className="mirai-line-art object-cover"
               sizes="(max-width: 640px) 50vw, 208px"
             />
           </div>

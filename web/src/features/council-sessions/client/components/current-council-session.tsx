@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { KeyMark } from "@/components/key-mark";
 import { PRESS_CLASS } from "@/components/press-style";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";
@@ -32,7 +33,8 @@ type CurrentCouncilSessionProps = {
  *
  * 議案がすぐ見えるように、閉会中は 1〜2 行だけにする。
  * 会期は市会の日程のページから取り込む。最終日が分かれば本家と同じく「閉会まで◯日」を出す。
- * 下には横浜の港の景色の線画を薄く敷く（横浜版だけの飾り。本家には無い）。
+ * 上下の細い線だけで区切り、日付の大事な所を黄の印で目立たせる。
+ * 幅のある画面では、横浜の港の景色の線画を薄く敷く（横浜版だけの飾り。スマホの幅では字と重なるので出さない）。
  * 右の「日程」で市会の日程のページが開く（いつ開いて閉じるかが分かるように。横浜版だけ）。
  */
 export function CurrentCouncilSession({
@@ -52,7 +54,7 @@ export function CurrentCouncilSession({
   const left = session ? daysUntilEnd(session.end_date, todayInJapan()) : null;
 
   return (
-    <div className="relative isolate flex items-center gap-3 overflow-hidden rounded-2xl bg-mirai-light-gradient py-2 pr-2 pl-4 big-text:flex-wrap">
+    <div className="relative isolate flex items-center gap-3 overflow-hidden border-y border-mirai-border py-2.5 big-text:flex-wrap">
       {/* biome-ignore lint/performance/noImgElement: 飾りの線画の SVG で、最適化の必要が無い */}
       <img
         src="/images/yokohama-skyline.svg"
@@ -60,7 +62,7 @@ export function CurrentCouncilSession({
         aria-hidden
         width={640}
         height={160}
-        className="pointer-events-none absolute right-0 bottom-0 -z-10 w-56 opacity-20 dark:opacity-35 md:w-72"
+        className="pointer-events-none absolute right-24 bottom-0 -z-10 hidden w-72 opacity-20 md:block dark:opacity-35"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 big-text:basis-40">
         <p className="flex items-center gap-2 text-base font-bold leading-snug">
@@ -85,22 +87,19 @@ export function CurrentCouncilSession({
           </p>
         )}
         {inSession && left !== null && left >= 0 && (
-          <p className="text-sm font-bold text-black">
-            {left === 0 ? "今日が最終日です" : `閉会まであと${left}日`}
+          <p className="flex flex-wrap items-center gap-x-1.5 text-sm font-bold text-black">
+            <span>{left === 0 ? "今日が" : "閉会まで"}</span>{" "}
+            <KeyMark>{left === 0 ? "最終日です" : `あと${left}日`}</KeyMark>
           </p>
         )}
         {nextPlenary && (
-          <p className="text-sm font-bold text-black">
+          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-bold text-black">
             {nextPlenary.daysLeft === 0 ? (
-              "今日は本会議の日です"
+              <KeyMark>今日は本会議の日です</KeyMark>
             ) : (
               <>
-                <span className="inline-block">
-                  {`次の本会議は${nextPlenary.dateLabel}・`}
-                </span>
-                <span className="inline-block">
-                  {`あと${nextPlenary.daysLeft}日`}
-                </span>
+                <span>{`次の本会議は${nextPlenary.dateLabel}`}</span>{" "}
+                <KeyMark>{`あと${nextPlenary.daysLeft}日`}</KeyMark>
               </>
             )}
           </p>

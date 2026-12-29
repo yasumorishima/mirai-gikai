@@ -67,8 +67,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   // 指で広げて拡大できるようにする（maximumScale: 1 だと Android で拡大できない）
-  /** globals.css の --primary と揃えること（FORK_GUIDELINES 4. カラーテーマの変更） */
-  themeColor: "#1769b5",
+  /** globals.css の --mirai-header（上の帯）と揃えること（FORK_GUIDELINES 4. カラーテーマの変更） */
+  themeColor: "#0c2f55",
 };
 
 export default function RootLayout({
@@ -97,7 +97,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-mirai-surface-light">
-        {/* 色は globals.css の --mirai-loader（ダークで明るい青に変わる） */}
+        {/* 色は globals.css の --mirai-loader（ダークでは明るい青、スマホの幅では黄） */}
         <NextTopLoader showSpinner={false} color="var(--mirai-loader)" />
         {children}
       </body>

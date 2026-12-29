@@ -44,7 +44,7 @@ export function BillThemeNeighbors({
             <div role="listitem" key={billCardKey(bill)}>
               <Link
                 href={routes.billDetail(bill.id) as Route}
-                className="flex flex-col gap-1 rounded-xl border border-mirai-press-border bg-white px-4 py-3 transition-colors hover:bg-mirai-press"
+                className="flex flex-col gap-1 rounded-xl border border-mirai-press-border bg-white px-4 py-3 transition-colors hover:bg-mirai-press-hover"
               >
                 <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className="text-xs text-mirai-text-secondary">

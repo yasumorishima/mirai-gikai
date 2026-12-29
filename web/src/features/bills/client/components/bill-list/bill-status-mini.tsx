@@ -45,7 +45,7 @@ export function BillStatusMini({
         <div className="absolute top-[5px] left-0 right-0 h-0.5 bg-gray-300" />
         {current > 1 && skipped !== "deliberation" && (
           <div
-            className="absolute top-[5px] left-0 h-0.5 bg-primary forced-colors:bg-[CanvasText]"
+            className="absolute top-[5px] left-0 h-0.5 bg-mirai-mark forced-colors:bg-[CanvasText]"
             style={{
               width: `${((current - 1) / 3) * 100}%`,
             }}
@@ -65,7 +65,7 @@ export function BillStatusMini({
                   isCurrent ? "h-3.5 w-3.5 -mt-[1px]" : "h-3 w-3"
                 } ${
                   done
-                    ? "bg-primary forced-colors:bg-[CanvasText]"
+                    ? "bg-mirai-mark forced-colors:bg-[CanvasText]"
                     : "bg-gray-300 forced-colors:border"
                 }`}
               />

@@ -90,7 +90,7 @@ export async function BillDetailHeader({
             className={
               isPhoto
                 ? "relative w-full h-72 md:h-80 print:h-40"
-                : "bg-mirai-picture pt-36 md:pt-0 print:pt-0"
+                : "mirai-line-art bg-mirai-picture pt-36 md:pt-0 print:pt-0"
             }
           >
             <div
@@ -102,7 +102,9 @@ export async function BillDetailHeader({
                 src={image.src}
                 alt={image.alt}
                 fill
-                className={`dark:brightness-75 ${isPhoto ? "object-cover" : "object-contain"}`}
+                className={
+                  isPhoto ? "object-cover dark:brightness-75" : "object-contain"
+                }
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 priority
               />
