@@ -886,6 +886,25 @@ details[open] > summary .fold-mark-arrow {
   rotate: 180deg;
 }
 
+/*
+ * 広い画面で本文の横に出る欄（rail-fold.tsx）。横に出ている間は畳まない。
+ * 幅は wide: と同じ
+ */
+@supports selector(::details-content) {
+  @media screen and (width >= 1240px) and (width >= 77.5em) {
+    .rail-fold::details-content {
+      content-visibility: visible;
+    }
+    .rail-fold > summary {
+      padding-bottom: 0.5rem;
+      pointer-events: none;
+    }
+    .rail-fold-narrow {
+      display: none;
+    }
+  }
+}
+
 /* 地図の区を押せることを知らせる手の絵（一度押すと消える） */
 .ward-hint {
   fill: var(--color-white);

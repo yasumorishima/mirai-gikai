@@ -46,18 +46,18 @@ const FILTER_LABELS: { key: StatusFilterType; label: string }[] = [
   { key: "pending", label: "結果待ち" },
   { key: "approved", label: "可決・採択など" },
   { key: "rejected", label: "否決・不採択など" },
-  { key: "opposed", label: "賛否が分かれた議案" },
+  { key: "opposed", label: "賛否が分かれた" },
   { key: "other", label: "了承・撤回など" },
 ];
 
 /**
- * 出すボタン。押しても 1 件も出ないもの（会期の初めの「可決」など）は出さない。
+ * 出すボタンと、押したときに出る件数。押しても 1 件も出ないもの（会期の初めの「可決」など）は出さない。
  * 「すべて」と同じ中身のボタンしか無いときは、しぼる意味が無いので空にする。
  */
 export function availableStatusFilters(
   bills: BillWithContent[],
   comingSoonBills: ComingSoonBill[]
-): { key: StatusFilterType; label: string }[] {
+): { key: StatusFilterType; label: string; count: number }[] {
   const filters = FILTER_LABELS.map((f) => ({
     ...f,
     count:
@@ -66,8 +66,5 @@ export function availableStatusFilters(
   })).filter((f) => f.count > 0);
   const total = bills.length + comingSoonBills.length;
   if (filters.every((f) => f.count === total)) return [];
-  return [
-    { key: "all", label: "すべて" },
-    ...filters.map(({ key, label }) => ({ key, label })),
-  ];
+  return [{ key: "all", label: "すべて", count: total }, ...filters];
 }

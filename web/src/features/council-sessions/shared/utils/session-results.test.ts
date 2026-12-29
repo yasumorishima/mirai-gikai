@@ -3,6 +3,7 @@ import {
   halfWidthRows,
   isResultListed,
   resultMarks,
+  sessionResultsGist,
   sessionResultsHint,
   sessionResultsLead,
   sessionVotesNote,
@@ -72,6 +73,25 @@ describe("sessionVotesNote", () => {
   });
 });
 
+describe("sessionResultsGist", () => {
+  const row = (label: string, count: number) => ({
+    label,
+    count,
+    split: 0,
+    bills: [],
+  });
+
+  it("多い結果を 2 つまで書き、ほかにもあれば「など」を付ける", () => {
+    const results = [row("可決", 57), row("不採択", 6), row("撤回", 1)];
+    expect(sessionResultsGist({ ...result, results })).toContain(
+      "可決57件、不採択6件など。"
+    );
+    expect(
+      sessionResultsGist({ ...result, results: results.slice(0, 1) })
+    ).toContain("可決57件。");
+  });
+});
+
 describe("isResultListed / sessionResultsHint", () => {
   const rows = [
     { label: "可決", count: 2, split: 0, bills: ["a", "b"] },
@@ -81,13 +101,13 @@ describe("isResultListed / sessionResultsHint", () => {
 
   it("全部出ている回は、押すとどうなるかだけを書く", () => {
     expect(sessionResultsHint(r, new Set(["a", "b", "c"]))).toBe(
-      "結果を押すと、その議案だけを下に出します。"
+      "結果を押すと、上の一覧がその議案だけになります。"
     );
   });
 
   it("一部だけ出ている回は、出ない議案があると添え、1 件も無い行は押せない", () => {
     const listed = new Set(["a"]);
-    expect(sessionResultsHint(r, listed)).toContain("下には出ません");
+    expect(sessionResultsHint(r, listed)).toContain("一覧には出ません");
     expect(rows.map((row) => isResultListed(row, listed))).toEqual([
       true,
       false,

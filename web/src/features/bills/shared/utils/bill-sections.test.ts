@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { dropShownResult, listBillSections } from "./bill-sections";
+import {
+  contentsGist,
+  dropShownResult,
+  listBillSections,
+} from "./bill-sections";
 
 describe("listBillSections", () => {
   it("見出しを順に取り出し、終わりのかっこ書きを外す", () => {
@@ -54,5 +58,24 @@ describe("dropShownResult", () => {
     expect(dropShownResult(body, "approved", null)).toBe(body);
     const md = `${body}\n\n結果：可決\n`;
     expect(dropShownResult(md, "in_committee", null)).toBe(md);
+  });
+});
+
+describe("contentsGist", () => {
+  const body = [
+    { id: "section-1", label: "どんな議案か" },
+    { id: "section-2", label: "理由" },
+  ];
+  const votes = { id: "bill-votes", label: "会派の賛否" };
+  const sources = { id: "bill-sources", label: "もとの資料" };
+
+  it("本文より下の欄を 2 つまで挙げ、全部の数を添える", () => {
+    expect(contentsGist([...body, votes, sources])).toBe(
+      "会派の賛否、もとの資料など4つ"
+    );
+  });
+
+  it("下の欄が無ければ本文の見出しを挙げ、2 つなら数を添えない", () => {
+    expect(contentsGist(body)).toBe("どんな議案か、理由");
   });
 });

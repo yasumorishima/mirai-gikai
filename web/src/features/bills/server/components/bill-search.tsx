@@ -48,7 +48,7 @@ type Read = Awaited<ReturnType<typeof readBillFilters>>;
 
 const TITLE_ID = "search-title";
 
-/** 議案を探すページの中身。条件が無ければ入口、あれば「しぼる」の欄と結果 */
+/** 議案を探すページの中身。条件が無ければ入口、あれば「しぼる」のボタンと結果 */
 export function BillSearch({ read, page }: { read: Read; page: number }) {
   const { filters } = read;
   return (
@@ -110,23 +110,21 @@ async function SearchResults({ read, page }: { read: Read; page: number }) {
   // 市会の言葉で探したら、その意味も見せる
   const councilWord = q ? findCouncilWord(q) : null;
   return (
-    <div className="flex flex-col gap-6">
-      <Title>{heading}</Title>
-
-      {ward && countFilters({ ...filters, year: undefined }) === 1 && (
-        <Link
-          // 区が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-          key={`ward-${ward}`}
-          href={routes.wards(ward)}
-          className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
-        >
-          <MapPin className="size-5 shrink-0 text-primary-accent" aria-hidden />
-          <span className="min-w-0 flex-1">
-            <Phrased text={`${ward}の市の施設と工事も見る`} />
-          </span>
-          <RowArrow />
-        </Link>
-      )}
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <Title>{heading}</Title>
+        {result.total > 0 && (
+          // 条件を変えたあと、キーボードと読み上げの位置をここへ移す（FilterFocus）
+          <p
+            key={`count-${heading}-${result.total}`}
+            id={COUNT_ID}
+            tabIndex={-1}
+            className="ml-auto text-lg font-bold whitespace-nowrap outline-hidden"
+          >
+            {`${result.total.toLocaleString()}件`}
+          </p>
+        )}
+      </div>
 
       {councilWord && <SearchedWordNote word={councilWord} />}
 
@@ -140,17 +138,14 @@ async function SearchResults({ read, page }: { read: Read; page: number }) {
         />
       )}
 
-      <div className={SEARCH_BOX_CLASS}>
-        <WordSearch filters={filters} />
-        {/* 言葉だけで探して 1 件も無いときは、次の探し方を出す（しぼる物が無い） */}
-        {single && result.total === 0 && <SearchNavs themes={themes} />}
-      </div>
-
-      {/* 言葉が条例・施設・工事の一覧にもあれば、そこへ行けるようにする */}
-      {q && single && (
-        <Suspense key={`other-${q}`} fallback={null}>
-          <OtherPageHits query={q} />
-        </Suspense>
+      {single && result.total === 0 ? (
+        // 1 つの条件で 1 件も無いときは、次の探し方を出す（しぼる物が無い）
+        <div className={SEARCH_BOX_CLASS}>
+          <WordSearch filters={filters} />
+          <SearchNavs themes={themes} />
+        </div>
+      ) : (
+        <WordSearch filters={filters} compact />
       )}
 
       {(result.total > 1 || !single) && (
@@ -174,6 +169,27 @@ async function SearchResults({ read, page }: { read: Read; page: number }) {
           result={result}
         />
       )}
+
+      {/* 言葉が条例・施設・工事の一覧にもあれば、そこへ行けるようにする（結果を先に見せる） */}
+      {q && single && (
+        <Suspense key={`other-${q}`} fallback={null}>
+          <OtherPageHits query={q} />
+        </Suspense>
+      )}
+      {ward && countFilters({ ...filters, year: undefined }) === 1 && (
+        <Link
+          // 区が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
+          key={`ward-${ward}`}
+          href={routes.wards(ward)}
+          className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+        >
+          <MapPin className="size-5 shrink-0 text-primary-accent" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <Phrased text={`${ward}の市の施設と工事も見る`} />
+          </span>
+          <RowArrow />
+        </Link>
+      )}
     </div>
   );
 }
@@ -194,13 +210,27 @@ function Title({ children }: { children: string }) {
 }
 
 /** 言葉で探す欄。ほかの条件が付いているときは、その中から探す */
-function WordSearch({ filters = {} }: { filters?: Read["filters"] }) {
+function WordSearch({
+  filters = {},
+  compact = false,
+}: {
+  filters?: Read["filters"];
+  /** 結果の上に置くとき。ほかの条件が無ければ、見出しは目では出さない */
+  compact?: boolean;
+}) {
   const { q, ...keep } = filters;
   const heading =
     countFilters(keep) > 0 ? "この中から、言葉で探す" : "言葉で探す";
   return (
     <div className="flex flex-col gap-2">
-      <h2 key={heading} className="text-base font-bold">
+      <h2
+        key={heading}
+        className={
+          compact && countFilters(keep) === 0
+            ? "sr-only"
+            : "text-base font-bold"
+        }
+      >
         <IconLabel icon={Search}>{heading}</IconLabel>
       </h2>
       <BillSearchForm
@@ -232,7 +262,7 @@ async function NotFound({
     ? await getNewestSessionWithBills().catch(() => null)
     : null;
   const hint = !single
-    ? "下の「しぼる」の青い札を押すと、条件を1つずつ外せます。"
+    ? "下の「しぼる」の、×の付いた青い札を押すと、条件を1つずつ外せます。"
     : !q
       ? "下のテーマや年からも探せます。"
       : suggestions.length > 0
@@ -338,9 +368,9 @@ async function ResultList({
       <p
         id="results"
         tabIndex={-1}
-        className="text-lg font-bold outline-hidden"
+        // 数は大見出しの横にあるので、目では出さない
+        className="sr-only"
       >
-        {/* 何の議案かは大見出しにあるので、ここは数だけ */}
         {`${result.total.toLocaleString()}件あります`}
       </p>
       {titleTotal > 0 && bodyTotal > 0 && (

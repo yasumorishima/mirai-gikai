@@ -1,8 +1,9 @@
-import { FileText } from "lucide-react";
+import { FileText, Landmark } from "lucide-react";
 import { ExternalButton } from "@/components/external-button";
-import { JumpBackLink } from "@/components/jump-back-link";
+import { FoldMemory } from "@/components/fold-memory";
+import { IconLabel } from "@/components/icon-label";
+import { RailFold } from "@/components/layouts/rail-fold";
 import { SideRail } from "@/components/layouts/side-rail";
-import { TextLink } from "@/components/text-link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { siteConfig } from "@/config/site.config";
 import {
@@ -71,7 +72,8 @@ export function CouncilSessionBillList({
   const listedIds = new Set([...bills, ...comingSoonBills].map((b) => b.id));
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
+      <FoldMemory />
       {/* 見出し（英語の飾り文字はやめ、日本語だけにする） */}
       <div className="flex flex-col gap-1">
         <Breadcrumb
@@ -102,48 +104,6 @@ export function CouncilSessionBillList({
         )}
       </div>
 
-      {/* 結果の図などを飛ばして、すぐ一覧を見たい人のために */}
-      {(bills.length > 0 || comingSoonBills.length > 0) && (
-        <JumpBackLink targetId="session-bills" direction="down">
-          議案の一覧へ
-        </JumpBackLink>
-      )}
-
-      {/* 終わった回は、結果ごとの議案の数（評価は書かない） */}
-      {results && results.total > 0 && session.slug && (
-        <SessionResultsSummary
-          slug={session.slug}
-          results={results}
-          hasUnsummarized={unsummarized > 0}
-          listedIds={listedIds}
-        />
-      )}
-
-      {session.slug && (
-        <SessionFactionSides
-          slug={session.slug}
-          factions={factions}
-          totalVotes={results?.voted ?? 0}
-          listedIds={listedIds}
-        />
-      )}
-      {session.slug && results && results.split > 0 && (
-        <TextLink href={routes.factions(session.slug)}>
-          この回の、会派ごとの賛否をくわしく見る
-        </TextLink>
-      )}
-
-      {/* ほかの回・ほかの年へ */}
-      <SideRail>
-        <div className="rounded-2xl border border-mirai-panel bg-white p-4">
-          <SessionYearNav
-            sessions={allSessions}
-            currentSlug={session.slug ?? undefined}
-            heading="ほかの回を見る"
-          />
-        </div>
-      </SideRail>
-
       {/* フィルター付き議案リスト（coming soon含む） */}
       {bills.length === 0 && comingSoonBills.length === 0 ? (
         <p className="text-center py-12 text-muted-foreground">
@@ -168,6 +128,41 @@ export function CouncilSessionBillList({
           cardTitles={buildPhrasedBillTitles(bills)}
         />
       )}
+
+      {/* 一覧の下に、図・会派・ほかの回を畳んでおく */}
+      <div className="flex flex-col gap-3">
+        {/* 終わった回は、結果ごとの議案の数（評価は書かない） */}
+        {results && results.total > 0 && session.slug && (
+          <SessionResultsSummary
+            slug={session.slug}
+            results={results}
+            hasUnsummarized={unsummarized > 0}
+            listedIds={listedIds}
+          />
+        )}
+        {session.slug && (
+          <SessionFactionSides
+            slug={session.slug}
+            factions={factions}
+            totalVotes={results?.voted ?? 0}
+            split={results?.split ?? 0}
+            listedIds={listedIds}
+          />
+        )}
+        <SideRail>
+          <RailFold
+            id="other-sessions"
+            heading={<IconLabel icon={Landmark}>ほかの回を見る</IconLabel>}
+            gist="同じ年のほかの回と、ほかの年"
+          >
+            <SessionYearNav
+              sessions={allSessions}
+              currentSlug={session.slug ?? undefined}
+              heading={null}
+            />
+          </RailFold>
+        </SideRail>
+      </div>
 
       <AboutCouncilSessions />
 
