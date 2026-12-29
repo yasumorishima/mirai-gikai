@@ -34,7 +34,7 @@ function Gallery({ items }: { items: GalleryItem[] }) {
               // 下に同じ説明を書いているので、絵は読み上げで飛ばす
               alt=""
               fill
-              className="object-cover"
+              className="mirai-line-art object-cover"
               sizes="(max-width: 640px) 50vw, 208px"
             />
           </div>
@@ -63,7 +63,7 @@ export function PhotoCreditsPage() {
             議案に写真が無いときは、議案の種類（予算・契約など）を表す絵を出しています。種類の絵が無い議案（条例など）は、その議案のテーマ（交通、福祉・医療など）のイメージの絵を出しています。
           </LegalParagraph>
           <LegalParagraph>
-            これらの絵は、どれもこのサイトで描いたものです。トップの「本日は」の欄の港の景色の絵も、このサイトで描いたものです。
+            これらの絵は、どれもこのサイトで描いたものです。トップの市会の開会・閉会を知らせる欄の港の景色の絵も、このサイトで描いたものです。
           </LegalParagraph>
         </section>
 

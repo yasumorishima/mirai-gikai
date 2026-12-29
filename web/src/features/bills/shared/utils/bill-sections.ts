@@ -4,8 +4,6 @@ import { NO_OBJECTION_LABEL, NO_OBJECTION_RESULT } from "./bill-result-label";
 
 export type BillSection = { id: string; label: string };
 
-/** 目次（このページの中身）の id */
-export const BILL_CONTENTS_ID = "bill-contents";
 /** 議案のページの、題と要約のある所の id（下の欄から戻るため） */
 export const BILL_TOP_ID = "bill-top";
 
@@ -30,10 +28,20 @@ export function listBillSections(markdown: string): BillSection[] {
   });
 }
 
+/** 目次を畳んだままでも、中に何があるか分かる一言（本文より下の欄を先に、2 つまで） */
+export function contentsGist(sections: readonly BillSection[]): string {
+  const below = sections.filter((s) => !s.id.startsWith("section-"));
+  const names = (below.length > 0 ? below : sections)
+    .slice(0, 2)
+    .map((s) => s.label)
+    .join("、");
+  return sections.length > 2 ? `${names}など${sections.length}つ` : names;
+}
+
 /**
- * 本文の終わりの「結果：可決」を外す。上の「審議の進み具合」に同じ結果が出ているのに、
+ * 本文の終わりの「結果：可決」を外す。すぐ下の「審議の進み具合」に同じ結果が出ているのに、
  * 「ことばの説明」の続きに見えてしまうため。
- * 「附帯意見を付し可決」など、上に出ていないことが書いてある行は残す。
+ * 「附帯意見を付し可決」など、そこに出ていないことが書いてある行は残す。
  */
 export function dropShownResult(
   markdown: string,

@@ -104,14 +104,23 @@ export function ReadAloudButton() {
       variant="outline"
       size="sm"
       onClick={speaking ? stop : start}
-      className="min-h-11 gap-1 text-sm"
+      className="min-h-12 w-full gap-1 px-1 has-[>svg]:px-1 text-sm"
     >
       {speaking ? (
         <Square className="size-4" aria-hidden="true" />
       ) : (
         <Volume2 className="size-4" aria-hidden="true" />
       )}
-      {speaking ? "読み上げを止める" : "読み上げる"}
+      {/* ふりがなが付いた文字は React が書き換えられないので、変わったら作り直す */}
+      <span key={speaking ? "stop" : "start"}>
+        {speaking ? (
+          <>
+            <span className="sr-only">読み上げを</span>止める
+          </>
+        ) : (
+          "読み上げる"
+        )}
+      </span>
     </Button>
   );
 }

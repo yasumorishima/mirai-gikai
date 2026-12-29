@@ -28,7 +28,7 @@ function DayCard({
       aria-pressed={selected}
       aria-controls={hoursId}
       // Button の既定（丸い・1 行・高さ固定）を、カードの形に置き換える
-      className={`h-auto min-w-0 flex-col justify-start gap-1 whitespace-normal rounded-xl p-2 font-normal sm:p-4 ${
+      className={`h-auto min-w-0 flex-col justify-start gap-1 whitespace-normal rounded-xl p-2 font-normal text-mirai-text sm:p-4 ${
         selected
           ? "border-primary-accent bg-white ring-2 ring-primary-accent ring-inset hover:bg-white"
           : ""

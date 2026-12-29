@@ -99,6 +99,12 @@ describe("availableStatusFilters", () => {
     ]);
   });
 
+  it("ボタンに添える件数は、押したあとに出る数と同じ", () => {
+    for (const { key, count } of availableStatusFilters(bills, [])) {
+      expect(count).toBe(filterBillsByStatus(bills, key).length);
+    }
+  });
+
   it("全部が同じまとまりなら、ボタンを出さない", () => {
     expect(keys([bill("a", "submitted"), bill("b", "submitted")], [])).toEqual(
       []

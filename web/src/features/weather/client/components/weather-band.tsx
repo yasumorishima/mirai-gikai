@@ -36,10 +36,10 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
 
   return (
     <div
-      className="weather-band mb-4 print:hidden"
+      className="weather-band print:hidden"
       data-paused={paused ? "" : undefined}
     >
-      <div className="relative flex min-h-12 items-center gap-2 border-t-2 border-mirai-ticker-line bg-mirai-ticker pr-2 pl-4 text-base text-mirai-on-ticker sm:pl-6 md:text-lg">
+      <div className="relative flex min-h-12 items-center gap-2 bg-mirai-ticker mirai-on-dark pr-2 pl-4 text-base sm:pl-6 md:text-lg">
         <h2 className="weather-band-title min-w-0 flex-1 py-1.5 font-bold">
           横浜駅のあたりの天気
         </h2>
@@ -60,10 +60,9 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
             onClick={toggle}
             aria-expanded={paused}
             aria-controls={detailId}
-            // 帯の白い字を受け継がない（白い地のボタンで字が消えないように）。
             // 動きを減らす設定の人には、はじめから止めた並びを出すのでボタンは要らない
             // after: で押せる範囲を帯の全体に広げる（流れている字を押しても効くように）
-            className="shrink-0 text-mirai-text after:absolute after:inset-0 after:content-[''] motion-reduce:hidden"
+            className="shrink-0 border-mirai-on-ticker after:absolute after:inset-0 after:content-[''] motion-reduce:hidden"
           >
             {paused ? (
               <Play className="size-4" aria-hidden />

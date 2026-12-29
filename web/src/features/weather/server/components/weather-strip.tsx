@@ -16,9 +16,9 @@ function TickerDay({ name, day }: { name: string; day: DayWeather }) {
       <span className="tabular-nums">
         <span className="font-bold">{name}</span> {day.label}{" "}
         <span className="font-bold">{day.max}℃</span>
-        <span className="opacity-80"> / {day.min}℃</span>
+        <span className="opacity-90"> / {day.min}℃</span>
         {day.rain !== null && (
-          <span className="opacity-80"> 降水確率{day.rain}%</span>
+          <span className="opacity-90"> 降水確率{day.rain}%</span>
         )}
       </span>
     </span>
@@ -45,7 +45,7 @@ function Ticker({ weather }: { weather: StationWeather }) {
       {weather.days.map((d, i) => (
         <TickerDay key={d.date} name={DAY_NAMES[i]} day={d} />
       ))}
-      <span className="text-sm opacity-80">
+      <span className="text-sm opacity-90">
         Open-Meteo の予報・{weather.observedAt}時点
       </span>
     </>
@@ -91,8 +91,8 @@ function Detail({ weather }: { weather: StationWeather }) {
 }
 
 /**
- * トップの上に出す、横浜駅のあたりの天気の帯。
- * 画面の端から端までの濃い紺の地に、いま・今日・明日を 1 行で横に流す。
+ * トップのいちばん上に出す、横浜駅のあたりの天気の帯。
+ * 画面の端から端までの青の地に、いま・今日・明日を 1 行で横に流す。
  * 止めると、日ごとのカードと、押して選んだ日の 3 時間ごとを見やすく並べる。天気が読めないときは何も出さない
  */
 export async function WeatherStrip() {
@@ -110,10 +110,5 @@ export async function WeatherStrip() {
 
 /** 読み込むまでの同じ高さの帯（読めた後に下のカードがずれないように） */
 export function WeatherStripSkeleton() {
-  return (
-    <div
-      className="mb-4 min-h-12 border-t-2 border-mirai-ticker-line bg-mirai-ticker print:hidden"
-      aria-hidden
-    />
-  );
+  return <div className="min-h-12 bg-mirai-ticker print:hidden" aria-hidden />;
 }

@@ -2,6 +2,7 @@ import { CalendarDays, CalendarPlus, ExternalLink } from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import { KeyMark } from "@/components/key-mark";
 import { PRESS_CLASS } from "@/components/press-style";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
@@ -211,7 +212,7 @@ function SessionSchedule({
   open,
 }: {
   session: ScheduleSessionView;
-  /** 終わった回を開いて出す（トップの見出しから、その回を見に来たとき） */
+  /** 終わった回を開いて出す（トップの「この回の日程」から来たとき） */
   open: boolean;
 }) {
   const title = <SessionTitle name={session.name} status={session.status} />;
@@ -260,7 +261,7 @@ function SessionSchedule({
 
 /**
  * 市のページから外れた、終わった回（日ごとの予定は無いので、会期だけを出す）。
- * トップの見出しから見に来たのに何も出ない、を避ける。
+ * トップから見に来たのに何も出ない、を避ける。
  */
 async function EndedSessionFallback({ slug }: { slug: string }) {
   // 添えるだけの欄なので、DB が読めなくてもページ（市の予定）は出す。
@@ -305,7 +306,9 @@ function NextPlenaryNote({ next }: { next: NextPlenary }) {
       <p className="flex flex-col">
         <span className="text-sm">{`次の本会議は ${next.dateLabel}`}</span>
         <span className="text-2xl font-bold">
-          {next.daysLeft === 0 ? "今日です" : `あと${next.daysLeft}日`}
+          <KeyMark>
+            {next.daysLeft === 0 ? "今日です" : `あと${next.daysLeft}日`}
+          </KeyMark>
         </span>
       </p>
     </div>
@@ -316,7 +319,7 @@ function NextPlenaryNote({ next }: { next: NextPlenary }) {
 export async function CouncilSchedule({
   focusSlug,
 }: {
-  /** トップの「◯◯定例会の議案」から来たときの回（終わった回でも開いて出す） */
+  /** トップの「この回の日程」から来たときの回（終わった回でも開いて出す） */
   focusSlug?: string;
 }) {
   const today = todayInJapan();

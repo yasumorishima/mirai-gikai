@@ -37,21 +37,18 @@ export function BillStatusBadge({
   className,
   resultLabel,
 }: BillStatusBadgeProps) {
+  // 色の決まりは press-style.ts
   const getStatusVariant = (s: BillStatusEnum) => {
     switch (s) {
-      case "submitted":
-      case "in_committee":
-      case "plenary_session":
-        return "light";
       case "approved":
       case "adopted":
       case "partially_adopted":
       case "reported":
         return "default";
       case "rejected":
-        return "dark";
+        return "frame";
       default:
-        return "muted";
+        return "key";
     }
   };
 

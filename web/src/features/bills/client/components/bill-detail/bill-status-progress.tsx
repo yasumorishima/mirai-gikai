@@ -30,10 +30,6 @@ interface BillStatusProgressProps {
   nextPlenary?: NextPlenary | null;
 }
 
-interface StatusBadgeProps {
-  message: string;
-}
-
 interface ProgressStepProps {
   label: string;
   stepNumber: number;
@@ -63,28 +59,6 @@ const STATUS_LABELS: Record<BillStatusEnum, string> = {
   reported: "了承",
 };
 
-// ステータスバッジコンポーネント
-function StatusBadge({ message }: StatusBadgeProps) {
-  if (!message) return null;
-
-  return (
-    <div className="w-full max-w-md relative">
-      <div className="w-full text-center bg-mirai-gradient rounded-lg px-4 py-3.5">
-        <span className="text-base font-medium text-black">{message}</span>
-      </div>
-      {/* 下向き三角形 */}
-      <div
-        className="absolute left-1/2 -translate-x-1/2 w-0 h-0"
-        style={{
-          borderLeft: "7.5px solid transparent",
-          borderRight: "7.5px solid transparent",
-          borderTop: "7.5px solid var(--color-mirai-progress-fill)",
-        }}
-      />
-    </div>
-  );
-}
-
 // プログレスステップコンポーネント
 function ProgressStep({
   label,
@@ -101,13 +75,13 @@ function ProgressStep({
       <div
         className={`w-3 h-3 rounded-full border transition-all duration-300 ${
           isActive
-            ? "bg-primary border-primary forced-colors:bg-[CanvasText]"
+            ? "bg-mirai-mark border-mirai-mark forced-colors:bg-[CanvasText]"
             : "bg-gray-300 border-gray-300"
         }`}
       >
         {/* 現在のステップを強調 */}
         {isCurrentStep && (
-          <div className="w-5 h-5 bg-primary forced-colors:bg-[CanvasText] rounded-full -mt-[5px] -ml-[5px]" />
+          <div className="w-5 h-5 bg-mirai-main forced-colors:bg-[CanvasText] rounded-full -mt-[5px] -ml-[5px]" />
         )}
       </div>
 
@@ -116,7 +90,7 @@ function ProgressStep({
         <span
           className={`flex flex-col text-sm leading-6 whitespace-pre-line text-center ${
             isActive && !isPreparing ? "text-black" : "text-gray-500"
-          } font-normal`}
+          } ${isCurrentStep ? "font-bold" : "font-normal"}`}
         >
           <span>{label}</span>
         </span>
@@ -155,15 +129,8 @@ export function BillStatusProgress({
       <h2 className="text-[1.375rem] font-bold mb-4">
         <IconLabel icon={Route}>審議の進み具合</IconLabel>
       </h2>
-      <div className="bg-white rounded-lg border px-4 py-5 [print-color-adjust:exact] md:p-6">
-        <div className="flex flex-col items-center gap-5 md:gap-7">
-          {/* ステータスメッセージバッジ */}
-          <StatusBadge message={statusMessage} />
-          {/* ステータス備考 */}
-          {note && (
-            <p className="text-sm text-gray-600 text-center -mt-4">{note}</p>
-          )}
-
+      <div className="bg-white rounded-lg border px-2 py-4 [print-color-adjust:exact] md:p-6">
+        <div className="flex flex-col items-center gap-3">
           {/* プログレスライン */}
           {/* 段の名前が並んでいるだけでは、読み上げでどこまで進んだか分からないので、文にして渡す */}
           <div
@@ -181,7 +148,7 @@ export function BillStatusProgress({
             {/* アクティブライン */}
             {!isPreparing && currentStep > 0 && (
               <div
-                className="absolute top-[5px] left-0 h-0.5 bg-primary forced-colors:bg-[CanvasText] transition-all duration-300"
+                className="absolute top-[5px] left-0 h-0.5 bg-mirai-mark forced-colors:bg-[CanvasText] transition-all duration-300"
                 style={{ width: `${Math.min(progressWidth, 100)}%` }}
               />
             )}
@@ -210,6 +177,8 @@ export function BillStatusProgress({
             </div>
           </div>
 
+          {/* ステータス備考 */}
+          {note && <p className="text-sm text-gray-600 text-center">{note}</p>}
           {skipped === "committee" && (
             <p className="text-sm text-gray-600 text-center">
               {NO_COMMITTEE_NOTE}

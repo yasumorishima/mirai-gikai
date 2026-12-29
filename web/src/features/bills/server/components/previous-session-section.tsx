@@ -1,7 +1,8 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, History } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
-import { FoldMark } from "@/components/fold-mark";
+import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
+import { IconLabel } from "@/components/icon-label";
 import { PRESS_CLASS } from "@/components/press-style";
 import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
@@ -36,14 +37,22 @@ export function PreviousSessionSection({
   const sessionBillsUrl = routes.sessionBills(session.slug);
 
   return (
-    <section>
-      <details className="rounded-2xl border border-mirai-panel bg-white">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
+    <section className="rounded-2xl border border-mirai-panel bg-white">
+      <details>
+        <summary className={FOLD_SUMMARY_GIST_CLASS}>
           <h2 className="text-lg font-bold text-black">
-            <Phrased text={`前回 ${withWesternYear(session.name)}の議案`} />
-            <span className="ml-2 whitespace-nowrap">{totalBillCount}件</span>
+            <IconLabel icon={History}>
+              <Phrased text="前回の議案" />
+            </IconLabel>
           </h2>
-          <FoldMark />
+          <span className="row-span-2">
+            <FoldMark />
+          </span>
+          <span className="text-sm text-mirai-text">
+            <Phrased
+              text={`${withWesternYear(session.name)}の${totalBillCount}件`}
+            />
+          </span>
         </summary>
 
         <div className="flex flex-col gap-3 px-4 pb-4">

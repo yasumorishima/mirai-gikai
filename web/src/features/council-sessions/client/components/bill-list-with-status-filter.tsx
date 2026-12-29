@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
@@ -45,7 +44,7 @@ type Props = {
   tagOrder?: string[];
   /** 議案 ID ごとの、文節に分けた題名（サーバーで作る） */
   cardTitles?: Record<string, ReactNode>;
-  /** 上の図の行を押したときの絞り込み（終わった回だけ） */
+  /** 下の図の行を押したときの絞り込み（終わった回だけ） */
   picks?: SessionPick[];
 };
 
@@ -101,7 +100,7 @@ export function BillListWithStatusFilter({
   const searchParams = useSearchParams();
   const initialTagId = searchParams.get("tag");
 
-  // 上の図の行から来たとき（住所の result・faction）
+  // 下の図の行から来たとき（住所の result・faction）
   const activePick = findSessionPick(picks, searchParams);
   const activeKey = activePick ? `${activePick.param}:${activePick.value}` : "";
 
@@ -245,137 +244,149 @@ export function BillListWithStatusFilter({
         id="session-bills"
         ref={headingRef}
         tabIndex={-1}
-        className="text-lg font-bold text-black outline-hidden"
+        // 件数は大見出しと下のボタンにあるので、目では出さない（図の行などから移る先と、読み上げの見出し）
+        className="sr-only"
       >
         議案の一覧
       </h2>
-      {/* ステータスフィルターボタン */}
-      {(statusFilters.length > 0 || activePick) && (
-        <div
-          role="group"
-          aria-labelledby="filter-by-result"
-          className="flex flex-wrap gap-2 print:hidden"
-        >
-          <p id="filter-by-result" className="w-full text-sm font-bold">
-            結果でしぼる
-          </p>
-          {activePick && (
-            <Button
-              // 言葉が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
-              key={activeKey}
-              variant="ghost"
-              aria-pressed
-              onClick={() => selectStatus("all")}
-              className={filterButtonClass(true)}
-            >
-              <span>{activePick.label}</span>
-              <X aria-hidden className="size-4" />
-            </Button>
-          )}
-          {statusFilters.map((filter) => (
-            <Button
-              key={filter.key}
-              variant="ghost"
-              aria-pressed={!activePick && activeStatusFilter === filter.key}
-              onClick={() => selectStatus(filter.key)}
-              className={filterButtonClass(
-                !activePick && activeStatusFilter === filter.key
-              )}
-            >
-              {filter.label}
-            </Button>
-          ))}
-        </div>
-      )}
-
-      {/* タグフィルターボタン */}
-      {uniqueTags.length > 0 && (
-        // 数が多いので畳む。選んだら閉じて、結果がすぐ下に見えるようにする
-        <details
-          ref={themeRef}
-          className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 print:hidden"
-        >
-          <summary className={FOLD_SUMMARY_CLASS}>
-            {/* 言葉が変わったら外側ごと作り直す。ふりがなは外側の中身を書き換えるので、中だけ出し入れするとページが落ちる */}
-            <span key={activeTag?.id ?? themeNote ?? "none"}>
-              テーマでしぼる
-              {activeTag ? (
-                <span className="block text-sm">
-                  いま：
-                  <ThemeLabelText label={activeTag.label} />
-                </span>
-              ) : (
-                themeNote && (
-                  <span className="block text-sm font-normal">
-                    {/* 「の19件」だけが次の行に落ちないように */}
-                    <span className="inline-block">いちばん多いのは</span>
-                    <span className="inline-block">{themeNote}</span>
-                  </span>
-                )
-              )}
-            </span>
-            <FoldMark />
-          </summary>
+      {/* 絞り込みのボタン。結果のボタンの続きに、テーマを開くボタンを並べる */}
+      <div className="flex flex-wrap items-start gap-2 print:hidden">
+        {(statusFilters.length > 0 || activePick) && (
           <div
             role="group"
-            aria-label="テーマでしぼる"
-            className="flex flex-col gap-2 pt-1 pb-3"
+            aria-labelledby="filter-by-result"
+            className="contents"
           >
-            <Button
-              variant="outline"
-              aria-pressed={activeTagId === null}
-              onClick={() => selectTag(null)}
-              className={`${filterButtonClass(activeTagId === null)} self-start`}
-            >
-              すべてのテーマ
-            </Button>
-            {/* 棒の長さで、どのテーマの議案が多い回かも分かるように */}
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 md:grid-cols-2">
-              {themeCounts.map(({ tag, count }) => (
-                <Button
-                  // 件数が変わったら作り直す（ふりがなの付いた字を書き換えないように）
-                  key={`${tag.id}:${count}`}
-                  variant="outline"
-                  aria-pressed={activeTagId === tag.id}
-                  // 0 件のテーマは押しても何も出ない（選んでいるものは外せるように残す）
-                  disabled={count === 0 && activeTagId !== tag.id}
-                  onClick={() => selectTag(tag.id)}
-                  className={`flex h-auto min-h-14 flex-col items-stretch justify-between gap-1.5 rounded-xl px-3 py-2 text-left text-sm font-bold whitespace-normal ${
-                    activeTagId === tag.id
-                      ? PRESS_SELECTED_CLASS
-                      : count === 0
-                        ? "border-dashed border-mirai-border bg-white text-mirai-text-secondary disabled:opacity-100"
-                        : PRESS_CLASS
-                  }`}
-                >
-                  <span>
-                    <ThemeLabel label={tag.label} />
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span aria-hidden="true" className="flex-1">
-                      <span
-                        className={`block h-2 rounded-full ${
-                          activeTagId === tag.id
-                            ? "bg-primary-foreground forced-colors:bg-[HighlightText]"
-                            : "bg-mirai-mark forced-colors:bg-[ButtonText]"
-                        }`}
-                        style={{ width: `${(count / maxThemeCount) * 100}%` }}
-                      />
-                    </span>
-                    {/* 幅をそろえ、棒の長さを比べられるようにする */}
-                    <span className="min-w-[2.75rem] shrink-0 text-right tabular-nums">
-                      {count}件
-                    </span>
-                  </span>
-                </Button>
-              ))}
-            </div>
-            <p className="text-xs text-mirai-text-secondary">
-              1つの議案に、テーマが2つ付いていることもあります。
+            <p id="filter-by-result" className="w-full text-sm font-bold">
+              結果でしぼる
             </p>
+            {activePick && (
+              <Button
+                // 言葉が変わったら作り直す（ふりがなが付いた文字を React が書き換えないように）
+                key={activeKey}
+                variant="ghost"
+                aria-pressed
+                onClick={() => selectStatus("all")}
+                className={filterButtonClass(true)}
+              >
+                <span>{activePick.label}</span>
+                <X aria-hidden className="size-4" />
+              </Button>
+            )}
+            {statusFilters.map((filter) => (
+              <Button
+                key={`${filter.key}:${filter.count}`}
+                variant="ghost"
+                aria-pressed={!activePick && activeStatusFilter === filter.key}
+                onClick={() => selectStatus(filter.key)}
+                className={filterButtonClass(
+                  !activePick && activeStatusFilter === filter.key
+                )}
+              >
+                <span>
+                  {filter.label}
+                  <span className="ml-1.5 font-normal tabular-nums">
+                    {`${filter.count}件`}
+                  </span>
+                </span>
+              </Button>
+            ))}
           </div>
-        </details>
-      )}
+        )}
+        {uniqueTags.length > 0 && (
+          // 数が多いので畳む。開いたら横いっぱいに広げ、選んだら閉じて、結果がすぐ下に見えるようにする
+          <details ref={themeRef} className="open:w-full">
+            <summary
+              className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold [&::-webkit-details-marker]:hidden ${
+                activeTag ? PRESS_SELECTED_CLASS : PRESS_CLASS
+              }`}
+            >
+              {/* 言葉が変わったら外側ごと作り直す。ふりがなは外側の中身を書き換えるので、中だけ出し入れするとページが落ちる */}
+              <span key={activeTag?.id ?? "none"}>
+                テーマ
+                {activeTag && (
+                  <>
+                    ：<ThemeLabelText label={activeTag.label} />
+                  </>
+                )}
+              </span>
+              <ChevronDown
+                aria-hidden
+                className="fold-mark-arrow size-4 shrink-0"
+              />
+            </summary>
+            <div className="mt-2 rounded-2xl border border-mirai-panel bg-white p-4">
+              {themeNote && (
+                <p key={themeNote} className="mb-2 text-sm">
+                  {/* 「の19件」だけが次の行に落ちないように */}
+                  <span className="inline-block">いちばん多いのは</span>
+                  <span className="inline-block">{themeNote}</span>
+                </p>
+              )}
+              <div
+                role="group"
+                aria-label="テーマでしぼる"
+                className="flex flex-col gap-2"
+              >
+                <Button
+                  variant="outline"
+                  aria-pressed={activeTagId === null}
+                  onClick={() => selectTag(null)}
+                  className={`${filterButtonClass(activeTagId === null)} self-start`}
+                >
+                  すべてのテーマ
+                </Button>
+                {/* 棒の長さで、どのテーマの議案が多い回かも分かるように */}
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 md:grid-cols-2">
+                  {themeCounts.map(({ tag, count }) => (
+                    <Button
+                      // 件数が変わったら作り直す（ふりがなの付いた字を書き換えないように）
+                      key={`${tag.id}:${count}`}
+                      variant="outline"
+                      aria-pressed={activeTagId === tag.id}
+                      // 0 件のテーマは押しても何も出ない（選んでいるものは外せるように残す）
+                      disabled={count === 0 && activeTagId !== tag.id}
+                      onClick={() => selectTag(tag.id)}
+                      className={`flex h-auto min-h-14 flex-col items-stretch justify-between gap-1.5 rounded-xl px-3 py-2 text-left text-sm font-bold whitespace-normal ${
+                        activeTagId === tag.id
+                          ? PRESS_SELECTED_CLASS
+                          : count === 0
+                            ? "border-dashed border-mirai-border bg-white text-mirai-text-secondary disabled:opacity-100"
+                            : PRESS_CLASS
+                      }`}
+                    >
+                      <span>
+                        <ThemeLabel label={tag.label} />
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <span aria-hidden="true" className="flex-1">
+                          <span
+                            className={`block h-2 rounded-full ${
+                              activeTagId === tag.id
+                                ? "bg-primary-foreground forced-colors:bg-[HighlightText]"
+                                : "bg-mirai-mark forced-colors:bg-[ButtonText]"
+                            }`}
+                            style={{
+                              width: `${(count / maxThemeCount) * 100}%`,
+                            }}
+                          />
+                        </span>
+                        {/* 幅をそろえ、棒の長さを比べられるようにする */}
+                        <span className="min-w-[2.75rem] shrink-0 text-right tabular-nums">
+                          {count}件
+                        </span>
+                      </span>
+                    </Button>
+                  ))}
+                </div>
+                <p className="text-xs text-mirai-text-secondary">
+                  1つの議案に、テーマが2つ付いていることもあります。
+                </p>
+              </div>
+            </div>
+          </details>
+        )}
+      </div>
 
       {/* 絞り込んだ結果の件数。変わったら画面読み上げでも伝える。
           中の p は件数ごとに作り直す（続けて押すと、前の件数に付けたふりがなが

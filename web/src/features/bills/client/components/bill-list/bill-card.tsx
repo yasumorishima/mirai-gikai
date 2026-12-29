@@ -33,7 +33,7 @@ export function BillCard({ bill }: BillCardProps) {
   return (
     <Card
       data-difficulty-content
-      className="border border-mirai-press-border hover:bg-mirai-press transition-colors relative overflow-hidden max-w-[634px]"
+      className="border border-mirai-press-border hover:bg-mirai-press-hover transition-colors relative overflow-hidden max-w-[634px]"
     >
       <div className="flex flex-col">
         {/* 注目バッジエリア */}
@@ -51,14 +51,18 @@ export function BillCard({ bill }: BillCardProps) {
         {image && (
           <div
             // 種別・テーマの絵は目印なので低くし、題名と要約が早く見えるようにする
-            className={`relative w-full bg-mirai-picture ${imageLabel ? "h-32 md:h-44" : "h-52 md:h-65"}`}
+            className={`relative w-full ${imageLabel ? "h-32 md:h-44" : "h-52 md:h-65"}`}
           >
             <Image
               src={image.src}
               alt={image.alt}
               fill
               // 種別・テーマの絵は、上下を切らずに全体を見せる
-              className={`dark:brightness-75 ${imageLabel ? "object-contain" : "object-cover"}`}
+              className={
+                imageLabel
+                  ? "mirai-line-art bg-mirai-picture object-contain"
+                  : "object-cover dark:brightness-75"
+              }
               sizes="100vw"
             />
             {imageLabel && (

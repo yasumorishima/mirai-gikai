@@ -97,7 +97,7 @@ const STATUS_ORDER: Record<SessionStatus, number> = {
 /**
  * 本会議の予定を、会期ごと・日ごとにまとめる。
  * 終わった会期（最後の本会議の日を過ぎた回）も、市のページに載っている間は「終わりました」として最後に出す
- * （トップの「◯◯定例会の議案」から日程を見に来た人が、その回の日付を確かめられるように）。
+ * （トップの「この回の日程」から日程を見に来た人が、その回の日付を確かめられるように）。
  */
 export function buildScheduleView(
   sessions: UpcomingSession[],

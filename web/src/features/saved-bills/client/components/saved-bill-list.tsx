@@ -38,9 +38,7 @@ export function SavedBillList() {
               className="size-6 shrink-0 text-primary-accent"
               aria-hidden
             />
-            <span>
-              議案のページの「しおりをはさむ」を押すと、ここに並びます。
-            </span>
+            <span>議案のページの「しおり」を押すと、ここに並びます。</span>
           </p>
           <Link
             href={routes.search()}

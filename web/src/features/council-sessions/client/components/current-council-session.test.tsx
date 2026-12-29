@@ -44,7 +44,10 @@ describe("CurrentCouncilSession", () => {
     expect(container.textContent).toContain("市会の閉会中");
     expect(container.textContent).not.toContain("できたものから順に載せます");
     expect(container.textContent).toContain(
-      "次の本会議は1月27日（水）・あと34日"
+      "次の本会議は1月27日（水） あと34日"
+    );
+    expect(container.querySelector("a")?.getAttribute("href")).toBe(
+      "/schedule"
     );
   });
 

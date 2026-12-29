@@ -164,11 +164,23 @@
   /* 暗く（ダーク）でも入れ替えない黒と白：画面にかける膜と、写真の上の札 */
   --color-mirai-overlay: #000000;
   --color-mirai-on-overlay: #ffffff;
-  /* トップの天気の帯（濃い紺の地に白い字・黄色の絵） */
+  /* トップの天気の帯（青の地に白い字・黄色の絵） */
   --color-mirai-ticker: var(--mirai-ticker);
   --color-mirai-on-ticker: var(--mirai-on-ticker);
   --color-mirai-ticker-icon: var(--mirai-ticker-icon);
-  --color-mirai-ticker-line: var(--mirai-ticker-line);
+  /* 上の帯とフッターの紺 */
+  --color-mirai-header: var(--mirai-header);
+  /* 「このサイトのこと」の帯の地（議案の部分と、色で分ける） */
+  --color-mirai-about: var(--mirai-about);
+  /* 主なボタンと、決まった議案の結果 */
+  --color-mirai-main: var(--mirai-main);
+  --color-mirai-on-main: var(--mirai-on-main);
+  /* 「あと◯日」など、日付に関わる大事な所と、まだ決まっていない議案の結果 */
+  --color-mirai-key: var(--mirai-key);
+  --color-mirai-on-key: var(--mirai-on-key);
+  /* 入れたスイッチの地とつまみ */
+  --color-mirai-switch-on: var(--mirai-switch-on);
+  --color-mirai-on-switch: var(--mirai-on-switch);
   --color-mirai-gradient-start: var(--mirai-gradient-start);
   --color-mirai-gradient-end: var(--mirai-gradient-end);
 }
@@ -179,7 +191,7 @@
   --font-lexend-giga: "Lexend Giga", system-ui, sans-serif;
   --radius: 0.625rem;
   --background: #fbf9f4;
-  --foreground: oklch(0.145 0 0);
+  --foreground: #14202e;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -187,8 +199,8 @@
   /*
    * ★ primary カラーは本家（team-mirai）と同じ値を使用しないこと。
    * 下記はニュートラルなプレースホルダーのため、fork 時に独自の配色へ変更する。
-   * 変更時は layout.tsx の themeColor と web/public/manifest.json の
-   * theme_color も合わせて更新すること。
+   * 上の帯（--mirai-header）を変えるときは、layout.tsx の themeColor と
+   * web/public/manifest.json の theme_color も合わせて更新すること。
    * @see FORK_GUIDELINES.md 4. カラーテーマの変更
    */
   --primary: #1769b5;
@@ -198,7 +210,7 @@
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   /* 白い地で文字と背景の色の差 4.5 以上（日付など小さい字も読めるように）。元は #919191 で 3.2 */
-  --muted-foreground: #5a5a5a;
+  --muted-foreground: #46515e;
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -221,14 +233,21 @@
   --leading-relaxed: 1.875;
   /* 色の値（.dark で入れ替える。@theme inline からは var で参照する） */
   --gray-300: #c7c7cc;
-  --mirai-text: #1f2937;
-  --mirai-ticker: #12599c;
+  --mirai-text: #14202e;
+  --mirai-header: #0c2f55;
+  --mirai-about: #d5e3f0;
+  --mirai-main: #0c2f55;
+  --mirai-on-main: #ffffff;
+  --mirai-key: #ffd54a;
+  --mirai-on-key: #2b2200;
+  --mirai-switch-on: var(--primary);
+  --mirai-on-switch: #ffffff;
+  --mirai-ticker: #1769b5;
   --mirai-on-ticker: #ffffff;
-  --mirai-ticker-icon: #ffd66b;
-  --mirai-ticker-line: #7ab6ee;
+  --mirai-ticker-icon: #ffd54a;
   --mirai-text-secondary: #404040;
   /* 灰色の地（#f2f2f7）でも色の差 4.5 以上。元は #8e8e93 で 2.9 */
-  --mirai-text-muted: #636366;
+  --mirai-text-muted: #46515e;
   --mirai-text-placeholder: #aeaeb2;
   --mirai-text-note: #4c4c4c;
   --mirai-text-subtle: #666666;
@@ -236,8 +255,8 @@
   --mirai-surface: #fbf9f4;
   --mirai-surface-light: #fbf9f4;
   --mirai-surface-grouped: #f3f5f9;
-  /* 種別・テーマの絵の地の色（絵のまわりの余白を同じ色で塗る） */
-  --mirai-picture: #eff4fb;
+  /* 種別・テーマの絵の地の色（絵のまわりの余白を同じ色で塗る。絵のファイルの地と同じ値） */
+  --mirai-picture: #d3e7f9;
   --mirai-surface-muted: #eef1f5;
   --mirai-surface-tag: #e8e8e8;
   --mirai-surface-warm: #f5f1e8;
@@ -245,10 +264,10 @@
   --mirai-border-light: #b1b1b1;
   /* 欄の枠：白い欄ともページの地とも 3:1 以上 */
   --mirai-panel: #7f8b99;
-  /* 押せる所：枠は白い地にも薄い青の地にも 3:1 以上 */
-  --mirai-press: #e8f3fe;
-  --mirai-press-hover: #d8eafc;
-  --mirai-press-border: #3a80c2;
+  /* 押せる所：地は白で、枠と字を青にする（枠は白い地にもページの地にも 3:1 以上） */
+  --mirai-press: #ffffff;
+  --mirai-press-hover: #e3effb;
+  --mirai-press-border: #1769b5;
   /* 件数の印（●□）と棒：押せる所の地と 3:1 以上 */
   --mirai-mark: var(--primary);
   --mirai-border-muted: #bebcbc;
@@ -296,12 +315,12 @@
   --mirai-badge-yellow: #fffd96;
   --mirai-info-blue: #b2d3e8;
   --mirai-progress-track: #d9d9d9;
-  --mirai-progress-fill: #a9e89d;
+  --mirai-progress-fill: var(--mirai-mark);
   --mirai-gradient-start: #b6def7;
   --mirai-gradient-end: #fbe4d1;
   --mirai-light-gradient-start: #eef7fe;
   --mirai-light-gradient-end: #fef5ec;
-  /* 読み込み中に画面の上に出る線（NextTopLoader）。ダークでは明るい青にする */
+  /* 読み込み中に画面の上に出る線（NextTopLoader）。ダークでは明るい青、紺の帯に重なるスマホの幅では黄にする */
   --mirai-loader: var(--primary);
 }
 
@@ -344,7 +363,7 @@
    * ここで値が入れ替わるので、ほとんどの画面はそのまま暗くなる。
    */
   --background: #121417;
-  --foreground: #ecedef;
+  --foreground: #eef1f4;
   --card: #1e2226;
   --card-foreground: #ecedef;
   --popover: #1e2226;
@@ -353,11 +372,11 @@
    * 濃い青のままだと暗い背景で沈むので少し明るくする（白い字を乗せて 4.5 以上）。
    * 暗い背景の上の青い字は primary-accent（明るい青）を使う（dark:text-primary-accent）。
    */
-  --primary: #3570aa;
-  --primary-accent: #9cc8f0;
+  --primary: #2f72b0;
+  --primary-accent: #a9d0f5;
   --primary-foreground: #ffffff;
   --mirai-loader: var(--primary-accent);
-  --muted-foreground: #9ca3af;
+  --muted-foreground: #b9c0c8;
 
   --color-white: #1e2226;
   --color-black: #ecedef;
@@ -381,11 +400,17 @@
   --color-red-600: #f87171;
   --color-red-700: #fca5a5;
 
-  --mirai-text: #e8eaed;
-  --mirai-ticker: #0d2a47;
-  --mirai-on-ticker: #e8eaed;
+  --mirai-text: #eef1f4;
+  --mirai-header: #123a66;
+  --mirai-about: #1b2d40;
+  --mirai-main: #a9d0f5;
+  --mirai-on-main: #0b1e33;
+  --mirai-on-key: #1d1800;
+  --mirai-switch-on: var(--mirai-key);
+  --mirai-on-switch: var(--mirai-on-key);
+  --mirai-ticker: #1f5f9c;
   --mirai-text-secondary: #c9ccd1;
-  --mirai-text-muted: #9a9ea6;
+  --mirai-text-muted: #b9c0c8;
   --mirai-text-placeholder: #7d828a;
   --mirai-text-note: #c0c4ca;
   --mirai-text-subtle: #aab0b8;
@@ -394,8 +419,6 @@
   --mirai-surface: #0f1215;
   --mirai-surface-light: #0b0d10;
   --mirai-surface-grouped: #262a30;
-  /* 絵を dark:brightness-75 で暗くするので、地も同じだけ暗く */
-  --mirai-picture: #b3b7bc;
   --mirai-surface-muted: #2e3339;
   --mirai-surface-tag: #2e3339;
   --mirai-surface-warm: #2b2925;
@@ -403,8 +426,8 @@
   --mirai-border: #505761;
   --mirai-border-light: #6b737d;
   --mirai-panel: #6b737d;
-  --mirai-press: #1d3850;
-  --mirai-press-hover: #274a69;
+  --mirai-press: #1e2226;
+  --mirai-press-hover: #243648;
   --mirai-press-border: #6fa6da;
   --mirai-mark: #8cbdec;
   --mirai-border-muted: #565c63;
@@ -432,7 +455,7 @@
   --mirai-badge-yellow: #4a4520;
   --mirai-highlight: #5c5a1a;
 
-  /* 「本日は」のカードと札のグラデーション（淡い青→淡い桃を、暗い青→暗い茶に） */
+  /* AI の機能の欄のグラデーション（いまは切ってある。淡い青→淡い桃を、暗い青→暗い茶に） */
   --mirai-gradient-start: #24425e;
   --mirai-gradient-end: #4a3a2e;
   --mirai-light-gradient-start: #18232e;
@@ -516,7 +539,7 @@
      キーボードで順に移ったとき・1 画面ずつ送ったときのどれにも効く（要素ごとの
      scroll-mt は足さない。足すと二重に空く） */
   html {
-    scroll-padding-top: 9rem;
+    scroll-padding-top: 7.5rem;
 
     /* ヘッダーが 1 行になる幅（header-client.tsx の md:） */
     @variant md {
@@ -584,6 +607,34 @@
     .markdown-content .amount-bar-less {
       background-color: Canvas;
     }
+  }
+
+  /*
+   * 濃い地の帯（上の帯・フッター・天気の帯）の中で、色の部品を入れ替える。
+   * 中のボタンやスイッチは、本文と同じ部品のまま、白い字・枠だけの形になる。
+   */
+  .mirai-on-dark {
+    color: #ffffff;
+    --mirai-text: #ffffff;
+    --primary: #ffffff;
+    --primary-accent: #ffffff;
+    --primary-foreground: #0c2f55;
+    --mirai-press: transparent;
+    --mirai-press-hover: rgb(255 255 255 / 0.1);
+    --mirai-press-border: #8fb8df;
+    --mirai-border: #47678a;
+    --input: #a3b4c6;
+    --mirai-focus: #ffd54a;
+    --mirai-switch-on: #ffd54a;
+    --mirai-on-switch: #1d1800;
+  }
+
+  /*
+   * 種別・テーマの線画を、暗い配色では紺の地に明るい線で見せる（絵のファイルは 1 つのまま）。
+   * まわりの余白の地（bg-mirai-picture）と一緒にかけて、境目が出ないようにする
+   */
+  .dark .mirai-line-art {
+    filter: invert(1) hue-rotate(180deg) brightness(1.9);
   }
 
   .bg-mirai-gradient {
@@ -684,6 +735,14 @@
 
 button {
   cursor: pointer;
+}
+
+/* スマホの幅（--breakpoint-md より下）では、読み込み中の線が紺の上の帯に重なるので、黄で見せる */
+@media (width < 700px) {
+  :root,
+  .dark {
+    --mirai-loader: var(--mirai-key);
+  }
 }
 
 /* 「詳しく」の切り替え：変わる文章を薄くしてから、ふちを光らせて知らせる */
@@ -829,6 +888,51 @@ details[open] > summary .fold-mark-close {
 }
 details[open] > summary .fold-mark-arrow {
   rotate: 180deg;
+}
+
+/*
+ * 畳んだ欄が続くとき、1 つずつ箱にせず、1 つの箱の中の行にする（トップの図と記録の並び）。
+ * 中の欄はほかのページでは 1 つで箱になっているので、ここで枠を外す
+ */
+.joined-folds > section {
+  border-width: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.joined-folds > section + section {
+  border-top: 1px solid var(--mirai-border);
+}
+
+/* 線で区切った畳んだ欄を開いたとき、中の最後のボタンが次の線に付かないように */
+.lined-folds details[open] {
+  padding-bottom: 1rem;
+}
+
+/* 帯の地の上でも、カードの枠が見分けられる濃さにする（3:1 以上） */
+.about-band {
+  --mirai-panel: #6b7786;
+}
+.dark .about-band {
+  --mirai-panel: #7b8693;
+}
+
+/*
+ * 広い画面で本文の横に出る欄（rail-fold.tsx）。横に出ている間は畳まない。
+ * 幅は wide: と同じ
+ */
+@supports selector(::details-content) {
+  @media screen and (width >= 1240px) and (width >= 77.5em) {
+    .rail-fold::details-content {
+      content-visibility: visible;
+    }
+    .rail-fold > summary {
+      padding-bottom: 0.5rem;
+      pointer-events: none;
+    }
+    .rail-fold-narrow {
+      display: none;
+    }
+  }
 }
 
 /* 地図の区を押せることを知らせる手の絵（一度押すと消える） */

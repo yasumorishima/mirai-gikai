@@ -66,7 +66,7 @@ function ComingSoonBillCard({ bill }: { bill: ComingSoonBill }) {
     <Card
       className={`border ${
         bill.council_url
-          ? "border-mirai-press-border transition-colors hover:bg-mirai-press"
+          ? "border-mirai-press-border transition-colors hover:bg-mirai-press-hover"
           : "border-mirai-panel"
       }`}
     >

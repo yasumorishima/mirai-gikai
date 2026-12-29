@@ -1,7 +1,7 @@
 import type { SessionResult } from "../types/session-result";
 import type { FactionSides } from "./faction-sides";
 
-/** 上の図の行を押したときの絞り込み（住所の result か faction に入る） */
+/** 下の図の行を押したときの絞り込み（住所の result か faction に入る） */
 export type SessionPick = {
   param: "result" | "faction";
   value: string;

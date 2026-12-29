@@ -24,8 +24,9 @@ export function BillSearchForm({
   /** 言葉のほかに付いている条件（探したあとも付けたままにする） */
   keep?: Readonly<Record<string, string | number | undefined>>;
 }) {
-  // 例は新しく探し直すリンクなので、ほかの条件が付いているときは出さない（条件が消えてしまう）
-  const fresh = !Object.values(keep).some(Boolean);
+  // 例は新しく探し直すリンクなので、ほかの条件が付いているときは出さない（条件が消えてしまう）。
+  // もう言葉で探した人にも要らないので、結果を早く見せる
+  const fresh = !defaultValue && !Object.values(keep).some(Boolean);
   return (
     <SearchForm defaultValue={defaultValue} className="flex flex-col gap-1.5">
       {Object.entries(keep).map(

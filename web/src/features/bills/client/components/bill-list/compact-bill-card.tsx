@@ -42,7 +42,7 @@ export function CompactBillCard({
   return (
     <Card
       data-difficulty-content
-      className={`border-mirai-press-border rounded-2xl shadow-none hover:bg-mirai-press transition-colors overflow-hidden @container ${className ?? ""}`}
+      className={`border-mirai-press-border rounded-2xl shadow-none hover:bg-mirai-press-hover transition-colors overflow-hidden @container ${className ?? ""}`}
     >
       {/*
         狭い幅では、題をカードの幅いっぱいに出し、絵はその下の段の右に置く
@@ -99,7 +99,7 @@ export function CompactBillCard({
                 src={image.src}
                 alt={image.alt}
                 fill
-                className="object-cover dark:brightness-75"
+                className={`object-cover ${imageLabel ? "mirai-line-art" : "dark:brightness-75"}`}
                 sizes="96px"
               />
             </div>

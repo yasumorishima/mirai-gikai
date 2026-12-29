@@ -1,4 +1,5 @@
-import { ChevronRight } from "lucide-react";
+import { ChartNoAxesColumn, ChevronRight } from "lucide-react";
+import { FoldCard } from "@/components/fold-card";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -8,6 +9,7 @@ import {
   halfWidthRows,
   isResultListed,
   resultMarks,
+  sessionResultsGist,
   sessionResultsHint,
   sessionResultsLead,
   sessionVotesNote,
@@ -18,13 +20,13 @@ type Props = {
   results: SessionResult;
   /** 要約がまだの議案がある回か */
   hasUnsummarized: boolean;
-  /** 下の一覧に出ている議案の id（1 件も出ていない結果の行は押せなくする） */
+  /** 上の一覧に出ている議案の id（1 件も出ていない結果の行は押せなくする） */
   listedIds: ReadonlySet<string>;
 };
 
 /**
- * 終わった定例会の結果のまとめ。議案 1 件を 1 つの印にし、結果ごとに並べる。
- * 行を押すと、下の一覧がその結果の議案だけになる。
+ * 終わった定例会の結果のまとめ（一覧の下に畳んでおく）。議案 1 件を 1 つの印にし、結果ごとに並べる。
+ * 行を押すと、上の一覧がその結果の議案だけになる。
  * 評価の言葉は書かず、印の形（丸・四角）は全会一致でなかった議案かどうかだけを表す
  */
 export function SessionResultsSummary({
@@ -37,16 +39,12 @@ export function SessionResultsSummary({
   const half = halfWidthRows(results.results);
   const votesNote = sessionVotesNote(results);
   return (
-    <section
-      aria-labelledby="session-results-heading"
-      className="rounded-2xl border border-mirai-panel bg-white p-4 md:p-6"
+    <FoldCard
+      id="session-results"
+      icon={ChartNoAxesColumn}
+      heading="結果を図で見る"
+      gist={sessionResultsGist(results)}
     >
-      <h2
-        id="session-results-heading"
-        className="mb-2 text-lg font-bold text-black"
-      >
-        この定例会に出された議案の結果
-      </h2>
       <p className="mb-2 text-sm text-mirai-text">
         <Phrased text={sessionResultsLead(results, hasUnsummarized)} />
         <Phrased text="印1つが議案1件です。" />
@@ -93,7 +91,7 @@ export function SessionResultsSummary({
           <Phrased text={votesNote} />
         </p>
       </div>
-    </section>
+    </FoldCard>
   );
 }
 

@@ -54,6 +54,12 @@ describe("brandColors", () => {
     );
   });
 
+  it("header が globals.css の --mirai-header と一致する", () => {
+    expect(readRootCssVariable(globalsCss, "mirai-header")).toBe(
+      brandColors.header
+    );
+  });
+
   it("gradientStart が globals.css の --color-mirai-gradient-start と一致する", () => {
     expect(readThemeVariable(globalsCss, "color-mirai-gradient-start")).toBe(
       brandColors.gradientStart
@@ -70,13 +76,13 @@ describe("brandColors", () => {
     const layout = readFileFromWebRoot("src/app/layout.tsx");
     const themeColor = layout.match(/themeColor:\s*"([^"]+)"/)?.[1];
 
-    expect(themeColor).toBe(brandColors.primary);
+    expect(themeColor).toBe(brandColors.header);
   });
 
   it("manifest.json の theme_color と一致する", () => {
     const manifest = JSON.parse(readFileFromWebRoot("public/manifest.json"));
 
-    expect(manifest.theme_color).toBe(brandColors.primary);
+    expect(manifest.theme_color).toBe(brandColors.header);
   });
 
   it("本家（team-mirai）の配色をそのまま使っていない", () => {

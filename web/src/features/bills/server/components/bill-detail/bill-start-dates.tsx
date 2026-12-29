@@ -1,5 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { KeyMark } from "@/components/key-mark";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillStatusEnum } from "../../../shared/types";
@@ -22,9 +23,12 @@ interface BillStartDatesProps {
 function StartLines({
   lines,
   dotted,
+  nearest,
 }: {
   lines: readonly StartLine[];
   dotted: boolean;
+  /** いちばん近い日の文。黄の印は、ここにだけ付ける */
+  nearest?: string;
 }) {
   return (
     <ol className="mt-1">
@@ -48,11 +52,14 @@ function StartLines({
           )}
           <span>
             <Phrased text={text} />
-            {countdown && (
-              <span className="ml-1 inline-block font-bold text-primary-accent print:hidden">
-                （{countdown}）
-              </span>
-            )}
+            {countdown &&
+              (text === nearest ? (
+                <KeyMark className="ml-2 print:hidden">{countdown}</KeyMark>
+              ) : (
+                <span className="ml-1 inline-block font-bold text-primary-accent print:hidden">
+                  （{countdown}）
+                </span>
+              ))}
             {dotted && started && (
               <span className="sr-only">（もう始まっています）</span>
             )}
@@ -69,6 +76,7 @@ export function BillStartDates({ starts, status }: BillStartDatesProps) {
   if (!view) return null;
   // 日が多いときは初めの日だけ出し、残りは畳む
   const { shown, folded } = splitShownStartLines(view.lines);
+  const nearest = view.lines.find((line) => line.countdown)?.text;
   const dotted = view.lines.length > 1;
   const allStarted = dotted && view.lines.every((line) => line.started);
   const someStarted = dotted && view.lines.some((line) => line.started);
@@ -95,14 +103,14 @@ export function BillStartDates({ starts, status }: BillStartDatesProps) {
             ●はもう始まったもの、○はこれから
           </p>
         )}
-        <StartLines lines={shown} dotted={dotted} />
+        <StartLines lines={shown} dotted={dotted} nearest={nearest} />
         {folded.length > 0 && (
           <details className="mt-1">
             <summary className={FOLD_SUMMARY_CLASS}>
               <span>あと{folded.length}件の日</span>
               <FoldMark />
             </summary>
-            <StartLines lines={folded} dotted={dotted} />
+            <StartLines lines={folded} dotted={dotted} nearest={nearest} />
           </details>
         )}
       </div>
