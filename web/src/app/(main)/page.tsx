@@ -113,10 +113,17 @@ export default async function Home() {
 
   return (
     <>
-      {/* 上は、スマホで上に付けた帯（1 行）の分を空ける。layout の -mt-6 と、
-          字をとても大きくしているときの header-client の -mb-21 とそろえてある */}
+      {/* 横浜駅のあたりの天気の帯（いちばん上に、画面の端から端まで。ページを待たせないよう後から出す。読めないときは出さない）。
+          上は、スマホで上に付けた帯（1 行）の分だけ空けて、すぐ下に付ける。layout の -mt-6 と、
+          字をとても大きくしているときの header-client の -mb-20 とそろえてある */}
+      <div className="pt-20 md:pt-5 print:pt-0">
+        <Suspense fallback={<WeatherStripSkeleton />}>
+          <WeatherStrip />
+        </Suspense>
+      </div>
+
       <Container>
-        <div className="flex flex-col gap-3 pt-25 md:pt-8 print:pt-0">
+        <div className="flex flex-col gap-3 pt-4 md:pt-6 print:pt-0">
           {/* 1 行に入らない幅では「、」で折る */}
           <h1 className="text-[1.375rem] font-bold leading-snug text-black md:text-2xl">
             <span className="inline-block">横浜市会の議案を、</span>
@@ -180,14 +187,11 @@ export default async function Home() {
         </div>
       </Container>
 
-      {/* 横浜駅のあたりの天気の帯（画面の端から端まで。ページを待たせないよう後から出す。読めないときは出さない） */}
-      <div className="pt-8">
-        <Suspense fallback={<WeatherStripSkeleton />}>
-          <WeatherStrip />
-        </Suspense>
-      </div>
+      {/* 横浜市の全体の立体への看板 */}
       <Container>
-        <CityBanner />
+        <div className="pt-8">
+          <CityBanner />
+        </div>
       </Container>
 
       {/* 図や一覧で市会を見るページへの入口 */}

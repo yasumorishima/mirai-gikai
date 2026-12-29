@@ -36,7 +36,7 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
 
   return (
     <div
-      className="weather-band mb-4 print:hidden"
+      className="weather-band print:hidden"
       data-paused={paused ? "" : undefined}
     >
       <div className="relative flex min-h-12 items-center gap-2 border-t-2 border-mirai-ticker-line bg-mirai-ticker pr-2 pl-4 text-base text-mirai-on-ticker sm:pl-6 md:text-lg">
