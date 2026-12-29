@@ -218,6 +218,8 @@ export default async function Home() {
             <LatestSessionResults sessions={allSessions} today={today} />
             {/* 文字だけでなく、目で見て分かるように（区ごとの議案の数） */}
             <WardMap3d chips={wardChips} years={wardYears} />
+            {/* 要約の進み具合（新しい定例会から順に足している） */}
+            <SummaryProgressSection progress={summaryProgress} />
             {/* 前回の定例会（Archive） */}
             {previousSessionData && (
               <PreviousSessionSection
@@ -226,8 +228,6 @@ export default async function Home() {
                 totalBillCount={previousSessionData.totalBillCount}
               />
             )}
-            {/* 要約の進み具合（新しい定例会から順に足している） */}
-            <SummaryProgressSection progress={summaryProgress} />
           </div>
         </div>
       </Container>

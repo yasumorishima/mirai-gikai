@@ -42,7 +42,7 @@ export function PreviousSessionSection({
         <summary className={FOLD_SUMMARY_GIST_CLASS}>
           <h2 className="text-lg font-bold text-black">
             <IconLabel icon={History}>
-              <Phrased text="前回の定例会の議案" />
+              <Phrased text="前回の議案" />
             </IconLabel>
           </h2>
           <span className="row-span-2">

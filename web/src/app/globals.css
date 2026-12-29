@@ -903,6 +903,19 @@ details[open] > summary .fold-mark-arrow {
   border-top: 1px solid var(--mirai-border);
 }
 
+/* 線で区切った畳んだ欄を開いたとき、中の最後のボタンが次の線に付かないように */
+.lined-folds details[open] {
+  padding-bottom: 1rem;
+}
+
+/* 帯の地の上でも、カードの枠が見分けられる濃さにする（3:1 以上） */
+.about-band {
+  --mirai-panel: #6b7786;
+}
+.dark .about-band {
+  --mirai-panel: #7b8693;
+}
+
 /*
  * 広い画面で本文の横に出る欄（rail-fold.tsx）。横に出ている間は畳まない。
  * 幅は wide: と同じ

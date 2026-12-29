@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { NewTabNote } from "@/components/ui/new-tab-note";
+import { Phrased } from "@/lib/phrase/phrased";
 
 /** このサイトについての説明の、1 つのまとまり（見出し・文・小さなリンク） */
 export function NoteCard({
@@ -28,7 +29,9 @@ export function NoteCard({
       }`}
     >
       <h3 className="mb-1 text-base font-bold text-primary-accent">
-        <IconLabel icon={icon}>{heading}</IconLabel>
+        <IconLabel icon={icon}>
+          <Phrased text={heading} />
+        </IconLabel>
       </h3>
       <div className="text-sm leading-relaxed text-mirai-text">{children}</div>
       {links && (

@@ -11,7 +11,7 @@ import { NoteCard, NoteLink } from "./note-card";
  */
 export function About() {
   return (
-    <div className="bg-mirai-about py-7 md:py-10 print:bg-transparent">
+    <div className="about-band bg-mirai-about py-7 md:py-10 print:bg-transparent">
       <Container>
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-1">
