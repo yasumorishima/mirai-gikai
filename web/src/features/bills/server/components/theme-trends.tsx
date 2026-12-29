@@ -76,12 +76,12 @@ function ThemeTrendCard({ trend, max }: { trend: ThemeTrend; max: number }) {
     >
       <Link
         href={routes.searchByTag(trend.id) as Route}
-        className="flex min-h-11 items-center justify-between gap-2"
+        className="flex min-h-11 flex-wrap items-center justify-between gap-x-2"
       >
         <h2 id={headingId} className="text-lg font-bold">
           <ThemeLabelText label={trend.label} />
         </h2>
-        <span className="flex shrink-0 items-center text-sm font-bold text-primary-accent underline underline-offset-4">
+        <span className="ml-auto flex shrink-0 items-center text-sm font-bold text-primary-accent underline underline-offset-4">
           <span>全部の{trend.total.toLocaleString()}件</span>
           <ChevronRight className="size-4" aria-hidden />
         </span>

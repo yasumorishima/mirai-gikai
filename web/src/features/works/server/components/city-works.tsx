@@ -508,7 +508,7 @@ function WorkRows({
           id={workAnchor(work.billId)}
           tabIndex={-1}
           // 議案のページから来たときに、どの行か分かるようにする
-          className="rounded-xl outline-hidden focus:ring-4 focus:ring-primary-accent focus:ring-offset-2"
+          className="@container rounded-xl outline-hidden focus:ring-4 focus:ring-primary-accent focus:ring-offset-2"
         >
           <WorkLink work={work} today={today} Heading={Heading} />
         </div>
@@ -549,11 +549,11 @@ function WorkLink({
           width={480}
           height={320}
           unoptimized
-          className="aspect-square w-20 shrink-0 self-start rounded-lg object-cover max-[379px]:w-12 large-font:max-[499px]:w-12 big-text:w-12"
+          className="aspect-square w-20 shrink-0 self-start rounded-lg object-cover max-[379px]:w-12 large-font:max-[499px]:w-12 big-text:w-12 @max-[13rem]:hidden"
         />
       ) : (
         <Icon
-          className="size-7 shrink-0 self-start text-primary-accent"
+          className="size-7 shrink-0 self-start text-primary-accent @max-[13rem]:hidden"
           aria-hidden
         />
       )}
@@ -565,7 +565,7 @@ function WorkLink({
           <span className="text-sm">{wards.join("・")}</span>
         )}
         <span className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-sm">
-          <span className="whitespace-nowrap text-lg font-bold">
+          <span className="whitespace-nowrap text-lg font-bold @max-[13rem]:whitespace-normal @max-[9rem]:text-base">
             {formatMan(work.yen)}
           </span>
           <span className="flex items-center gap-1">
@@ -581,27 +581,34 @@ function WorkLink({
           )}
         </span>
         {(firstYen || work.firstUntil) && (
-          <span className="text-sm">
-            <Phrased
-              text={`決めたときは${[
-                firstYen,
-                work.firstUntil && `${formatDateJa(work.firstUntil)}まで`,
-              ]
-                .filter(Boolean)
-                .join("、")}`}
-            />
+          // 金額と期限を「、」でつなぐと、狭い画面で「、」だけが次の行に落ちるので、離して並べる
+          <span className="flex flex-wrap gap-x-3 text-sm">
+            {firstYen && (
+              <span>
+                <Phrased text={`決めたときは${firstYen}`} />
+              </span>
+            )}
+            {work.firstUntil && (
+              <span>
+                <Phrased
+                  text={`${firstYen ? "そのときの期限は" : "決めたときの期限は"}${formatDateJa(work.firstUntil)}`}
+                />
+              </span>
+            )}
           </span>
         )}
         {place && (
           <span className="flex items-center gap-1 text-sm">
             <Box className="size-4 shrink-0 text-primary-accent" aria-hidden />
-            <span>
+            <span className="min-w-0 wrap-anywhere">
               {shape ? `立体で見られる（絵は、${shape}）` : "立体で見られる"}
             </span>
           </span>
         )}
       </span>
-      <RowArrow />
+      <span className="shrink-0 @max-[9rem]:hidden">
+        <RowArrow />
+      </span>
     </Link>
   );
 }

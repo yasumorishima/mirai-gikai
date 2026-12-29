@@ -16,6 +16,20 @@ const isInsideNumber = (before: string, after: string) =>
 const isBeforeNumber = (before: string, after: string) =>
   /(?:第|令和|平成|昭和|約|西暦)$/.test(before) && /^[\d０-９]/.test(after);
 
+/** 「全会／一致」のように、1 つの言葉の途中か */
+const isInsideWord = (before: string, after: string) =>
+  before.endsWith("全会") && after.startsWith("一致");
+
+/**
+ * 長い文節は、狭い画面で行に入りきらず、終わりの 1 字や「、」だけが次の行に落ちる。
+ * 言葉の途中にならない所（「公式サイト／ではありません」）で、もう 1 つ分ける
+ */
+const LONG_PHRASE = 9;
+const splitLong = (phrase: string) =>
+  phrase.length < LONG_PHRASE
+    ? [phrase]
+    : phrase.split(/(?<!ん)(?=では(?:ありま|ない|なく)|でなかった)/);
+
 /**
  * 日本語の文を、折り返してよい切れ目（文節）で分ける。
  * 分けた文字をつなぐと元の文に戻る。空の文は空の配列。
@@ -27,7 +41,9 @@ export function splitPhrases(text: string): string[] {
     const last = phrases.at(-1);
     if (
       last !== undefined &&
-      (isInsideNumber(last, phrase) || isBeforeNumber(last, phrase))
+      (isInsideNumber(last, phrase) ||
+        isBeforeNumber(last, phrase) ||
+        isInsideWord(last, phrase))
     ) {
       phrases[phrases.length - 1] += phrase;
       continue;
@@ -46,5 +62,5 @@ export function splitPhrases(text: string): string[] {
     phrases[i] = phrases[i].slice(0, phrases[i].length - mark.length);
     phrases[i + 1] = mark + phrases[i + 1];
   }
-  return phrases.filter((phrase) => phrase !== "");
+  return phrases.flatMap(splitLong).filter((phrase) => phrase !== "");
 }

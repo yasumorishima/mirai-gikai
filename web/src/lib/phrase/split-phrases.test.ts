@@ -56,6 +56,33 @@ describe("splitPhrases", () => {
     }
   });
 
+  it("長い文節は、言葉の途中にならない所でもう 1 つ分ける", () => {
+    const cases: [string, string][] = [
+      ["チームみらいの公式サイトではありません", "公式サイト|ではありません"],
+      ["全会一致でなかったのは、20件です", "全会一致|でなかったのは、"],
+    ];
+    for (const [text, expected] of cases) {
+      const phrases = splitPhrases(text);
+      expect(phrases.join("")).toBe(text);
+      expect(phrases.join("|")).toContain(expected);
+    }
+  });
+
+  it("「拒んではならない」「〜ではなるべく」は、途中で分けない", () => {
+    for (const text of [
+      "正当な理由がなければ拒んではならないと決める",
+      "市立の小学校ではなるべく使う",
+    ]) {
+      expect(splitPhrases(text).join("|")).not.toMatch(/\|では/);
+    }
+  });
+
+  it("金額は長くても途中で分けない", () => {
+    expect(splitPhrases("契約の金額は22億4,400万円です").join("|")).toContain(
+      "22億4,400万円"
+    );
+  });
+
   it("空の文は空の配列", () => {
     expect(splitPhrases("")).toEqual([]);
   });

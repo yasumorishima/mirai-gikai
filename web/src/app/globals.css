@@ -935,6 +935,30 @@ details[open] > summary .fold-mark-arrow {
   }
 }
 
+/*
+ * ボタンの並びの中で開く欄（一覧の「しぼる」）。
+ * 押したボタンがその場から動かないように、開いた中身だけを、並びの終わりに横いっぱいで出す。
+ * ::details-content が無いブラウザーでは、開いた欄ごと次の行に移る
+ */
+.chip-fold[open] {
+  width: 100%;
+}
+.chip-fold[open] > summary {
+  margin-bottom: 0.5rem;
+}
+@supports selector(::details-content) {
+  .chip-fold[open] {
+    display: contents;
+  }
+  .chip-fold[open] > summary {
+    margin-bottom: 0;
+  }
+  .chip-fold[open]::details-content {
+    order: 1;
+    width: 100%;
+  }
+}
+
 /* 地図の区を押せることを知らせる手の絵（一度押すと消える） */
 .ward-hint {
   fill: var(--color-white);
@@ -970,6 +994,8 @@ details[open] > summary .fold-mark-arrow {
  * 上の帯は print:hidden、紙の上のサイト名とアドレスは main-layout.tsx で出す
  */
 @media print {
+  /* 紙では押せない */
+  .glossary-back-link,
   button,
   [data-slot="button"] {
     display: none !important;

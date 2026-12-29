@@ -295,7 +295,7 @@ export function BillListWithStatusFilter({
         )}
         {uniqueTags.length > 0 && (
           // 数が多いので畳む。開いたら横いっぱいに広げ、選んだら閉じて、結果がすぐ下に見えるようにする
-          <details ref={themeRef} className="open:w-full">
+          <details ref={themeRef} className="chip-fold">
             <summary
               className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold [&::-webkit-details-marker]:hidden ${
                 activeTag ? PRESS_SELECTED_CLASS : PRESS_CLASS
@@ -315,7 +315,7 @@ export function BillListWithStatusFilter({
                 className="fold-mark-arrow size-4 shrink-0"
               />
             </summary>
-            <div className="mt-2 rounded-2xl border border-mirai-panel bg-white p-4">
+            <div className="rounded-2xl border border-mirai-panel bg-white p-4">
               {themeNote && (
                 <p key={themeNote} className="mb-2 text-sm">
                   {/* 「の19件」だけが次の行に落ちないように */}

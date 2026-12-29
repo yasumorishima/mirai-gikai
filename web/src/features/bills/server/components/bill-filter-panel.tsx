@@ -2,7 +2,7 @@ import { ChevronDown, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
-import { BILL_FILTERS_ANCHOR, routes } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 import { FilterLink } from "../../client/components/filter-link";
 import { ThemeLabel } from "../../client/components/theme-chip-nav";
 import {
@@ -67,7 +67,6 @@ export function BillFilterPanel({
     <section
       // 条件か件数が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
       key={`${here}\n${total}\n${years.map((y) => y.count).join()}`}
-      id={BILL_FILTERS_ANCHOR}
       aria-labelledby="bill-filters-heading"
       className="flex flex-col gap-2 print:hidden"
     >
@@ -100,7 +99,7 @@ export function BillFilterPanel({
         </div>
       )}
 
-      {/* ボタンを 1〜2 段に並べる。開いた物は、横いっぱいに広げる */}
+      {/* ボタンを 1〜2 段に並べる。開いた物は、ボタンの並びの下に横いっぱいに広げる（.chip-fold） */}
       <div className="flex flex-wrap items-start gap-2">
         {(hasYearChoice(years) || filters.year !== undefined) && (
           <FacetFold heading="年" selected={filters.year !== undefined}>
@@ -185,7 +184,7 @@ function FacetFold({
   children: ReactNode;
 }) {
   return (
-    <details name="bill-filter" className="open:w-full">
+    <details name="bill-filter" className="chip-fold">
       <summary
         className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold [&::-webkit-details-marker]:hidden ${
           selected ? PRESS_SELECTED_CLASS : PRESS_CLASS
@@ -199,7 +198,7 @@ function FacetFold({
         </span>
         <ChevronDown aria-hidden className="fold-mark-arrow size-4 shrink-0" />
       </summary>
-      <div className="mt-2 flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-3">
+      <div className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-3">
         {children}
       </div>
     </details>
