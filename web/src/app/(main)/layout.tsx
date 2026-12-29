@@ -40,10 +40,12 @@ export default function MainGroupLayout({
         </a>
         <Header />
         {/* 「本文へ移動」で移ったとき、本文のまわりに枠を出して、移ったことを目でも分かるように（マウスで押したときは出ない） */}
+        {/* どのページも、スマホでは浮かせた 2 行のヘッダーの分（pt-40 など）を上に空けている。
+            帯を画面の端に付けて細くした分（1.5rem）を、ここでまとめて詰める */}
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-h-dvh md:min-h-[calc(100dvh-96px)] print:min-h-0 bg-mirai-surface outline-none focus-visible:outline-solid focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-mirai-focus"
+          className="max-md:-mt-6 big-text:max-md:mt-0 print:max-md:mt-0 min-h-dvh md:min-h-[calc(100dvh-96px)] print:min-h-0 bg-mirai-surface outline-none focus-visible:outline-solid focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-mirai-focus"
         >
           {children}
         </main>

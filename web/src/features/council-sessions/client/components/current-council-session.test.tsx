@@ -46,6 +46,9 @@ describe("CurrentCouncilSession", () => {
     expect(container.textContent).toContain(
       "次の本会議は1月27日（水）・あと34日"
     );
+    expect(container.querySelector("a")?.getAttribute("href")).toBe(
+      "/schedule"
+    );
   });
 
   it("開会中の回の議案を載せていれば、まだ載せていないという文は出さない", () => {

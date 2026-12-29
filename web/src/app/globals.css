@@ -432,7 +432,7 @@
   --mirai-badge-yellow: #4a4520;
   --mirai-highlight: #5c5a1a;
 
-  /* 「本日は」のカードと札のグラデーション（淡い青→淡い桃を、暗い青→暗い茶に） */
+  /* トップの開会・閉会の欄と札のグラデーション（淡い青→淡い桃を、暗い青→暗い茶に） */
   --mirai-gradient-start: #24425e;
   --mirai-gradient-end: #4a3a2e;
   --mirai-light-gradient-start: #18232e;
@@ -516,7 +516,7 @@
      キーボードで順に移ったとき・1 画面ずつ送ったときのどれにも効く（要素ごとの
      scroll-mt は足さない。足すと二重に空く） */
   html {
-    scroll-padding-top: 9rem;
+    scroll-padding-top: 7.5rem;
 
     /* ヘッダーが 1 行になる幅（header-client.tsx の md:） */
     @variant md {
