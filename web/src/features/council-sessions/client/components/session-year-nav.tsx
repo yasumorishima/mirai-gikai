@@ -15,8 +15,8 @@ interface SessionYearNavProps {
   sessions: CouncilSession[];
   /** いま見ている定例会（ボタンを塗り、その年を上に出す） */
   currentSlug?: string;
-  /** 見出しの文言 */
-  heading?: string;
+  /** 見出しの文言。外側に見出しがあるときは null */
+  heading?: string | null;
 }
 
 function SessionButtons({
@@ -69,9 +69,11 @@ export function SessionYearNav({
 
   return (
     <nav aria-label="定例会ごとの議案一覧">
-      <h2 className="text-lg font-bold text-black mb-1">
-        <IconLabel icon={Landmark}>{heading}</IconLabel>
-      </h2>
+      {heading !== null && (
+        <h2 className="text-lg font-bold text-black mb-1">
+          <IconLabel icon={Landmark}>{heading}</IconLabel>
+        </h2>
+      )}
       <p className="text-base font-bold text-black py-2">
         {withWesternYear(shown.year)}
       </p>

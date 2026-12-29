@@ -74,7 +74,7 @@ export function YearBars({
 }
 
 /** 年を選ぶ意味があるか（議案のある年が 2 つ以上） */
-const hasYearChoice = (years: readonly YearCount[]) =>
+export const hasYearChoice = (years: readonly YearCount[]) =>
   years.filter((y) => y.count > 0).length >= 2;
 
 /** 「年で探す」。テーマや区と並べて、畳んでおく */

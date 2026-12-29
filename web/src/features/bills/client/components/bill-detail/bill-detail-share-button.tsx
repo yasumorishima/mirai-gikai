@@ -24,10 +24,10 @@ export function BillDetailShareButton({
         variant="outline"
         size="sm"
         onClick={() => setIsModalOpen(true)}
-        className="min-h-11 gap-1 text-sm"
+        className="min-h-12 w-full gap-1 px-1 has-[>svg]:px-1 text-sm"
       >
         <Share className="size-4" aria-hidden="true" />
-        人に教える
+        <span>人に教える</span>
       </Button>
 
       <BillShareModal

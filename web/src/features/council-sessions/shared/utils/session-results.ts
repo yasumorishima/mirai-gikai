@@ -50,12 +50,22 @@ export function sessionResultsLead(
     : `${result.total}件の結果です（言葉は市会のページのまま）。`;
 }
 
-/** その結果の議案が、下の一覧に 1 件でも出ているか */
+/** その結果の議案が、一覧に 1 件でも出ているか */
 export function isResultListed(
   row: { bills: string[] },
   listedIds: ReadonlySet<string>
 ): boolean {
   return row.bills.some((id) => listedIds.has(id));
+}
+
+/** 図を畳んだままでも、どんな結果の回か分かる一言（多い結果を 2 つまで） */
+export function sessionResultsGist(result: SessionResult): string {
+  const top = result.results
+    .slice(0, 2)
+    .map((row) => `${row.label}${row.count}件`)
+    .join("、");
+  const more = result.results.length > 2 ? "など" : "";
+  return `${top}${more}。議案1件を印1つで見せます`;
 }
 
 /** 行を押すとどうなるかの文（一覧に 1 件も出ていない回は、押せないので null） */
@@ -66,9 +76,9 @@ export function sessionResultsHint(
   const ids = result.results.flatMap((row) => row.bills);
   const listed = ids.filter((id) => listedIds.has(id)).length;
   if (listed === 0) return null;
-  const hint = "結果を押すと、その議案だけを下に出します。";
+  const hint = "結果を押すと、上の一覧がその議案だけになります。";
   return listed < ids.length
-    ? `${hint}要約がまだの議案は、下には出ません。`
+    ? `${hint}要約がまだの議案は、一覧には出ません。`
     : hint;
 }
 

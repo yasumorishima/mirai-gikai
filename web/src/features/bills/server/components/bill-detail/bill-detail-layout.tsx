@@ -1,6 +1,5 @@
 import { unstable_rethrow } from "next/navigation";
 import { FoldMemory } from "@/components/fold-memory";
-import { JumpBackLink } from "@/components/jump-back-link";
 import { Container } from "@/components/layouts/container";
 import { SideRail } from "@/components/layouts/side-rail";
 import { siteConfig } from "@/config/site.config";
@@ -39,10 +38,7 @@ import {
   plenarySessionsForBill,
 } from "../../../shared/utils/bill-progress";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
-import {
-  BILL_CONTENTS_ID,
-  listBillSections,
-} from "../../../shared/utils/bill-sections";
+import { listBillSections } from "../../../shared/utils/bill-sections";
 import {
   decidedWithoutCommittee,
   isBeforeVoteRecords,
@@ -58,6 +54,7 @@ import { ordinanceSource } from "../../loaders/get-ordinance-changes";
 import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { getThemeNeighbors } from "../../loaders/search-published-bills";
 import { BillShareButtons } from "../share/bill-share-buttons";
+import { BillAbout } from "./bill-about";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
@@ -213,17 +210,14 @@ export async function BillDetailLayout({
           bill={bill}
           session={session}
           hasInterviewConfig={interviewConfig != null}
-          opinionCount={publicReportsResult.totalCount}
           starts={getBillStarts(bill.id)}
           wards={getBillWards(bill.id)}
           difficulty={currentDifficulty}
         />
         <Container>
-          {sections.length >= 2 && (
-            <SideRail className="mt-8">
-              <BillContentsNav sections={sections} />
-            </SideRail>
-          )}
+          {/* 説明の本文を、進み具合や目次より先に見せる */}
+          <BillContent bill={bill} difficulty={currentDifficulty} />
+          <GlossaryPeek />
           {/* 議案ステータス進捗 */}
           <div className="my-8">
             <BillStatusProgress
@@ -233,6 +227,18 @@ export async function BillDetailLayout({
               billName={bill.name}
               noCommittee={decidedWithoutCommittee(votes)}
               nextPlenary={nextPlenary}
+            />
+          </div>
+
+          {sections.length >= 2 && (
+            <SideRail className="my-8">
+              <BillContentsNav sections={sections} />
+            </SideRail>
+          )}
+          <div className="my-8">
+            <BillAbout
+              bill={bill}
+              opinionCount={publicReportsResult.totalCount}
             />
           </div>
 
@@ -258,17 +264,6 @@ export async function BillDetailLayout({
           {facilityKind && (
             <div className="my-8">
               <FacilityListLink kind={facilityKind} />
-            </div>
-          )}
-
-          <BillContent bill={bill} difficulty={currentDifficulty} />
-          <GlossaryPeek />
-          {/* 広い画面では目次が横に出たままなので要らない */}
-          {sections.length >= 2 && (
-            <div className="wide:hidden">
-              <JumpBackLink targetId={BILL_CONTENTS_ID}>
-                このページの中身へ戻る
-              </JumpBackLink>
             </div>
           )}
         </Container>
