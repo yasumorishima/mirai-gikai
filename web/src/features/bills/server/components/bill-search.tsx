@@ -73,12 +73,12 @@ export async function SearchNavs({ themes }: Pick<Read, "themes">) {
     getKindChips(),
   ]);
   return (
-    <>
+    <div className="lined-folds flex flex-col divide-y divide-mirai-border border-y border-mirai-border">
       <ThemeChipNav chips={themes} />
       <YearSearchNav years={years} />
       <WardChipNav chips={getWardChips()} />
       <KindChipNav chips={kinds} />
-    </>
+    </div>
   );
 }
 

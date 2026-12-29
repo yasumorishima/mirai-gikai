@@ -10,7 +10,6 @@ import { LookLinks } from "@/components/top/look-links";
 import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
-import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { SearchNavs } from "@/features/bills/server/components/bill-search";
@@ -202,55 +201,46 @@ export default async function Home() {
         </div>
       </Container>
 
-      {/* いちばん新しい定例会の結果（くわしい図のある定例会のページへの入口） */}
-      <Container>
-        <div className="pt-4">
-          <LatestSessionResults sessions={allSessions} today={today} />
-        </div>
-      </Container>
+      {/* 注目の議案セクション */}
+      {featuredBills.length > 0 && (
+        <Container>
+          <div className="py-10">
+            <FeaturedBillSection bills={featuredBills} />
+          </div>
+        </Container>
+      )}
 
-      {/* 文字だけでなく、目で見て分かるように（区ごとの議案の数） */}
+      {/* 結果の図・区の地図・要約のこと・前回の議案。同じ形の箱が続くと見分けにくいので、1 つの箱の行にする */}
       <Container>
-        <div className="pt-4">
-          <WardMap3d chips={wardChips} years={wardYears} />
-        </div>
-      </Container>
-
-      {/* 議案一覧セクション */}
-      <Container className="">
-        <div className="py-10">
-          <div className="flex flex-col gap-16">
+        <div className="pt-4 pb-10">
+          <div className="joined-folds rounded-2xl border border-mirai-panel bg-white">
+            {/* いちばん新しい定例会の結果（くわしい図のある定例会のページへの入口） */}
+            <LatestSessionResults sessions={allSessions} today={today} />
+            {/* 文字だけでなく、目で見て分かるように（区ごとの議案の数） */}
+            <WardMap3d chips={wardChips} years={wardYears} />
             {/* 要約の進み具合（新しい定例会から順に足している） */}
             <SummaryProgressSection progress={summaryProgress} />
-
-            {/* 注目の議案セクション */}
-            <FeaturedBillSection bills={featuredBills} />
+            {/* 前回の定例会（Archive） */}
+            {previousSessionData && (
+              <PreviousSessionSection
+                session={previousSessionData.session}
+                bills={previousSessionData.bills}
+                totalBillCount={previousSessionData.totalBillCount}
+              />
+            )}
           </div>
         </div>
       </Container>
-      {/* 前回の定例会セクション（Archive） */}
-      {previousSessionData && (
-        <div className="bg-mirai-surface-muted py-10">
-          <Container>
-            <PreviousSessionSection
-              session={previousSessionData.session}
-              bills={previousSessionData.bills}
-              totalBillCount={previousSessionData.totalBillCount}
-            />
-          </Container>
-        </div>
+
+      {/* ここから下は、議案ではなく、このサイトのこと（背景の色を変えて分ける） */}
+      <About />
+
+      {/* チームみらいについて セクション */}
+      {siteConfig.features.showTeamMiraiSection && (
+        <Container>
+          <TeamMirai />
+        </Container>
       )}
-
-      <Container>
-        {/* このサービスについて セクション */}
-        <About />
-
-        {/* チームみらいについて セクション */}
-        <TeamMirai />
-
-        {/* 免責事項 */}
-        <BillDisclaimer />
-      </Container>
 
       {/* チャット機能 */}
       {siteConfig.features.aiChat && (

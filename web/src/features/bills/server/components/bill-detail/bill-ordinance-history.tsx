@@ -103,11 +103,13 @@ export function BillOrdinanceHistory({
           </div>
         </details>
       )}
-      {ordinances.map((name) => (
-        <TextLink key={name} href={routes.ordinance(name)}>
-          {`「${name}」の議案を年の順に見る`}
-        </TextLink>
-      ))}
+      <div className="mt-2 flex flex-col">
+        {ordinances.map((name) => (
+          <TextLink key={name} href={routes.ordinance(name)}>
+            {`「${name}」の議案を年の順に見る`}
+          </TextLink>
+        ))}
+      </div>
     </section>
   );
 }
