@@ -1,10 +1,10 @@
-import { ArrowDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FoldMemory } from "@/components/fold-memory";
+import { PhoneSwitches } from "@/components/header/phone-switches";
 import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
-import { PRESS_CLASS } from "@/components/press-style";
 import { About } from "@/components/top/about";
 import { LookLinks } from "@/components/top/look-links";
 import { TeamMirai } from "@/components/top/team-mirai";
@@ -14,10 +14,7 @@ import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/b
 import { BillSearchForm } from "@/features/bills/client/components/bill-search-form";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { SearchNavs } from "@/features/bills/server/components/bill-search";
-import {
-  CURRENT_SESSION_BILLS_ID,
-  CurrentSessionBillsSection,
-} from "@/features/bills/server/components/current-session-bills-section";
+import { CurrentSessionBillsSection } from "@/features/bills/server/components/current-session-bills-section";
 import { FeaturedBillSection } from "@/features/bills/server/components/featured-bill-section";
 import { PreviousSessionSection } from "@/features/bills/server/components/previous-session-section";
 import { SummaryProgressSection } from "@/features/bills/server/components/summary-progress-section";
@@ -26,7 +23,6 @@ import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-
 import { getWardYears } from "@/features/bills/server/loaders/get-ward-years";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
-import { excludeFeaturedBills } from "@/features/bills/shared/utils/exclude-featured-bills";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { SessionYearNav } from "@/features/council-sessions/client/components/session-year-nav";
@@ -39,7 +35,6 @@ import {
   findNextPlenary,
   findOpenSession,
 } from "@/features/council-sessions/shared/utils/council-schedule";
-import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { LanguageLinks } from "@/features/languages/server/components/language-links";
 import { CityBanner } from "@/features/places/server/components/city-banner";
@@ -106,10 +101,6 @@ export default async function Home() {
 
   const wardChips = getWardChips();
   const featuredBillIds = new Set(featuredBills.map((b) => b.id));
-  // 下の定例会の議案の欄が出るときだけ、上に飛ぶリンクを出す（注目の議案に出たものは下では出さない）
-  const showCurrentSessionBills =
-    activeSessionName !== null &&
-    excludeFeaturedBills(activeSessionBills, featuredBillIds).length > 0;
 
   const toBillChatContext = (bill: BillWithContent) => {
     return {
@@ -122,64 +113,53 @@ export default async function Home() {
 
   return (
     <>
-      {/* 画面読み上げで、このページが何かを最初に伝える大見出し（見た目はヘッダーのサイト名で足りる） */}
-      <h1 className="sr-only">
-        {siteConfig.siteName}：横浜市会の議案をやさしい言葉で
-      </h1>
-      {/* 本日の定例会 */}
-      {/* 横浜駅のあたりの天気の帯（ページを待たせないよう後から出す。読めないときは出さない） */}
-      <CurrentCouncilSession
-        scheduledSession={findOpenSession(schedule)}
-        nextPlenary={findNextPlenary(schedule, today)}
-        hasSessionBills={
-          currentSession !== null &&
-          currentSession.slug === activeSessionSlug &&
-          activeSessionBills.length > 0
-        }
-        session={currentSession}
-        above={
-          <>
-            <Container>
-              <LanguageLinks />
-            </Container>
-            <Suspense fallback={<WeatherStripSkeleton />}>
-              <WeatherStrip />
-            </Suspense>
-            <Container>
-              <div className="pb-4">
-                <CityBanner />
-              </div>
-            </Container>
-          </>
-        }
-      />
+      {/* 上は、スマホで上に付けた帯（1 行）の分を空ける。layout の -mt-6 と、
+          字をとても大きくしているときの header-client の -mb-21 とそろえてある */}
+      <Container>
+        <div className="flex flex-col gap-3 pt-25 md:pt-8 print:pt-0">
+          {/* 1 行に入らない幅では「、」で折る */}
+          <h1 className="text-[1.375rem] font-bold leading-snug text-black md:text-2xl">
+            <span className="inline-block">横浜市会の議案を、</span>
+            <span className="inline-block">やさしい言葉で</span>
+          </h1>
+          <CurrentCouncilSession
+            scheduledSession={findOpenSession(schedule)}
+            nextPlenary={findNextPlenary(schedule, today)}
+            hasSessionBills={
+              currentSession !== null &&
+              currentSession.slug === activeSessionSlug &&
+              activeSessionBills.length > 0
+            }
+            session={currentSession}
+          />
+          <div>
+            <LanguageLinks />
+            {/* 幅のある画面では、ヘッダーに並んでいる */}
+            <PhoneSwitches
+              difficultyLevel={currentDifficulty}
+              className="border-t border-mirai-border md:hidden print:hidden"
+            />
+          </div>
+        </div>
+      </Container>
 
-      {/* 新しい議案を見に来た人が、下まで送らずに着けるように（押すと下の見出しへ移る） */}
-      {showCurrentSessionBills && (
+      {/* いちばん新しい定例会の議案（開いてすぐ、何が決まったかが見えるように上に置く） */}
+      {activeSessionName && (
         <Container>
-          <div className="pt-4">
-            <a
-              href={`#${CURRENT_SESSION_BILLS_ID}`}
-              className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
-            >
-              <span className="flex flex-col">
-                <span>最新の議案を見る</span>
-                <span className="text-xs font-normal text-mirai-text-secondary">
-                  {withWesternYear(activeSessionName)}
-                </span>
-              </span>
-              <ArrowDown
-                className="size-5 shrink-0 text-primary-accent"
-                aria-hidden
-              />
-            </a>
+          <div className="pt-3 md:pt-6">
+            <CurrentSessionBillsSection
+              sessionName={activeSessionName}
+              sessionSlug={activeSessionSlug}
+              bills={activeSessionBills}
+              featuredBillIds={featuredBillIds}
+            />
           </div>
         </Container>
       )}
 
       {/* 自分の区を残してあれば、その区をすぐ開く */}
       <Container>
-        <div className="pt-4">
+        <div className="pt-8">
           <MyWardLink wards={wardChips.map((c) => c.ward)} />
         </div>
       </Container>
@@ -198,6 +178,16 @@ export default async function Home() {
             <SessionYearNav sessions={allSessions} />
           </div>
         </div>
+      </Container>
+
+      {/* 横浜駅のあたりの天気の帯（画面の端から端まで。ページを待たせないよう後から出す。読めないときは出さない） */}
+      <div className="pt-8">
+        <Suspense fallback={<WeatherStripSkeleton />}>
+          <WeatherStrip />
+        </Suspense>
+      </div>
+      <Container>
+        <CityBanner />
       </Container>
 
       {/* 図や一覧で市会を見るページへの入口 */}
@@ -231,16 +221,6 @@ export default async function Home() {
 
             {/* 注目の議案セクション */}
             <FeaturedBillSection bills={featuredBills} />
-
-            {/* 開会中の定例会の議案 */}
-            {showCurrentSessionBills && activeSessionName && (
-              <CurrentSessionBillsSection
-                sessionName={activeSessionName}
-                sessionSlug={activeSessionSlug}
-                bills={activeSessionBills}
-                featuredBillIds={featuredBillIds}
-              />
-            )}
           </div>
         </div>
       </Container>

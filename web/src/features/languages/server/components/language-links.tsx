@@ -5,7 +5,7 @@ import { LANGUAGE_GUIDES } from "../../shared/language-guides";
 import { parseReadings } from "../../shared/parse-readings";
 
 /**
- * トップのいちばん上に出す、それぞれの言葉の案内への入口。
+ * トップの上のほうに出す、それぞれの言葉の案内への入口。
  * メニューの中だけだと、日本語が読めない人は気づけない。
  */
 export function LanguageLinks() {
