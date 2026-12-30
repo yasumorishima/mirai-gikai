@@ -14,9 +14,11 @@ export function IconLabel({
   children: ReactNode;
 }) {
   return (
-    <span className="inline-flex items-center gap-2">
+    <span className="inline-flex max-w-full items-center gap-2">
       <Icon className="size-5 shrink-0 text-primary-accent" aria-hidden />
-      <span>{children}</span>
+      <span className="min-w-0 big-text:[overflow-wrap:anywhere]">
+        {children}
+      </span>
     </span>
   );
 }

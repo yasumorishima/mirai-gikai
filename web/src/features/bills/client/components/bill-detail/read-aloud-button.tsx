@@ -26,6 +26,7 @@ const CANCEL_ERRORS = new Set(["interrupted", "canceled"]);
 export function ReadAloudButton() {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [failed, setFailed] = useState(false);
   // 止めたあとに前の読み上げの終わりの知らせで状態を戻さないための番号
   const runRef = useRef(0);
   // 読み終わるまで発話を持っておく（持たないと Chrome が途中で捨て、終わりの知らせが来ない）
@@ -70,6 +71,7 @@ export function ReadAloudButton() {
       collectReadAloudText(document.querySelectorAll(`[${READ_ALOUD_ATTR}]`))
     );
     if (chunks.length === 0) return;
+    setFailed(false);
     const synth = window.speechSynthesis;
     synth.cancel();
     // iPhone で画面を消した後などに一時停止のまま残っていると、新しく読ませても音が出ない
@@ -88,7 +90,10 @@ export function ReadAloudButton() {
       utterance.onerror = (event) => {
         if (CANCEL_ERRORS.has(event.error)) return;
         // 途中の一文で失敗したら残りも止める（表示だけ戻って声が続かないように）
-        if (runRef.current === run) synth.cancel();
+        if (runRef.current === run) {
+          synth.cancel();
+          setFailed(true);
+        }
         finish();
       };
       if (i === chunks.length - 1) utterance.onend = finish;
@@ -100,27 +105,36 @@ export function ReadAloudButton() {
   };
 
   return (
-    <Button
-      variant="outline"
-      size="sm"
-      onClick={speaking ? stop : start}
-      className="min-h-12 w-full gap-1 px-1 has-[>svg]:px-1 text-sm"
-    >
-      {speaking ? (
-        <Square className="size-4" aria-hidden="true" />
-      ) : (
-        <Volume2 className="size-4" aria-hidden="true" />
-      )}
-      {/* ふりがなが付いた文字は React が書き換えられないので、変わったら作り直す */}
-      <span key={speaking ? "stop" : "start"}>
+    <>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={speaking ? stop : start}
+        className="min-h-12 w-full gap-1 px-1 has-[>svg]:px-1 text-sm"
+      >
         {speaking ? (
-          <>
-            <span className="sr-only">読み上げを</span>止める
-          </>
+          <Square className="size-4" aria-hidden="true" />
         ) : (
-          "読み上げる"
+          <Volume2 className="size-4" aria-hidden="true" />
         )}
-      </span>
-    </Button>
+        {/* ふりがなが付いた文字は React が書き換えられないので、変わったら作り直す */}
+        <span key={speaking ? "stop" : "start"}>
+          {speaking ? (
+            <>
+              <span className="sr-only">読み上げを</span>止める
+            </>
+          ) : (
+            "読み上げる"
+          )}
+        </span>
+      </Button>
+      <div role="status" className="contents">
+        {failed && (
+          <span className="col-span-full text-sm">
+            この端末では、読み上げられませんでした。日本語の声が入っていないことがあります。
+          </span>
+        )}
+      </div>
+    </>
   );
 }

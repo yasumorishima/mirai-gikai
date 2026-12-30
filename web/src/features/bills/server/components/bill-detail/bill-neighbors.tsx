@@ -8,6 +8,7 @@ import { routes } from "@/lib/routes";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";
 import type { BillWithContent } from "../../../shared/types";
 import { billCardKey } from "../../../shared/utils/bill-card-key";
+import { billNoun } from "../../../shared/utils/bill-noun";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { getCompactBillTitle } from "../../../shared/utils/compact-bill-title";
 import type { NeighborBills } from "../../../shared/utils/neighbor-bills";
@@ -27,7 +28,8 @@ function NeighborLink({
       className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ${PRESS_CLASS}`}
     >
       <span className="flex min-w-0 flex-col items-start gap-1">
-        <span className="text-sm">{label}</span>
+        {/* 同じ題の議案が並ぶことがあるので、番号も出す */}
+        <span className="text-sm">{`${label}（${bill.bill_number}）`}</span>
         <span className="font-bold">
           <Phrased text={getCompactBillTitle(bill)} />
         </span>
@@ -43,10 +45,13 @@ function NeighborLink({
 
 /** 読み終えたあと、同じ定例会の前後の議案へ進めるようにする（並びは定例会の一覧と同じ） */
 export function BillNeighbors({
+  noun,
   sessionName,
   sessionSlug,
   neighbors: { previous, next, position, total },
 }: {
+  /** 見ているものの呼び方（請願なら「請願」） */
+  noun: string;
   sessionName: string;
   sessionSlug: string | null;
   neighbors: NeighborBills<BillWithContent>;
@@ -59,7 +64,7 @@ export function BillNeighbors({
       </h2>
       <p key={`${position}/${total}`} className="mb-4 text-sm text-mirai-text">
         <Phrased
-          text={`この議案は、${name}の一覧の${total}件のうち、${position}番目です。`}
+          text={`この${noun}は、${name}の一覧の${total}件のうち、${position}番目です。`}
         />
       </p>
       <div className="flex flex-col gap-3">
@@ -68,7 +73,7 @@ export function BillNeighbors({
             // 「詳しく」で題が変わったら作り直す（ふりがなの付いた字を書き換えないように）
             key={billCardKey(next)}
             bill={next}
-            label="次の議案"
+            label={`次の${billNoun(next.bill_number)}`}
             icon={ArrowRight}
           />
         )}
@@ -76,7 +81,7 @@ export function BillNeighbors({
           <NeighborLink
             key={billCardKey(previous)}
             bill={previous}
-            label="前の議案"
+            label={`前の${billNoun(previous.bill_number)}`}
             icon={ArrowLeft}
           />
         )}

@@ -146,7 +146,7 @@ export function YearBar({
         </span>
         <span
           aria-hidden="true"
-          className="w-3/5 max-w-10 rounded-t-sm bg-mirai-mark [print-color-adjust:exact]"
+          className="w-3/5 max-w-10 rounded-t-sm bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
           style={{
             height: `${yearBarHeight(count, max) * (short ? 0.75 : 0.8)}%`,
           }}

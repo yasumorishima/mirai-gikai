@@ -1,28 +1,22 @@
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { parseMarkdown } from "@/lib/markdown";
 import { remountChildren } from "@/lib/markdown/remount-children";
-import type { BillWithContent } from "../../../shared/types";
-import { getResultLabel } from "../../../shared/utils/bill-result-label";
-import { dropShownResult } from "../../../shared/utils/bill-sections";
 import { DifficultyInfoCard } from "./difficulty-info-card";
 
 interface BillContentProps {
-  bill: BillWithContent;
+  /** 説明の本文（ページの別の所に出すものを取り分けたあと） */
+  markdown: string;
   /** 今の詳しさ。変わったら本文を作り直す（中のスイッチは残す） */
   difficulty: DifficultyLevelEnum;
 }
 
-export async function BillContent({ bill, difficulty }: BillContentProps) {
-  const markdownContent = bill.bill_content?.content;
-
-  if (!markdownContent) {
+export async function BillContent({ markdown, difficulty }: BillContentProps) {
+  if (!markdown.trim()) {
     return null;
   }
 
   const content = remountChildren(
-    await parseMarkdown(
-      dropShownResult(markdownContent, bill.status, getResultLabel(bill))
-    ),
+    await parseMarkdown(markdown),
     difficulty,
     DifficultyInfoCard
   );

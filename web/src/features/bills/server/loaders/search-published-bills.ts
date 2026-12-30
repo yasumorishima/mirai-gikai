@@ -16,6 +16,10 @@ import {
   resultFiltersOf,
 } from "../../shared/utils/bill-filters";
 import {
+  BILL_NUMBER_NOTE,
+  billNumberMatcher,
+} from "../../shared/utils/bill-number-query";
+import {
   describeSearch,
   describeSplitSearch,
   findSearchCandidates,
@@ -28,10 +32,12 @@ import {
 } from "../../shared/utils/search-page";
 import {
   bodySearchForms,
+  hasOwnWord,
   rankSearchCandidates,
   searchForms,
   splitSearchTerms,
   toIlikePattern,
+  WATER,
 } from "../../shared/utils/search-query";
 import { shorterWords } from "../../shared/utils/shorter-words";
 import { splitSentence } from "../../shared/utils/split-sentence";
@@ -42,6 +48,7 @@ import {
   findBillIdsWithPublicInterview,
   findPublishedBillCandidatesByBody,
   findPublishedBillCandidatesByTerm,
+  findPublishedBillHeadlines,
   findPublishedBillsByIds,
   findTagsByBillIds,
 } from "../repositories/bill-repository";
@@ -229,24 +236,79 @@ const _getCachedSearchBills = unstable_cache(
     query: string,
     difficultyLevel: DifficultyLevelEnum
   ): Promise<SearchedBills> => {
+    const isNumber = billNumberMatcher(query);
+    if (isNumber) {
+      const [facts, sessions] = await Promise.all([
+        getBillFacts(),
+        getAllCouncilSessions(),
+      ]);
+      const starts = new Map(sessions.map((s) => [s.id, s.start_date]));
+      const bills = await toRankedBillYears(
+        facts.filter((b) =>
+          isNumber(b.bill_number, starts.get(b.council_session_id ?? ""))
+        )
+      );
+      // 番号の合う議案が無ければ、ふつうの言葉として探す
+      if (bills.length > 0) {
+        return {
+          bills: bills.map((b) => ({ ...b, bodyOnly: false })),
+          note: BILL_NUMBER_NOTE,
+          yearNote: null,
+          words: [query],
+          suggestions: [],
+        };
+      }
+    }
+    /** 「水道料金」で、題や短い説明に「下水道料金」としか書かれていない議案 */
+    const sewerOnly = once(async (word: string) => {
+      const ids = (
+        await findPublishedBillCandidatesByTerm(
+          toIlikePattern(`下${word}`),
+          difficultyLevel
+        )
+      ).map((b) => b.id);
+      const [rows, facts] = await Promise.all([
+        findPublishedBillHeadlines(ids, difficultyLevel),
+        getBillFacts(),
+      ]);
+      const names = new Map(facts.map((b) => [b.id, b.name]));
+      return new Set(
+        rows
+          .filter(
+            (b) =>
+              !hasOwnWord([names.get(b.id) ?? "", b.title, b.summary], word)
+          )
+          .map((b) => b.id)
+      );
+    });
+    const withoutSewer = async <T extends { id: string }>(
+      word: string,
+      found: Promise<T[]>
+    ): Promise<T[]> => {
+      if (!WATER.test(word)) return found;
+      const [bills, skip] = await Promise.all([found, sewerOnly(word)]);
+      return bills.filter((b) => !skip.has(b.id));
+    };
     // 分けて探し直すときに、同じ言葉を何度も問い合わせない
     const find = {
-      byTitle: once(async (word: string) =>
-        (
-          await Promise.all(
+      byTitle: once((word: string) =>
+        withoutSewer(
+          word,
+          Promise.all(
             searchForms(word).map((form) =>
               findPublishedBillCandidatesByTerm(
                 toIlikePattern(form),
                 difficultyLevel
               )
             )
-          )
-        ).flat()
+          ).then((found) => found.flat())
+        )
       ),
       // 半角と全角の両方に当たった議案の重なりは、combineSearchTerms が id でまとめる
-      byBody: once(async (word: string) =>
-        (
-          await Promise.all(
+      byBody: once((word: string) =>
+        withoutSewer(
+          word,
+          Promise.all(
             searchForms(word)
               .flatMap(bodySearchForms)
               .map((form) =>
@@ -255,8 +317,8 @@ const _getCachedSearchBills = unstable_cache(
                   difficultyLevel
                 )
               )
-          )
-        ).flat()
+          ).then((found) => found.flat())
+        )
       ),
     };
     const terms = splitSearchTerms(query);
@@ -317,7 +379,7 @@ const _getCachedSearchBills = unstable_cache(
     };
   },
   // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
-  ["search-published-bills-search-forms"],
+  ["search-published-bills-number-year-water"],
   {
     revalidate: 600, // 10分
     tags: [

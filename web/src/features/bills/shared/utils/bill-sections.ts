@@ -41,12 +41,13 @@ export function contentsGist(sections: readonly BillSection[]): string {
 /**
  * 本文の終わりの「結果：可決」を外す。すぐ下の「審議の進み具合」に同じ結果が出ているのに、
  * 「ことばの説明」の続きに見えてしまうため。
- * 「附帯意見を付し可決」など、そこに出ていないことが書いてある行は残す。
+ * 「附帯意見を付し可決」のような原文は、そこに備考（statusNote）として出ているときだけ外す。
  */
 export function dropShownResult(
   markdown: string,
   status: BillStatusEnum,
-  resultLabel: string | null
+  resultLabel: string | null,
+  statusNote: string | null = null
 ): string {
   const shown = resultLabel ?? RESULT_LABELS[status];
   if (!shown) return markdown;
@@ -54,6 +55,7 @@ export function dropShownResult(
   if (!last) return markdown;
   const same =
     last[1] === shown ||
+    last[1] === statusNote ||
     (last[1] === NO_OBJECTION_RESULT && shown === NO_OBJECTION_LABEL);
   return same ? `${markdown.slice(0, last.index)}\n` : markdown;
 }

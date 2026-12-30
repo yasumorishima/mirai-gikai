@@ -16,7 +16,11 @@ export function FactionCells({ cells }: { cells: string }) {
       className="h-auto max-w-full shrink-0 stroke-mirai-mark [print-color-adjust:exact] forced-colors:stroke-[CanvasText]"
       aria-hidden="true"
     >
-      <path d={line} strokeWidth="1.5" className="fill-white" />
+      <path
+        d={line}
+        strokeWidth="1.5"
+        className="fill-white forced-colors:fill-[Canvas]"
+      />
       <path
         d={fill}
         strokeWidth="0"

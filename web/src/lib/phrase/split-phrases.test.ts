@@ -2,6 +2,20 @@ import { describe, expect, it } from "vitest";
 import { splitPhrases } from "./split-phrases";
 
 describe("splitPhrases", () => {
+  it.each([
+    "地域政党よこはま",
+    "横浜の風",
+    "こども園",
+    "万騎が原小学校",
+    "榎が丘小学校",
+    "希望が丘",
+  ])("名前の途中（%s）では分けない", (name) => {
+    const phrases = splitPhrases(`${name}の話`);
+    const word = name.replace("地域政党", "").replace("小学校", "");
+    expect(phrases.some((p) => p.includes(word))).toBe(true);
+    expect(phrases.join("")).toBe(`${name}の話`);
+  });
+
   it("語の途中では分けない", () => {
     const phrases = splitPhrases(
       "このサービスは政党チームみらいが運営しているものではありません"

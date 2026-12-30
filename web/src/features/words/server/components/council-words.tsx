@@ -98,7 +98,9 @@ function KanaIndex() {
                     href={`#${councilWordAnchor(word)}`}
                     className={`flex min-h-11 items-center rounded-full px-4 py-1.5 text-sm font-bold ${PRESS_CLASS}`}
                   >
-                    <span>{word.word}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      {word.word}
+                    </span>
                   </a>
                 </div>
               ))}
@@ -127,7 +129,7 @@ function WordItem({
       <h3 className="font-bold">
         <Phrased text={word} />
         {kana && (
-          <span className="ml-1 inline-block text-sm font-normal text-mirai-text-secondary">
+          <span className="ml-1 inline-block text-sm font-normal text-mirai-text-secondary [overflow-wrap:anywhere]">
             （{kana}）
           </span>
         )}
@@ -142,7 +144,9 @@ function WordItem({
           className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary-accent underline underline-offset-4 print:hidden"
         >
           <Search className="size-4 shrink-0" aria-hidden />
-          <span>「{word}」の議案を探す</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">
+            「{word}」の議案を探す
+          </span>
         </Link>
       )}
     </section>

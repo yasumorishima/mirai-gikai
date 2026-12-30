@@ -58,7 +58,7 @@ export function UpcomingChangesView({
           <Phrased text="市会で決まったことを、始まる日の順に並べています。" />
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          <Phrased text="要約があり、始まる日が分かる議案だけを載せています。" />
+          <Phrased text="始まる日が議案に書いてあるものだけを載せています。日を市があとで決めるもの（市営バスの運賃など）は、入っていません。" />
         </p>
       </div>
 

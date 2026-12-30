@@ -19,6 +19,8 @@ export function SaveBillButton({
 }) {
   const { bills, toggle } = useSavedBills();
   const [failed, setFailed] = useState(false);
+  // 押したあとだけ、読み上げに結果を伝える（ページを開いたときには言わない）
+  const [pressed, setPressed] = useState(false);
   const saved = bills?.some((b) => b.id === bill.id) ?? false;
   const Icon = saved ? BookmarkCheck : Bookmark;
   const label = saved ? "しおりを外す" : "しおりをはさむ";
@@ -27,7 +29,10 @@ export function SaveBillButton({
       <Button
         variant="outline"
         size="sm"
-        onClick={() => setFailed(!toggle(bill))}
+        onClick={() => {
+          setFailed(!toggle(bill));
+          setPressed(true);
+        }}
         className={`gap-1 text-sm ${compact ? "min-h-12 w-full px-1 has-[>svg]:px-1" : "min-h-11"}`}
       >
         <Icon className="size-4" aria-hidden="true" />
@@ -45,6 +50,11 @@ export function SaveBillButton({
       </Button>
       {/* span にすると、ふりがなが中のリンクごと書き換え、外すときにページが落ちる */}
       <div role="status" className="contents print:hidden">
+        {pressed && !failed && (
+          <span key={`done-${saved}`} className="sr-only">
+            {saved ? "しおりをはさみました。" : "しおりを外しました。"}
+          </span>
+        )}
         {failed ? (
           <span key="failed" className="col-span-full text-sm">
             このブラウザでは、しおりを残せませんでした。

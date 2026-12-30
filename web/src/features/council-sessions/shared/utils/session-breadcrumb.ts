@@ -13,7 +13,9 @@ type SessionLike = Pick<CouncilSession, "name" | "slug">;
  */
 export function buildSessionBreadcrumb(
   session: SessionLike | null,
-  page: "session" | "bill"
+  page: "session" | "bill",
+  /** 議案の呼び方（請願のページなら「請願」） */
+  noun = "議案"
 ): BreadcrumbItem[] {
   const items: BreadcrumbItem[] = [{ label: "トップ", href: routes.home() }];
   if (session) {
@@ -27,7 +29,7 @@ export function buildSessionBreadcrumb(
     );
   }
   if (page === "bill") {
-    items.push({ label: "この議案" });
+    items.push({ label: `この${noun}` });
   }
   return items;
 }

@@ -16,9 +16,20 @@ const isInsideNumber = (before: string, after: string) =>
 const isBeforeNumber = (before: string, after: string) =>
   /(?:第|令和|平成|昭和|約|西暦)$/.test(before) && /^[\d０-９]/.test(after);
 
-/** 「全会／一致」のように、1 つの言葉の途中か */
-const isInsideWord = (before: string, after: string) =>
-  before.endsWith("全会") && after.startsWith("一致");
+/**
+ * 途中で分けると別の言葉に見える、または読み上げで切れてしまう言葉（会派・施設・土地の名前など）
+ */
+const WHOLE_WORDS =
+  /全会一致|よこはま|横浜の風|こども園|万騎が原|[\p{Script=Han}\p{Script=Hiragana}]が丘/gu;
+
+/** 分けない言葉の中にあたる、文の頭からの位置 */
+function insideWords(text: string): ReadonlySet<number> {
+  const inside = new Set<number>();
+  for (const { index, 0: word } of text.matchAll(WHOLE_WORDS)) {
+    for (let i = 1; i < word.length; i++) inside.add(index + i);
+  }
+  return inside;
+}
 
 /**
  * 長い文節は、狭い画面で行に入りきらず、終わりの 1 字や「、」だけが次の行に落ちる。
@@ -37,13 +48,17 @@ const splitLong = (phrase: string) =>
 export function splitPhrases(text: string): string[] {
   if (text === "") return [];
   const phrases: string[] = [];
+  const inside = insideWords(text);
+  let at = 0;
   for (const phrase of parser.parse(text)) {
     const last = phrases.at(-1);
+    const start = at;
+    at += phrase.length;
     if (
       last !== undefined &&
       (isInsideNumber(last, phrase) ||
         isBeforeNumber(last, phrase) ||
-        isInsideWord(last, phrase))
+        inside.has(start))
     ) {
       phrases[phrases.length - 1] += phrase;
       continue;

@@ -54,7 +54,7 @@ function ThemeChipList({ chips }: { chips: ThemeChip[] }) {
     // <li> だと、ふりがなが中身を書き換えて Link が効かなくなる
     <div
       role="list"
-      className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] md:grid-cols-[repeat(auto-fill,minmax(6.9rem,1fr))] gap-2"
+      className="grid grid-cols-[repeat(auto-fill,minmax(min(8.5rem,100%),1fr))] md:grid-cols-[repeat(auto-fill,minmax(6.9rem,1fr))] gap-2"
     >
       {chips.map((chip) => (
         <div role="listitem" key={chip.id} className="flex">

@@ -26,7 +26,7 @@ export function PhoneSwitches({
   return (
     <div
       lang="ja"
-      className={`flex items-center gap-x-4 h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5 big-text:h-auto big-text:flex-wrap big-text:gap-x-2 big-text:gap-y-2 big-text:py-2 big-text:*:flex-col big-text:*:gap-0.5 ${className}`}
+      className={`flex flex-wrap items-center gap-x-4 min-h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5 big-text:h-auto big-text:flex-wrap big-text:gap-x-2 big-text:gap-y-2 big-text:py-2 big-text:*:flex-col big-text:*:gap-0.5 ${className}`}
     >
       <RubyToggle compact />
       <DifficultySelector currentLevel={difficultyLevel} />

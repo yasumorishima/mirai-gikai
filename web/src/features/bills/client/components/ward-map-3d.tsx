@@ -104,7 +104,7 @@ function YearButton({
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className={`h-11 px-0 text-base ${pressed ? PRESS_SELECTED_CLASS : ""}`}
+      className={`h-11 min-w-0 px-0 text-base ${pressed ? PRESS_SELECTED_CLASS : ""}`}
     >
       <span>{children}</span>
     </Button>
@@ -434,11 +434,12 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
           </p>
 
           {years.length > 1 && (
-            <fieldset>
+            <fieldset className="min-w-0">
+              {/* min-w-0: fieldset は、既定では中身の幅より縮まない */}
               <legend className="mb-2 text-base font-bold">
                 年をえらぶ（令和）
               </legend>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 gap-2 big-text:grid-cols-3">
                 <YearButton
                   pressed={year === undefined}
                   onClick={() => pickYear(undefined)}
@@ -458,7 +459,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
               </div>
               <Button
                 variant="outline"
-                className="mt-2 h-11 w-full"
+                className="mt-2 h-11 w-full big-text:h-auto big-text:whitespace-normal"
                 onClick={togglePlay}
               >
                 {playing ? <Square aria-hidden /> : <Play aria-hidden />}
@@ -623,7 +624,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={() => turn(TURN_STEP)}>
                 <RotateCw aria-hidden />
                 <span>左へ回す</span>
@@ -633,7 +634,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
                 <span>右へ回す</span>
               </Button>
             </div>
-            <p className="flex items-center gap-2 text-sm">
+            <p className="flex flex-wrap items-center gap-2 text-sm">
               <span>少ない</span>
               <span className="flex" aria-hidden>
                 {Array.from({ length: WARD_LEVELS }, (_, level) => (

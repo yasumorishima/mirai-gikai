@@ -12,12 +12,14 @@ import type { OrdinanceHistoryItem } from "../../../shared/utils/ordinance-histo
 interface BillOrdinanceHistoryProps {
   ordinances: string[];
   items: OrdinanceHistoryItem[];
+  /** 要約の題（議案の id ごと）。正式な名前はどれも同じになるので、中身の分かる題を出す */
+  titles: ReadonlyMap<string, string>;
 }
 
 /** 初めに出す件数（ほかは畳む） */
 const SHOWN = 2;
 
-function Item({ item }: { item: OrdinanceHistoryItem }) {
+function Item({ item, title }: { item: OrdinanceHistoryItem; title: string }) {
   const where = [
     item.sessionName && withWesternYear(item.sessionName),
     item.bill_number,
@@ -28,7 +30,7 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
     <>
       <span className="text-xs text-mirai-text-secondary">{where}</span>
       <span className="font-bold">
-        <Phrased text={item.name} />
+        <Phrased text={title} />
       </span>
       <span className="flex flex-wrap items-center gap-2">
         <BillStatusBadge
@@ -67,7 +69,13 @@ function Item({ item }: { item: OrdinanceHistoryItem }) {
 export function BillOrdinanceHistory({
   ordinances,
   items,
+  titles,
 }: BillOrdinanceHistoryProps) {
+  // 「詳しく」で題が変わったら作り直す（ふりがなの付いた字を書き換えないように）
+  const row = (item: OrdinanceHistoryItem) => {
+    const title = titles.get(item.id) ?? item.name;
+    return <Item key={`${item.id}-${title}`} item={item} title={title} />;
+  };
   // 残りが 1 件だけなら、畳んでも短くならないので出しておく
   const shownCount = items.length === SHOWN + 1 ? items.length : SHOWN;
   const shown = items.slice(0, shownCount);
@@ -86,9 +94,7 @@ export function BillOrdinanceHistory({
         />
       </p>
       <div role="list" className="flex flex-col gap-3">
-        {shown.map((item) => (
-          <Item key={item.id} item={item} />
-        ))}
+        {shown.map(row)}
       </div>
       {folded.length > 0 && (
         <details className="mt-3">
@@ -97,9 +103,7 @@ export function BillOrdinanceHistory({
             <FoldMark />
           </summary>
           <div role="list" className="flex flex-col gap-3">
-            {folded.map((item) => (
-              <Item key={item.id} item={item} />
-            ))}
+            {folded.map(row)}
           </div>
         </details>
       )}

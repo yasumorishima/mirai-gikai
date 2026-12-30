@@ -62,7 +62,7 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
             aria-controls={detailId}
             // 動きを減らす設定の人には、はじめから止めた並びを出すのでボタンは要らない
             // after: で押せる範囲を帯の全体に広げる（流れている字を押しても効くように）
-            className="shrink-0 border-mirai-on-ticker after:absolute after:inset-0 after:content-[''] motion-reduce:hidden"
+            className="shrink-0 big-text:h-auto big-text:shrink big-text:whitespace-normal border-mirai-on-ticker after:absolute after:inset-0 after:content-[''] motion-reduce:hidden"
           >
             {paused ? (
               <Play className="size-4" aria-hidden />
