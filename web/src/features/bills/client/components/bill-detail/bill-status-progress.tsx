@@ -1,5 +1,3 @@
-import { Route } from "lucide-react";
-import { IconLabel } from "@/components/icon-label";
 import Link from "@/components/link";
 import type { NextPlenary } from "@/features/council-sessions/shared/utils/council-schedule";
 import { routes } from "@/lib/routes";
@@ -103,6 +101,7 @@ function ProgressStep({
   );
 }
 
+/** 審議の進み具合の図。見出しと枠は、使う側（議案ページの「どう決まったか」）で付ける */
 export function BillStatusProgress({
   status,
   statusNote,
@@ -133,97 +132,92 @@ export function BillStatusProgress({
   );
 
   return (
-    <>
-      <h2 className="text-[1.375rem] font-bold mb-4">
-        <IconLabel icon={Route}>審議の進み具合</IconLabel>
-      </h2>
-      <div className="bg-white rounded-lg border px-2 py-4 [print-color-adjust:exact] md:p-6">
-        <div className="flex flex-col items-center gap-3">
-          {/* プログレスライン */}
-          {/* 段の名前が並んでいるだけでは、読み上げでどこまで進んだか分からないので、文にして渡す */}
-          <div
-            className="relative w-full max-w-md"
-            role="img"
-            aria-label={miniProgressLabel(
-              ["上程", "委員会", "本会議", statusMessage],
-              currentStep,
-              skipped
-            )}
-          >
-            {/* 背景ライン */}
-            <div className="absolute top-[5.5px] left-0 w-full h-[1px] bg-gray-300" />
+    <div className="px-2 py-4 [print-color-adjust:exact] md:px-6">
+      <div className="flex flex-col items-center gap-3">
+        {/* プログレスライン */}
+        {/* 段の名前が並んでいるだけでは、読み上げでどこまで進んだか分からないので、文にして渡す */}
+        <div
+          className="relative w-full max-w-md"
+          role="img"
+          aria-label={miniProgressLabel(
+            ["上程", "委員会", "本会議", statusMessage],
+            currentStep,
+            skipped
+          )}
+        >
+          {/* 背景ライン */}
+          <div className="absolute top-[5.5px] left-0 w-full h-[1px] bg-gray-300" />
 
-            {/* アクティブライン */}
-            {!isPreparing && currentStep > 0 && (
-              <div
-                className="absolute top-[5px] left-0 h-0.5 bg-mirai-mark forced-colors:bg-[CanvasText] transition-all duration-300"
-                style={{ width: `${Math.min(progressWidth, 100)}%` }}
-              />
-            )}
+          {/* アクティブライン */}
+          {!isPreparing && currentStep > 0 && (
+            <div
+              className="absolute top-[5px] left-0 h-0.5 bg-mirai-mark forced-colors:bg-[CanvasText] transition-all duration-300"
+              style={{ width: `${Math.min(progressWidth, 100)}%` }}
+            />
+          )}
 
-            {/* ステップドット */}
-            <div className="relative flex justify-around">
-              {orderedSteps.map((step, index) => {
-                const stepNumber = index + 1;
-                const isActive = getStepState(stepNumber) === "active";
+          {/* ステップドット */}
+          <div className="relative flex justify-around">
+            {orderedSteps.map((step, index) => {
+              const stepNumber = index + 1;
+              const isActive = getStepState(stepNumber) === "active";
 
-                return (
-                  <ProgressStep
-                    key={stepNumber}
-                    label={
-                      stepNumber === orderedSteps.length
-                        ? lastStepLabel(status, resultLabel, step.label)
-                        : step.label
-                    }
-                    stepNumber={stepNumber}
-                    currentStep={currentStep}
-                    isActive={isActive}
-                    isPreparing={isPreparing}
-                  />
-                );
-              })}
-            </div>
+              return (
+                <ProgressStep
+                  key={stepNumber}
+                  label={
+                    stepNumber === orderedSteps.length
+                      ? lastStepLabel(status, resultLabel, step.label)
+                      : step.label
+                  }
+                  stepNumber={stepNumber}
+                  currentStep={currentStep}
+                  isActive={isActive}
+                  isPreparing={isPreparing}
+                />
+              );
+            })}
           </div>
-
-          {/* ステータス備考 */}
-          {committee && (
-            <p className="w-full text-center text-sm text-mirai-text">
-              <span className="inline-block">審査を任された委員会：</span>
-              <span className="inline-block max-w-full [overflow-wrap:anywhere]">
-                {committee}
-              </span>
-            </p>
-          )}
-          {note && <p className="text-sm text-gray-600 text-center">{note}</p>}
-          {skipped === "committee" && (
-            <p className="text-sm text-gray-600 text-center">
-              {NO_COMMITTEE_NOTE}
-            </p>
-          )}
-
-          {isUndecided(status) && (
-            <div className="flex flex-col items-center gap-1 text-center text-sm text-mirai-text">
-              <p>結果は、市が公表したあとに載せます。</p>
-              {nextPlenary && (
-                // 中の Link が働くように p にしない（ふりがなが p の中身を書き換える）
-                <div className="flex flex-wrap items-center justify-center gap-x-2">
-                  <span>
-                    {nextPlenary.daysLeft === 0
-                      ? "今日は本会議の日です。"
-                      : `次の本会議は${nextPlenary.dateLabel}です。`}
-                  </span>
-                  <Link
-                    href={routes.schedule()}
-                    className="inline-flex min-h-11 items-center font-medium underline underline-offset-2"
-                  >
-                    日程を見る
-                  </Link>
-                </div>
-              )}
-            </div>
-          )}
         </div>
+
+        {/* ステータス備考 */}
+        {committee && (
+          <p className="w-full text-center text-sm text-mirai-text">
+            <span className="inline-block">審査を任された委員会：</span>
+            <span className="inline-block max-w-full [overflow-wrap:anywhere]">
+              {committee}
+            </span>
+          </p>
+        )}
+        {note && <p className="text-sm text-gray-600 text-center">{note}</p>}
+        {skipped === "committee" && (
+          <p className="text-sm text-gray-600 text-center">
+            {NO_COMMITTEE_NOTE}
+          </p>
+        )}
+
+        {isUndecided(status) && (
+          <div className="flex flex-col items-center gap-1 text-center text-sm text-mirai-text">
+            <p>結果は、市が公表したあとに載せます。</p>
+            {nextPlenary && (
+              // 中の Link が働くように p にしない（ふりがなが p の中身を書き換える）
+              <div className="flex flex-wrap items-center justify-center gap-x-2">
+                <span>
+                  {nextPlenary.daysLeft === 0
+                    ? "今日は本会議の日です。"
+                    : `次の本会議は${nextPlenary.dateLabel}です。`}
+                </span>
+                <Link
+                  href={routes.schedule()}
+                  className="inline-flex min-h-11 items-center font-medium underline underline-offset-2"
+                >
+                  日程を見る
+                </Link>
+              </div>
+            )}
+          </div>
+        )}
       </div>
-    </>
+    </div>
   );
 }

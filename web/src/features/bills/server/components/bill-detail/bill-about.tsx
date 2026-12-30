@@ -1,10 +1,10 @@
 import {
   ChevronRight,
   Coins,
-  FileText,
   Hammer,
   MessageSquare,
   Shapes,
+  Tag,
 } from "lucide-react";
 import type { Route } from "next";
 import { IconLabel } from "@/components/icon-label";
@@ -18,7 +18,6 @@ import { routes } from "@/lib/routes";
 import { BillTag } from "../../../client/components/bill-list/bill-tag";
 import type { BillWithContent } from "../../../shared/types";
 import { findSearchKind, kindOfBill } from "../../../shared/utils/search-kinds";
-import { getBillImage } from "../../../shared/utils/theme-photo";
 
 const BUDGET_PLACE_LABEL = {
   spending: "予算",
@@ -29,7 +28,7 @@ const BUDGET_PLACE_LABEL = {
 
 /**
  * 議案の正式な名前・テーマ・種類と、図や一覧への行き先。
- * 説明を先に読めるように、本文と「審議の進み具合」の下に置く
+ * 「もっと知る」の箱の、いちばん上の行
  */
 export function BillAbout({
   bill,
@@ -41,13 +40,14 @@ export function BillAbout({
   const budgetPlace = getBudgetPlace(bill.id);
   const contract = getContractOfBill(bill.id);
   const kind = findSearchKind(kindOfBill(bill) ?? undefined);
-  const image = getBillImage(bill);
   return (
-    <section>
-      <h2 className="mb-4 text-[1.375rem] font-bold">
-        <IconLabel icon={FileText}>正式な名前とテーマ</IconLabel>
-      </h2>
-      <div className="flex flex-col gap-3 rounded-lg border border-mirai-panel bg-white px-4 py-5 md:p-6">
+    <section className="p-4">
+      <h3 className="mb-1 text-lg font-bold">
+        <IconLabel icon={Tag}>
+          <Phrased text="正式な名前とテーマ" />
+        </IconLabel>
+      </h3>
+      <div className="flex flex-col gap-3">
         <p className="text-base">
           <Phrased text={bill.name} />
         </p>
@@ -108,22 +108,6 @@ export function BillAbout({
               件のご意見
             </span>
           </Link>
-        )}
-        {(image?.kindImage || image?.themePhoto) && (
-          // 中の Link が働くように p にしない（ふりがなが p の中身を書き換える）
-          <div className="text-xs text-muted-foreground print:hidden">
-            <span>
-              {image.kindImage
-                ? `上の小さな絵は、「${image.kindImage.label}」の議案を表す絵です。`
-                : `上の小さな絵は、議案の内容とは関係のない、テーマ「${image.themePhoto?.theme}」のイメージの絵です。`}
-            </span>
-            <Link
-              href={routes.photoCredits() as Route}
-              className="underline underline-offset-2"
-            >
-              議案の絵について
-            </Link>
-          </div>
         )}
       </div>
     </section>

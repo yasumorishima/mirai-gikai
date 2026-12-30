@@ -62,11 +62,11 @@ export function ContractNow({
       aria-labelledby="contract-now"
       className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
     >
-      <h2 id="contract-now" className="text-lg font-bold">
+      <h3 id="contract-now" className="text-lg font-bold">
         <IconLabel icon={FilePenLine}>
           <Phrased text={`${which}の、いまの金額と期限`} />
         </IconLabel>
-      </h2>
+      </h3>
       <dl className="flex flex-col gap-3">
         {rows.map(({ label, before, after }) => (
           <div key={label} className="flex flex-col gap-0.5">

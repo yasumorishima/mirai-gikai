@@ -1,5 +1,6 @@
+import { Shapes } from "lucide-react";
 import type { Route } from "next";
-import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
+import { FoldCard } from "@/components/fold-card";
 import Link from "@/components/link";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -24,20 +25,16 @@ export function BillThemeNeighbors({
 }) {
   const label = splitThemeLabel(theme.label).text;
   return (
-    <details
+    <FoldCard
       id={THEME_NEIGHBORS_ID}
-      className="rounded-2xl border border-mirai-panel bg-white print:hidden"
+      icon={Shapes}
+      heading="同じテーマの議案"
+      gist={`「${label}」の、時期の近い${bills.length}件`}
+      level={3}
+      size="lg"
+      className="print:hidden"
     >
-      <summary className={FOLD_SUMMARY_GIST_CLASS}>
-        <h2 className="text-[1.375rem] font-bold">同じテーマの議案</h2>
-        <span className="row-span-2">
-          <FoldMark />
-        </span>
-        <span className="text-sm text-mirai-text">
-          <Phrased text={`「${label}」の、時期の近い${bills.length}件`} />
-        </span>
-      </summary>
-      <div className="px-4 pb-2">
+      <div>
         {/* 中の Link が働くように li にしない（ふりがなが li の中身を書き換える） */}
         <div role="list" className="flex flex-col gap-3">
           {bills.map((bill) => (
@@ -69,6 +66,6 @@ export function BillThemeNeighbors({
           <Phrased text={`「${label}」の議案をすべて見る`} />
         </Link>
       </div>
-    </details>
+    </FoldCard>
   );
 }

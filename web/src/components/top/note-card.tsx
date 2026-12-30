@@ -6,6 +6,7 @@ import { IconLabel } from "@/components/icon-label";
 import Link from "@/components/link";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
+import { crawlRel } from "@/lib/seo/crawl-rules";
 
 /** このサイトについての説明の、1 つのまとまり（見出し・文・小さなリンク） */
 export function NoteCard({
@@ -53,7 +54,7 @@ export function NoteLink({
     "inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary-accent underline underline-offset-4";
   if (href.startsWith("/")) {
     return (
-      <Link href={href as Route} className={className}>
+      <Link href={href as Route} rel={crawlRel(href)} className={className}>
         <span>{children}</span>
       </Link>
     );

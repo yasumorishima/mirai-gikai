@@ -2,7 +2,7 @@ import { Fragment } from "react";
 
 /**
  * 議案カードの「反対した会派：…」などの一行（全会一致・賛否が無ければ何も出さない）。
- * 会派ごとの詳しい賛否は議案ページの「会派の賛否」にある
+ * 会派ごとの詳しい賛否は議案ページの「どう決まったか」にある
  */
 export function OppositionNote({ note }: { note?: string | null }) {
   if (!note) return null;
