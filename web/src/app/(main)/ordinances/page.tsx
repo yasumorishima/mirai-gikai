@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { normalizeSearchQuery } from "@/features/bills/shared/utils/search-query";
 import {
@@ -59,21 +58,16 @@ export async function generateMetadata({
 export default async function Page({ searchParams }: Props) {
   const ordinance = await readOrdinance(searchParams);
   const { tag, action, q } = await searchParams;
-  return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      {ordinance ? (
-        <OrdinanceTimeline
-          ordinance={ordinance}
-          years={yearsOf(await getOrdinances())}
-        />
-      ) : (
-        <OrdinanceList
-          tag={first(tag)}
-          action={pickOrdinanceAction(first(action))}
-          query={normalizeSearchQuery(first(q)) ?? ""}
-        />
-      )}
-    </Container>
+  return ordinance ? (
+    <OrdinanceTimeline
+      ordinance={ordinance}
+      years={yearsOf(await getOrdinances())}
+    />
+  ) : (
+    <OrdinanceList
+      tag={first(tag)}
+      action={pickOrdinanceAction(first(action))}
+      query={normalizeSearchQuery(first(q)) ?? ""}
+    />
   );
 }

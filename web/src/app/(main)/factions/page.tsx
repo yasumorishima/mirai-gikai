@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { FactionVotes } from "@/features/factions/server/components/faction-votes";
@@ -41,10 +40,5 @@ export default async function Page({ searchParams }: Props) {
   const { sessions, asked } = await readSession(searchParams);
   const session = asked ?? sessions[0];
   if (!session) notFound();
-  return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <FactionVotes session={session} sessions={sessions} />
-    </Container>
-  );
+  return <FactionVotes session={session} sessions={sessions} />;
 }

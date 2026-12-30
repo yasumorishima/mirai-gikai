@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { CouncilWords } from "@/features/words/server/components/council-words";
 import { routes } from "@/lib/routes";
@@ -12,10 +11,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function WordsPage() {
-  return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <CouncilWords />
-    </Container>
-  );
+  return <CouncilWords />;
 }

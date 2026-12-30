@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getBillsByCouncilSession } from "@/features/bills/server/loaders/get-bills-by-council-session";
 import { getComingSoonBillsBySession } from "@/features/bills/server/loaders/get-coming-soon-bills-by-session";
@@ -52,16 +51,13 @@ export default async function SessionBillsPage({ params }: Props) {
     ]);
 
   return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <CouncilSessionBillList
-        session={session}
-        allSessions={allSessions}
-        bills={bills}
-        comingSoonBills={comingSoonBills}
-        totalBillCount={totalBillCount}
-        tagOrder={themeChips.map((chip) => chip.id)}
-      />
-    </Container>
+    <CouncilSessionBillList
+      session={session}
+      allSessions={allSessions}
+      bills={bills}
+      comingSoonBills={comingSoonBills}
+      totalBillCount={totalBillCount}
+      tagOrder={themeChips.map((chip) => chip.id)}
+    />
   );
 }

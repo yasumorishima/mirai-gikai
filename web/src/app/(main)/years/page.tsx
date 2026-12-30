@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { eraYear } from "@/features/bills/shared/utils/ward-years";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
@@ -33,10 +32,5 @@ export async function generateMetadata({
 }
 
 export default async function Page({ searchParams }: Props) {
-  return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <YearCouncil year={await readYear(searchParams)} />
-    </Container>
-  );
+  return <YearCouncil year={await readYear(searchParams)} />;
 }

@@ -54,7 +54,10 @@ export function RailFold({
       className="rail-fold rounded-2xl border border-mirai-panel bg-white"
     >
       <summary ref={summaryRef} className={FOLD_SUMMARY_GIST_CLASS}>
-        <h2 id={headingId} className="text-base font-bold text-black">
+        <h2
+          id={headingId}
+          className="text-lg font-bold text-black wide:text-base"
+        >
           {heading}
         </h2>
         <span className="rail-fold-narrow row-span-2">

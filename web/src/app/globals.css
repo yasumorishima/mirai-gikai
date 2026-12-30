@@ -917,6 +917,23 @@ details[open] > summary .fold-mark-arrow {
   border-bottom-right-radius: 1rem;
 }
 
+/* 「ほかの回を見る」（side-rail.tsx）は、狭い画面では箱の行、広い画面では本文の横の箱になる */
+.joined-folds > :has(> [data-side-rail]) > [data-side-rail] > * {
+  border-width: 0;
+  border-radius: 0;
+  background: transparent;
+}
+@media screen and (width >= 1240px) and (width >= 77.5em) {
+  .joined-folds > :has(> [data-side-rail]) {
+    border-top-width: 0;
+  }
+  .joined-folds > :has(> [data-side-rail]) > [data-side-rail] > * {
+    border-width: 1px;
+    border-radius: 1rem;
+    background: var(--color-white);
+  }
+}
+
 /* 線で区切った畳んだ欄を開いたとき、中の最後のボタンが次の線に付かないように */
 .lined-folds details[open] {
   padding-bottom: 1rem;

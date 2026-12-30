@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getWards } from "@/features/bills/server/loaders/get-bill-wards";
 import { findWard } from "@/features/bills/shared/utils/bill-wards";
@@ -47,14 +46,11 @@ export async function generateMetadata({
 export default async function Page({ searchParams }: Props) {
   const today = todayInJapan();
   return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <CityFacilities
-        facilities={getFacilities(today)}
-        today={today}
-        wards={getWards()}
-        {...(await readParams(searchParams))}
-      />
-    </Container>
+    <CityFacilities
+      facilities={getFacilities(today)}
+      today={today}
+      wards={getWards()}
+      {...(await readParams(searchParams))}
+    />
   );
 }

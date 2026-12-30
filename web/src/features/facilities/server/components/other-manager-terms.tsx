@@ -1,4 +1,6 @@
+import { Repeat } from "lucide-react";
 import type { Route } from "next";
+import { FoldCard } from "@/components/fold-card";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
@@ -11,13 +13,14 @@ import type { OtherTerm } from "../../shared/utils/manager-terms";
 export function OtherManagerTerms({ terms }: { terms: readonly OtherTerm[] }) {
   if (terms.length === 0) return null;
   return (
-    <section
-      aria-labelledby="other-terms"
-      className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
+    <FoldCard
+      id="other-terms"
+      icon={Repeat}
+      heading="同じ施設の、ほかの期間の議案"
+      gist={`前やあとにまかせる相手・${terms.length}件`}
+      level={3}
+      size="lg"
     >
-      <h3 id="other-terms" className="text-lg font-bold">
-        <Phrased text="同じ施設の、ほかの期間の議案" />
-      </h3>
       <div role="list" className="flex flex-col gap-2">
         {terms.map((term) => (
           <div role="listitem" key={`${term.billId}-${term.facility}`}>
@@ -43,6 +46,6 @@ export function OtherManagerTerms({ terms }: { terms: readonly OtherTerm[] }) {
           </div>
         ))}
       </div>
-    </section>
+    </FoldCard>
   );
 }

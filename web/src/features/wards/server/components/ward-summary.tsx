@@ -12,14 +12,14 @@ import type { ReactNode } from "react";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
-import { siteConfig } from "@/config/site.config";
-import { PageShareButton } from "@/features/bills/client/components/share/page-share-button";
 import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
 import { ResultThemesNav } from "@/features/bills/server/components/result-themes-nav";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { YearBar } from "@/features/bills/server/components/year-bars-nav";
 import {
   getAllBillWards,
@@ -50,7 +50,6 @@ import {
   getWorksInWard,
 } from "@/features/works/server/loaders/get-works";
 import { splitWorks } from "@/features/works/shared/utils/works-view";
-import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
@@ -73,34 +72,48 @@ const VIEW_BOX = outlineViewBox(SHAPES);
 export async function WardSummary({ ward }: { ward?: string }) {
   return (
     // 区が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={ward ?? "none"} className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">
-          {ward ? `${ward}のまとめ` : "区のまとめ"}
-        </h1>
-        <p className="leading-relaxed">
-          <Phrased
-            text={
-              ward
-                ? `市会に出された議案と、市会で決めた施設の運営の相手や大きな工事のうち、${ward}に場所があるものです。`
-                : "区を選ぶと、その区の議案、市の施設、市の工事をまとめて見られます。"
-            }
-          />
-        </p>
+    <PageBody
+      key={ward ?? "none"}
+      end={
+        <PageShare
+          message={
+            ward
+              ? `${ward}のまとめ（議案・市の施設・工事）`
+              : "区のまとめ（議案・市の施設・工事）"
+          }
+          path={routes.wards(ward)}
+        />
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">
+            {ward ? `${ward}のまとめ` : "区のまとめ"}
+          </h1>
+          <p className="leading-relaxed">
+            <Phrased
+              text={
+                ward
+                  ? `市会に出された議案と、市会で決めた施設の運営の相手や大きな工事のうち、${ward}に場所があるものです。`
+                  : "区を選ぶと、その区の議案、市の施設、市の工事をまとめて見られます。"
+              }
+            />
+          </p>
+        </div>
+        {ward ? (
+          <>
+            <WardContents ward={ward} />
+            <WardPicker ward={ward} />
+          </>
+        ) : (
+          <>
+            <WardPicker />
+            <WardMap3d chips={getWardChips()} years={await getWardYears()} />
+          </>
+        )}
       </div>
-      {ward ? (
-        <>
-          <WardContents ward={ward} />
-          <WardPicker ward={ward} />
-        </>
-      ) : (
-        <>
-          <WardPicker />
-          <WardMap3d chips={getWardChips()} years={await getWardYears()} />
-        </>
-      )}
-    </div>
+    </PageBody>
   );
 }
 
@@ -317,11 +330,6 @@ async function WardContents({ ward }: { ward: string }) {
           期限が過ぎた工事も見る
         </MoreLink>
       </Section>
-
-      <PageShareButton
-        shareMessage={`${ward}のまとめ（議案・市の施設・工事）｜${siteConfig.siteName}`}
-        shareUrl={new URL(routes.wards(ward), env.webUrl).toString()}
-      />
     </>
   );
 }

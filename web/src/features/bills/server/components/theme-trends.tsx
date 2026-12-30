@@ -1,6 +1,8 @@
 import { ChevronRight, Pointer } from "lucide-react";
 import type { Route } from "next";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -34,33 +36,42 @@ export async function ThemeTrends() {
     Number(todayInJapan().slice(0, 4))
   );
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">テーマの移り変わり</h1>
-        <p className="leading-relaxed">
-          <Phrased text="テーマごとに、議案の数を年で並べました。どの棒も同じ物差しなので、テーマどうしでも見くらべられます。" />
-        </p>
-        <p className="flex items-center gap-2 rounded-2xl border border-mirai-panel bg-white px-4 py-3 text-base font-bold print:hidden">
-          <Pointer
-            className="size-5 shrink-0 text-primary-accent"
-            aria-hidden="true"
-          />
-          <span>
-            <Phrased text="年を押すと、その年の議案を見られます" />
-          </span>
-        </p>
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {trends.map((trend) => (
-          <ThemeTrendCard key={trend.id} trend={trend} max={max} />
-        ))}
-      </div>
-      <p className="text-sm leading-relaxed text-mirai-text">
-        <Phrased
-          text={`${note}1つの議案に、テーマが2つ以上付いていることがあります。テーマは、このサイトで付けたものです。`}
+    <PageBody
+      end={
+        <PageShare
+          message="テーマの移り変わり（議案の数）"
+          path={routes.themes()}
         />
-      </p>
-    </div>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">テーマの移り変わり</h1>
+          <p className="leading-relaxed">
+            <Phrased text="テーマごとに、議案の数を年で並べました。どの棒も同じ物差しなので、テーマどうしでも見くらべられます。" />
+          </p>
+          <p className="flex items-center gap-2 rounded-2xl border border-mirai-panel bg-white px-4 py-3 text-base font-bold print:hidden">
+            <Pointer
+              className="size-5 shrink-0 text-primary-accent"
+              aria-hidden="true"
+            />
+            <span>
+              <Phrased text="年を押すと、その年の議案を見られます" />
+            </span>
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {trends.map((trend) => (
+            <ThemeTrendCard key={trend.id} trend={trend} max={max} />
+          ))}
+        </div>
+        <p className="text-sm leading-relaxed text-mirai-text">
+          <Phrased
+            text={`${note}1つの議案に、テーマが2つ以上付いていることがあります。テーマは、このサイトで付けたものです。`}
+          />
+        </p>
+      </div>
+    </PageBody>
   );
 }
 

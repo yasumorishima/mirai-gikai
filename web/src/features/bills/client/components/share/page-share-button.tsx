@@ -24,7 +24,7 @@ export function PageShareButton({
       <Button
         variant="default"
         onClick={() => setIsOpen(true)}
-        className={`h-auto whitespace-normal rounded-full py-3 text-center text-base font-bold print:hidden ${compact ? "min-h-12 w-full px-2" : "px-6"}`}
+        className={`h-auto whitespace-normal rounded-full text-center text-base font-bold print:hidden ${compact ? "min-h-12 w-full px-2 py-2.5" : "px-6 py-3"}`}
       >
         <Share className="size-6 shrink-0" aria-hidden="true" />
         <span>

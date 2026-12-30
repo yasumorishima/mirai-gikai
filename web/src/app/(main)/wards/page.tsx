@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getWards } from "@/features/bills/server/loaders/get-bill-wards";
 import { findWard } from "@/features/bills/shared/utils/bill-wards";
@@ -29,10 +28,5 @@ export async function generateMetadata({
 }
 
 export default async function Page({ searchParams }: Props) {
-  return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <WardSummary ward={await readWard(searchParams)} />
-    </Container>
-  );
+  return <WardSummary ward={await readWard(searchParams)} />;
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { ThemeTrends } from "@/features/bills/server/components/theme-trends";
 import { routes } from "@/lib/routes";
@@ -15,10 +14,5 @@ export const metadata: Metadata = pageMetadata({
 export const dynamic = "force-dynamic";
 
 export default function Page() {
-  return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <ThemeTrends />
-    </Container>
-  );
+  return <ThemeTrends />;
 }

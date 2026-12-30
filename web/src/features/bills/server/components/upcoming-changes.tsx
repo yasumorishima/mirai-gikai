@@ -1,5 +1,6 @@
 import { ChevronRight, History } from "lucide-react";
 import type { Route } from "next";
+import { FoldGroup } from "@/components/fold-group";
 import {
   FOLD_SUMMARY_CLASS,
   FOLD_SUMMARY_GIST_CLASS,
@@ -8,6 +9,7 @@ import {
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -21,6 +23,7 @@ import {
   type UpcomingChangeMonth,
 } from "../../shared/utils/upcoming-changes";
 import { getChanges } from "../loaders/get-changes";
+import { PageShare } from "./share/page-share";
 import {
   UPCOMING_CALENDAR_ID,
   UpcomingCalendar,
@@ -50,63 +53,72 @@ export function UpcomingChangesView({
   today: string;
 }) {
   return (
-    <div className="flex flex-col gap-8">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">これから変わること</h1>
-        <p className="leading-relaxed">
-          <Phrased text="市会で決まったことを、始まる日の順に並べています。" />
-        </p>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          <Phrased text="始まる日が議案に書いてあるものだけを載せています。日を市があとで決めるもの（市営バスの運賃など）は、入っていません。" />
-        </p>
-      </div>
-
-      {months.length > 0 && (
-        <UpcomingCalendar years={buildUpcomingCalendar(months, today)} />
-      )}
-
-      {/* 下の一覧は長いので、その前に置く */}
-      {recent.length > 0 && <RecentChanges months={recent} />}
-
-      {months.length === 0 ? (
-        <p className="rounded-2xl border border-mirai-panel bg-white p-4">
-          今は、これから始まる予定の議案はありません。
-        </p>
-      ) : (
+    <PageBody
+      end={
+        <PageShare
+          message="これから変わること"
+          path={routes.upcomingChanges()}
+        />
+      }
+    >
+      <div className="flex flex-col gap-8">
+        <FoldMemory />
         <div className="flex flex-col gap-3">
-          {/* いちばん近い月だけ開いておく。ほかの月は、図の月を押しても開く */}
-          {months.map((month, i) => (
-            <details
-              key={month.key}
-              id={upcomingMonthId(month.key)}
-              open={i === 0}
-              className="rounded-2xl border border-mirai-panel bg-white"
-            >
-              <summary className={FOLD_SUMMARY_GIST_CLASS}>
-                <h2 className="text-lg font-bold">
-                  <Phrased text={month.label} />
-                </h2>
-                <span className="row-span-2">
-                  <FoldMark />
-                </span>
-                <span className="text-sm text-mirai-text">
-                  <Phrased text={describeMonth(month)} />
-                </span>
-              </summary>
-              <div className="flex flex-col gap-4 px-3 pb-4">
-                <ChangeDays days={month.days} />
-              </div>
-            </details>
-          ))}
+          <h1 className="text-2xl font-bold">これから変わること</h1>
+          <p className="leading-relaxed">
+            <Phrased text="市会で決まったことを、始まる日の順に並べています。" />
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            <Phrased text="始まる日が議案に書いてあるものだけを載せています。日を市があとで決めるもの（市営バスの運賃など）は、入っていません。" />
+          </p>
         </div>
-      )}
-      {months.length > 1 && (
-        <JumpBackLink targetId={UPCOMING_CALENDAR_ID}>
-          月の図へ戻る
-        </JumpBackLink>
-      )}
-    </div>
+
+        {months.length > 0 && (
+          <UpcomingCalendar years={buildUpcomingCalendar(months, today)} />
+        )}
+
+        {/* 下の一覧は長いので、その前に置く */}
+        {recent.length > 0 && <RecentChanges months={recent} />}
+
+        {months.length === 0 ? (
+          <p className="rounded-2xl border border-mirai-panel bg-white p-4">
+            今は、これから始まる予定の議案はありません。
+          </p>
+        ) : (
+          <FoldGroup>
+            {/* いちばん近い月だけ開いておく。ほかの月は、図の月を押しても開く */}
+            {months.map((month, i) => (
+              <details
+                key={month.key}
+                id={upcomingMonthId(month.key)}
+                open={i === 0}
+                className="rounded-2xl border border-mirai-panel bg-white"
+              >
+                <summary className={FOLD_SUMMARY_GIST_CLASS}>
+                  <h2 className="text-lg font-bold">
+                    <Phrased text={month.label} />
+                  </h2>
+                  <span className="row-span-2">
+                    <FoldMark />
+                  </span>
+                  <span className="text-sm text-mirai-text">
+                    <Phrased text={describeMonth(month)} />
+                  </span>
+                </summary>
+                <div className="flex flex-col gap-4 px-3 pb-4">
+                  <ChangeDays days={month.days} />
+                </div>
+              </details>
+            ))}
+          </FoldGroup>
+        )}
+        {months.length > 1 && (
+          <JumpBackLink targetId={UPCOMING_CALENDAR_ID}>
+            月の図へ戻る
+          </JumpBackLink>
+        )}
+      </div>
+    </PageBody>
   );
 }
 
