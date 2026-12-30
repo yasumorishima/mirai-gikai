@@ -113,12 +113,19 @@ export function CityFacilities({
       key={`${kind}:${ward}:${query}`}
       end={
         <>
-          <PageShare
-            message={`${ward ? `${ward}の施設` : kind ? facilityKindLabel(kind) : "市の施設"}をまかせる相手`}
-            path={
-              ward ? routes.facilitiesOfWard(ward) : routes.facilities(kind)
-            }
-          />
+          {/* 言葉で探して何も無いときは、人に送る物が無い */}
+          {(!query || shown.length > 0) && (
+            <PageShare
+              message={`${query ? `「${query}」の施設` : ward ? `${ward}の施設` : kind ? facilityKindLabel(kind) : "市の施設"}をまかせる相手`}
+              path={
+                query
+                  ? routes.facilitiesByWord(query)
+                  : ward
+                    ? routes.facilitiesOfWard(ward)
+                    : routes.facilities(kind)
+              }
+            />
+          )}
           <FoldCard
             id="facilities-notes"
             heading="この一覧の作り方"

@@ -4,7 +4,7 @@ import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { FilterLink } from "../../client/components/filter-link";
-import { ThemeLabel } from "../../client/components/theme-chip-nav";
+import { ThemeLabel } from "../../client/components/theme-chip-list";
 import {
   activeConditions,
   type BillFilters,
@@ -21,7 +21,7 @@ import {
   partialYearNote,
   type YearCount,
 } from "../../shared/utils/year-counts";
-import { hasYearChoice, thisYear, YearBars } from "./year-bars-nav";
+import { hasYearChoice, thisYear, YearBars } from "./year-bars";
 
 /** 大見出しの横の件数の文字（条件を変えたあと、キーボードの位置を移す） */
 export const COUNT_ID = "bill-filters-count";
@@ -100,7 +100,7 @@ export function BillFilterPanel({
       )}
 
       {/* ボタンを 1〜2 段に並べる。開いた物は、ボタンの並びの下に横いっぱいに広げる（.chip-fold） */}
-      <div className="flex flex-wrap items-start gap-2">
+      <div className="flex flex-wrap items-start gap-1 md:gap-2">
         {(hasYearChoice(years) || filters.year !== undefined) && (
           <FacetFold heading="年" selected={filters.year !== undefined}>
             <YearBars
@@ -186,7 +186,7 @@ function FacetFold({
   return (
     <details name="bill-filter" className="chip-fold">
       <summary
-        className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-full px-4 py-1.5 text-sm font-bold [&::-webkit-details-marker]:hidden ${
+        className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-0.5 rounded-full px-2.5 py-1.5 text-sm font-bold md:gap-1 md:px-4 [&::-webkit-details-marker]:hidden ${
           selected ? PRESS_SELECTED_CLASS : PRESS_CLASS
         }`}
       >

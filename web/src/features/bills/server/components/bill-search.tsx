@@ -1,6 +1,7 @@
 import { MapPin, Search } from "lucide-react";
 import Image from "next/image";
 import { Suspense } from "react";
+import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import Link from "@/components/link";
@@ -19,23 +20,13 @@ import { BILL_FILTERS_ANCHOR, routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
 import { BillSearchForm } from "../../client/components/bill-search-form";
 import { FilterFocus } from "../../client/components/filter-link";
-import { KindChipNav } from "../../client/components/kind-chip-nav";
 import { SearchInDetailButton } from "../../client/components/search-in-detail-button";
 import { SearchPageNav } from "../../client/components/search-page-nav";
-import { ThemeChipNav } from "../../client/components/theme-chip-nav";
-import { WardChipNav } from "../../client/components/ward-chip-nav";
-import { WardMap3d } from "../../client/components/ward-map-3d";
 import { countFilters, filterHeading } from "../../shared/utils/bill-filters";
 import { formatWardPlace } from "../../shared/utils/bill-wards";
 import { findSearchKind } from "../../shared/utils/search-kinds";
 import { eraYear } from "../../shared/utils/ward-years";
-import { getKindChips } from "../loaders/get-bill-kinds";
-import {
-  getAllBillWards,
-  getWardChips,
-  getWards,
-} from "../loaders/get-bill-wards";
-import { getWardYears } from "../loaders/get-ward-years";
+import { getAllBillWards, getWards } from "../loaders/get-bill-wards";
 import type { readBillFilters } from "../loaders/read-bill-filters";
 import {
   type BillSearchResult,
@@ -45,9 +36,9 @@ import {
   getBillFacets,
 } from "../loaders/search-published-bills";
 import { BillFilterPanel, COUNT_ID } from "./bill-filter-panel";
+import { FindFolds } from "./find-folds";
 import { OtherPageHits } from "./other-page-hits";
 import { SearchResultList } from "./search-result-list";
-import { YearSearchNav } from "./year-bars-nav";
 
 type Read = Awaited<ReturnType<typeof readBillFilters>>;
 
@@ -72,34 +63,18 @@ export async function BillSearch({ read, page }: { read: Read; page: number }) {
   );
 }
 
-/** 年・テーマ・区・種類から探し始めるボタン（どれも畳んでおく） */
-async function SearchNavs({ themes }: Pick<Read, "themes">) {
-  const [{ years }, kinds] = await Promise.all([
-    getBillFacets({}),
-    getKindChips(),
-  ]);
-  return (
-    <div className="lined-folds flex flex-col divide-y divide-mirai-border border-y border-mirai-border">
-      <ThemeChipNav chips={themes} />
-      <YearSearchNav years={years} />
-      <WardChipNav chips={getWardChips()} />
-      <KindChipNav chips={kinds} />
-    </div>
-  );
-}
-
 const SEARCH_BOX_CLASS =
-  "flex flex-col gap-5 rounded-2xl border border-mirai-panel bg-white p-4";
+  "flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4";
 
-async function SearchStart({ themes }: Pick<Read, "themes">) {
+function SearchStart({ themes }: Pick<Read, "themes">) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
+      <FoldMemory />
       <Title>議案を探す</Title>
       <div className={SEARCH_BOX_CLASS}>
         <WordSearch />
-        <SearchNavs themes={themes} />
+        <FindFolds themes={themes} wide />
       </div>
-      <WardMap3d chips={getWardChips()} years={await getWardYears()} />
     </div>
   );
 }
@@ -151,8 +126,9 @@ async function SearchResults({ read, page }: { read: Read; page: number }) {
       {single && result.total === 0 ? (
         // 1 つの条件で 1 件も無いときは、次の探し方を出す（しぼる物が無い）
         <div className={SEARCH_BOX_CLASS}>
+          <FoldMemory />
           <WordSearch filters={filters} />
-          <SearchNavs themes={themes} />
+          <FindFolds themes={themes} wide />
         </div>
       ) : (
         <WordSearch filters={filters} compact />

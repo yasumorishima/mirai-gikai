@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
+import { PageBody } from "@/components/layouts/page-body";
 import { siteConfig } from "@/config/site.config";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { CouncilGuide } from "@/features/council-sessions/server/components/council-guide";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -13,9 +14,15 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Page() {
   return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
+    <PageBody
+      end={
+        <PageShare
+          message="横浜市会で、議案が決まるまで"
+          path={routes.guide()}
+        />
+      }
+    >
       <CouncilGuide />
-    </Container>
+    </PageBody>
   );
 }

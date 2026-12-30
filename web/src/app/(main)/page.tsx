@@ -17,7 +17,6 @@ import type { BillWithContent } from "@/features/bills/shared/types";
 import { summaryProgressLine } from "@/features/bills/shared/utils/summary-progress";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
-import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { getUpcomingSessions } from "@/features/council-sessions/server/loaders/get-council-schedule";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import {
@@ -76,19 +75,13 @@ export default async function Home() {
 
   const today = todayInJapan();
   // ゆくゆくタグ機能がマージされたらBFFに統合する
-  const [
-    currentSession,
-    currentDifficulty,
-    summaryProgress,
-    allSessions,
-    upcomingSessions,
-  ] = await Promise.all([
-    getCurrentCouncilSession(today),
-    getDifficultyLevel(),
-    getSummaryProgress(),
-    getAllCouncilSessions(),
-    getUpcomingSessions(),
-  ]);
+  const [currentSession, currentDifficulty, summaryProgress, upcomingSessions] =
+    await Promise.all([
+      getCurrentCouncilSession(today),
+      getDifficultyLevel(),
+      getSummaryProgress(),
+      getUpcomingSessions(),
+    ]);
   const schedule = buildScheduleView(upcomingSessions, today);
 
   const featuredBillIds = new Set(featuredBills.map((b) => b.id));
@@ -157,7 +150,7 @@ export default async function Home() {
               featuredBillIds={featuredBillIds}
             />
           )}
-          <HomeSearch themes={themeChips} sessions={allSessions} />
+          <HomeSearch themes={themeChips} />
         </div>
       </Container>
 

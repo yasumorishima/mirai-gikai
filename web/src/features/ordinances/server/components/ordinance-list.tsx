@@ -86,16 +86,21 @@ export async function OrdinanceList({
       key={`${act?.id}:${theme?.id}:${query}:${level}`}
       end={
         <>
-          <PageShare
-            message="条例がいつ変わったかの一覧"
-            path={
-              act
-                ? routes.ordinancesByAction(act.id)
-                : theme
-                  ? routes.ordinancesByTag(theme.id)
-                  : routes.ordinances()
-            }
-          />
+          {/* 言葉で探して何も無いときは、人に送る物が無い */}
+          {(!query || shown.length > 0) && (
+            <PageShare
+              message={`${what === "すべての条例" ? "条例" : what}がいつ変わったかの一覧`}
+              path={
+                query
+                  ? routes.ordinancesByWord(query)
+                  : act
+                    ? routes.ordinancesByAction(act.id)
+                    : theme
+                      ? routes.ordinancesByTag(theme.id)
+                      : routes.ordinances()
+              }
+            />
+          )}
           <FoldCard
             id="ordinances-notes"
             heading="この一覧の作り方"

@@ -9,13 +9,16 @@ import { getCompactBillTitle } from "../../shared/utils/compact-bill-title";
 export function PhrasedCompactBillCard({
   bill,
   place,
+  className,
 }: {
   bill: BillWithContent;
   place?: string;
+  className?: string;
 }) {
   return (
     <CompactBillCard
       bill={bill}
+      className={className}
       place={place ? <Phrased text={place} /> : undefined}
       title={<Phrased text={getCompactBillTitle(bill)} />}
     />

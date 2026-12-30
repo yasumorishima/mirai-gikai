@@ -1,28 +1,9 @@
-import { Shapes } from "lucide-react";
 import type { Route } from "next";
-import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
-import { IconLabel } from "@/components/icon-label";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 
 type KindChip = { kind: string; label: string; count: number };
-
-/** 種類のボタン（請願・予算・賛否が分かれた議案など）。区と同じく、いつも畳んでおく */
-export function KindChipNav({ chips }: { chips: KindChip[] }) {
-  if (chips.length === 0) return null;
-  return (
-    <nav aria-label="種類で探す">
-      <details>
-        <summary className={FOLD_SUMMARY_CLASS}>
-          <IconLabel icon={Shapes}>種類で探す</IconLabel>
-          <FoldMark />
-        </summary>
-        <KindChipList chips={chips} />
-      </details>
-    </nav>
-  );
-}
 
 /** 種類のボタンの並び */
 export function KindChipList({ chips }: { chips: KindChip[] }) {

@@ -934,11 +934,6 @@ details[open] > summary .fold-mark-arrow {
   }
 }
 
-/* 線で区切った畳んだ欄を開いたとき、中の最後のボタンが次の線に付かないように */
-.lined-folds details[open] {
-  padding-bottom: 1rem;
-}
-
 /* 帯の地の上でも、カードの枠が見分けられる濃さにする（3:1 以上） */
 .about-band {
   --mirai-panel: #6b7786;
@@ -990,7 +985,7 @@ details[open] > summary .fold-mark-arrow {
   }
 }
 
-/* トップの「議案を探す」のボタン（home-search.tsx）。.chip-fold の中身を、2 列のボタンの下に横いっぱいで出す */
+/* 「議案を探す」のボタン（find-folds.tsx）。.chip-fold の中身を、2 列のボタンの下に横いっぱいで出す */
 .find-folds > .chip-fold[open] {
   grid-column: 1 / -1;
 }

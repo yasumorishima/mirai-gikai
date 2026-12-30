@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
+import { PageBody } from "@/components/layouts/page-body";
 import { siteConfig } from "@/config/site.config";
 import { BillSearch } from "@/features/bills/server/components/bill-search";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import {
   readBillFilters,
   type SearchParams,
@@ -58,10 +59,23 @@ export async function generateMetadata({
 
 export default async function SearchPage({ searchParams }: Props) {
   const { read, page } = await readParams(searchParams);
+  const { filters } = read;
+  const heading = filterHeading(filters, read);
   return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
+    <PageBody
+      width="wide:max-w-[71.5rem]"
+      end={
+        // 探した物を、そのまま人に送れるようにする（何も見つからないときは出さない）
+        heading &&
+        (await countBills(filters)) > 0 && (
+          <PageShare
+            message={`横浜市会：${heading}`}
+            path={routes.searchBy(filters)}
+          />
+        )
+      }
+    >
       <BillSearch read={read} page={page} />
-    </Container>
+    </PageBody>
   );
 }

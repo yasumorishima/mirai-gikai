@@ -146,10 +146,19 @@ export function CityWorks({
       key={`${query}:${ward ?? kind}`}
       end={
         <>
-          <PageShare
-            message={`${query ? "市の工事" : what === "工事" ? "市の工事" : what}の、いまの金額と期限`}
-            path={ward ? routes.worksOfWard(ward) : routes.works(kind)}
-          />
+          {/* 言葉で探して何も無いときは、人に送る物が無い */}
+          {(!query || found > 0) && (
+            <PageShare
+              message={`${what === "工事" ? "市の工事" : what}の、いまの金額と期限`}
+              path={
+                query
+                  ? routes.worksByWord(query)
+                  : ward
+                    ? routes.worksOfWard(ward)
+                    : routes.works(kind)
+              }
+            />
+          )}
           <FoldCard
             id="works-notes"
             heading="この一覧の作り方"

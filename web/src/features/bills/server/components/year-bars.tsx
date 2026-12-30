@@ -1,17 +1,8 @@
-import { CalendarDays } from "lucide-react";
-import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
-import { IconLabel } from "@/components/icon-label";
 import { SELECTED_FILL_CLASS } from "@/components/press-style";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
-import { Phrased } from "@/lib/phrase/phrased";
-import { routes } from "@/lib/routes";
 import { FilterLink } from "../../client/components/filter-link";
 import { eraYear } from "../../shared/utils/ward-years";
-import {
-  partialYearNote,
-  type YearCount,
-  yearBarHeight,
-} from "../../shared/utils/year-counts";
+import { type YearCount, yearBarHeight } from "../../shared/utils/year-counts";
 
 /**
  * 年ごとの数の棒。押すと、その年の議案だけにする。
@@ -76,34 +67,6 @@ export function YearBars({
 /** 年を選ぶ意味があるか（議案のある年が 2 つ以上） */
 export const hasYearChoice = (years: readonly YearCount[]) =>
   years.filter((y) => y.count > 0).length >= 2;
-
-/** 「年で探す」。テーマや区と並べて、畳んでおく */
-export function YearSearchNav({ years }: { years: readonly YearCount[] }) {
-  if (!hasYearChoice(years)) return null;
-  const note = partialYearNote(years, thisYear());
-  return (
-    <nav aria-label="年で探す">
-      <details>
-        <summary className={FOLD_SUMMARY_CLASS}>
-          <IconLabel icon={CalendarDays}>年で探す</IconLabel>
-          <FoldMark />
-        </summary>
-        <div className="flex flex-col gap-2 pt-1">
-          <YearBars
-            years={years}
-            hrefOf={(year) => routes.searchBy({ year })}
-            short
-          />
-          {note && (
-            <p className="text-sm text-mirai-text">
-              <Phrased text={note} />
-            </p>
-          )}
-        </div>
-      </details>
-    </nav>
-  );
-}
 
 export const thisYear = () => Number(todayInJapan().slice(0, 4));
 

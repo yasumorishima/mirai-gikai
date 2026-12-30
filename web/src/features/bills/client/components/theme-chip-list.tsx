@@ -1,8 +1,5 @@
-import { Tags } from "lucide-react";
 import type { Route } from "next";
 import { Fragment } from "react";
-import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
-import { IconLabel } from "@/components/icon-label";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
@@ -29,22 +26,6 @@ export function ThemeLabel({ label }: { label: string }) {
       {i < parts.length - 1 && <wbr />}
     </Fragment>
   ));
-}
-
-/** テーマのボタン。押すと、そのテーマの議案の一覧へ移る。区や種類と同じく、いつも畳んでおく */
-export function ThemeChipNav({ chips }: { chips: ThemeChip[] }) {
-  if (chips.length === 0) return null;
-  return (
-    <nav aria-label="テーマで探す">
-      <details>
-        <summary className={FOLD_SUMMARY_CLASS}>
-          <IconLabel icon={Tags}>テーマで探す</IconLabel>
-          <FoldMark />
-        </summary>
-        <ThemeChipList chips={chips} />
-      </details>
-    </nav>
-  );
 }
 
 /** テーマのボタンの並び */
