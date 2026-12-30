@@ -149,6 +149,11 @@ export function BillFilterPanel({
           }))}
           note="1つの議案に、テーマが2つ以上付いていることがあります。"
         />
+        {/* 1 段に入らない幅では、ここで折る（「区」だけが下に落ちないように） */}
+        <span
+          aria-hidden="true"
+          className="hidden h-0 basis-full max-[359px]:block large-font:max-[409px]:block"
+        />
         <Facet
           {...facet}
           facetKey="kind"
@@ -186,7 +191,7 @@ function FacetFold({
   return (
     <details name="bill-filter" className="chip-fold">
       <summary
-        className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-0.5 rounded-full px-2.5 py-1.5 text-sm font-bold md:gap-1 md:px-4 [&::-webkit-details-marker]:hidden ${
+        className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-0.5 rounded-full px-2 py-1.5 text-sm font-bold md:gap-1 md:px-4 [&::-webkit-details-marker]:hidden ${
           selected ? PRESS_SELECTED_CLASS : PRESS_CLASS
         }`}
       >
@@ -230,7 +235,7 @@ function Facet({
     <FacetFold heading={heading} selected={selected !== undefined}>
       <div
         role="list"
-        className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2"
+        className="grid grid-cols-[repeat(auto-fill,minmax(min(8.5rem,100%),1fr))] gap-2"
       >
         {selected && (
           <div role="listitem" className="flex">
