@@ -14,7 +14,7 @@
 | 知りたいこと | ページ |
 |---|---|
 | 議案を、言葉・番号（「請願第12号」など）・テーマ・区・種類・結果・年で探す | [議案を探す](https://mirai-gikai-yokohama.vercel.app/search) |
-| 定例会・テーマ・年ごとのまとめ | [定例会ごと](https://mirai-gikai-yokohama.vercel.app/sessions)・[テーマ別](https://mirai-gikai-yokohama.vercel.app/themes)・[年ごと](https://mirai-gikai-yokohama.vercel.app/years) |
+| 定例会・テーマ・年ごとのまとめ | [これまでの定例会](https://mirai-gikai-yokohama.vercel.app/sessions)・[テーマの移り変わり](https://mirai-gikai-yokohama.vercel.app/themes)・[年ごと](https://mirai-gikai-yokohama.vercel.app/years) |
 | 建物や工事の場所を、横浜市の全体の立体で動かして見る | [横浜市の全体を立体で見る](https://mirai-gikai-yokohama.vercel.app/places/city) |
 | 市会の日程と、これから変わること | [日程](https://mirai-gikai-yokohama.vercel.app/schedule)・[これから変わること](https://mirai-gikai-yokohama.vercel.app/changes) |
 | 会派ごとの賛否・請願・条例 | [会派の賛否](https://mirai-gikai-yokohama.vercel.app/factions)・[請願](https://mirai-gikai-yokohama.vercel.app/petitions)・[条例](https://mirai-gikai-yokohama.vercel.app/ordinances) |
