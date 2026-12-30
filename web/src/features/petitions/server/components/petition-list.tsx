@@ -16,6 +16,7 @@ import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RestFold } from "@/components/rest-fold";
+import { ROW_LIST_CLASS } from "@/components/row-list";
 import { TextLink } from "@/components/text-link";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
@@ -106,6 +107,7 @@ export async function PetitionList({
   return (
     // 絞り方や説明の詳しさが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
     <PageBody
+      wide
       key={`${theme?.id ?? picked}:${group?.year}:${level}`}
       end={
         <>
@@ -157,14 +159,16 @@ export async function PetitionList({
           </TextLink>
         </div>
 
-        <ResultNav results={results} current={picked} />
+        <div className="flex flex-col gap-6 wide:grid wide:grid-cols-2 wide:items-start">
+          <ResultNav results={results} current={picked} />
 
-        <ThemeCountNav
-          id="petitions-themes"
-          counts={countThemes(all, tags)}
-          activeTagId={theme?.id}
-          hrefOf={(id) => routes.petitionsBy({ tag: id })}
-        />
+          <ThemeCountNav
+            id="petitions-themes"
+            counts={countThemes(all, tags)}
+            activeTagId={theme?.id}
+            hrefOf={(id) => routes.petitionsBy({ tag: id })}
+          />
+        </div>
 
         <section
           aria-labelledby={PETITIONS_LIST_ANCHOR}
@@ -301,7 +305,7 @@ function Rows({
   titles: Awaited<ReturnType<typeof getBillHeadlines>>;
 }) {
   return (
-    <div role="list" className="flex flex-col gap-2">
+    <div role="list" className={ROW_LIST_CLASS}>
       {petitions.map((petition) => (
         <Row
           key={petition.id}

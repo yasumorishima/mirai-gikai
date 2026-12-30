@@ -26,7 +26,7 @@ export function TimingMark({ timing }: { timing: Timing }) {
   return (
     <span
       aria-hidden
-      className={`inline-block size-3.5 shrink-0 border-2 border-white forced-color-adjust-none ${TIMING_SHAPES[timing]} ${DARK_MARKS[timing]}`}
+      className={`inline-block size-3.5 shrink-0 border-2 border-white [print-color-adjust:exact] forced-color-adjust-none ${TIMING_SHAPES[timing]} ${DARK_MARKS[timing]}`}
     />
   );
 }

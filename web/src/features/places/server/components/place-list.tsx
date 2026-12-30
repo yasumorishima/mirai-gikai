@@ -49,6 +49,7 @@ export async function PlaceList() {
   const groups = groupPlaces(PLACES, getWards());
   return (
     <PageBody
+      wide
       end={
         <>
           <PageShare
@@ -128,10 +129,10 @@ function Cards({
     // <li> だと、ふりがなが中身を書き換えて Link が効かなくなる
     <div
       role="list"
-      className="grid grid-cols-2 gap-2 md:grid-cols-3 large-font:max-[499px]:grid-cols-1 big-text:grid-cols-1 big-text:md:grid-cols-2"
+      className="grid grid-cols-2 gap-2 md:grid-cols-3 wide:grid-cols-6 large-font:max-[499px]:grid-cols-1 big-text:grid-cols-1 big-text:md:grid-cols-2"
     >
       {places.map((place) => (
-        <div role="listitem" key={place.id} className="flex">
+        <div role="listitem" key={place.id} className="flex break-inside-avoid">
           <PlaceCard place={place} bill={bills.get(latestBillOf(place))} />
         </div>
       ))}

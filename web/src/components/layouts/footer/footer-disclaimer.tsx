@@ -10,7 +10,7 @@ import { Phrased } from "@/lib/phrase/phrased";
  */
 export function FooterDisclaimer() {
   return (
-    <div className="mt-1 mb-3 flex flex-col gap-1 text-center text-[0.6875rem]">
+    <div className="break-inside-avoid mt-1 mb-3 flex flex-col gap-1 text-center text-[0.6875rem]">
       <p>
         <Phrased text="このサービスは政党チームみらいが運営しているものではありません" />
       </p>

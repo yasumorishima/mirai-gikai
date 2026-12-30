@@ -6,17 +6,22 @@ import { Container } from "./container";
 export function PageBody({
   children,
   end,
-  width,
+  wide = false,
 }: {
   children: ReactNode;
   end: ReactNode;
-  /** 本文の幅。ふつうより広げるとき（main-layout.tsx で幅の上限も外す） */
-  width?: string;
+  /** 広い画面で、本文を横に広げる（main-layout.tsx の WIDE_PATHS にも足す） */
+  wide?: boolean;
 }) {
   return (
     <>
       {/* 上は固定ヘッダーの高さぶん空ける（スマホは 2 行） */}
-      <Container className={cn("pt-40 pb-10 md:pt-12", width)}>
+      <Container
+        className={cn(
+          "pt-40 pb-10 md:pt-12",
+          wide ? "wide:max-w-[71.5rem]" : "wide:max-w-[700px]"
+        )}
+      >
         {children}
       </Container>
       {end && <EndBand>{end}</EndBand>}

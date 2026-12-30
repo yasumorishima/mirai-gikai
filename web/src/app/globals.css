@@ -1104,7 +1104,8 @@ details[open] > summary .fold-mark-arrow {
   /* 見出しだけがページの下に残らないように */
   summary,
   h2,
-  h3 {
+  h3,
+  h4 {
     break-after: avoid;
   }
 }

@@ -77,6 +77,7 @@ export function CouncilSessionBillList({
 
   return (
     <PageBody
+      wide
       end={
         session.slug && (
           <PageShare

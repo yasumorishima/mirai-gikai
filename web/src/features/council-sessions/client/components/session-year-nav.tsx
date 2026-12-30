@@ -85,7 +85,7 @@ export function SessionYearNav({
             <span>{shown === groups[0] ? "過去の年" : "ほかの年"}</span>
             <FoldMark />
           </summary>
-          <div role="list" className="flex flex-col pl-3 @max-[13rem]:pl-0">
+          <div role="list" className="flex flex-col pl-3 @max-[14rem]:pl-0">
             {others.map((group) => (
               <div
                 role="listitem"
@@ -95,7 +95,7 @@ export function SessionYearNav({
                 <details>
                   <summary
                     // 横の欄（SideRail）では狭いので、すき間を詰めて枠に収める
-                    className={`${FOLD_SUMMARY_CLASS} @max-[13rem]:gap-1 @max-[13rem]:py-1.5 @max-[13rem]:text-sm @max-[13rem]:leading-snug`}
+                    className={`${FOLD_SUMMARY_CLASS} @max-[14rem]:gap-1 @max-[14rem]:py-1.5 @max-[14rem]:text-sm @max-[14rem]:leading-snug`}
                   >
                     <span>{withWesternYear(group.year)}</span>
                     <FoldMark />

@@ -37,6 +37,7 @@ export async function ThemeTrends() {
   );
   return (
     <PageBody
+      wide
       end={
         <PageShare
           message="テーマの移り変わり（議案の数）"
@@ -60,7 +61,7 @@ export async function ThemeTrends() {
             </span>
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 wide:grid-cols-3">
           {trends.map((trend) => (
             <ThemeTrendCard key={trend.id} trend={trend} max={max} />
           ))}

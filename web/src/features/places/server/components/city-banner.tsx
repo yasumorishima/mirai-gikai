@@ -40,7 +40,7 @@ export function CityBanner({
             <span className="inline-block">議案の場所{PLACES.length}か所</span>
           </span>
         )}
-        <span className="flex min-h-11 items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-full bg-mirai-main px-3.5 font-bold text-base text-mirai-on-main group-hover:opacity-80 large-font:max-[379px]:self-stretch big-text:self-stretch">
+        <span className="flex print:hidden min-h-11 items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-full bg-mirai-main px-3.5 font-bold text-base text-mirai-on-main group-hover:opacity-80 large-font:max-[379px]:self-stretch big-text:self-stretch">
           <span>動かして見る</span>
           <ArrowRight className="size-4 shrink-0" aria-hidden />
         </span>

@@ -35,6 +35,7 @@ import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RestFold } from "@/components/rest-fold";
 import { RowArrow } from "@/components/row-arrow";
+import { ROW_LIST_CLASS } from "@/components/row-list";
 import { TextLink } from "@/components/text-link";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
@@ -73,7 +74,7 @@ const SEARCH_ID = "works-search";
 const WARDS_ID = "works-wards";
 const LIST_ID = WORKS_LIST_ANCHOR;
 /** 1 つの年で、初めから見せる工事の数 */
-const FIRST = 5;
+const FIRST = 6;
 
 const KIND_ICONS: Record<WorkKind, LucideIcon> = {
   school: School,
@@ -143,6 +144,7 @@ export function CityWorks({
   return (
     // 種類が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
     <PageBody
+      wide
       key={`${query}:${ward ?? kind}`}
       end={
         <>
@@ -217,46 +219,48 @@ export function CityWorks({
           />
         </section>
 
-        {/* 図は市の全体の数なので、区や言葉で絞っているあいだは出さない */}
-        {!ward && !query && (
-          <KindNav
-            totals={totals}
-            longTermCount={all.longTerm.length}
-            kind={kind}
-          />
-        )}
-
-        <div
-          id={WARDS_ID}
-          tabIndex={-1}
-          className="rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden"
-        >
-          <WardChipNav
-            heading={ward ? "ほかの区で探す" : "区で探す"}
-            note="要約に場所の区が書かれた契約だけです。期限が過ぎたものも数えています。"
-            chips={getWards().map((w) => ({
-              ward: w,
-              count: getWorksInWard(works, w).length,
-            }))}
-            activeWard={ward}
-            hrefOf={(w) => `${routes.worksOfWard(w)}#${LIST_ID}`}
-          />
-          {(ward || query) && (
-            <Link
-              href={`${routes.works()}#${LIST_ID}` as Route}
-              className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
-            >
-              <span>市の全体の工事を見る</span>
-            </Link>
+        <div className="flex flex-col gap-6 wide:grid wide:grid-cols-2 wide:items-start wide:[&>:only-child]:col-span-2 wide:grid-rows-[auto_1fr]">
+          {/* 図は市の全体の数なので、区や言葉で絞っているあいだは出さない */}
+          {!ward && !query && (
+            <KindNav
+              totals={totals}
+              longTermCount={all.longTerm.length}
+              kind={kind}
+            />
           )}
-        </div>
 
-        <DeadlineYears
-          ongoing={ongoing}
-          past={past}
-          longTermCount={longTerm.length}
-          thisYear={Number(today.slice(0, 4))}
-        />
+          <div
+            id={WARDS_ID}
+            tabIndex={-1}
+            className="rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden"
+          >
+            <WardChipNav
+              heading={ward ? "ほかの区で探す" : "区で探す"}
+              note="要約に場所の区が書かれた契約だけです。期限が過ぎたものも数えています。"
+              chips={getWards().map((w) => ({
+                ward: w,
+                count: getWorksInWard(works, w).length,
+              }))}
+              activeWard={ward}
+              hrefOf={(w) => `${routes.worksOfWard(w)}#${LIST_ID}`}
+            />
+            {(ward || query) && (
+              <Link
+                href={`${routes.works()}#${LIST_ID}` as Route}
+                className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
+              >
+                <span>市の全体の工事を見る</span>
+              </Link>
+            )}
+          </div>
+
+          <DeadlineYears
+            ongoing={ongoing}
+            past={past}
+            longTermCount={longTerm.length}
+            thisYear={Number(today.slice(0, 4))}
+          />
+        </div>
 
         <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
           <h2
@@ -460,7 +464,7 @@ function KindNav({
   return (
     <nav
       aria-labelledby={KINDS_ID}
-      className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
+      className="wide:row-span-2 flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
     >
       <h2
         id={KINDS_ID}
@@ -550,7 +554,7 @@ function WorkRows({
 }) {
   return (
     // <li> だと、ふりがなが中身を書き換えて Link が効かなくなる
-    <div role="list" className={`flex flex-col gap-2 ${className}`}>
+    <div role="list" className={`${ROW_LIST_CLASS} ${className}`}>
       {works.map((work) => (
         <div
           role="listitem"
@@ -607,7 +611,7 @@ function WorkLink({
           aria-hidden
         />
       )}
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
+      <span className="flex min-w-0 flex-1 flex-col gap-1 self-start">
         <Heading className="font-bold leading-snug">
           <Phrased text={work.title} />
         </Heading>
