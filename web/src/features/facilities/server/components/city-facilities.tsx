@@ -17,6 +17,7 @@ import {
   Volleyball,
 } from "lucide-react";
 import type { Route } from "next";
+import { FoldCard } from "@/components/fold-card";
 import {
   FOLD_SUMMARY_CLASS,
   FOLD_SUMMARY_GIST_CLASS,
@@ -25,11 +26,14 @@ import {
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { RestFold } from "@/components/rest-fold";
 import { RowArrow } from "@/components/row-arrow";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { formatMan } from "@/features/money/shared/utils/budget-view";
 import { Phrased } from "@/lib/phrase/phrased";
 import { FACILITIES_LIST_ANCHOR, routes } from "@/lib/routes";
@@ -105,185 +109,185 @@ export function CityFacilities({
       : facilities.filter((f) => f.kind === kind);
   return (
     // 中身が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={`${kind}:${ward}:${query}`} className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">
-          <Phrased text="市の施設をまかせる相手" />
-        </h1>
-        <p className="leading-relaxed">
-          <Phrased text="地区センターや公園など、市の施設には、市に代わって会社や団体が運営しているものがあります。どの団体にいつまでまかせるかは、市会で決めます。" />
-        </p>
-      </div>
+    <PageBody
+      key={`${kind}:${ward}:${query}`}
+      end={
+        <>
+          <PageShare
+            message={`${ward ? `${ward}の施設` : kind ? facilityKindLabel(kind) : "市の施設"}をまかせる相手`}
+            path={
+              ward ? routes.facilitiesOfWard(ward) : routes.facilities(kind)
+            }
+          />
+          <FoldCard
+            id="facilities-notes"
+            heading="この一覧の作り方"
+            gist="もとにした議案と、数え方"
+            level={3}
+            size="lg"
+          >
+            <ul className="flex list-disc flex-col gap-1 pr-1 pl-6 text-sm leading-relaxed">
+              <li>
+                令和元年の第2回定例会からあとに、市会で可決された「指定管理者の指定」の議案の表から作りました。それより前に決めて、いまも続いているものは載せていません。
+              </li>
+              <li>
+                いくつかの施設をまとめて1つの相手にまかせるときは、1件に数えています。まとめ方が変わる施設は、いまのまとめ方で出しています。
+              </li>
+              <li>
+                次も同じ相手のときは、続けて1つにまとめ、次の期間の終わりの日を出しています。
+              </li>
+              <li>
+                議案に始まる日が書かれていない新しい施設は、「使い始める日から」としています。もう使い始めたかどうかは、議案からは分かりません。
+              </li>
+              <li>
+                団体を選んだ方法は、議案の表に書かれていないので載せていません。
+              </li>
+              <li>種類は、施設の名前から、このサイトで分けました。</li>
+              <li>
+                区は、市のオープンデータにある施設と公園の一覧などから付けました。市内の港などに散らばっている2件は、どの区にも入れていません。
+              </li>
+              <li>
+                使った人の数と、市が払った管理費など（管理をまかせるお金・委託料など）は、市が公表した2024年度の数です。数え方は施設の種類でちがい、同じ人が何度使っても数えます。まとめて1つの相手にまかせるときは足した数です。市の資料に合う行が無い施設、その年に休館していたか、開く前か、市が自分で運営していた施設などには出していません。
+              </li>
+              <li>
+                もとにした市の資料：
+                <a
+                  href="https://data.city.yokohama.lg.jp/dataset/zaisei_manejiment_hakusho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-primary-accent underline underline-offset-4"
+                >
+                  横浜市「公共建築物の施設情報（令和6年度末時点）」（クリエイティブ・コモンズ
+                  表示）
+                </a>
+                と、横浜市「都市公園一覧表」。使う所だけを写しました。
+              </li>
+            </ul>
+          </FoldCard>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">
+            <Phrased text="市の施設をまかせる相手" />
+          </h1>
+          <p className="leading-relaxed">
+            <Phrased text="地区センターや公園など、市の施設には、市に代わって会社や団体が運営しているものがあります。どの団体にいつまでまかせるかは、市会で決めます。" />
+          </p>
+        </div>
 
-      <section
-        aria-labelledby={PICK_ID}
-        className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
-      >
-        <h2
-          id={PICK_ID}
-          tabIndex={-1}
-          className="text-lg font-bold outline-hidden"
+        <section
+          aria-labelledby={PICK_ID}
+          className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
         >
-          <IconLabel icon={Search}>施設を探す</IconLabel>
-        </h2>
-        <PageSearchForm
-          id="facility-q"
-          action={routes.facilities()}
-          label="施設・団体・区の名前（一部でも探せます）"
-          title="施設・団体・区の名前を入れてください"
-          query={query}
-        />
-        {/* 言葉で探したときは、結果を先に見せる（種類の下だと、画面の外に出る） */}
-        <WardChipNav
-          heading={ward ? "ほかの区で探す" : "区で探す"}
-          note="いくつかの区の施設をまとめてまかせるときは、どの区にも入れています。"
-          chips={wards.map((w) => ({
-            ward: w,
-            count: facilitiesInWard(facilities, w).length,
-          }))}
-          activeWard={ward}
-          hrefOf={(w) => `${routes.facilitiesOfWard(w)}#${LIST_ID}`}
-        />
-        {!query && !ward && <KindNav facilities={facilities} kind={kind} />}
-      </section>
-
-      {(kind || ward || query) && (
-        <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
           <h2
-            id={LIST_ID}
+            id={PICK_ID}
             tabIndex={-1}
             className="text-lg font-bold outline-hidden"
           >
-            <Phrased
-              text={`${
-                kind
-                  ? facilityKindLabel(kind)
-                  : ward
-                    ? `${ward}の施設`
-                    : `「${query}」が名前に入る施設・団体・区`
-              }（${shown.length}件）`}
-            />
+            <IconLabel icon={Search}>施設を探す</IconLabel>
           </h2>
-          {shown.length === 0 ? (
-            <p className="rounded-2xl border border-mirai-panel bg-white p-4 leading-relaxed">
-              <Phrased text="見つかりませんでした。施設の名前の一部だけを入れるか、下の種類から選んでください。" />
-            </p>
-          ) : ward ? (
-            <WardGroups facilities={shown} ward={ward} />
-          ) : (
-            <>
-              <FacilityRows facilities={shown.slice(0, FIRST)} Heading="h3" />
-              {shown.length > FIRST && (
-                <details
-                  id="facilities-more"
-                  className="rounded-2xl border border-mirai-panel bg-white"
-                >
-                  <summary className={`${FOLD_SUMMARY_CLASS} px-4 py-2`}>
-                    <span className="font-bold">
-                      <Phrased text={`残りの${shown.length - FIRST}件`} />
-                    </span>
-                    <FoldMark />
-                  </summary>
-                  <div className="px-3 pb-4">
+          <PageSearchForm
+            id="facility-q"
+            action={routes.facilities()}
+            label="施設・団体・区の名前（一部でも探せます）"
+            title="施設・団体・区の名前を入れてください"
+            query={query}
+          />
+          {/* 言葉で探したときは、結果を先に見せる（種類の下だと、画面の外に出る） */}
+          <WardChipNav
+            heading={ward ? "ほかの区で探す" : "区で探す"}
+            note="いくつかの区の施設をまとめてまかせるときは、どの区にも入れています。"
+            chips={wards.map((w) => ({
+              ward: w,
+              count: facilitiesInWard(facilities, w).length,
+            }))}
+            activeWard={ward}
+            hrefOf={(w) => `${routes.facilitiesOfWard(w)}#${LIST_ID}`}
+          />
+          {!query && !ward && <KindNav facilities={facilities} kind={kind} />}
+        </section>
+
+        {(kind || ward || query) && (
+          <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
+            <h2
+              id={LIST_ID}
+              tabIndex={-1}
+              className="text-lg font-bold outline-hidden"
+            >
+              <Phrased
+                text={`${
+                  kind
+                    ? facilityKindLabel(kind)
+                    : ward
+                      ? `${ward}の施設`
+                      : `「${query}」が名前に入る施設・団体・区`
+                }（${shown.length}件）`}
+              />
+            </h2>
+            {shown.length === 0 ? (
+              <p className="rounded-2xl border border-mirai-panel bg-white p-4 leading-relaxed">
+                <Phrased text="見つかりませんでした。施設の名前の一部だけを入れるか、下の種類から選んでください。" />
+              </p>
+            ) : ward ? (
+              <WardGroups facilities={shown} ward={ward} />
+            ) : (
+              <>
+                <FacilityRows facilities={shown.slice(0, FIRST)} Heading="h3" />
+                {shown.length > FIRST && (
+                  <RestFold
+                    id="facilities-more"
+                    label={`残りの${shown.length - FIRST}件`}
+                    boxed
+                  >
                     <FacilityRows
                       facilities={shown.slice(FIRST)}
                       Heading="h3"
                     />
-                  </div>
-                </details>
-              )}
-            </>
-          )}
-          <JumpBackLink targetId={PICK_ID}>探し直す</JumpBackLink>
-        </section>
-      )}
+                  </RestFold>
+                )}
+              </>
+            )}
+            <JumpBackLink targetId={PICK_ID}>探し直す</JumpBackLink>
+          </section>
+        )}
 
-      {(query || ward) && (
-        <div className="rounded-2xl border border-mirai-panel bg-white p-4">
-          <KindNav facilities={facilities} />
-        </div>
-      )}
-
-      {changing.length > 0 && !query && !kind && !ward && (
-        <details
-          id="facilities-changing"
-          className="rounded-2xl border border-mirai-panel bg-white"
-        >
-          <summary className={FOLD_SUMMARY_GIST_CLASS}>
-            <h2 className="text-lg font-bold">
-              <IconLabel icon={Repeat}>
-                <Phrased text="これから相手の名前が変わる施設" />
-              </IconLabel>
-            </h2>
-            <span className="row-span-2">
-              <FoldMark />
-            </span>
-            <span className="text-sm text-mirai-text">
-              <Phrased text={`${changing.length}件・いまと次の相手`} />
-            </span>
-          </summary>
-          <div className="flex flex-col gap-3 px-3 pb-4">
-            <p className="px-1 text-sm leading-relaxed">
-              <Phrased text="市会で決めた、次の相手の名前がいまと違う施設です。団体の名前や、組む会社の一部だけが変わったものも入っています。" />
-            </p>
-            <FacilityRows facilities={changing} Heading="h3" />
+        {(query || ward) && (
+          <div className="rounded-2xl border border-mirai-panel bg-white p-4">
+            <KindNav facilities={facilities} />
           </div>
-        </details>
-      )}
+        )}
 
-      <details
-        id="facilities-notes"
-        className="rounded-2xl border border-mirai-panel bg-white"
-      >
-        <summary className={FOLD_SUMMARY_GIST_CLASS}>
-          <h2 className="text-lg font-bold">この一覧の作り方</h2>
-          <span className="row-span-2">
-            <FoldMark />
-          </span>
-          <span className="text-sm text-mirai-text">
-            <Phrased text="もとにした議案と、数え方" />
-          </span>
-        </summary>
-        <ul className="flex list-disc flex-col gap-1 px-4 pb-4 pl-9 text-sm leading-relaxed">
-          <li>
-            令和元年の第2回定例会からあとに、市会で可決された「指定管理者の指定」の議案の表から作りました。それより前に決めて、いまも続いているものは載せていません。
-          </li>
-          <li>
-            いくつかの施設をまとめて1つの相手にまかせるときは、1件に数えています。まとめ方が変わる施設は、いまのまとめ方で出しています。
-          </li>
-          <li>
-            次も同じ相手のときは、続けて1つにまとめ、次の期間の終わりの日を出しています。
-          </li>
-          <li>
-            議案に始まる日が書かれていない新しい施設は、「使い始める日から」としています。もう使い始めたかどうかは、議案からは分かりません。
-          </li>
-          <li>
-            団体を選んだ方法は、議案の表に書かれていないので載せていません。
-          </li>
-          <li>種類は、施設の名前から、このサイトで分けました。</li>
-          <li>
-            区は、市のオープンデータにある施設と公園の一覧などから付けました。市内の港などに散らばっている2件は、どの区にも入れていません。
-          </li>
-          <li>
-            使った人の数と、市が払った管理費など（管理をまかせるお金・委託料など）は、市が公表した2024年度の数です。数え方は施設の種類でちがい、同じ人が何度使っても数えます。まとめて1つの相手にまかせるときは足した数です。市の資料に合う行が無い施設、その年に休館していたか、開く前か、市が自分で運営していた施設などには出していません。
-          </li>
-          <li>
-            もとにした市の資料：
-            <a
-              href="https://data.city.yokohama.lg.jp/dataset/zaisei_manejiment_hakusho"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-primary-accent underline underline-offset-4"
-            >
-              横浜市「公共建築物の施設情報（令和6年度末時点）」（クリエイティブ・コモンズ
-              表示）
-            </a>
-            と、横浜市「都市公園一覧表」。使う所だけを写しました。
-          </li>
-        </ul>
-      </details>
-    </div>
+        {changing.length > 0 && !query && !kind && !ward && (
+          <details
+            id="facilities-changing"
+            className="rounded-2xl border border-mirai-panel bg-white"
+          >
+            <summary className={FOLD_SUMMARY_GIST_CLASS}>
+              <h2 className="text-lg font-bold">
+                <IconLabel icon={Repeat}>
+                  <Phrased text="これから相手の名前が変わる施設" />
+                </IconLabel>
+              </h2>
+              <span className="row-span-2">
+                <FoldMark />
+              </span>
+              <span className="text-sm text-mirai-text">
+                <Phrased text={`${changing.length}件・いまと次の相手`} />
+              </span>
+            </summary>
+            <div className="flex flex-col gap-3 px-3 pb-4">
+              <p className="px-1 text-sm leading-relaxed">
+                <Phrased text="市会で決めた、次の相手の名前がいまと違う施設です。団体の名前や、組む会社の一部だけが変わったものも入っています。" />
+              </p>
+              <FacilityRows facilities={changing} Heading="h3" />
+            </div>
+          </details>
+        )}
+      </div>
+    </PageBody>
   );
 }
 

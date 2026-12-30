@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
+import { FoldCard } from "@/components/fold-card";
+import { FoldGroup } from "@/components/fold-group";
 import {
   FOLD_SUMMARY_CLASS,
   FOLD_SUMMARY_GIST_CLASS,
@@ -28,12 +30,15 @@ import {
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
+import { RestFold } from "@/components/rest-fold";
 import { RowArrow } from "@/components/row-arrow";
 import { TextLink } from "@/components/text-link";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import {
   getBillWards,
   getWards,
@@ -67,6 +72,8 @@ const KINDS_ID = "works-kinds";
 const SEARCH_ID = "works-search";
 const WARDS_ID = "works-wards";
 const LIST_ID = WORKS_LIST_ANCHOR;
+/** 1 つの年で、初めから見せる工事の数 */
+const FIRST = 5;
 
 const KIND_ICONS: Record<WorkKind, LucideIcon> = {
   school: School,
@@ -121,6 +128,9 @@ export function CityWorks({
   const pastCountIn = (year: number | null) =>
     pastYears.find((y) => y.year === year)?.works.length ?? 0;
   const found = ongoing.length + longTerm.length + past.length;
+  // 言葉で探したときは全部見せる。残りが 1 件だけなら、畳んでも短くならない
+  const firstOf = (works: readonly Work[]) =>
+    query || works.length <= FIRST + 1 ? works.length : FIRST;
   // 探した言葉の工事が、畳んだ中にしか無いときは、開いておく
   const openRest = query !== "" && ongoing.length === 0;
   const what = query
@@ -132,266 +142,297 @@ export function CityWorks({
         : "工事";
   return (
     // 種類が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={`${query}:${ward ?? kind}`} className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">市の工事</h1>
-        <p className="leading-relaxed">
-          <Phrased text="学校の建て替えや道路づくりなど、市会で契約を決めた大きな工事です。いまの金額と、いつまでの工事かが分かります。" />
-        </p>
-        <TextLink href={routes.places()}>
-          立体で見られる建物と工事の一覧
-        </TextLink>
-      </div>
-
-      <section
-        aria-labelledby={SEARCH_ID}
-        className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
-      >
-        <h2
-          id={SEARCH_ID}
-          tabIndex={-1}
-          className="text-lg font-bold outline-hidden"
-        >
-          <IconLabel icon={Search}>工事を探す</IconLabel>
-        </h2>
-        <PageSearchForm
-          id="work-q"
-          action={routes.works()}
-          label="建物や道の名前（例：小学校、斎場、ふ頭）"
-          title="探したい言葉を入れてください"
-          query={query}
-        />
-      </section>
-
-      {/* 図は市の全体の数なので、区や言葉で絞っているあいだは出さない */}
-      {!ward && !query && (
-        <KindNav
-          totals={totals}
-          longTermCount={all.longTerm.length}
-          kind={kind}
-        />
-      )}
-
-      <div
-        id={WARDS_ID}
-        tabIndex={-1}
-        className="rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden"
-      >
-        <WardChipNav
-          heading={ward ? "ほかの区で探す" : "区で探す"}
-          note="要約に場所の区が書かれた契約だけです。期限が過ぎたものも数えています。"
-          chips={getWards().map((w) => ({
-            ward: w,
-            count: getWorksInWard(works, w).length,
-          }))}
-          activeWard={ward}
-          hrefOf={(w) => `${routes.worksOfWard(w)}#${LIST_ID}`}
-        />
-        {(ward || query) && (
-          <Link
-            href={`${routes.works()}#${LIST_ID}` as Route}
-            className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
+    <PageBody
+      key={`${query}:${ward ?? kind}`}
+      end={
+        <>
+          <PageShare
+            message={`${query ? "市の工事" : what === "工事" ? "市の工事" : what}の、いまの金額と期限`}
+            path={ward ? routes.worksOfWard(ward) : routes.works(kind)}
+          />
+          <FoldCard
+            id="works-notes"
+            heading="この一覧の作り方"
+            gist="載せているものと、いない工事"
+            level={3}
+            size="lg"
           >
-            <span>市の全体の工事を見る</span>
-          </Link>
-        )}
-      </div>
+            <ul className="flex list-disc flex-col gap-1 pr-1 pl-6 text-sm leading-relaxed">
+              <li>
+                令和元年の第2回定例会からあとに、市会で契約を決めたものです。それより前に決めた工事は、あとで金額が変わっていても載せていません。
+              </li>
+              <li>
+                工事は、予定の額が6億円以上のものを市会で決めます。それより小さい工事と、はじめは小さくて、あとから市会にかかった工事は載せていません。
+              </li>
+              <li>
+                金額と期限は、そのあと市会に出された「契約の変更」の議案と報告に合わせて直しています。市会に出される前の変更は、入っていません。
+              </li>
+              <li>
+                1つの建物でも、建物・電気・空調などで契約が分かれていることがあります。小さい分は市会にかからないので、足しても全部の費用にはなりません。
+              </li>
+              <li>種類は、議案の名前から、このサイトで分けました。</li>
+            </ul>
+          </FoldCard>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">市の工事</h1>
+          <p className="leading-relaxed">
+            <Phrased text="学校の建て替えや道路づくりなど、市会で契約を決めた大きな工事です。いまの金額と、いつまでの工事かが分かります。" />
+          </p>
+          <TextLink href={routes.places()}>
+            立体で見られる建物と工事の一覧
+          </TextLink>
+        </div>
 
-      <DeadlineYears
-        ongoing={ongoing}
-        past={past}
-        longTermCount={longTerm.length}
-        thisYear={Number(today.slice(0, 4))}
-      />
-
-      <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
-        <h2
-          id={LIST_ID}
-          tabIndex={-1}
-          className="text-lg font-bold outline-hidden"
+        <section
+          aria-labelledby={SEARCH_ID}
+          className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
         >
-          <IconLabel icon={CalendarClock}>
-            <Phrased
-              text={
-                query
-                  ? `「${query}」が入っている工事（${found}件）`
-                  : `これから期限が来る${what}（${ongoing.length}件）`
-              }
-            />
-          </IconLabel>
-        </h2>
-        {query && found > 0 && (
-          <p className="text-sm">
-            <Phrased
-              text={`これから期限が来るもの${ongoing.length}件・まとめてまかせる契約${longTerm.length}件・期限が過ぎたもの${past.length}件です。`}
-            />
-          </p>
-        )}
-        {(query ? found : ongoing.length) === 0 && (
-          <p className="rounded-2xl border border-mirai-panel bg-white p-4 leading-relaxed">
-            <Phrased
-              text={
-                query
-                  ? "見つかりませんでした。言葉を短くするか、ほかの言い方で探してください。"
-                  : `これから期限が来る${what}は、いまはありません。`
-              }
-            />
-          </p>
-        )}
-        {years.map(({ year, works }, i) => (
-          <details
-            key={year}
-            id={worksYearId(year)}
-            // 絞ったときは少ないので、全部開いておく
-            open={
-              i === 0 ||
-              kind !== undefined ||
-              ward !== undefined ||
-              query !== ""
-            }
-            className="rounded-2xl border border-mirai-panel bg-white"
+          <h2
+            id={SEARCH_ID}
+            tabIndex={-1}
+            className="text-lg font-bold outline-hidden"
           >
-            <summary className={FOLD_SUMMARY_GIST_CLASS}>
-              <h3 className="text-base font-bold">
-                <Phrased
-                  text={
-                    year === null
-                      ? yearLabel(year)
-                      : `${yearLabel(year)}が期限の工事`
-                  }
-                />
-              </h3>
-              <span className="row-span-2">
-                <FoldMark />
-              </span>
-              <span className="text-sm text-mirai-text">
-                {`${works.length}件`}
-              </span>
-            </summary>
-            <WorkRows works={works} today={today} className="px-3 pb-4" />
-            {pastCountIn(year) > 0 && (
-              // 同じ年で、もう過ぎたものは下の別の欄にあるので、行き方を出す
-              <a
-                href={`#${worksYearId(year, true)}`}
-                className="mx-4 mb-3 flex min-h-11 items-center text-base font-bold text-primary-accent underline underline-offset-4"
-              >
-                <span>{`この年に期限が過ぎた${pastCountIn(year)}件を見る`}</span>
-              </a>
-            )}
-          </details>
-        ))}
-        <JumpBackLink targetId={query ? SEARCH_ID : ward ? WARDS_ID : KINDS_ID}>
-          {query ? "探し直す" : ward ? "区を選び直す" : "種類や区を選び直す"}
-        </JumpBackLink>
-      </section>
+            <IconLabel icon={Search}>工事を探す</IconLabel>
+          </h2>
+          <PageSearchForm
+            id="work-q"
+            action={routes.works()}
+            label="建物や道の名前（例：小学校、斎場、ふ頭）"
+            title="探したい言葉を入れてください"
+            query={query}
+          />
+        </section>
 
-      {longTerm.length > 0 && (
-        <details
-          id="works-long"
-          open={openRest}
-          className="rounded-2xl border border-mirai-panel bg-white"
+        {/* 図は市の全体の数なので、区や言葉で絞っているあいだは出さない */}
+        {!ward && !query && (
+          <KindNav
+            totals={totals}
+            longTermCount={all.longTerm.length}
+            kind={kind}
+          />
+        )}
+
+        <div
+          id={WARDS_ID}
+          tabIndex={-1}
+          className="rounded-2xl border border-mirai-panel bg-white p-4 outline-hidden"
         >
-          <summary className={FOLD_SUMMARY_GIST_CLASS}>
-            <h2 className="text-lg font-bold">
-              <IconLabel icon={Handshake}>
-                <Phrased text="まとめてまかせる契約" />
-              </IconLabel>
-            </h2>
-            <span className="row-span-2">
-              <FoldMark />
-            </span>
-            <span className="text-sm text-mirai-text">
+          <WardChipNav
+            heading={ward ? "ほかの区で探す" : "区で探す"}
+            note="要約に場所の区が書かれた契約だけです。期限が過ぎたものも数えています。"
+            chips={getWards().map((w) => ({
+              ward: w,
+              count: getWorksInWard(works, w).length,
+            }))}
+            activeWard={ward}
+            hrefOf={(w) => `${routes.worksOfWard(w)}#${LIST_ID}`}
+          />
+          {(ward || query) && (
+            <Link
+              href={`${routes.works()}#${LIST_ID}` as Route}
+              className="flex min-h-11 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
+            >
+              <span>市の全体の工事を見る</span>
+            </Link>
+          )}
+        </div>
+
+        <DeadlineYears
+          ongoing={ongoing}
+          past={past}
+          longTermCount={longTerm.length}
+          thisYear={Number(today.slice(0, 4))}
+        />
+
+        <section aria-labelledby={LIST_ID} className="flex flex-col gap-3">
+          <h2
+            id={LIST_ID}
+            tabIndex={-1}
+            className="text-lg font-bold outline-hidden"
+          >
+            <IconLabel icon={CalendarClock}>
               <Phrased
-                text={`設計や工事、運営などをまとめて頼むもの${longTerm.length}件`}
+                text={
+                  query
+                    ? `「${query}」が入っている工事（${found}件）`
+                    : `これから期限が来る${what}（${ongoing.length}件）`
+                }
               />
-            </span>
-          </summary>
-          <div className="flex flex-col gap-3 px-3 pb-4">
-            <p className="px-1 text-sm leading-relaxed">
-              <Phrased text="民間の会社などに、設計から工事まで、多くはその後の運営や手入れまで、まとめて頼みます。期限は契約の終わりで、建物ができる日ではありません。" />
+            </IconLabel>
+          </h2>
+          {query && found > 0 && (
+            <p className="text-sm">
+              <Phrased
+                text={`これから期限が来るもの${ongoing.length}件・まとめてまかせる契約${longTerm.length}件・期限が過ぎたもの${past.length}件です。`}
+              />
             </p>
-            <WorkRows works={longTerm} today={today} heading="h3" />
-          </div>
-        </details>
-      )}
-
-      {past.length > 0 && (
-        <details
-          id="works-past"
-          open={openRest}
-          className="rounded-2xl border border-mirai-panel bg-white"
-        >
-          <summary className={FOLD_SUMMARY_GIST_CLASS}>
-            <h2 className="text-lg font-bold">
-              <IconLabel icon={History}>
-                <Phrased text={`期限が過ぎた${what}`} />
-              </IconLabel>
-            </h2>
-            <span className="row-span-2">
-              <FoldMark />
-            </span>
-            <span className="text-sm text-mirai-text">
-              <Phrased text={`令和元年からの契約${past.length}件`} />
-            </span>
-          </summary>
-          <div className="px-4 pb-2">
-            <p className="pb-3 text-sm">
-              <Phrased text="議案からは、工事が終わったかどうかは分かりません。" />
+          )}
+          {(query ? found : ongoing.length) === 0 && (
+            <p className="rounded-2xl border border-mirai-panel bg-white p-4 leading-relaxed">
+              <Phrased
+                text={
+                  query
+                    ? "見つかりませんでした。言葉を短くするか、ほかの言い方で探してください。"
+                    : `これから期限が来る${what}は、いまはありません。`
+                }
+              />
             </p>
-            {pastYears.map(({ year, works }) => (
-              <details
-                key={year}
-                id={worksYearId(year, true)}
-                open={openRest}
-                className="border-t border-mirai-border"
-              >
-                <summary className={FOLD_SUMMARY_CLASS}>
-                  <h3 className="py-2">
-                    {yearLabel(year)}
-                    <span className="ml-3 whitespace-nowrap">
+          )}
+          {years.length > 0 && (
+            <FoldGroup>
+              {years.map(({ year, works }, i) => (
+                <details
+                  key={year}
+                  id={worksYearId(year)}
+                  // 絞ったときは少ないので、全部開いておく
+                  open={
+                    i === 0 ||
+                    kind !== undefined ||
+                    ward !== undefined ||
+                    query !== ""
+                  }
+                  className="rounded-2xl border border-mirai-panel bg-white"
+                >
+                  <summary className={FOLD_SUMMARY_GIST_CLASS}>
+                    <h3 className="text-base font-bold">
+                      <Phrased
+                        text={
+                          year === null
+                            ? yearLabel(year)
+                            : `${yearLabel(year)}が期限の工事`
+                        }
+                      />
+                    </h3>
+                    <span className="row-span-2">
+                      <FoldMark />
+                    </span>
+                    <span className="text-sm text-mirai-text">
                       {`${works.length}件`}
                     </span>
-                  </h3>
-                  <FoldMark />
-                </summary>
-                <WorkRows works={works} today={today} className="pb-4" />
-              </details>
-            ))}
-          </div>
-        </details>
-      )}
+                  </summary>
+                  <div className="flex flex-col gap-2 px-3 pb-4">
+                    <WorkRows
+                      works={works.slice(0, firstOf(works))}
+                      today={today}
+                    />
+                    {works.length > firstOf(works) && (
+                      <RestFold
+                        id={`${worksYearId(year)}-more`}
+                        label={`残りの${works.length - firstOf(works)}件`}
+                      >
+                        <WorkRows
+                          works={works.slice(firstOf(works))}
+                          today={today}
+                        />
+                      </RestFold>
+                    )}
+                  </div>
+                  {pastCountIn(year) > 0 && (
+                    // 同じ年で、もう過ぎたものは下の別の欄にあるので、行き方を出す
+                    <a
+                      href={`#${worksYearId(year, true)}`}
+                      className="mx-4 mb-3 flex min-h-11 items-center text-base font-bold text-primary-accent underline underline-offset-4"
+                    >
+                      <span>{`この年に期限が過ぎた${pastCountIn(year)}件を見る`}</span>
+                    </a>
+                  )}
+                </details>
+              ))}
+            </FoldGroup>
+          )}
+          <JumpBackLink
+            targetId={query ? SEARCH_ID : ward ? WARDS_ID : KINDS_ID}
+          >
+            {query ? "探し直す" : ward ? "区を選び直す" : "種類や区を選び直す"}
+          </JumpBackLink>
+        </section>
 
-      <details
-        id="works-notes"
-        className="rounded-2xl border border-mirai-panel bg-white"
-      >
-        <summary className={FOLD_SUMMARY_GIST_CLASS}>
-          <h2 className="text-lg font-bold">この一覧の作り方</h2>
-          <span className="row-span-2">
-            <FoldMark />
-          </span>
-          <span className="text-sm text-mirai-text">
-            <Phrased text="載せているものと、いない工事" />
-          </span>
-        </summary>
-        <ul className="flex list-disc flex-col gap-1 px-4 pb-4 pl-9 text-sm leading-relaxed">
-          <li>
-            令和元年の第2回定例会からあとに、市会で契約を決めたものです。それより前に決めた工事は、あとで金額が変わっていても載せていません。
-          </li>
-          <li>
-            工事は、予定の額が6億円以上のものを市会で決めます。それより小さい工事と、はじめは小さくて、あとから市会にかかった工事は載せていません。
-          </li>
-          <li>
-            金額と期限は、そのあと市会に出された「契約の変更」の議案と報告に合わせて直しています。市会に出される前の変更は、入っていません。
-          </li>
-          <li>
-            1つの建物でも、建物・電気・空調などで契約が分かれていることがあります。小さい分は市会にかからないので、足しても全部の費用にはなりません。
-          </li>
-          <li>種類は、議案の名前から、このサイトで分けました。</li>
-        </ul>
-      </details>
-    </div>
+        {(longTerm.length > 0 || past.length > 0) && (
+          <FoldGroup>
+            {longTerm.length > 0 && (
+              <details
+                id="works-long"
+                open={openRest}
+                className="rounded-2xl border border-mirai-panel bg-white"
+              >
+                <summary className={FOLD_SUMMARY_GIST_CLASS}>
+                  <h2 className="text-lg font-bold">
+                    <IconLabel icon={Handshake}>
+                      <Phrased text="まとめてまかせる契約" />
+                    </IconLabel>
+                  </h2>
+                  <span className="row-span-2">
+                    <FoldMark />
+                  </span>
+                  <span className="text-sm text-mirai-text">
+                    <Phrased
+                      text={`設計や工事、運営などをまとめて頼むもの${longTerm.length}件`}
+                    />
+                  </span>
+                </summary>
+                <div className="flex flex-col gap-3 px-3 pb-4">
+                  <p className="px-1 text-sm leading-relaxed">
+                    <Phrased text="民間の会社などに、設計から工事まで、多くはその後の運営や手入れまで、まとめて頼みます。期限は契約の終わりで、建物ができる日ではありません。" />
+                  </p>
+                  <WorkRows works={longTerm} today={today} heading="h3" />
+                </div>
+              </details>
+            )}
+
+            {past.length > 0 && (
+              <details
+                id="works-past"
+                open={openRest}
+                className="rounded-2xl border border-mirai-panel bg-white"
+              >
+                <summary className={FOLD_SUMMARY_GIST_CLASS}>
+                  <h2 className="text-lg font-bold">
+                    <IconLabel icon={History}>
+                      <Phrased text={`期限が過ぎた${what}`} />
+                    </IconLabel>
+                  </h2>
+                  <span className="row-span-2">
+                    <FoldMark />
+                  </span>
+                  <span className="text-sm text-mirai-text">
+                    <Phrased text={`令和元年からの契約${past.length}件`} />
+                  </span>
+                </summary>
+                <div className="px-4 pb-2">
+                  <p className="pb-3 text-sm">
+                    <Phrased text="議案からは、工事が終わったかどうかは分かりません。" />
+                  </p>
+                  {pastYears.map(({ year, works }) => (
+                    <details
+                      key={year}
+                      id={worksYearId(year, true)}
+                      open={openRest}
+                      className="border-t border-mirai-border"
+                    >
+                      <summary className={FOLD_SUMMARY_CLASS}>
+                        <h3 className="py-2">
+                          {yearLabel(year)}
+                          <span className="ml-3 whitespace-nowrap">
+                            {`${works.length}件`}
+                          </span>
+                        </h3>
+                        <FoldMark />
+                      </summary>
+                      <WorkRows works={works} today={today} className="pb-4" />
+                    </details>
+                  ))}
+                </div>
+              </details>
+            )}
+          </FoldGroup>
+        )}
+      </div>
+    </PageBody>
   );
 }
 

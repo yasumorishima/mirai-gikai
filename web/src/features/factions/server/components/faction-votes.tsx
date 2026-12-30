@@ -1,17 +1,24 @@
-import { CalendarDays, Hand, HandHelping, Users } from "lucide-react";
+import {
+  CalendarDays,
+  Hand,
+  HandHelping,
+  type LucideIcon,
+  Users,
+} from "lucide-react";
 import type { Route } from "next";
 import { FoldCard } from "@/components/fold-card";
+import { FoldGroup } from "@/components/fold-group";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { TextLink } from "@/components/text-link";
-import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
-import { PageShareButton } from "@/features/bills/client/components/share/page-share-button";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { getBillHeadlines } from "@/features/bills/server/loaders/get-bill-headlines";
 import {
   getBillVotes,
@@ -33,7 +40,6 @@ import {
   groupSessionsByYear,
   withWesternYear,
 } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
-import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
@@ -86,121 +92,137 @@ export async function FactionVotes({
   const name = withWesternYear(session.name);
   return (
     // 回や説明の詳しさが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={`${slug}:${level}`} className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">会派の賛否</h1>
-        <p className="leading-relaxed">
-          <Phrased text="会派は、考えの近い議員のグループです。本会議の採決で、どの会派が賛成し、どの会派が反対したかを、定例会ごとに見られます。" />
-        </p>
-      </div>
+    <PageBody
+      key={`${slug}:${level}`}
+      end={
+        <>
+          <PageShare
+            message={`${name}の会派の賛否`}
+            path={routes.factions(slug)}
+          />
+          <FoldCard
+            id="factions-notes"
+            heading="この一覧の作り方"
+            level={3}
+            size="lg"
+            gist="もとの資料と、会派の名前"
+          >
+            <ul className="flex list-disc flex-col gap-1 pr-1 pl-6 text-sm leading-relaxed">
+              <li>
+                市会が公開している、令和2年9月からの賛否の一覧をもとにしています。議員ひとりずつの賛否は、議案のページから市の一覧（PDF）で見られます。
+              </li>
+              <li>
+                会派の並びは、市の一覧の順です。名前や顔ぶれは時期によって変わるので、回をまたいだ合計は出していません。
+              </li>
+              <li>欠席した議員と、採決に加わらない議長は数えていません。</li>
+              <li>
+                議案の修正の動議などへの賛否は、議案のページに載せています。
+              </li>
+            </ul>
+          </FoldCard>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">会派の賛否</h1>
+          <p className="leading-relaxed">
+            <Phrased text="会派は、考えの近い議員のグループです。本会議の採決で、どの会派が賛成し、どの会派が反対したかを、定例会ごとに見られます。" />
+          </p>
+        </div>
 
-      <section
-        aria-labelledby={TITLE_ID}
-        className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
-      >
-        <h2
-          id={TITLE_ID}
-          tabIndex={-1}
-          className="text-lg font-bold outline-hidden"
+        <section
+          aria-labelledby={TITLE_ID}
+          className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
         >
-          <Phrased text={name} />
-        </h2>
-        <p className="leading-relaxed">
-          <Phrased
-            text={`賛否の分かる採決${result.voted}件のうち、${result.voted - result.split}件は全会一致で、${result.split}件は賛否が分かれました。`}
-          />
-        </p>
-        <span aria-hidden="true">
-          <SplitBar
-            voted={result.voted}
-            split={result.split}
-            max={result.voted}
-          />
-        </span>
-        <SplitLegend />
-        <JumpBackLink targetId={PICK_ID} direction="down">
-          ほかの定例会を選ぶ
-        </JumpBackLink>
-      </section>
+          <h2
+            id={TITLE_ID}
+            tabIndex={-1}
+            className="text-lg font-bold outline-hidden"
+          >
+            <Phrased text={name} />
+          </h2>
+          <p className="leading-relaxed">
+            <Phrased
+              text={`賛否の分かる採決${result.voted}件のうち、${result.voted - result.split}件は全会一致で、${result.split}件は賛否が分かれました。`}
+            />
+          </p>
+          <span aria-hidden="true">
+            <SplitBar
+              voted={result.voted}
+              split={result.split}
+              max={result.voted}
+            />
+          </span>
+          <SplitLegend />
+          <JumpBackLink targetId={PICK_ID} direction="down">
+            ほかの定例会を選ぶ
+          </JumpBackLink>
+        </section>
 
-      <FactionRows
-        slug={slug}
-        factions={buildFactionSides(result.results, getBillVotes)}
-        totalVotes={result.voted}
-        votes={split.map((b) => b.vote)}
-      />
+        <FactionRows
+          slug={slug}
+          factions={buildFactionSides(result.results, getBillVotes)}
+          totalVotes={result.voted}
+          votes={split.map((b) => b.vote)}
+        />
 
-      <SplitBills
-        id="factions-bills"
-        icon={Hand}
-        heading="賛否が分かれた議案"
-        bills={split.filter((b) => !isPetition(b))}
-      />
-      <SplitBills
-        id="factions-petitions"
-        icon={HandHelping}
-        heading="賛否が分かれた請願"
-        note="請願は、多くが委員会の報告（採択・不採択）に賛成か反対かで採決します。「不採択」に反対した会派は、採択を求めた会派です。会派の分かれ方が同じものは、1つの欄にまとめています。棒は、左の青が賛成、右のオレンジが反対の人数です。"
-        bills={split.filter(isPetition)}
-      />
+        {/* 議案と請願で、会派の見え方が片寄らないように、同じ形で畳む */}
+        {split.length > 0 && (
+          <FoldGroup>
+            <SplitFold
+              id="factions-bills"
+              icon={Hand}
+              heading="賛否が分かれた議案"
+              bills={split.filter((b) => !isPetition(b))}
+            />
+            <SplitFold
+              id="factions-petitions"
+              icon={HandHelping}
+              heading="賛否が分かれた請願"
+              lead="請願は、多くが委員会の報告（採択・不採択）に賛成か反対かで採決します。「不採択」に反対した会派は、採択を求めた会派です。"
+              bills={split.filter(isPetition)}
+            />
+          </FoldGroup>
+        )}
 
-      <SessionPicker sessions={sessions} current={slug} />
+        <SessionPicker sessions={sessions} current={slug} />
 
-      <FoldCard
-        id="factions-notes"
-        heading="この一覧の作り方"
-        gist="もとの資料と、会派の名前"
-      >
-        <ul className="flex list-disc flex-col gap-1 pr-1 pl-6 text-sm leading-relaxed">
-          <li>
-            市会が公開している、令和2年9月からの賛否の一覧をもとにしています。議員ひとりずつの賛否は、議案のページから市の一覧（PDF）で見られます。
-          </li>
-          <li>
-            会派の並びは、市の一覧の順です。名前や顔ぶれは時期によって変わるので、回をまたいだ合計は出していません。
-          </li>
-          <li>欠席した議員と、採決に加わらない議長は数えていません。</li>
-          <li>議案の修正の動議などへの賛否は、議案のページに載せています。</li>
-        </ul>
-      </FoldCard>
-      <TextLink href={routes.searchByKind("split")}>
-        すべての回の、賛否が分かれた議案を見る
-      </TextLink>
-
-      <PageShareButton
-        shareMessage={`${name}の会派の賛否｜${siteConfig.siteName}`}
-        shareUrl={new URL(routes.factions(slug), env.webUrl).toString()}
-      />
-    </div>
+        <TextLink href={routes.searchByKind("split")}>
+          すべての回の、賛否が分かれた議案を見る
+        </TextLink>
+      </div>
+    </PageBody>
   );
 }
 
-function SplitBills({
+/** 賛否が分かれた議案（か請願）。会派の分かれ方が同じ採決を、1 つの欄にまとめる（先に出された順） */
+function SplitFold({
   id,
   icon,
   heading,
-  note,
+  lead = "",
   bills,
 }: {
   id: string;
-  icon: typeof Hand;
+  icon: LucideIcon;
   heading: string;
-  note?: string;
+  lead?: string;
   bills: readonly SplitBill[];
 }) {
   if (bills.length === 0) return null;
   const groups = groupVotes(bills);
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="text-lg font-bold">
-        <IconLabel icon={icon}>{`${heading}（${bills.length}件）`}</IconLabel>
-      </h2>
-      <p className="text-sm leading-relaxed">
+    <FoldCard
+      id={id}
+      icon={icon}
+      heading={`${heading}（${bills.length}件）`}
+      gist={`会派の分かれ方は${groups.length}通り`}
+    >
+      <p className="px-1 text-sm leading-relaxed">
         <Phrased
-          text={
-            note ??
-            "賛成した会派と反対した会派が同じものを、1つの欄にまとめています。棒は、左の青が賛成、右のオレンジが反対の人数です。"
-          }
+          text={`${lead}会派の分かれ方が同じものは、1つの欄にまとめています。棒は、左の青が賛成、右のオレンジが反対の人数です。`}
         />
       </p>
       {groups.map(({ key, ...group }) => (
@@ -210,7 +232,7 @@ function SplitBills({
           {...group}
         />
       ))}
-    </section>
+    </FoldCard>
   );
 }
 
@@ -499,17 +521,19 @@ function SessionPicker({
         <IconLabel icon={CalendarDays}>定例会を選ぶ</IconLabel>
       </h2>
       <SplitLegend />
-      {now && card(now)}
-      {others.length > 0 && (
-        <FoldCard
-          id="factions-other-years"
-          level={3}
-          heading="ほかの年の定例会"
-          gist={`${others[others.length - 1].year}から${others[0].year}まで`}
-        >
-          {others.map(card)}
-        </FoldCard>
-      )}
+      <FoldGroup>
+        {now && card(now)}
+        {others.length > 0 && (
+          <FoldCard
+            id="factions-other-years"
+            level={3}
+            heading="ほかの年の定例会"
+            gist={`${others[others.length - 1].year}から${others[0].year}まで`}
+          >
+            <FoldGroup>{others.map(card)}</FoldGroup>
+          </FoldCard>
+        )}
+      </FoldGroup>
     </nav>
   );
 }

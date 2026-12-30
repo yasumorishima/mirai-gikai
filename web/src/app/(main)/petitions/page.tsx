@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { PetitionList } from "@/features/petitions/server/components/petition-list";
 import { describePetitionFilter } from "@/features/petitions/server/loaders/describe-petition-filter";
@@ -36,13 +35,6 @@ export async function generateMetadata({
 export default async function Page({ searchParams }: Props) {
   const { tag, result, year } = await searchParams;
   return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <PetitionList
-        tag={first(tag)}
-        result={first(result)}
-        year={first(year)}
-      />
-    </Container>
+    <PetitionList tag={first(tag)} result={first(result)} year={first(year)} />
   );
 }

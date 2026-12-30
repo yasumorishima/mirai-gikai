@@ -9,14 +9,18 @@ import {
   Wallet,
 } from "lucide-react";
 import type { Route } from "next";
+import { FoldCard } from "@/components/fold-card";
+import { FoldGroup } from "@/components/fold-group";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { KEEP_FOLDS } from "@/components/keep-folds";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import {
@@ -66,123 +70,141 @@ export function CityMoney({
   const accounts = groupAccounts(budget.accounts);
   return (
     // 年度が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={budget.fiscalYear} className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">市のお金</h1>
-        <p className="leading-relaxed">
-          <Phrased text="福祉や教育、道路など、市の基本的な仕事に使うお金（一般会計）の、1年間の予算です。市会の議案で決まりました。" />
-        </p>
-      </div>
-
-      <YearNav budget={budget} budgets={budgets} />
-
-      <section
-        aria-labelledby={CHART_ID}
-        className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4 md:p-6"
-      >
-        <div className="flex flex-col gap-1">
-          <h2 id={CHART_ID} className="text-lg font-bold">
-            <IconLabel icon={HandCoins}>{`何に使うか（${year}）`}</IconLabel>
-          </h2>
-          <p className="text-3xl font-bold">{formatOku(budget.total)}</p>
-          <p className="text-sm text-mirai-text">
-            <Phrased text="右の数は、全体を1万円とすると、そのうちいくらになるかです。" />
-            {before && (
-              <Phrased text="「前の年度との差」は、年度の初めの予算どうしの差です。仕事の量だけでなく、貸し借りするお金の額や、担当する局の変更でも変わります。" />
-            )}
-            {!before && hasBefore && (
-              <Phrased text="この年度は、市の組織と表の分け方が変わったので、前の年度との差は出していません。" />
-            )}
+    <PageBody
+      key={budget.fiscalYear}
+      end={
+        <>
+          <PageShare
+            message={`横浜市の${year}の予算`}
+            path={routes.money(budget.fiscalYear)}
+          />
+          <FoldCard
+            id="money-names"
+            heading="この図の作り方"
+            gist="まとめ方と、入っていないお金"
+            level={3}
+            size="lg"
+          >
+            <div className="flex flex-col gap-4 px-1 text-sm leading-relaxed">
+              <ul className="flex list-disc flex-col gap-1 pl-5">
+                <li>
+                  議案の表の額を、このサイトで近い仕事どうしにまとめました。
+                </li>
+                <li>
+                  上の「何に使うか」「どこから入るか」は、年度の初めの予算です。途中で変えた分（補正予算）は入っていません。
+                </li>
+                <li>
+                  国民健康保険や水道、市営バス・地下鉄などは別の会計なので、上の2つの図には入っていません。
+                </li>
+                <li>
+                  水道・下水道・市営バス・地下鉄・病院などの額は、日々の運営の支出と、設備などの支出（資本的支出）を足したものです。
+                </li>
+                <li>
+                  前の年度との差には、仕事が別の局に移った分も入ることがあります。
+                </li>
+                <li>
+                  市の組織や表の分け方が変わると、同じ仕事が別のまとまりに入ることがあります。令和6年度からは、「市役所・区役所など」に、GREEN×EXPO（国際園芸博覧会）や脱炭素の事業も入っています。
+                </li>
+                <li>
+                  市が貸したお金の返済として入るお金（貸付金元利収入）は、令和2年度が478億円、3年度が2,270億円、4年度が1,492億円でした。年度の大きさを比べるときは、この分の違いもあります。
+                </li>
+              </ul>
+              <GroupSources title="使うお金" groups={spending} />
+              <GroupSources title="入るお金" groups={income} />
+            </div>
+          </FoldCard>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">市のお金</h1>
+          <p className="leading-relaxed">
+            <Phrased text="福祉や教育、道路など、市の基本的な仕事に使うお金（一般会計）の、1年間の予算です。市会の議案で決まりました。" />
           </p>
         </div>
-        <Groups groups={spending} yenBefore={yenBefore} />
-        <JumpBackLink targetId={YEARS_ID}>年度を選び直す</JumpBackLink>
-      </section>
 
-      <Trends trends={groupTrends(budgets)} />
+        <YearNav budget={budget} budgets={budgets} />
 
-      <details
-        id="money-income"
-        className="rounded-2xl border border-mirai-panel bg-white"
-      >
-        <summary className={FOLD_SUMMARY_GIST_CLASS}>
+        <section
+          aria-labelledby={CHART_ID}
+          className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4 md:p-6"
+        >
+          <div className="flex flex-col gap-1">
+            <h2 id={CHART_ID} className="text-lg font-bold">
+              <IconLabel icon={HandCoins}>{`何に使うか（${year}）`}</IconLabel>
+            </h2>
+            <p className="text-3xl font-bold">{formatOku(budget.total)}</p>
+            <p className="text-sm text-mirai-text">
+              <Phrased text="右の数は、全体を1万円とすると、そのうちいくらになるかです。" />
+              {before && (
+                <Phrased text="「前の年度との差」は、年度の初めの予算どうしの差です。仕事の量だけでなく、貸し借りするお金の額や、担当する局の変更でも変わります。" />
+              )}
+              {!before && hasBefore && (
+                <Phrased text="この年度は、市の組織と表の分け方が変わったので、前の年度との差は出していません。" />
+              )}
+            </p>
+          </div>
+          <Groups groups={spending} yenBefore={yenBefore} />
+          <JumpBackLink targetId={YEARS_ID}>年度を選び直す</JumpBackLink>
+        </section>
+
+        <div className="flex flex-col gap-3">
           <h2 className="text-lg font-bold">
-            <IconLabel icon={Coins}>{`どこから入るか（${year}）`}</IconLabel>
+            <Phrased text={`${year}の予算を、もっと見る`} />
           </h2>
-          <span className="row-span-2">
-            <FoldMark />
-          </span>
-          <span className="text-sm text-mirai-text">
-            <Phrased
-              text={income
-                .slice(0, 3)
-                .map((g) => `${g.label}${formatOku(g.yen)}`)
-                .join("、")}
-            />
-          </span>
-        </summary>
-        <div className="px-4 pb-4 md:px-6">
-          <Groups groups={income} yenBefore={yenBefore} />
+          <FoldGroup>
+            <Trends trends={groupTrends(budgets)} />
+
+            <details
+              id="money-income"
+              className="rounded-2xl border border-mirai-panel bg-white"
+            >
+              <summary className={FOLD_SUMMARY_GIST_CLASS}>
+                <h2 className="text-lg font-bold">
+                  <IconLabel icon={Coins}>どこから入るか</IconLabel>
+                </h2>
+                <span className="row-span-2">
+                  <FoldMark />
+                </span>
+                <span className="text-sm text-mirai-text">
+                  <Phrased
+                    text={income
+                      .slice(0, 3)
+                      .map((g) => `${g.label}${formatOku(g.yen)}`)
+                      .join("、")}
+                  />
+                </span>
+              </summary>
+              <div className="px-4 pb-4 md:px-6">
+                <Groups groups={income} yenBefore={yenBefore} />
+              </div>
+            </details>
+
+            {budget.changes.length > 0 && <Changes budget={budget} />}
+            {budget.settlement && (
+              <Settled
+                budget={budget}
+                settlement={budget.settlement}
+                year={year}
+              />
+            )}
+            {accounts.length > 0 && <Accounts groups={accounts} />}
+
+            <Link
+              href={routes.billDetail(budget.billId)}
+              className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
+            >
+              <IconLabel icon={FileText}>
+                <Phrased text={`${year}の予算の議案を読む`} />
+              </IconLabel>
+              <RowArrow />
+            </Link>
+          </FoldGroup>
         </div>
-      </details>
-
-      {budget.changes.length > 0 && <Changes budget={budget} year={year} />}
-      {budget.settlement && (
-        <Settled budget={budget} settlement={budget.settlement} year={year} />
-      )}
-      {accounts.length > 0 && <Accounts groups={accounts} year={year} />}
-
-      <Link
-        href={routes.billDetail(budget.billId)}
-        className={`flex min-h-12 items-center justify-between gap-2 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
-      >
-        <IconLabel icon={FileText}>
-          <Phrased text={`${year}の予算の議案を読む`} />
-        </IconLabel>
-        <RowArrow />
-      </Link>
-
-      <details
-        id="money-names"
-        className="rounded-2xl border border-mirai-panel bg-white"
-      >
-        <summary className={FOLD_SUMMARY_GIST_CLASS}>
-          <h2 className="text-lg font-bold">この図の作り方</h2>
-          <span className="row-span-2">
-            <FoldMark />
-          </span>
-          <span className="text-sm text-mirai-text">
-            <Phrased text="まとめ方と、入っていないお金" />
-          </span>
-        </summary>
-        <div className="flex flex-col gap-4 px-4 pb-4 text-sm leading-relaxed md:px-6">
-          <ul className="flex list-disc flex-col gap-1 pl-5">
-            <li>議案の表の額を、このサイトで近い仕事どうしにまとめました。</li>
-            <li>
-              上の「何に使うか」「どこから入るか」は、年度の初めの予算です。途中で変えた分（補正予算）は入っていません。
-            </li>
-            <li>
-              国民健康保険や水道、市営バス・地下鉄などは別の会計なので、上の2つの図には入っていません。
-            </li>
-            <li>
-              水道・下水道・市営バス・地下鉄・病院などの額は、日々の運営の支出と、設備などの支出（資本的支出）を足したものです。
-            </li>
-            <li>
-              前の年度との差には、仕事が別の局に移った分も入ることがあります。
-            </li>
-            <li>
-              市の組織や表の分け方が変わると、同じ仕事が別のまとまりに入ることがあります。令和6年度からは、「市役所・区役所など」に、GREEN×EXPO（国際園芸博覧会）や脱炭素の事業も入っています。
-            </li>
-            <li>
-              市が貸したお金の返済として入るお金（貸付金元利収入）は、令和2年度が478億円、3年度が2,270億円、4年度が1,492億円でした。年度の大きさを比べるときは、この分の違いもあります。
-            </li>
-          </ul>
-          <GroupSources title="使うお金" groups={spending} />
-          <GroupSources title="入るお金" groups={income} />
-        </div>
-      </details>
-    </div>
+      </div>
+    </PageBody>
   );
 }
 
@@ -357,7 +379,7 @@ function Trends({ trends }: { trends: readonly GroupTrend[] }) {
 }
 
 /** 年度の途中で変えた分（補正予算）。始めの額から、上から下へ順に */
-function Changes({ budget, year }: { budget: Budget; year: string }) {
+function Changes({ budget }: { budget: Budget }) {
   const { changes, total } = budget;
   const last = changes[changes.length - 1].total;
   const max = Math.max(...changes.map((c) => Math.abs(c.yen)));
@@ -369,7 +391,7 @@ function Changes({ budget, year }: { budget: Budget; year: string }) {
       <summary className={FOLD_SUMMARY_GIST_CLASS}>
         <h2 className="text-lg font-bold">
           <IconLabel icon={CalendarSync}>
-            <Phrased text={`途中で変えた分（${year}）`} />
+            <Phrased text="途中で変えた分" />
           </IconLabel>
         </h2>
         <span className="row-span-2">
@@ -470,7 +492,7 @@ function Settled({
       <summary className={FOLD_SUMMARY_GIST_CLASS}>
         <h2 className="text-lg font-bold">
           <IconLabel icon={ReceiptJapaneseYen}>
-            <Phrased text={`実際に使ったお金（${year}）`} />
+            <Phrased text="実際に使ったお金" />
           </IconLabel>
         </h2>
         <span className="row-span-2">
@@ -567,13 +589,7 @@ function Settled({
 }
 
 /** 一般会計と分けて扱うお金。どの棒も同じ物差し */
-function Accounts({
-  groups,
-  year,
-}: {
-  groups: readonly AccountGroup[];
-  year: string;
-}) {
+function Accounts({ groups }: { groups: readonly AccountGroup[] }) {
   const all = groups.flatMap((g) => g.accounts);
   const max = Math.max(...all.map((a) => a.yen));
   return (
@@ -584,7 +600,7 @@ function Accounts({
       <summary className={FOLD_SUMMARY_GIST_CLASS}>
         <h2 className="text-lg font-bold">
           <IconLabel icon={Wallet}>
-            <Phrased text={`ほかの会計（${year}）`} />
+            <Phrased text="ほかの会計" />
           </IconLabel>
         </h2>
         <span className="row-span-2">

@@ -3,12 +3,12 @@ import { FoldCard } from "@/components/fold-card";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { PageBody } from "@/components/layouts/page-body";
 import { PRESS_CLASS } from "@/components/press-style";
 import { TextLink } from "@/components/text-link";
-import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
-import { PageShareButton } from "@/features/bills/client/components/share/page-share-button";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { YearBar } from "@/features/bills/server/components/year-bars-nav";
 import { getBillHeadlines } from "@/features/bills/server/loaders/get-bill-headlines";
 import { getBillStarts } from "@/features/bills/server/loaders/get-bill-starts";
@@ -16,7 +16,6 @@ import type { BillHeadline } from "@/features/bills/server/repositories/bill-rep
 import { formatStartLine } from "@/features/bills/shared/utils/bill-start-dates";
 import { eraYear } from "@/features/bills/shared/utils/ward-years";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
-import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import {
@@ -55,100 +54,113 @@ export async function OrdinanceTimeline({
   const max = Math.max(...byYear.map((y) => y.bills.length));
   return (
     // 説明の詳しさが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={`${name}:${level}`} className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-2">
-        <TextLink href={routes.ordinances()}>条例の一覧へ</TextLink>
-        <h1
-          id={TITLE_ID}
-          tabIndex={-1}
-          className="text-2xl font-bold outline-hidden"
-        >
-          <Phrased text={name} />
-        </h1>
-        <p className="leading-relaxed">
-          <Phrased
-            text={`令和元年の第2回定例会からあとに、この条例をつくる・変える・なくす議案は、${bills.length}件出されました。`}
-          />
-        </p>
-        {formerNames.length > 0 && (
-          <p className="text-sm leading-relaxed">
+    <PageBody
+      key={`${name}:${level}`}
+      end={
+        <PageShare
+          message={`「${name}」の議案（年の順）`}
+          path={routes.ordinance(name)}
+        />
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-2">
+          <TextLink href={routes.ordinances()}>条例の一覧へ</TextLink>
+          <h1
+            id={TITLE_ID}
+            tabIndex={-1}
+            className="text-2xl font-bold outline-hidden"
+          >
+            <Phrased text={name} />
+          </h1>
+          <p className="leading-relaxed">
             <Phrased
-              text={`名前を変える議案が出された条例です。前の名前${formerNames.map((n) => `「${n}」`).join("")}の議案も入れています。`}
+              text={`令和元年の第2回定例会からあとに、この条例をつくる・変える・なくす議案は、${bills.length}件出されました。`}
             />
           </p>
-        )}
-      </div>
+          {formerNames.length > 0 && (
+            <p className="text-sm leading-relaxed">
+              <Phrased
+                text={`名前を変える議案が出された条例です。前の名前${formerNames.map((n) => `「${n}」`).join("")}の議案も入れています。`}
+              />
+            </p>
+          )}
+        </div>
 
-      {byYear.length > 1 && (
-        <nav
-          aria-labelledby="ordinance-years"
-          className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
-        >
-          <h2 id="ordinance-years" className="text-base font-bold">
-            <IconLabel icon={Pointer}>
-              <Phrased text="年を押すと、その年へ進みます" />
-            </IconLabel>
-          </h2>
-          {/* relative：読み上げ用の「件」（absolute）で、ページが横に動くのを防ぐ */}
-          <div
-            role="list"
-            className="relative flex gap-1 overflow-x-auto large-font:max-[359px]:grid large-font:max-[359px]:grid-cols-4"
+        {byYear.length > 1 && (
+          <nav
+            aria-labelledby="ordinance-years"
+            className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
           >
-            {years.map((year) => {
-              const count =
-                byYear.find((y) => y.year === year)?.bills.length ?? 0;
-              const bar = <YearBar year={year} count={count} max={max} short />;
-              return (
-                <div
-                  role="listitem"
-                  key={year}
-                  className="flex min-w-[1.6rem] flex-1"
-                >
-                  {count > 0 ? (
-                    <a
-                      href={`#${yearId(year)}`}
-                      className={`w-full rounded-lg pt-1 ${PRESS_CLASS}`}
-                    >
-                      {bar}
-                    </a>
-                  ) : (
-                    <span className="w-full rounded-lg border border-dashed border-mirai-border pt-1">
-                      {bar}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </nav>
-      )}
-
-      <section aria-label="議案（新しい年から）" className="flex flex-col">
-        {recent.map((group) => (
-          <YearBills key={group.year} {...group} titles={titles} />
-        ))}
-        {old.length > 0 && (
-          <div className="mt-4">
-            <FoldCard
-              id="ordinance-old"
-              heading={`${withWesternYear(eraYear(old[0].year))}までの議案`}
-              gist={`${old.reduce((sum, y) => sum + y.bills.length, 0)}件`}
+            <h2 id="ordinance-years" className="text-base font-bold">
+              <IconLabel icon={Pointer}>
+                <Phrased text="年を押すと、その年へ進みます" />
+              </IconLabel>
+            </h2>
+            {/* relative：読み上げ用の「件」（absolute）で、ページが横に動くのを防ぐ */}
+            <div
+              role="list"
+              className="relative flex gap-1 overflow-x-auto large-font:max-[359px]:grid large-font:max-[359px]:grid-cols-4"
             >
-              {old.map((group) => (
-                <YearBills key={group.year} {...group} titles={titles} folded />
-              ))}
-            </FoldCard>
-          </div>
+              {years.map((year) => {
+                const count =
+                  byYear.find((y) => y.year === year)?.bills.length ?? 0;
+                const bar = (
+                  <YearBar year={year} count={count} max={max} short />
+                );
+                return (
+                  <div
+                    role="listitem"
+                    key={year}
+                    className="flex min-w-[1.6rem] flex-1"
+                  >
+                    {count > 0 ? (
+                      <a
+                        href={`#${yearId(year)}`}
+                        className={`w-full rounded-lg pt-1 ${PRESS_CLASS}`}
+                      >
+                        {bar}
+                      </a>
+                    ) : (
+                      <span className="w-full rounded-lg border border-dashed border-mirai-border pt-1">
+                        {bar}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </nav>
         )}
-      </section>
 
-      <JumpBackLink targetId={TITLE_ID}>この条例の上に戻る</JumpBackLink>
-      <PageShareButton
-        shareMessage={`「${name}」の議案（年の順）｜${siteConfig.siteName}`}
-        shareUrl={new URL(routes.ordinance(name), env.webUrl).toString()}
-      />
-    </div>
+        <section aria-label="議案（新しい年から）" className="flex flex-col">
+          {recent.map((group) => (
+            <YearBills key={group.year} {...group} titles={titles} />
+          ))}
+          {old.length > 0 && (
+            <div className="mt-4">
+              <FoldCard
+                id="ordinance-old"
+                heading={`${withWesternYear(eraYear(old[0].year))}までの議案`}
+                gist={`${old.reduce((sum, y) => sum + y.bills.length, 0)}件`}
+              >
+                {old.map((group) => (
+                  <YearBills
+                    key={group.year}
+                    {...group}
+                    titles={titles}
+                    folded
+                  />
+                ))}
+              </FoldCard>
+            </div>
+          )}
+        </section>
+
+        <JumpBackLink targetId={TITLE_ID}>この条例の上に戻る</JumpBackLink>
+      </div>
+    </PageBody>
   );
 }
 

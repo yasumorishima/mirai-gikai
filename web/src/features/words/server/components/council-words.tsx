@@ -1,10 +1,13 @@
 import { ArrowDownAZ, ArrowRight, BookOpenText, Search } from "lucide-react";
 import type { Route } from "next";
+import { FoldGroup } from "@/components/fold-group";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
@@ -21,49 +24,55 @@ import {
 /** 「市会のことば」のページの中身。種類ごとに畳んで並べる */
 export function CouncilWords() {
   return (
-    <div className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">市会のことば</h1>
-        <p className="leading-relaxed">
-          <Phrased text="議案によく出てくる言葉を、短く説明しています。" />
+    <PageBody
+      end={
+        <PageShare message="市会のことば（短い説明）" path={routes.words()} />
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">市会のことば</h1>
+          <p className="leading-relaxed">
+            <Phrased text="議案によく出てくる言葉を、短く説明しています。" />
+          </p>
+        </div>
+        <KanaIndex />
+        <FoldGroup>
+          {COUNCIL_WORD_GROUPS.map((group) => (
+            <details
+              key={group.id}
+              id={group.id}
+              className="rounded-2xl border border-mirai-panel bg-white"
+            >
+              <summary className={FOLD_SUMMARY_GIST_CLASS}>
+                <h2 className="text-lg font-bold">
+                  <Phrased text={group.label} />
+                </h2>
+                <span className="row-span-2">
+                  <FoldMark />
+                </span>
+                <span className="text-sm text-mirai-text">
+                  <Phrased text={wordsGist(group.words)} />
+                </span>
+              </summary>
+              <div className="flex flex-col px-4 pb-2">
+                {group.words.map((word) => (
+                  <WordItem
+                    key={word.word}
+                    word={word}
+                    searchable={!group.noSearch}
+                  />
+                ))}
+              </div>
+            </details>
+          ))}
+        </FoldGroup>
+        <p className="text-sm leading-relaxed text-mirai-text">
+          <Phrased text="議案によって意味が少し違うことがあります。それぞれの議案のページの「ことばの説明」も見てください。" />
         </p>
       </div>
-      <KanaIndex />
-      <div className="flex flex-col gap-3">
-        {COUNCIL_WORD_GROUPS.map((group) => (
-          <details
-            key={group.id}
-            id={group.id}
-            className="rounded-2xl border border-mirai-panel bg-white"
-          >
-            <summary className={FOLD_SUMMARY_GIST_CLASS}>
-              <h2 className="text-lg font-bold">
-                <Phrased text={group.label} />
-              </h2>
-              <span className="row-span-2">
-                <FoldMark />
-              </span>
-              <span className="text-sm text-mirai-text">
-                <Phrased text={wordsGist(group.words)} />
-              </span>
-            </summary>
-            <div className="flex flex-col px-4 pb-2">
-              {group.words.map((word) => (
-                <WordItem
-                  key={word.word}
-                  word={word}
-                  searchable={!group.noSearch}
-                />
-              ))}
-            </div>
-          </details>
-        ))}
-      </div>
-      <p className="text-sm leading-relaxed text-mirai-text">
-        <Phrased text="議案によって意味が少し違うことがあります。それぞれの議案のページの「ことばの説明」も見てください。" />
-      </p>
-    </div>
+    </PageBody>
   );
 }
 

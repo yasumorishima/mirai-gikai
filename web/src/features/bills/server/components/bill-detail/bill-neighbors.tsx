@@ -59,7 +59,7 @@ export function BillNeighbors({
   const name = withWesternYear(sessionName);
   return (
     <nav aria-labelledby="neighbors-heading" className="print:hidden">
-      <h2 id="neighbors-heading" className="text-[1.375rem] font-bold">
+      <h2 id="neighbors-heading" className="mb-1 text-[1.375rem] font-bold">
         続けて読む
       </h2>
       <p key={`${position}/${total}`} className="mb-3 text-sm text-mirai-text">

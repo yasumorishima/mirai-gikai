@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FoldGroup } from "@/components/fold-group";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import {
   LegalPageLayout,
@@ -204,7 +205,7 @@ export default function FaqPage() {
       description={`${siteConfig.siteName}に関するよくあるご質問をまとめています。`}
       className="pt-40 md:pt-12"
     >
-      <div className="flex flex-col gap-3">
+      <FoldGroup>
         {faqs
           .filter((faq) => faq.show !== false)
           .map((faq) => (
@@ -224,7 +225,7 @@ export default function FaqPage() {
               </LegalParagraph>
             </details>
           ))}
-      </div>
+      </FoldGroup>
     </LegalPageLayout>
   );
 }

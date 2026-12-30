@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { CityMoney } from "@/features/money/server/components/city-money";
 import { getBudgets } from "@/features/money/server/loaders/get-budgets";
@@ -32,12 +31,6 @@ export async function generateMetadata({
 
 export default async function Page({ searchParams }: Props) {
   return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
-      <CityMoney
-        budget={await readBudget(searchParams)}
-        budgets={getBudgets()}
-      />
-    </Container>
+    <CityMoney budget={await readBudget(searchParams)} budgets={getBudgets()} />
   );
 }

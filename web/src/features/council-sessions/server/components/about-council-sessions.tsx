@@ -1,4 +1,5 @@
-import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { CircleHelp } from "lucide-react";
+import { FoldCard } from "@/components/fold-card";
 import Link from "@/components/link";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -9,12 +10,13 @@ import { routes } from "@/lib/routes";
  */
 export function AboutCouncilSessions() {
   return (
-    <details className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 text-sm leading-relaxed text-black">
-      <summary className={FOLD_SUMMARY_CLASS}>
-        <span>定例会とは</span>
-        <FoldMark />
-      </summary>
-      <div className="mt-2 mb-3 flex flex-col gap-2">
+    <FoldCard
+      id="about-sessions"
+      icon={CircleHelp}
+      heading="定例会とは"
+      gist="いつ開き、議案がいつ決まるか"
+    >
+      <div className="flex flex-col gap-2 px-1 text-sm leading-relaxed">
         <p>
           <Phrased text="横浜市会は、年に4回、定例会を開きます。第1回は1〜3月ごろ（次の年度の予算を決めます）、第2回は5〜6月ごろ、第3回は9〜10月ごろ、第4回は秋から12月です。時期は年によって前後します。急いで決めることがあるときは、臨時会を開きます。" />
         </p>
@@ -33,6 +35,6 @@ export function AboutCouncilSessions() {
           <Phrased text="のページにまとめています。" />
         </div>
       </div>
-    </details>
+    </FoldCard>
   );
 }

@@ -12,13 +12,14 @@ import { FoldCard } from "@/components/fold-card";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
+import { RestFold } from "@/components/rest-fold";
 import { TextLink } from "@/components/text-link";
-import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
-import { PageShareButton } from "@/features/bills/client/components/share/page-share-button";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { ThemeCountNav } from "@/features/bills/server/components/theme-count-nav";
 import { YearBar } from "@/features/bills/server/components/year-bars-nav";
 import { getThemeTags } from "@/features/bills/server/loaders/get-bill-facts";
@@ -33,7 +34,6 @@ import {
 } from "@/features/bills/shared/utils/year-counts";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { countThemes } from "@/features/council-sessions/shared/utils/theme-counts";
-import { env } from "@/lib/env";
 import { Phrased } from "@/lib/phrase/phrased";
 import { PETITIONS_LIST_ANCHOR, routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
@@ -47,6 +47,10 @@ import {
 import { getPetitions } from "../loaders/get-petitions";
 
 const RESULTS_ID = "petitions-results";
+/** 1 つの年で、初めから見せる請願の数 */
+const FIRST = 8;
+/** 「残りの◯件」を開くたびに見せる数 */
+const STEP = 20;
 
 const STEPS: readonly { icon: LucideIcon; place: string; text: string }[] = [
   { icon: HandHelping, place: "市民など", text: "お願いを文書で出す" },
@@ -88,6 +92,9 @@ export async function PetitionList({
     group?.petitions.map((p) => p.id) ?? []
   );
   const by = { tag: theme?.id, result: picked };
+  // 残りが 1 件だけなら、畳んでも短くならない
+  const count = group?.petitions.length ?? 0;
+  const first = count <= FIRST + 1 ? count : FIRST;
   const what = theme
     ? `「${splitThemeLabel(theme.label).text}」の請願`
     : picked
@@ -95,117 +102,125 @@ export async function PetitionList({
       : "すべての請願";
   return (
     // 絞り方や説明の詳しさが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div
+    <PageBody
       key={`${theme?.id ?? picked}:${group?.year}:${level}`}
-      className="flex flex-col gap-6"
-    >
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">
-          <Phrased text="請願（市民からのお願い）" />
-        </h1>
-        <p className="leading-relaxed">
-          <Phrased text="市民などが、市会議員の紹介をもらって市会に出したお願いです。何が求められ、どうなったかが分かります。" />
-        </p>
-        <Steps />
-        <TextLink href={routes.guide()}>
-          議案と請願が決まるまでを、くわしく見る
-        </TextLink>
-        <TextLink href={routes.searchByKind("petition")}>
-          年・結果・テーマを組み合わせて、請願を探す
-        </TextLink>
-      </div>
-
-      <ResultNav results={results} current={picked} />
-
-      <ThemeCountNav
-        id="petitions-themes"
-        counts={countThemes(all, tags)}
-        activeTagId={theme?.id}
-        hrefOf={(id) => routes.petitionsBy({ tag: id })}
-      />
-
-      <section
-        aria-labelledby={PETITIONS_LIST_ANCHOR}
-        className="flex flex-col gap-3"
-      >
-        <h2
-          id={PETITIONS_LIST_ANCHOR}
-          tabIndex={-1}
-          className="text-lg font-bold outline-hidden"
-        >
-          <Phrased text={`${what}（${shown.length}件）`} />
-        </h2>
-        <p className="text-sm">
-          <Phrased
-            text={`${level === "hard" ? "市会の資料にある請願の件名です。出した人の求めで" : "出した人が求めていることを、短くまとめた題で"}、このサイトの意見ではありません。`}
+      end={
+        <>
+          <PageShare
+            message={`${what}と、その結果`}
+            path={theme || picked ? routes.petitionsBy(by) : routes.petitions()}
           />
-        </p>
-        {(theme || picked) && (
-          <TextLink href={`${routes.petitions()}#${PETITIONS_LIST_ANCHOR}`}>
-            すべての請願に戻す
+          <FoldCard
+            id="petitions-notes"
+            heading="この一覧の作り方"
+            level={3}
+            size="lg"
+            gist="載せている時期と、陳情との違い"
+          >
+            <ul className="flex list-disc flex-col gap-1 pr-1 pl-6 text-sm leading-relaxed">
+              <li>
+                令和元年の第2回定例会からあとに、市会にかかった請願です。年は、出された定例会の年です。
+              </li>
+              <li>
+                議員の紹介が要らない「陳情」は、本会議で採決しないので載せていません。
+              </li>
+              <li>
+                「採択を求めた会派」は、賛否の記録がある令和2年9月の本会議からあとのものに出しています。
+              </li>
+            </ul>
+          </FoldCard>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">
+            <Phrased text="請願（市民からのお願い）" />
+          </h1>
+          <p className="leading-relaxed">
+            <Phrased text="市民などが、市会議員の紹介をもらって市会に出したお願いです。何が求められ、どうなったかが分かります。" />
+          </p>
+          <Steps />
+          <TextLink href={routes.guide()}>
+            議案と請願が決まるまでを、くわしく見る
           </TextLink>
-        )}
-        {group && (
-          <>
-            <YearNav
-              years={countYears(shown.map(petitionYear), all.map(petitionYear))}
-              current={group.year}
-              hrefOf={(year) => routes.petitionsBy({ ...by, year })}
+          <TextLink href={routes.searchByKind("petition")}>
+            年・結果・テーマを組み合わせて、請願を探す
+          </TextLink>
+        </div>
+
+        <ResultNav results={results} current={picked} />
+
+        <ThemeCountNav
+          id="petitions-themes"
+          counts={countThemes(all, tags)}
+          activeTagId={theme?.id}
+          hrefOf={(id) => routes.petitionsBy({ tag: id })}
+        />
+
+        <section
+          aria-labelledby={PETITIONS_LIST_ANCHOR}
+          className="flex flex-col gap-3"
+        >
+          <h2
+            id={PETITIONS_LIST_ANCHOR}
+            tabIndex={-1}
+            className="text-lg font-bold outline-hidden"
+          >
+            <Phrased text={`${what}（${shown.length}件）`} />
+          </h2>
+          <p className="text-sm">
+            <Phrased
+              text={`${level === "hard" ? "市会の資料にある請願の件名です。出した人の求めで" : "出した人が求めていることを、短くまとめた題で"}、このサイトの意見ではありません。`}
             />
-            <h3 className="text-base font-bold">
-              <Phrased
-                text={`${withWesternYear(eraYear(group.year))}の${group.petitions.length}件`}
+          </p>
+          {(theme || picked) && (
+            <TextLink href={`${routes.petitions()}#${PETITIONS_LIST_ANCHOR}`}>
+              すべての請願に戻す
+            </TextLink>
+          )}
+          {group && (
+            <>
+              <YearNav
+                years={countYears(
+                  shown.map(petitionYear),
+                  all.map(petitionYear)
+                )}
+                current={group.year}
+                hrefOf={(year) => routes.petitionsBy({ ...by, year })}
               />
-            </h3>
-            <p className="text-sm">
-              <Phrased text={group.gist} />
-            </p>
-            <div role="list" className="flex flex-col gap-2">
-              {group.petitions.map((petition) => (
-                <Row
-                  key={petition.id}
-                  petition={petition}
-                  bill={titles.get(petition.id)}
+              <h3 className="text-base font-bold">
+                <Phrased
+                  text={`${withWesternYear(eraYear(group.year))}の${group.petitions.length}件`}
                 />
-              ))}
-            </div>
-          </>
-        )}
-        <JumpBackLink targetId={PETITIONS_LIST_ANCHOR}>
-          ほかの年を選ぶ
-        </JumpBackLink>
-        <JumpBackLink targetId={RESULTS_ID}>
-          結果やテーマを選び直す
-        </JumpBackLink>
-      </section>
-
-      <FoldCard
-        id="petitions-notes"
-        heading="この一覧の作り方"
-        gist="載せている時期と、陳情との違い"
-      >
-        <ul className="flex list-disc flex-col gap-1 pr-1 pl-6 text-sm leading-relaxed">
-          <li>
-            令和元年の第2回定例会からあとに、市会にかかった請願です。年は、出された定例会の年です。
-          </li>
-          <li>
-            議員の紹介が要らない「陳情」は、本会議で採決しないので載せていません。
-          </li>
-          <li>
-            「採択を求めた会派」は、賛否の記録がある令和2年9月の本会議からあとのものに出しています。
-          </li>
-        </ul>
-      </FoldCard>
-
-      <PageShareButton
-        shareMessage={`${what}と、その結果｜${siteConfig.siteName}`}
-        shareUrl={new URL(
-          theme || picked ? routes.petitionsBy(by) : routes.petitions(),
-          env.webUrl
-        ).toString()}
-      />
-    </div>
+              </h3>
+              <p className="text-sm">
+                <Phrased text={group.gist} />
+              </p>
+              <Rows
+                petitions={group.petitions.slice(0, first)}
+                titles={titles}
+              />
+              <MoreRows
+                id="petitions-more"
+                petitions={group.petitions.slice(first)}
+                titles={titles}
+                boxed
+              />
+            </>
+          )}
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))] gap-2">
+            <JumpBackLink targetId={PETITIONS_LIST_ANCHOR}>
+              ほかの年を選ぶ
+            </JumpBackLink>
+            <JumpBackLink targetId={RESULTS_ID}>
+              結果やテーマを選び直す
+            </JumpBackLink>
+          </div>
+        </section>
+      </div>
+    </PageBody>
   );
 }
 
@@ -268,6 +283,51 @@ function YearNav({
         ))}
       </div>
     </nav>
+  );
+}
+
+function Rows({
+  petitions,
+  titles,
+}: {
+  petitions: readonly Petition[];
+  titles: Awaited<ReturnType<typeof getBillHeadlines>>;
+}) {
+  return (
+    <div role="list" className="flex flex-col gap-2">
+      {petitions.map((petition) => (
+        <Row
+          key={petition.id}
+          petition={petition}
+          bill={titles.get(petition.id)}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** 残りの請願。多い年は、一度に開く数を区切る */
+function MoreRows({
+  id,
+  petitions,
+  titles,
+  boxed = false,
+}: {
+  id: string;
+  petitions: readonly Petition[];
+  titles: Awaited<ReturnType<typeof getBillHeadlines>>;
+  boxed?: boolean;
+}) {
+  if (petitions.length === 0) return null;
+  return (
+    <RestFold id={id} label={`残りの${petitions.length}件`} boxed={boxed}>
+      <Rows petitions={petitions.slice(0, STEP)} titles={titles} />
+      <MoreRows
+        id={`${id}-${STEP}`}
+        petitions={petitions.slice(STEP)}
+        titles={titles}
+      />
+    </RestFold>
   );
 }
 

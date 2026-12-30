@@ -10,15 +10,18 @@ import {
 } from "lucide-react";
 import type { Route } from "next";
 import type { ReactNode } from "react";
+import { FoldGroup } from "@/components/fold-group";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { KEEP_FOLDS } from "@/components/keep-folds";
+import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { ThemeLabelText } from "@/features/bills/client/components/theme-label-text";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { eraYear } from "@/features/bills/shared/utils/ward-years";
 import { SessionRow } from "@/features/council-sessions/server/components/session-overview";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
@@ -85,154 +88,169 @@ export function YearCouncilView({
   const mostSession = Math.max(1, ...sessions.map((s) => s.count));
   return (
     // 年が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
-    <div key={year} className="flex flex-col gap-6">
-      <FoldMemory />
-      <div className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">
-          <Phrased text={`${withWesternYear(name)}の市会`} />
-        </h1>
-        <p className="leading-relaxed">
-          <Phrased text="1年間に出された議案をまとめました。何が決まったかを、年ごとに振り返れます。" />
-        </p>
-      </div>
-
-      <YearNav years={years} current={year} />
-
-      <Numbers summary={summary} name={name} note={note} />
-
-      <section
-        aria-labelledby="year-sessions"
-        className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
-      >
-        <h2 id="year-sessions" className="text-lg font-bold">
-          <IconLabel icon={Landmark}>
-            <Phrased text={`${sessions.length}回の市会と、議案の数`} />
-          </IconLabel>
-        </h2>
-        <div role="list" className="flex flex-col gap-2">
-          {sessions.map((session) => (
-            <div
-              role="listitem"
-              key={session.slug}
-              className="break-inside-avoid"
-            >
-              <SessionRow session={session} max={mostSession} />
-            </div>
-          ))}
+    <PageBody
+      key={year}
+      end={
+        <PageShare
+          message={`${withWesternYear(name)}の市会のまとめ`}
+          path={routes.years(year)}
+        />
+      }
+    >
+      <div className="flex flex-col gap-6">
+        <FoldMemory />
+        <div className="flex flex-col gap-3">
+          <h1 className="text-2xl font-bold">
+            <Phrased text={`${withWesternYear(name)}の市会`} />
+          </h1>
+          <p className="leading-relaxed">
+            <Phrased text="1年間に出された議案をまとめました。何が決まったかを、年ごとに振り返れます。" />
+          </p>
         </div>
-      </section>
 
-      <section
-        aria-labelledby="year-themes"
-        className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
-      >
-        <h2 id="year-themes" className="text-lg font-bold">
-          <IconLabel icon={Tags}>何の議案が多かったか</IconLabel>
-        </h2>
-        <div role="list" className="grid gap-1.5 md:grid-cols-2">
-          {themes.map(({ tag, count }) => (
-            <div role="listitem" key={tag.id}>
-              <Link
-                href={routes.searchByTag(tag.id, year) as Route}
-                rel={crawlRel(routes.searchByTag(tag.id, year))}
-                className={`flex min-h-12 flex-col justify-center gap-1 rounded-xl px-3 py-2 text-sm font-bold ${PRESS_CLASS}`}
+        <YearNav years={years} current={year} />
+
+        <Numbers summary={summary} name={name} note={note} />
+
+        <section
+          aria-labelledby="year-sessions"
+          className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
+        >
+          <h2 id="year-sessions" className="text-lg font-bold">
+            <IconLabel icon={Landmark}>
+              <Phrased text={`${sessions.length}回の市会と、議案の数`} />
+            </IconLabel>
+          </h2>
+          <div role="list" className="flex flex-col gap-2">
+            {sessions.map((session) => (
+              <div
+                role="listitem"
+                key={session.slug}
+                className="break-inside-avoid"
               >
-                <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <ThemeLabelText label={tag.label} />
-                  <span className="ml-auto">{`${count}件`}</span>
-                </span>
-                <span aria-hidden="true" className="block h-3 w-full">
-                  <span
-                    className="block h-full rounded-r-full bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
-                    style={{ width: `${(count / mostTheme) * 100}%` }}
+                <SessionRow session={session} max={mostSession} />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="year-themes"
+          className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
+        >
+          <h2 id="year-themes" className="text-lg font-bold">
+            <IconLabel icon={Tags}>何の議案が多かったか</IconLabel>
+          </h2>
+          <div role="list" className="grid gap-1.5 md:grid-cols-2">
+            {themes.map(({ tag, count }) => (
+              <div role="listitem" key={tag.id}>
+                <Link
+                  href={routes.searchByTag(tag.id, year) as Route}
+                  rel={crawlRel(routes.searchByTag(tag.id, year))}
+                  className={`flex min-h-12 flex-col justify-center gap-1 rounded-xl px-3 py-2 text-sm font-bold ${PRESS_CLASS}`}
+                >
+                  <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <ThemeLabelText label={tag.label} />
+                    <span className="ml-auto">{`${count}件`}</span>
+                  </span>
+                  <span aria-hidden="true" className="block h-3 w-full">
+                    <span
+                      className="block h-full rounded-r-full bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+                      style={{ width: `${(count / mostTheme) * 100}%` }}
+                    />
+                  </span>
+                </Link>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm">
+            <Phrased text="1つの議案に、テーマが2つ以上付いていることがあります。" />
+          </p>
+        </section>
+
+        <FoldGroup>
+          <BillGroups
+            id="year-rules"
+            icon={ScrollText}
+            heading="条例をつくる・なくす議案"
+            about="条例は、市のきまりです。一部だけを直す議案は、ここには入れていません。"
+            groups={summary.rules}
+            more={{
+              href: routes.searchFiltered({ kind: "ordinance", year }),
+              label: `${name}の条例の議案を全部見る`,
+            }}
+          />
+
+          <BillGroups
+            id="year-statements"
+            icon={MessageSquareQuote}
+            heading="意見書・決議の議案"
+            about="可決されると、意見書は国などへ送られ、決議は市会としての考えになります。市の決まりやお金が、すぐに変わるものではありません。"
+            groups={summary.statements}
+            more={{
+              href: routes.searchByKind("opinion"),
+              label: "ほかの年の意見書・決議も見る",
+            }}
+          />
+
+          {summary.works.length > 0 && (
+            <Fold
+              id="year-works"
+              icon={Hammer}
+              heading="工事などの契約"
+              gist={[
+                `${summary.works.length - longTerm}件・あわせて${formatOku(
+                  summary.works.reduce(
+                    (sum, w) => sum + (w.longTerm ? 0 : w.yen),
+                    0
+                  )
+                )}`,
+                longTerm > 0 && `ほかに、まとめてまかせる契約${longTerm}件`,
+              ]
+                .filter(Boolean)
+                .join("。")}
+            >
+              <p className="px-1 text-sm leading-relaxed">
+                <Phrased text="市会で決めた大きな工事などです。金額は決めたときのもので、何年かかけて払います。「まとめてまかせる」は、設計や工事、多くは運営までを頼む契約です。" />
+              </p>
+              <BillRows
+                items={summary.works.map((w) => ({
+                  id: w.id,
+                  title: w.title,
+                  note: `${formatMan(w.yen)}${w.longTerm ? "（まとめてまかせる契約）" : ""}`,
+                }))}
+              />
+              <MoreLink href={routes.works()}>市の工事の一覧を見る</MoreLink>
+            </Fold>
+          )}
+
+          {summary.budget !== null && (
+            <Link
+              href={routes.money(year) as Route}
+              className={`flex items-center gap-3 rounded-2xl p-4 ${PRESS_CLASS}`}
+            >
+              <Coins
+                className="size-7 shrink-0 text-primary-accent"
+                aria-hidden
+              />
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-base font-bold">
+                  <Phrased
+                    text={`${fiscalYearName(year)}のはじめの予算は${formatOku(summary.budget)}`}
                   />
                 </span>
-              </Link>
-            </div>
-          ))}
-        </div>
-        <p className="text-sm">
-          <Phrased text="1つの議案に、テーマが2つ以上付いていることがあります。" />
-        </p>
-      </section>
+                <span className="text-sm">
+                  <Phrased text="基本的な仕事に使うお金（一般会計）の、4月から1年分です。何に使うかを図で見られます。" />
+                </span>
+              </span>
+              <RowArrow />
+            </Link>
+          )}
+        </FoldGroup>
 
-      <BillGroups
-        id="year-rules"
-        icon={ScrollText}
-        heading="条例をつくる・なくす議案"
-        about="条例は、市のきまりです。一部だけを直す議案は、ここには入れていません。"
-        groups={summary.rules}
-        more={{
-          href: routes.searchFiltered({ kind: "ordinance", year }),
-          label: `${name}の条例の議案を全部見る`,
-        }}
-      />
-
-      <BillGroups
-        id="year-statements"
-        icon={MessageSquareQuote}
-        heading="意見書・決議の議案"
-        about="可決されると、意見書は国などへ送られ、決議は市会としての考えになります。市の決まりやお金が、すぐに変わるものではありません。"
-        groups={summary.statements}
-        more={{
-          href: routes.searchByKind("opinion"),
-          label: "ほかの年の意見書・決議も見る",
-        }}
-      />
-
-      {summary.works.length > 0 && (
-        <Fold
-          id="year-works"
-          icon={Hammer}
-          heading="工事などの契約"
-          gist={[
-            `${summary.works.length - longTerm}件・あわせて${formatOku(
-              summary.works.reduce(
-                (sum, w) => sum + (w.longTerm ? 0 : w.yen),
-                0
-              )
-            )}`,
-            longTerm > 0 && `ほかに、まとめてまかせる契約${longTerm}件`,
-          ]
-            .filter(Boolean)
-            .join("。")}
-        >
-          <p className="px-1 text-sm leading-relaxed">
-            <Phrased text="市会で決めた大きな工事などです。金額は決めたときのもので、何年かかけて払います。「まとめてまかせる」は、設計や工事、多くは運営までを頼む契約です。" />
-          </p>
-          <BillRows
-            items={summary.works.map((w) => ({
-              id: w.id,
-              title: w.title,
-              note: `${formatMan(w.yen)}${w.longTerm ? "（まとめてまかせる契約）" : ""}`,
-            }))}
-          />
-          <MoreLink href={routes.works()}>市の工事の一覧を見る</MoreLink>
-        </Fold>
-      )}
-
-      {summary.budget !== null && (
-        <Link
-          href={routes.money(year) as Route}
-          className={`flex items-center gap-3 rounded-2xl p-4 ${PRESS_CLASS}`}
-        >
-          <Coins className="size-7 shrink-0 text-primary-accent" aria-hidden />
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-base font-bold">
-              <Phrased
-                text={`${fiscalYearName(year)}のはじめの予算は${formatOku(summary.budget)}`}
-              />
-            </span>
-            <span className="text-sm">
-              <Phrased text="基本的な仕事に使うお金（一般会計）の、4月から1年分です。何に使うかを図で見られます。" />
-            </span>
-          </span>
-          <RowArrow />
-        </Link>
-      )}
-
-      <JumpBackLink targetId={YEARS_ID}>ほかの年を見る</JumpBackLink>
-    </div>
+        <JumpBackLink targetId={YEARS_ID}>ほかの年を見る</JumpBackLink>
+      </div>
+    </PageBody>
   );
 }
 
