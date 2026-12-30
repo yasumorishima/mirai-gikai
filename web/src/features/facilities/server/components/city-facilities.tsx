@@ -31,6 +31,7 @@ import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RestFold } from "@/components/rest-fold";
 import { RowArrow } from "@/components/row-arrow";
+import { ROW_LIST_CLASS } from "@/components/row-list";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";
 import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
 import { PageShare } from "@/features/bills/server/components/share/page-share";
@@ -110,6 +111,7 @@ export function CityFacilities({
   return (
     // 中身が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
     <PageBody
+      wide
       key={`${kind}:${ward}:${query}`}
       end={
         <>
@@ -408,7 +410,7 @@ function FacilityRows({
 }) {
   return (
     // <li> だと、ふりがなが中身を書き換えて Link が効かなくなる
-    <div role="list" className="flex flex-col gap-2">
+    <div role="list" className={ROW_LIST_CLASS}>
       {facilities.map((facility) => (
         <div role="listitem" key={facility.name}>
           <FacilityLink facility={facility} Heading={Heading} ward={ward} />

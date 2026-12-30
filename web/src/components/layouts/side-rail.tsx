@@ -7,6 +7,7 @@ import { keepCurrentVisible } from "./keep-current-visible";
 /**
  * 幅の広い画面では、本文の右の空いた所に移り、ページを送っても見えたままの欄。
  * 狭い画面では、書いた場所にそのまま出る（同じ物を 2 つ置かないので、読み上げも 1 回）。
+ * 幅は、文字を大きくしても画面の外に出ないように、本文（700px）の横に残る分までにする。
  * 位置は MainLayout（relative）を基準にする（フッターまで送っても見えたまま）。間に relative の要素を挟まないこと。
  */
 export function SideRail({
@@ -24,7 +25,7 @@ export function SideRail({
   return (
     <div
       className={cn(
-        "wide:absolute wide:inset-y-0 wide:left-full wide:ml-6 wide:my-0 wide:w-52",
+        "wide:absolute wide:inset-y-0 wide:left-full wide:ml-6 wide:my-0 wide:w-[min(14rem,calc((100vw-700px)/2-44px))]",
         className
       )}
     >

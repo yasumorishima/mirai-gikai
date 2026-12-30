@@ -18,8 +18,22 @@ import { cn } from "@/lib/utils";
 const PRINT_BASE_URL =
   process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:3000";
 
-/** 広い画面で、本文の幅の上限を外すページ */
-const WIDE_PATHS: readonly string[] = [routes.home(), routes.search()];
+/** 広い画面で、本文の幅の上限を外すページ（中の幅は page-body.tsx とトップの page.tsx で決める） */
+const WIDE_PATHS: readonly string[] = [
+  routes.home(),
+  routes.search(),
+  routes.works(),
+  routes.facilities(),
+  routes.ordinances(),
+  routes.petitions(),
+  routes.places(),
+  routes.upcomingChanges(),
+  routes.themes(),
+  routes.wards(),
+];
+
+/** 定例会の議案一覧。右に横の欄（SideRail）が付くので、欄と合わせて真ん中に来るように左へ寄せる */
+const SESSION_BILLS_PATH = /^\/sessions\/[^/]+\/bills$/;
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -36,10 +50,13 @@ export function MainLayout({ children }: MainLayoutProps) {
         "relative max-w-[700px] mx-auto md:mt-24 print:mt-0 big-text:bg-mirai-surface",
         // インタビューページ以外ではshadowを表示
         !isInterview && "sm:shadow-lg print:shadow-none",
-        // 広い画面のトップと探すページは、本文を 2 列にして横の空きを使う（中の幅は、それぞれの page.tsx で決める）
+        // 広い画面では、一覧を 2 列にして横の空きを使う
         WIDE_PATHS.includes(pathname) &&
           !useSidebarLayout &&
           "wide:max-w-none wide:shadow-none",
+        SESSION_BILLS_PATH.test(pathname) &&
+          !useSidebarLayout &&
+          "wide:-left-[7.75rem] wide:max-w-[min(57rem,calc(100vw-344px))]",
         // TOPページと議案詳細ページのみ、チャットサイドバー用のオフセット
         useSidebarLayout && "pc:mr-[500px] xl:ml-[calc(calc(100vw-1180px)/2)]"
       )}

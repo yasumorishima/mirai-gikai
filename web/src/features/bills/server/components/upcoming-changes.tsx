@@ -11,6 +11,7 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
+import { ROW_LIST_CLASS } from "@/components/row-list";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -54,6 +55,7 @@ export function UpcomingChangesView({
 }) {
   return (
     <PageBody
+      wide
       end={
         <PageShare
           message="これから変わること"
@@ -151,7 +153,7 @@ function RecentChanges({ months }: { months: UpcomingChangeMonth[] }) {
           <details
             key={month.key}
             id={`recent-${month.key}`}
-            className="border-t border-mirai-border"
+            className="break-inside-avoid border-t border-mirai-border"
           >
             <summary className={FOLD_SUMMARY_CLASS}>
               <h3 className="py-2">
@@ -189,7 +191,7 @@ function ChangeDays({
             {day.label}から
           </DayHeading>
           {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる（ページの読み直しになる） */}
-          <div role="list" className="flex flex-col gap-2">
+          <div role="list" className={ROW_LIST_CLASS}>
             {day.items.map((item) => (
               // 題名は説明の詳しさで変わるので、切り替えたら光らせる。
               // key に題名も入れて作り直す（ふりがなが付いた文字は React が書き換えられない）
@@ -197,7 +199,7 @@ function ChangeDays({
                 role="listitem"
                 key={`${item.billId}-${item.what ?? ""}-${item.title}`}
                 data-difficulty-content
-                className="relative flex items-center gap-3 rounded-2xl border border-mirai-press-border bg-white p-4 transition-colors hover:bg-mirai-press-hover"
+                className="relative flex break-inside-avoid items-center gap-3 rounded-2xl border border-mirai-press-border bg-white p-4 transition-colors hover:bg-mirai-press-hover"
               >
                 <div className="min-w-0 flex-1">
                   {/* 一部だけが始まる議案は、題だけ読むと全部が始まると思えるので、その部分を先に出す */}

@@ -63,7 +63,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const heading = filterHeading(filters, read);
   return (
     <PageBody
-      width="wide:max-w-[71.5rem]"
+      wide
       end={
         // 探した物を、そのまま人に送れるようにする（何も見つからないときは出さない）
         heading &&

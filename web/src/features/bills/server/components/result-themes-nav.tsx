@@ -53,7 +53,7 @@ export function ResultThemesNav({
           </p>
           <div role="list" className="flex flex-col gap-1.5">
             {themes.map(({ id, label, count }) => (
-              <div role="listitem" key={id}>
+              <div role="listitem" key={id} className="break-inside-avoid">
                 <Link
                   href={hrefOf(id) as Route}
                   rel={crawlRel(hrefOf(id))}

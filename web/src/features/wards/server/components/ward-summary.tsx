@@ -73,6 +73,7 @@ export async function WardSummary({ ward }: { ward?: string }) {
   return (
     // 区が変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
     <PageBody
+      wide
       key={ward ?? "none"}
       end={
         <PageShare
@@ -121,7 +122,7 @@ function WardPicker({ ward }: { ward?: string }) {
   return (
     <nav
       aria-labelledby={PICK_ID}
-      className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4 print:hidden"
+      className={`flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4 ${ward ? "print:hidden" : ""}`}
     >
       <h2
         id={PICK_ID}
@@ -213,123 +214,132 @@ async function WardContents({ ward }: { ward: string }) {
 
       <MyWardButton ward={ward} />
 
-      <Section icon={FileText} id="ward-bills" heading="新しい議案">
-        {bills.total === 0 ? (
-          <p>この区の議案は、まだありません。</p>
-        ) : (
-          <>
-            <div role="list" className="flex flex-col gap-3">
-              {bills.bills.slice(0, NEW_BILLS).map((bill) => (
-                <div role="listitem" key={bill.id}>
-                  <PhrasedCompactBillCard
-                    bill={bill}
-                    place={formatWardPlace(billWards[bill.id] ?? [ward], ward)}
+      {/* 広い画面では左右の 2 列。何をどちらに置くかは決めておく（columns だと、畳みを開いたときに中身が左右へ飛ぶ） */}
+      <div className="flex flex-col gap-6 wide:grid wide:grid-cols-2 wide:items-start">
+        <div className="flex min-w-0 flex-col gap-6">
+          <Section icon={FileText} id="ward-bills" heading="新しい議案">
+            {bills.total === 0 ? (
+              <p>この区の議案は、まだありません。</p>
+            ) : (
+              <>
+                <div role="list" className="flex flex-col gap-3">
+                  {bills.bills.slice(0, NEW_BILLS).map((bill) => (
+                    <div role="listitem" key={bill.id}>
+                      <PhrasedCompactBillCard
+                        bill={bill}
+                        place={formatWardPlace(
+                          billWards[bill.id] ?? [ward],
+                          ward
+                        )}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <MoreLink href={routes.searchByWard(ward)}>
+                  {`${ward}の議案を全部見る（${bills.total}件）`}
+                </MoreLink>
+                <p className="text-sm leading-relaxed">
+                  <Phrased
+                    text={`${ward}に場所があるものだけです。市の全体にかかる議案（条例や予算など）は、入っていません。`}
                   />
+                </p>
+                <MoreLink href={routes.search()}>市の全体の議案を探す</MoreLink>
+              </>
+            )}
+          </Section>
+
+          <Section icon={Box} id="ward-places" heading="立体で見る場所">
+            <WardPlaces ward={ward} />
+          </Section>
+        </div>
+        <div className="flex min-w-0 flex-col gap-6">
+          <WardYearsChart ward={ward} years={years} />
+
+          <ResultThemesNav
+            heading="この区の議案のテーマ"
+            themes={themes}
+            hrefOf={(id) => routes.searchFiltered({ ward, tag: id })}
+          />
+
+          <Section
+            icon={Building2}
+            id="ward-facilities"
+            heading="運営をまかせる市の施設"
+          >
+            <p className="text-sm leading-relaxed">
+              <Phrased text="市に代わって、会社や団体が運営する施設です。これから始まる施設も入っています。図書館など、市が自分で運営する施設は入っていません。" />
+            </p>
+            <dl className="flex flex-col gap-2 text-sm">
+              {kinds.map(({ kind, label, count }) => (
+                <div
+                  key={kind}
+                  className="grid grid-cols-[9.5rem_1fr] items-center gap-x-3 big-text:grid-cols-1"
+                >
+                  <dt>{label}</dt>
+                  <dd className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="h-3 rounded-r-full bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
+                      style={{ width: `${(count / mostKind) * 70}%` }}
+                    />
+                    <span className="whitespace-nowrap font-bold">{`${count}件`}</span>
+                  </dd>
                 </div>
               ))}
-            </div>
-            <MoreLink href={routes.searchByWard(ward)}>
-              {`${ward}の議案を全部見る（${bills.total}件）`}
+            </dl>
+            {changing.length > 0 && (
+              <Fold
+                id="ward-changing"
+                heading="これから相手の名前が変わる施設"
+                gist={`${changing.length}件・いまと次の相手`}
+              >
+                {changing.map(({ name, now, next }) => (
+                  <RowLink
+                    key={name}
+                    href={routes.billDetail(next.billId)}
+                    title={shortFacilityName(name)}
+                    notes={[
+                      `いま：${now.manager}`,
+                      `次：${next.manager}${next.from ? `（${formatDateJa(next.from)}から）` : ""}`,
+                    ]}
+                  />
+                ))}
+              </Fold>
+            )}
+            <MoreLink href={routes.facilitiesOfWard(ward)}>
+              {`${ward}の施設を全部見る（${facilities.length}件）`}
             </MoreLink>
-            <p className="text-sm leading-relaxed">
-              <Phrased
-                text={`${ward}に場所があるものだけです。市の全体にかかる議案（条例や予算など）は、入っていません。`}
-              />
-            </p>
-            <MoreLink href={routes.search()}>市の全体の議案を探す</MoreLink>
-          </>
-        )}
-      </Section>
+          </Section>
 
-      <Section icon={Box} id="ward-places" heading="立体で見る場所">
-        <WardPlaces ward={ward} />
-      </Section>
-
-      <WardYearsChart ward={ward} years={years} />
-
-      <ResultThemesNav
-        heading="この区の議案のテーマ"
-        themes={themes}
-        hrefOf={(id) => routes.searchFiltered({ ward, tag: id })}
-      />
-
-      <Section
-        icon={Building2}
-        id="ward-facilities"
-        heading="運営をまかせる市の施設"
-      >
-        <p className="text-sm leading-relaxed">
-          <Phrased text="市に代わって、会社や団体が運営する施設です。これから始まる施設も入っています。図書館など、市が自分で運営する施設は入っていません。" />
-        </p>
-        <dl className="flex flex-col gap-2 text-sm">
-          {kinds.map(({ kind, label, count }) => (
-            <div
-              key={kind}
-              className="grid grid-cols-[9.5rem_1fr] items-center gap-x-3 big-text:grid-cols-1"
-            >
-              <dt>{label}</dt>
-              <dd className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-3 rounded-r-full bg-mirai-mark [print-color-adjust:exact] forced-colors:bg-[CanvasText]"
-                  style={{ width: `${(count / mostKind) * 70}%` }}
-                />
-                <span className="whitespace-nowrap font-bold">{`${count}件`}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {changing.length > 0 && (
-          <Fold
-            id="ward-changing"
-            heading="これから相手の名前が変わる施設"
-            gist={`${changing.length}件・いまと次の相手`}
-          >
-            {changing.map(({ name, now, next }) => (
-              <RowLink
-                key={name}
-                href={routes.billDetail(next.billId)}
-                title={shortFacilityName(name)}
-                notes={[
-                  `いま：${now.manager}`,
-                  `次：${next.manager}${next.from ? `（${formatDateJa(next.from)}から）` : ""}`,
-                ]}
-              />
-            ))}
-          </Fold>
-        )}
-        <MoreLink href={routes.facilitiesOfWard(ward)}>
-          {`${ward}の施設を全部見る（${facilities.length}件）`}
-        </MoreLink>
-      </Section>
-
-      <Section icon={Hammer} id="ward-works" heading="市の工事など">
-        {works.length === 0 ? (
-          <p className="text-sm leading-relaxed">
-            <Phrased text="市会で契約を決めた大きな工事で、これから期限が来るものは、いまはありません。" />
-          </p>
-        ) : (
-          <div role="list" className="flex flex-col gap-2">
-            {works.map((work) => (
-              <RowLink
-                key={work.billId}
-                href={routes.billDetail(work.billId)}
-                title={work.title}
-                notes={[
-                  `${formatMan(work.yen)}・${
-                    work.until
-                      ? `${formatDateJa(work.until)}まで`
-                      : "期限の日付は未定"
-                  }`,
-                ]}
-              />
-            ))}
-          </div>
-        )}
-        <MoreLink href={routes.worksOfWard(ward)}>
-          期限が過ぎた工事も見る
-        </MoreLink>
-      </Section>
+          <Section icon={Hammer} id="ward-works" heading="市の工事など">
+            {works.length === 0 ? (
+              <p className="text-sm leading-relaxed">
+                <Phrased text="市会で契約を決めた大きな工事で、これから期限が来るものは、いまはありません。" />
+              </p>
+            ) : (
+              <div role="list" className="flex flex-col gap-2">
+                {works.map((work) => (
+                  <RowLink
+                    key={work.billId}
+                    href={routes.billDetail(work.billId)}
+                    title={work.title}
+                    notes={[
+                      `${formatMan(work.yen)}・${
+                        work.until
+                          ? `${formatDateJa(work.until)}まで`
+                          : "期限の日付は未定"
+                      }`,
+                    ]}
+                  />
+                ))}
+              </div>
+            )}
+            <MoreLink href={routes.worksOfWard(ward)}>
+              期限が過ぎた工事も見る
+            </MoreLink>
+          </Section>
+        </div>
+      </div>
     </>
   );
 }

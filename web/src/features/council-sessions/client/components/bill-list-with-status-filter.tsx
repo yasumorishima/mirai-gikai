@@ -410,7 +410,7 @@ export function BillListWithStatusFilter({
               ref={listRef}
               role="list"
               onClickCapture={rememberPlace}
-              className="flex flex-col gap-3"
+              className="flex flex-col gap-3 wide:grid wide:grid-cols-2"
             >
               {filteredBills.map((bill, i) => (
                 <div
@@ -422,9 +422,10 @@ export function BillListWithStatusFilter({
                 >
                   <Link
                     href={routes.billDetail(bill.id) as Route}
-                    className="block"
+                    className="block h-full"
                   >
                     <CompactBillCard
+                      className="h-full"
                       bill={
                         activePick?.notes?.[bill.id]
                           ? {

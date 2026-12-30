@@ -9,6 +9,7 @@ import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RestFold } from "@/components/rest-fold";
 import { RowArrow } from "@/components/row-arrow";
+import { ROW_LIST_CLASS } from "@/components/row-list";
 import { TextLink } from "@/components/text-link";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { PageSearchForm } from "@/features/bills/server/components/page-search-form";
@@ -83,6 +84,7 @@ export async function OrdinanceList({
   return (
     // 絞り方や説明の詳しさが変わったら作り直す（ふりがなが付いた文字は React が書き換えられない）
     <PageBody
+      wide
       key={`${act?.id}:${theme?.id}:${query}:${level}`}
       end={
         <>
@@ -160,14 +162,16 @@ export async function OrdinanceList({
           />
         </section>
 
-        <ActionNav ordinances={all} current={act} />
+        <div className="flex flex-col gap-6 wide:grid wide:grid-cols-2 wide:items-start">
+          <ActionNav ordinances={all} current={act} />
 
-        <ThemeCountNav
-          id="ordinances-themes"
-          counts={countThemes(all, tags)}
-          activeTagId={theme?.id}
-          hrefOf={routes.ordinancesByTag}
-        />
+          <ThemeCountNav
+            id="ordinances-themes"
+            counts={countThemes(all, tags)}
+            activeTagId={theme?.id}
+            hrefOf={routes.ordinancesByTag}
+          />
+        </div>
 
         <section
           aria-labelledby={ORDINANCES_LIST_ANCHOR}
@@ -269,7 +273,7 @@ function ActionNav({
       </h2>
       <div
         role="list"
-        className="grid grid-cols-2 gap-2 md:grid-cols-4 big-text:grid-cols-1 large-font:max-[359px]:grid-cols-1"
+        className="grid grid-cols-2 gap-2 md:grid-cols-4 wide:grid-cols-2 big-text:grid-cols-1 large-font:max-[359px]:grid-cols-1"
       >
         {ORDINANCE_ACTIONS.map((action) => {
           const Icon = ACTION_ICONS[action.actions[0]];
@@ -330,7 +334,7 @@ function Rows({
   years: readonly number[];
 }) {
   return (
-    <div role="list" className="flex flex-col gap-2">
+    <div role="list" className={ROW_LIST_CLASS}>
       {ordinances.map((ordinance) => (
         <Row key={ordinance.name} ordinance={ordinance} years={years} />
       ))}

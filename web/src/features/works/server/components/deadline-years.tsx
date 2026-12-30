@@ -62,7 +62,7 @@ export function DeadlineYears({
       </ul>
       <div
         role="list"
-        className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-7 large-font:max-[499px]:grid-cols-3 big-text:grid-cols-2"
+        className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-7 wide:grid-cols-5 large-font:max-[499px]:grid-cols-3 big-text:grid-cols-2"
       >
         {years.map((year) => (
           <YearCell
