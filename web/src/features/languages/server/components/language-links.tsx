@@ -1,5 +1,5 @@
 import { Languages } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/link";
 import { routes } from "@/lib/routes";
 import { LANGUAGE_GUIDES } from "../../shared/language-guides";
 import { parseReadings } from "../../shared/parse-readings";

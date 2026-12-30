@@ -8,7 +8,6 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import Link from "next/link";
 import {
   type KeyboardEvent,
   type PointerEvent,
@@ -19,6 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { PLACE_PARAM, routes, WARD_PARAM } from "@/lib/routes";

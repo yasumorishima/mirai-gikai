@@ -2,8 +2,8 @@ import "server-only";
 
 import type { Route } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import Link from "@/components/link";
 import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { getBillDetailLink } from "@/features/interview-config/shared/utils/interview-links";
 import { PublicStatusSection } from "@/features/interview-report/client/components/public-status-section";

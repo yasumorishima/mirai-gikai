@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { env } from "@/lib/env";
 import { breadcrumbJsonLd } from "@/lib/seo/breadcrumb-json-ld";
 

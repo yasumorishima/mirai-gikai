@@ -1,7 +1,6 @@
 "use client";
 
 import { Box, Pointer } from "lucide-react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   type CSSProperties,
@@ -12,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import {

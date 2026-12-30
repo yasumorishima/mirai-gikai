@@ -9,13 +9,13 @@ import {
   Tags,
 } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { KEEP_FOLDS } from "@/components/keep-folds";
+import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { ThemeLabelText } from "@/features/bills/client/components/theme-label-text";

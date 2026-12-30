@@ -3,7 +3,7 @@
 import type { Route } from "next";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RestartInterviewButton } from "@/features/interview-session/client/components/restart-interview-button";

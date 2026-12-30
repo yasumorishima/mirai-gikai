@@ -1,6 +1,5 @@
 import { ChevronRight, History } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import {
   FOLD_SUMMARY_CLASS,
   FOLD_SUMMARY_GIST_CLASS,
@@ -9,6 +8,7 @@ import {
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import Link from "@/components/link";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";

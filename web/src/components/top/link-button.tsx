@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 

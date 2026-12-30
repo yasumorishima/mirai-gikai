@@ -1,6 +1,6 @@
 import { MapPin } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { routes } from "@/lib/routes";
 
 interface BillWardsProps {

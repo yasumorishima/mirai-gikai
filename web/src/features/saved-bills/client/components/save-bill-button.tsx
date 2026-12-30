@@ -1,8 +1,8 @@
 "use client";
 
 import { Bookmark, BookmarkCheck } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
+import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import type { SavedBill } from "../../shared/utils/saved-bills";

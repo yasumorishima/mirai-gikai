@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { Phrased } from "@/lib/phrase/phrased";

@@ -1,11 +1,11 @@
 import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import {
   LegalPageLayout,
   LegalParagraph,
 } from "@/components/layouts/legal-page-layout";
+import Link from "@/components/link";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { getBillByIdInPlainWords } from "@/features/bills/server/loaders/get-bill-by-id";

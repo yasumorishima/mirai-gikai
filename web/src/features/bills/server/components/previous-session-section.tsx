@@ -1,8 +1,8 @@
 import { ChevronRight, History } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";

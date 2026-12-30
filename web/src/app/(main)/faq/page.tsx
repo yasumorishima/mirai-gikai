@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import {
   LegalPageLayout,
   LegalParagraph,
 } from "@/components/layouts/legal-page-layout";
+import Link from "@/components/link";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";

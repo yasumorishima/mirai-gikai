@@ -1,6 +1,6 @@
 import type { Route } from "next";
 import { ArrowRight, BotMessageSquare, Check } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
 import { getInterviewLPLink } from "@/features/interview-config/shared/utils/interview-links";
 

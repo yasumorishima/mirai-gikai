@@ -1,8 +1,8 @@
 "use client";
 
 import type { Route } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "@/components/link";
 import { crawlRel } from "@/lib/seo/crawl-rules";
 import { SESSION_RESULT_SELECT } from "../../shared/utils/session-result-event";
 

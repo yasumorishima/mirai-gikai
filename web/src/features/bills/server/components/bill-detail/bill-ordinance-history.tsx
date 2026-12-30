@@ -1,6 +1,6 @@
 import type { Route } from "next";
-import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import Link from "@/components/link";
 import { TextLink } from "@/components/text-link";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";

@@ -17,7 +17,6 @@ import {
   Volleyball,
 } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import {
   FOLD_SUMMARY_CLASS,
   FOLD_SUMMARY_GIST_CLASS,
@@ -26,6 +25,7 @@ import {
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { WardChipNav } from "@/features/bills/client/components/ward-chip-nav";

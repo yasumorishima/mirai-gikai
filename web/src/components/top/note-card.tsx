@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import { ExternalLink } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
 

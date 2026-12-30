@@ -1,7 +1,7 @@
 import { LayoutList } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import {
   FACILITIES_PAGE,
   type LookPage,
