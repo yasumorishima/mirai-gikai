@@ -29,6 +29,7 @@ import {
 import {
   bodySearchForms,
   rankSearchCandidates,
+  searchForms,
   splitSearchTerms,
   toIlikePattern,
 } from "../../shared/utils/search-query";
@@ -117,6 +118,18 @@ export async function countBills(filters: BillFilters): Promise<number> {
   return filterBills(bills, filters).length;
 }
 
+/**
+ * ふつうの説明を見ている人が言葉で探して 1 件も無いとき、「詳しく」の説明なら見つかる数。
+ * もう「詳しく」にしているときは 0
+ */
+export async function countBillsInDetail(
+  filters: BillFilters
+): Promise<number> {
+  if (!filters.q || (await getDifficultyLevel()) === "hard") return 0;
+  const { bills } = await getSearchedBills(filters.q, "hard");
+  return filterBills(bills, filters).length;
+}
+
 /** 「しぼる」のボタンごとの件数と、年ごとの議案の数 */
 export async function getBillFacets(
   filters: BillFilters
@@ -133,27 +146,33 @@ export async function getBillFacets(
 }
 
 /** 言葉で見つかった議案（言葉が無ければ全部の公開議案）に、絞るための事実を付ける */
-const getSearchedBills = cache(async (query: string | undefined) => {
-  const all = await getFacetBills();
-  if (!query) {
+const getSearchedBills = cache(
+  async (
+    query: string | undefined,
+    /** どちらの説明を探すか（書かなければ、いま見ているほう） */
+    level?: DifficultyLevelEnum
+  ) => {
+    const all = await getFacetBills();
+    if (!query) {
+      return {
+        bills: all.map((b) => ({ ...b, bodyOnly: false })),
+        searched: null,
+      };
+    }
+    const searched = await _getCachedSearchBills(
+      query,
+      level ?? (await getDifficultyLevel())
+    );
+    const byId = new Map(all.map((b) => [b.id, b]));
     return {
-      bills: all.map((b) => ({ ...b, bodyOnly: false })),
-      searched: null,
+      bills: searched.bills.flatMap(({ id, bodyOnly }) => {
+        const bill = byId.get(id);
+        return bill ? [{ ...bill, bodyOnly }] : [];
+      }),
+      searched,
     };
   }
-  const searched = await _getCachedSearchBills(
-    query,
-    await getDifficultyLevel()
-  );
-  const byId = new Map(all.map((b) => [b.id, b]));
-  return {
-    bills: searched.bills.flatMap(({ id, bodyOnly }) => {
-      const bill = byId.get(id);
-      return bill ? [{ ...bill, bodyOnly }] : [];
-    }),
-    searched,
-  };
-});
+);
 
 /** 全部の公開議案の、絞るための事実（新しい定例会から） */
 const getFacetBills = cache(async (): Promise<FacetBill[]> => {
@@ -212,19 +231,30 @@ const _getCachedSearchBills = unstable_cache(
   ): Promise<SearchedBills> => {
     // 分けて探し直すときに、同じ言葉を何度も問い合わせない
     const find = {
-      byTitle: once((word: string) =>
-        findPublishedBillCandidatesByTerm(toIlikePattern(word), difficultyLevel)
+      byTitle: once(async (word: string) =>
+        (
+          await Promise.all(
+            searchForms(word).map((form) =>
+              findPublishedBillCandidatesByTerm(
+                toIlikePattern(form),
+                difficultyLevel
+              )
+            )
+          )
+        ).flat()
       ),
       // 半角と全角の両方に当たった議案の重なりは、combineSearchTerms が id でまとめる
       byBody: once(async (word: string) =>
         (
           await Promise.all(
-            bodySearchForms(word).map((form) =>
-              findPublishedBillCandidatesByBody(
-                toIlikePattern(form),
-                difficultyLevel
+            searchForms(word)
+              .flatMap(bodySearchForms)
+              .map((form) =>
+                findPublishedBillCandidatesByBody(
+                  toIlikePattern(form),
+                  difficultyLevel
+                )
               )
-            )
           )
         ).flat()
       ),
@@ -287,7 +317,7 @@ const _getCachedSearchBills = unstable_cache(
     };
   },
   // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
-  ["search-published-bills-shorter-groups"],
+  ["search-published-bills-search-forms"],
   {
     revalidate: 600, // 10分
     tags: [

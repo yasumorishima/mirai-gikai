@@ -322,7 +322,6 @@ export function buildSyncPayload(
       .map((b) => b.submittedOn)
       .filter((d): d is string => d !== null)
       .sort();
-    const isActive = session.slug === latestSlug;
     const period = periods[session.slug];
     sessionRows.push({
       id: sessionId,
@@ -331,9 +330,11 @@ export function buildSyncPayload(
       // 市会の日程のページの会期。無ければ議案の提出日を目安にする
       // （議案は会期の途中の本会議でも出るので、最初の提出日は初日と限らない）
       start_date: period?.start ?? dates[0],
-      end_date: period?.end ?? (isActive ? null : (dates.at(-1) ?? null)),
+      end_date:
+        period?.end ??
+        (session.slug === latestSlug ? null : (dates.at(-1) ?? null)),
       council_url: session.sourceUrl,
-      is_active: isActive,
+      is_active: false,
     });
 
     for (const bill of session.bills) {
@@ -348,12 +349,39 @@ export function buildSyncPayload(
     }
   });
 
+  const contents = buildContentRows(billRows, contentFiles);
+  const active = findActiveSession(
+    sessionRows,
+    [...billRows.values()],
+    contents
+  );
+  if (active) active.is_active = true;
+
   return {
     sessions: sessionRows,
     bills: [...billRows.values()],
-    contents: buildContentRows(billRows, contentFiles),
+    contents,
     ...(tags ? buildTagRows(billRows, contentFiles, tags) : {}),
   };
+}
+
+/**
+ * トップに出す回：載せている（要約のある）議案がある、いちばん新しい回。
+ * 新しい議案は要約より先に入るので、いちばん新しい回をそのまま選ぶと、
+ * 最初の要約ができるまでトップから議案の欄が消える。要約がどこにも無ければ、いちばん新しい回
+ */
+function findActiveSession(
+  sessions: SessionRow[],
+  bills: BillRow[],
+  contents: ContentRow[]
+): SessionRow | undefined {
+  const summarized = new Set(contents.map((c) => c.bill_id));
+  const shown = new Set(
+    bills.filter((b) => summarized.has(b.id)).map((b) => b.council_session_id)
+  );
+  return (
+    [...sessions].reverse().find((s) => shown.has(s.id)) ?? sessions.at(-1)
+  );
 }
 
 export const tagId = (name: string) => uuidV5(`tag:${name}`);

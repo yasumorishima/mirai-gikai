@@ -5,6 +5,7 @@ import {
   normalizeSearchQuery,
   rankSearchCandidates,
   SEARCH_QUERY_MAX_LENGTH,
+  searchForms,
   splitSearchTerms,
   toIlikePattern,
 } from "./search-query";
@@ -136,5 +137,30 @@ describe("bodySearchForms", () => {
 
   it("英数字の無い語は、そのまま 1 回だけ", () => {
     expect(bodySearchForms("保育")).toEqual(["保育"]);
+  });
+});
+
+describe("searchForms", () => {
+  it("ふつうの語は、そのまま探す", () => {
+    expect(searchForms("保育")).toEqual(["保育"]);
+    expect(searchForms("がん検診")).toEqual(["がん検診"]);
+  });
+
+  it.each([
+    ["うつ", "産後うつの早期把握"],
+    ["がん", "肺がんなど"],
+    ["がけ", "道路がけ緊急防災対策"],
+  ])("「%s」は、その言葉が出てくる説明に当てる", (word, text) => {
+    expect(searchForms(word).some((form) => text.includes(form))).toBe(true);
+  });
+
+  it.each([
+    ["がけ", ["思いがけない支出", "子どもがけがをした", "手がける大工"]],
+    ["がん", ["護岸（ごがん）", "請願（せいがん）", "元利（がんり）"]],
+    ["うつ", ["どうつくる", "きょうつう"]],
+  ])("「%s」は、ほかの言葉の中の字に当てない", (word, texts) => {
+    for (const text of texts) {
+      expect(searchForms(word).some((form) => text.includes(form))).toBe(false);
+    }
   });
 });

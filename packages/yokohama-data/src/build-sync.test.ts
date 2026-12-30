@@ -106,6 +106,34 @@ describe("buildSyncPayload", () => {
     ]);
   });
 
+  it("いちばん新しい回の要約がまだ無いあいだは、要約のある回を is_active にする", () => {
+    const summaryOf = (slug: string, billNumber: string) =>
+      (["normal", "hard"] as const).map((level) => ({
+        slug,
+        billNumber,
+        level,
+        title: "題",
+        summary: "短い説明",
+        content: "本文",
+        tags: [],
+        starts: [],
+        wards: [],
+      }));
+    const activeOf = (files: ReturnType<typeof summaryOf>) =>
+      buildSyncPayload([s4, s3, r1], files)
+        .sessions.filter((s) => s.is_active)
+        .map((s) => [s.slug, s.end_date]);
+    expect(activeOf(summaryOf("r03-3", "市第1号議案"))).toEqual([
+      ["r03-3", "2021-09-10"],
+    ]);
+    expect(
+      activeOf([
+        ...summaryOf("r03-3", "市第1号議案"),
+        ...summaryOf("r03-4", "市第1号議案"),
+      ])
+    ).toEqual([["r03-4", null]]);
+  });
+
   it("市会の日程の会期があれば初日・最終日はそれを使い、無い会期は提出日の目安のまま", () => {
     const p = buildSyncPayload([s4, s3, r1], [], undefined, {
       "r03-3": { start: "2021-09-10", end: "2021-10-22", source: "past" },
