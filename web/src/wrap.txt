@@ -1,1 +1,0 @@
-relative max-w-[700px] mx-auto md:mt-24 print:mt-0 big-text:bg-mirai-surface sm:shadow-lg print:shadow-none wide:max-w-none wide:shadow-none
