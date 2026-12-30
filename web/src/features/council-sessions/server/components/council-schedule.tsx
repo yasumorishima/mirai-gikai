@@ -1,6 +1,13 @@
-import { CalendarDays, CalendarPlus, ExternalLink } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  CalendarPlus,
+  ExternalLink,
+} from "lucide-react";
 import { unstable_rethrow } from "next/navigation";
+import { FoldCard } from "@/components/fold-card";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { KeyMark } from "@/components/key-mark";
 import { PRESS_CLASS } from "@/components/press-style";
@@ -333,11 +340,10 @@ export async function CouncilSchedule({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-[1.375rem] font-bold text-black leading-[1.48]">
-          定例会の日程
-        </h1>
-        <p className="text-sm text-mirai-text">
+      <FoldMemory />
+      <div className="flex flex-col gap-3">
+        <h1 className="text-2xl font-bold">定例会の日程</h1>
+        <p className="leading-relaxed">
           <Phrased text="市のサイトに載っている定例会の、本会議の日付です。委員会の日程は載せていません。" />
         </p>
       </div>
@@ -362,12 +368,14 @@ export async function CouncilSchedule({
 
       <WatchCouncil />
 
-      <details className="rounded-2xl border border-mirai-panel bg-white px-4 py-1 text-sm leading-relaxed text-black">
-        <summary className={FOLD_SUMMARY_CLASS}>
-          <span>ことばの説明</span>
-          <FoldMark />
-        </summary>
-        <dl className="mt-2 mb-3 flex flex-col gap-2">
+      <FoldCard
+        id="schedule-words"
+        icon={BookOpen}
+        heading="ことばの説明"
+        gist="本会議、質疑、付託など"
+        size="lg"
+      >
+        <dl className="flex flex-col gap-2 text-sm leading-relaxed text-black">
           {GLOSSARY.map((g) => (
             <div key={g.term}>
               <dt className="font-bold">{g.term}</dt>
@@ -377,22 +385,27 @@ export async function CouncilSchedule({
             </div>
           ))}
         </dl>
-      </details>
-
-      <p className="text-sm text-mirai-text">
-        <Phrased text="日程は変わることがあります。委員会の日程や最新の予定は、" />
-        <a
-          href={CITY_SCHEDULE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium underline"
-        >
-          <Phrased text="横浜市会の「定例会・委員会の予定」のページ（市のサイト）" />
-          <ExternalLink className="ml-0.5 inline h-3 w-3 align-baseline" />
-          <NewTabNote />
-        </a>
-        で見られます。
-      </p>
+      </FoldCard>
     </div>
+  );
+}
+
+/** ページの終わりの帯に置く、日程の断り書きと市のページへのリンク */
+export function ScheduleNote() {
+  return (
+    <p className="text-sm text-mirai-text">
+      <Phrased text="日程は変わることがあります。委員会の日程や最新の予定は、" />
+      <a
+        href={CITY_SCHEDULE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium underline"
+      >
+        <Phrased text="横浜市会の「定例会・委員会の予定」のページ（市のサイト）" />
+        <ExternalLink className="ml-0.5 inline h-3 w-3 align-baseline" />
+        <NewTabNote />
+      </a>
+      で見られます。
+    </p>
   );
 }

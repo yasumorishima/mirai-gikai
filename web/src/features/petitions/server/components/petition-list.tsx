@@ -21,7 +21,7 @@ import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/ge
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
 import { PageShare } from "@/features/bills/server/components/share/page-share";
 import { ThemeCountNav } from "@/features/bills/server/components/theme-count-nav";
-import { YearBar } from "@/features/bills/server/components/year-bars-nav";
+import { YearBar } from "@/features/bills/server/components/year-bars";
 import { getThemeTags } from "@/features/bills/server/loaders/get-bill-facts";
 import { getBillHeadlines } from "@/features/bills/server/loaders/get-bill-headlines";
 import { getBillVotes } from "@/features/bills/server/loaders/get-bill-votes";
@@ -92,6 +92,9 @@ export async function PetitionList({
     group?.petitions.map((p) => p.id) ?? []
   );
   const by = { tag: theme?.id, result: picked };
+  // 自分で選んだ年だけ、人に送る住所に入れる
+  const pickedYear =
+    group && String(group.year) === askedYear ? group.year : undefined;
   // 残りが 1 件だけなら、畳んでも短くならない
   const count = group?.petitions.length ?? 0;
   const first = count <= FIRST + 1 ? count : FIRST;
@@ -107,8 +110,12 @@ export async function PetitionList({
       end={
         <>
           <PageShare
-            message={`${what}と、その結果`}
-            path={theme || picked ? routes.petitionsBy(by) : routes.petitions()}
+            message={`${pickedYear ? `${eraYear(pickedYear)}の、` : ""}${what}と、その結果`}
+            path={
+              theme || picked || pickedYear
+                ? routes.petitionsBy({ ...by, year: pickedYear })
+                : routes.petitions()
+            }
           />
           <FoldCard
             id="petitions-notes"

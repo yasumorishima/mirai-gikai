@@ -17,7 +17,7 @@ import {
 import { billYearsOf } from "../../shared/utils/ward-years";
 import { mostYearNote, partialYearNote } from "../../shared/utils/year-counts";
 import { getBillFacts, getThemeTags } from "../loaders/get-bill-facts";
-import { YearBar } from "./year-bars-nav";
+import { YearBar } from "./year-bars";
 
 /** 「テーマの移り変わり」のページの中身。どのテーマの棒も同じ物差しで描く */
 export async function ThemeTrends() {

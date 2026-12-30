@@ -128,11 +128,18 @@ function BillGroups({
           </Heading>
         )}
       {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる（ページの読み直しになる） */}
-      <div role="list" className="flex flex-col gap-3">
+      <div
+        role="list"
+        className="flex flex-col gap-3 wide:grid wide:grid-cols-2"
+      >
         {group.bills.map((bill) => (
           <div role="listitem" key={billCardKey(bill)}>
             <Link href={routes.billDetail(bill.id)}>
-              <PhrasedCompactBillCard bill={bill} place={placeOf(bill)} />
+              <PhrasedCompactBillCard
+                bill={bill}
+                place={placeOf(bill)}
+                className="h-full"
+              />
             </Link>
           </div>
         ))}

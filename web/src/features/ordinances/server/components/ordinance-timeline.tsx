@@ -9,7 +9,7 @@ import { TextLink } from "@/components/text-link";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
 import { PageShare } from "@/features/bills/server/components/share/page-share";
-import { YearBar } from "@/features/bills/server/components/year-bars-nav";
+import { YearBar } from "@/features/bills/server/components/year-bars";
 import { getBillHeadlines } from "@/features/bills/server/loaders/get-bill-headlines";
 import { getBillStarts } from "@/features/bills/server/loaders/get-bill-starts";
 import type { BillHeadline } from "@/features/bills/server/repositories/bill-repository";

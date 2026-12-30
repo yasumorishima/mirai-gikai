@@ -20,7 +20,7 @@ import { WardMap3d } from "@/features/bills/client/components/ward-map-3d";
 import { PhrasedCompactBillCard } from "@/features/bills/server/components/phrased-compact-bill-card";
 import { ResultThemesNav } from "@/features/bills/server/components/result-themes-nav";
 import { PageShare } from "@/features/bills/server/components/share/page-share";
-import { YearBar } from "@/features/bills/server/components/year-bars-nav";
+import { YearBar } from "@/features/bills/server/components/year-bars";
 import {
   getAllBillWards,
   getWardChips,

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layouts/container";
+import { PageBody } from "@/components/layouts/page-body";
 import { siteConfig } from "@/config/site.config";
-import { CouncilSchedule } from "@/features/council-sessions/server/components/council-schedule";
+import { PageShare } from "@/features/bills/server/components/share/page-share";
+import {
+  CouncilSchedule,
+  ScheduleNote,
+} from "@/features/council-sessions/server/components/council-schedule";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -18,11 +22,20 @@ type Props = {
 export default async function SchedulePage({ searchParams }: Props) {
   const { session } = await searchParams;
   return (
-    // 上は固定ヘッダーの高さぶん空ける（スマホは 2 行）
-    <Container className="pt-40 pb-8 md:pt-12">
+    <PageBody
+      end={
+        <>
+          <PageShare
+            message="横浜市会の定例会の日程"
+            path={routes.schedule()}
+          />
+          <ScheduleNote />
+        </>
+      }
+    >
       <CouncilSchedule
         focusSlug={Array.isArray(session) ? session[0] : session}
       />
-    </Container>
+    </PageBody>
   );
 }

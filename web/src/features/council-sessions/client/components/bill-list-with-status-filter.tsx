@@ -11,7 +11,7 @@ import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CompactBillCard } from "@/features/bills/client/components/bill-list/compact-bill-card";
-import { ThemeLabel } from "@/features/bills/client/components/theme-chip-nav";
+import { ThemeLabel } from "@/features/bills/client/components/theme-chip-list";
 import { ThemeLabelText } from "@/features/bills/client/components/theme-label-text";
 import type {
   BillTag,

@@ -18,6 +18,9 @@ import { cn } from "@/lib/utils";
 const PRINT_BASE_URL =
   process.env.NEXT_PUBLIC_WEB_URL || "http://localhost:3000";
 
+/** 広い画面で、本文の幅の上限を外すページ */
+const WIDE_PATHS: readonly string[] = [routes.home(), routes.search()];
+
 interface MainLayoutProps {
   children: ReactNode;
 }
@@ -33,8 +36,8 @@ export function MainLayout({ children }: MainLayoutProps) {
         "relative max-w-[700px] mx-auto md:mt-24 print:mt-0 big-text:bg-mirai-surface",
         // インタビューページ以外ではshadowを表示
         !isInterview && "sm:shadow-lg print:shadow-none",
-        // 広い画面のトップは、本文を 2 列にして横の空きを使う（中の幅は page.tsx の各欄で決める）
-        pathname === routes.home() &&
+        // 広い画面のトップと探すページは、本文を 2 列にして横の空きを使う（中の幅は、それぞれの page.tsx で決める）
+        WIDE_PATHS.includes(pathname) &&
           !useSidebarLayout &&
           "wide:max-w-none wide:shadow-none",
         // TOPページと議案詳細ページのみ、チャットサイドバー用のオフセット
