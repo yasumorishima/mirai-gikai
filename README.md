@@ -13,14 +13,15 @@
 
 | 知りたいこと | ページ |
 |---|---|
-| 議案を、言葉・テーマ・区・種類・結果・年で探す | [議案を探す](https://mirai-gikai-yokohama.vercel.app/search) |
+| 議案を、言葉・番号（「請願第12号」など）・テーマ・区・種類・結果・年で探す | [議案を探す](https://mirai-gikai-yokohama.vercel.app/search) |
+| 定例会・テーマ・年ごとのまとめ | [定例会ごと](https://mirai-gikai-yokohama.vercel.app/sessions)・[テーマ別](https://mirai-gikai-yokohama.vercel.app/themes)・[年ごと](https://mirai-gikai-yokohama.vercel.app/years) |
 | 建物や工事の場所を、横浜市の全体の立体で動かして見る | [横浜市の全体を立体で見る](https://mirai-gikai-yokohama.vercel.app/places/city) |
 | 市会の日程と、これから変わること | [日程](https://mirai-gikai-yokohama.vercel.app/schedule)・[これから変わること](https://mirai-gikai-yokohama.vercel.app/changes) |
 | 会派ごとの賛否・請願・条例 | [会派の賛否](https://mirai-gikai-yokohama.vercel.app/factions)・[請願](https://mirai-gikai-yokohama.vercel.app/petitions)・[条例](https://mirai-gikai-yokohama.vercel.app/ordinances) |
 | 市の予算・工事・施設・区ごとのまとめ | [市のお金](https://mirai-gikai-yokohama.vercel.app/money)・[市の工事](https://mirai-gikai-yokohama.vercel.app/works)・[市の施設](https://mirai-gikai-yokohama.vercel.app/facilities)・[区ごと](https://mirai-gikai-yokohama.vercel.app/wards) |
 | 議案が決まるまでの流れと、市会のことば | [しくみ](https://mirai-gikai-yokohama.vercel.app/guide)・[ことば](https://mirai-gikai-yokohama.vercel.app/words) |
 
-ふりがな・大きな文字・暗い画面に切り替えられます。サイトの使い方は[英語・中国語・韓国語](https://mirai-gikai-yokohama.vercel.app/languages)でも案内しています。サイトの中で、見る人のために AI を動かすことはしていません。
+ふりがな・大きな文字・暗い画面・くわしい説明に切り替えられます。議案のページは、ブラウザの機能で読み上げたり、しおりをはさんだりできます（しおりはそのブラウザの中だけに残ります）。サイトの使い方は[英語・中国語・韓国語](https://mirai-gikai-yokohama.vercel.app/languages)でも案内しています。サイトの中で、見る人のために AI を動かすことはしていません。
 
 ### 使っているデータ
 
