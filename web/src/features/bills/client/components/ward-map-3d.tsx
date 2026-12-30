@@ -25,7 +25,7 @@ import { IconLabel } from "@/components/icon-label";
 import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
-import { routes } from "@/lib/routes";
+import { routes, WARD_MAP_ANCHOR } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
 import wardShapes from "../../shared/data/ward-shapes.json";
 import type { WardChip } from "../../shared/utils/bill-wards";
@@ -404,6 +404,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
     >
       {/* トップを短く保つため畳んでおく。閉じたままでも、いちばん多い区は読めるようにする */}
       <details
+        id={WARD_MAP_ANCHOR}
         onToggle={(e) => {
           // 見ていない間に年が進まないように
           if (!e.currentTarget.open) setPlaying(false);

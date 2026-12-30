@@ -33,8 +33,9 @@ type CurrentCouncilSessionProps = {
  *
  * 議案がすぐ見えるように、閉会中は 1〜2 行だけにする。
  * 会期は市会の日程のページから取り込む。最終日が分かれば本家と同じく「閉会まで◯日」を出す。
- * 上下の細い線だけで区切り、日付の大事な所を黄の印で目立たせる。
- * 幅のある画面では、横浜の港の景色の線画を薄く敷く（横浜版だけの飾り。スマホの幅では字と重なるので出さない）。
+ * 日付の大事な所を黄の印で目立たせる。
+ * 1 列で幅のある画面では、横浜の港の景色の線画を薄く敷く（横浜版だけの飾り。スマホの幅と、
+ * 大見出しの横に並ぶ広い画面では、字と重なるので出さない）。
  * 右の「日程」で市会の日程のページが開く（いつ開いて閉じるかが分かるように。横浜版だけ）。
  */
 export function CurrentCouncilSession({
@@ -54,7 +55,7 @@ export function CurrentCouncilSession({
   const left = session ? daysUntilEnd(session.end_date, todayInJapan()) : null;
 
   return (
-    <div className="relative isolate flex items-center gap-3 overflow-hidden border-y border-mirai-border py-2.5 big-text:flex-wrap">
+    <div className="relative isolate flex items-center gap-3 overflow-hidden border-mirai-border md:border-y md:py-2.5 wide:border-y-0 wide:py-0 big-text:flex-wrap">
       {/* biome-ignore lint/performance/noImgElement: 飾りの線画の SVG で、最適化の必要が無い */}
       <img
         src="/images/yokohama-skyline.svg"
@@ -62,7 +63,7 @@ export function CurrentCouncilSession({
         aria-hidden
         width={640}
         height={160}
-        className="pointer-events-none absolute right-24 bottom-0 -z-10 hidden w-64 opacity-20 md:block dark:opacity-35"
+        className="pointer-events-none absolute right-24 bottom-0 -z-10 hidden w-64 opacity-20 md:block dark:opacity-35 wide:hidden"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 big-text:basis-40">
         <p className="flex items-center gap-2 text-base font-bold leading-snug">

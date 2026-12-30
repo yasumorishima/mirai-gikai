@@ -15,18 +15,26 @@ import { RubyToggle } from "@/lib/rubyful";
  * 3 つが横に並びきらないとき（360px 未満、
  * 文字を「大きく」していると 408px 未満）は、名前の下にスイッチを置いて
  * 幅を詰める（2 段になるぶん、行も高くする）。メニューの中に隠すと、スイッチが消えたように見える
+ *
+ * chips は、名前だけの小さなボタンの形（入っていると青く塗る）。トップで、1 段に収めるために使う
  */
 export function PhoneSwitches({
   difficultyLevel,
   className = "",
+  chips = false,
 }: {
   difficultyLevel: DifficultyLevelEnum;
   className?: string;
+  chips?: boolean;
 }) {
   return (
     <div
       lang="ja"
-      className={`flex flex-wrap items-center gap-x-4 min-h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5 big-text:h-auto big-text:flex-wrap big-text:gap-x-2 big-text:gap-y-2 big-text:py-2 big-text:*:flex-col big-text:*:gap-0.5 ${className}`}
+      className={`${
+        chips
+          ? "switch-chips flex flex-wrap items-center gap-1.5"
+          : "flex flex-wrap items-center gap-x-4 min-h-12 max-[360px]:h-14 max-[360px]:*:flex-col max-[360px]:*:gap-0.5 large-font:max-[408px]:h-14 large-font:max-[408px]:*:flex-col large-font:max-[408px]:*:gap-0.5 big-text:h-auto big-text:flex-wrap big-text:gap-x-2 big-text:gap-y-2 big-text:py-2 big-text:*:flex-col big-text:*:gap-0.5"
+      } ${className}`}
     >
       <RubyToggle compact />
       <DifficultySelector currentLevel={difficultyLevel} />

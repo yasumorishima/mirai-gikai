@@ -2,13 +2,12 @@ import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
-import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import type { BillWithContent } from "../../shared/types";
 import { excludeFeaturedBills } from "../../shared/utils/exclude-featured-bills";
-import { PhrasedCompactBillCard } from "./phrased-compact-bill-card";
+import { BillRowList } from "./bill-row-list";
 
 /** 開いてすぐの画面に収まるよう、少しだけ見せる（残りは下のボタンから） */
 const VISIBLE_BILLS = 3;
@@ -22,10 +21,8 @@ interface CurrentSessionBillsSectionProps {
 }
 
 /**
- * いちばん新しい定例会の議案（トップページの上のほう）
- *
- * 回の名前の横の「この回の日程」で市会の日程のページが開く（定例会がいつ開いて閉じるかが分かるように。
- * 横浜版だけ）。
+ * いちばん新しい定例会の議案（トップページの上のほう）。
+ * 日程への入口は、すぐ上の「いまの市会」の「日程」にある（同じ入口を続けて出さない）。
  */
 export function CurrentSessionBillsSection({
   sessionName,
@@ -46,37 +43,15 @@ export function CurrentSessionBillsSection({
         <h2 className="text-[1.375rem] font-bold text-black leading-[1.48]">
           いちばん新しい議案
         </h2>
-        {/* 回の名前の中に Link を入れると、ふりがなが中身を書き換えて効かなくなるので、横に並べる */}
-        <div className="flex flex-wrap items-center gap-x-3">
-          <p className="text-sm text-mirai-text-secondary">
-            <Phrased
-              text={`${withWesternYear(sessionName)}　全${bills.length}件`}
-            />
-          </p>
-          <Link
-            href={
-              sessionSlug
-                ? routes.scheduleOfSession(sessionSlug)
-                : routes.schedule()
-            }
-            className="inline-flex min-h-11 items-center gap-0.5 whitespace-nowrap text-sm text-mirai-text-secondary underline underline-offset-2"
-          >
-            <span>この回の日程</span>
-            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
-          </Link>
-        </div>
+        <p className="text-sm text-mirai-text-secondary">
+          <Phrased
+            text={`${withWesternYear(sessionName)}　全${bills.length}件`}
+          />
+        </p>
       </div>
 
-      <div role="list" className="flex flex-col gap-3">
-        {visibleBills.map((bill) => (
-          <div role="listitem" key={billCardKey(bill)}>
-            <Link href={routes.billDetail(bill.id) as Route} className="block">
-              {/* どれも小さいカードにする（1 件だけ大きくすると、その議案を推しているように見える） */}
-              <PhrasedCompactBillCard bill={bill} />
-            </Link>
-          </div>
-        ))}
-      </div>
+      {/* どれも同じ大きさの行にする（1 件だけ大きくすると、その議案を推しているように見える） */}
+      <BillRowList bills={visibleBills} />
 
       {sessionSlug && bills.length > visibleBills.length && (
         <Button

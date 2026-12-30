@@ -39,7 +39,7 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
       className="weather-band print:hidden"
       data-paused={paused ? "" : undefined}
     >
-      <div className="relative flex min-h-12 items-center gap-2 bg-mirai-ticker mirai-on-dark pr-2 pl-4 text-base sm:pl-6 md:text-lg">
+      <div className="relative flex min-h-12 items-center gap-2 wide:rounded-xl bg-mirai-ticker mirai-on-dark pr-2 pl-4 text-base sm:pl-6 md:text-lg">
         <h2 className="weather-band-title min-w-0 flex-1 py-1.5 font-bold">
           横浜駅のあたりの天気
         </h2>

@@ -8,6 +8,7 @@ import {
   isMainPage,
   printPageUrl,
 } from "@/lib/page-layout-utils";
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,6 +33,10 @@ export function MainLayout({ children }: MainLayoutProps) {
         "relative max-w-[700px] mx-auto md:mt-24 print:mt-0 big-text:bg-mirai-surface",
         // インタビューページ以外ではshadowを表示
         !isInterview && "sm:shadow-lg print:shadow-none",
+        // 広い画面のトップは、本文を 2 列にして横の空きを使う（中の幅は page.tsx の各欄で決める）
+        pathname === routes.home() &&
+          !useSidebarLayout &&
+          "wide:max-w-none wide:shadow-none",
         // TOPページと議案詳細ページのみ、チャットサイドバー用のオフセット
         useSidebarLayout && "pc:mr-[500px] xl:ml-[calc(calc(100vw-1180px)/2)]"
       )}

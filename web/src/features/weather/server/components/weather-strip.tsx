@@ -54,7 +54,7 @@ function Ticker({ weather }: { weather: StationWeather }) {
 
 function Detail({ weather }: { weather: StationWeather }) {
   return (
-    <Container>
+    <Container className="wide:max-w-none wide:px-0">
       <div className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4">
         <div className="flex items-center gap-3">
           <KindIcon
@@ -92,7 +92,7 @@ function Detail({ weather }: { weather: StationWeather }) {
 
 /**
  * トップのいちばん上に出す、横浜駅のあたりの天気の帯。
- * 画面の端から端までの青の地に、いま・今日・明日を 1 行で横に流す。
+ * 画面の端から端まで（広い画面では本文の幅）の青の地に、いま・今日・明日を 1 行で横に流す。
  * 止めると、日ごとのカードと、押して選んだ日の 3 時間ごとを見やすく並べる。天気が読めないときは何も出さない
  */
 export async function WeatherStrip() {
@@ -110,5 +110,10 @@ export async function WeatherStrip() {
 
 /** 読み込むまでの同じ高さの帯（読めた後に下のカードがずれないように） */
 export function WeatherStripSkeleton() {
-  return <div className="min-h-12 bg-mirai-ticker print:hidden" aria-hidden />;
+  return (
+    <div
+      className="min-h-12 bg-mirai-ticker wide:rounded-xl print:hidden"
+      aria-hidden
+    />
+  );
 }

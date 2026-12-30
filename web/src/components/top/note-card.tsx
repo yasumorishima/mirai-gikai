@@ -13,6 +13,7 @@ export function NoteCard({
   icon,
   heading,
   strong = false,
+  joined = false,
   links,
   children,
 }: {
@@ -20,14 +21,18 @@ export function NoteCard({
   heading: string;
   /** 読みとばしてほしくないもの。左に紺の線を付ける */
   strong?: boolean;
+  /** 1 つの箱の中に続けて並べる（箱の枠は外側に付ける。広い画面では 1 つずつの箱になる） */
+  joined?: boolean;
   links?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section
-      className={`rounded-xl border border-mirai-panel bg-white px-4 pt-3 pb-3 ${
-        strong ? "border-l-[6px] border-l-mirai-main" : ""
-      }`}
+      className={`px-4 pt-3 pb-3 ${
+        joined
+          ? "border-mirai-panel wide:rounded-xl wide:border wide:bg-white"
+          : "rounded-xl border border-mirai-panel bg-white"
+      } ${strong ? "border-l-[6px] border-l-mirai-main" : ""}`}
     >
       <h3 className="mb-1 text-base font-bold text-primary-accent">
         <IconLabel icon={icon}>

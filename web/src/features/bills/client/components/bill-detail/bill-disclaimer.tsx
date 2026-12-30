@@ -7,7 +7,13 @@ import { routes } from "@/lib/routes";
 /** AI でまとめた説明についての注意（トップと、議案のページの終わり） */
 export function BillDisclaimer({
   reportHref,
+  lead = "",
+  joined,
 }: {
+  /** 説明の初めに添える文（トップの、要約がある議案の数） */
+  lead?: string;
+  /** NoteCard と同じ */
+  joined?: boolean;
   /** 誤りを知らせるフォーム（議案のページだけ。どの議案かを引き継ぐ） */
   reportHref?: string;
 }) {
@@ -15,6 +21,7 @@ export function BillDisclaimer({
     <NoteCard
       icon={Info}
       heading="このサイトの説明について"
+      joined={joined}
       links={
         <>
           <NoteLink href={routes.faq()}>よくある質問</NoteLink>
@@ -31,7 +38,7 @@ export function BillDisclaimer({
     >
       <p>
         <Phrased
-          text={`${siteConfig.councilName}に出された議案などの公開情報をもとに、AIを使ってまとめたものです。正しく新しい内容になるよう努めていますが、正確さや完全さ、すぐに反映されることは保証できません。${
+          text={`${lead}${siteConfig.councilName}に出された議案などの公開情報をもとに、AIを使ってまとめたものです。正しく新しい内容になるよう努めていますが、正確さや完全さ、すぐに反映されることは保証できません。${
             siteConfig.features.aiChat
               ? "AIチャットは、不正確な答えや誤解を招く答えを出すことがあります。"
               : ""

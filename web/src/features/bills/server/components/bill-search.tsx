@@ -73,7 +73,7 @@ export async function BillSearch({ read, page }: { read: Read; page: number }) {
 }
 
 /** 年・テーマ・区・種類から探し始めるボタン（どれも畳んでおく） */
-export async function SearchNavs({ themes }: Pick<Read, "themes">) {
+async function SearchNavs({ themes }: Pick<Read, "themes">) {
   const [{ years }, kinds] = await Promise.all([
     getBillFacets({}),
     getKindChips(),
