@@ -363,6 +363,34 @@ describe("bill-repository 統合テスト", () => {
       expect(result).toHaveLength(1);
     });
 
+    it("同じ日の議案は番号の順で、定例会の一覧の先頭と同じものを返す", async () => {
+      const session = await createTestDietSession();
+      councilSessionIds.push(session.id);
+      const publishedAt = new Date().toISOString();
+      for (const number of ["市第10号議案", "市第2号議案", "市第1号議案"]) {
+        const bill = await createTestBill({
+          publish_status: "published",
+          council_session_id: session.id,
+          published_at: publishedAt,
+          bill_number: number,
+        });
+        billIds.push(bill.id);
+        await createTestBillContent(bill.id, { difficulty_level: "normal" });
+      }
+
+      const numbers = (bills: { bill_number: string | null }[]) =>
+        bills.map((bill) => bill.bill_number);
+      const list = await findPublishedBillsByDietSession(session.id, "normal");
+      const top = await findPreviousSessionBills(session.id, "normal", 2);
+
+      expect(numbers(list)).toEqual([
+        "市第1号議案",
+        "市第2号議案",
+        "市第10号議案",
+      ]);
+      expect(numbers(top)).toEqual(["市第1号議案", "市第2号議案"]);
+    });
+
     it("公開済み議案がない場合は空配列を返す", async () => {
       const session = await createTestDietSession();
       councilSessionIds.push(session.id);

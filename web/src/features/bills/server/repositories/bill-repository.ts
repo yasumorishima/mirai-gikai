@@ -4,6 +4,7 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import { readAllPages } from "@/lib/supabase/read-all-pages";
 import type { BillStatusEnum, MiraiStance } from "../../shared/types";
 import { isRowNotFound } from "../../shared/utils/is-row-not-found";
+import { orderSameDayBills } from "../../shared/utils/order-same-day-bills";
 
 // ============================================================
 // Bills
@@ -22,6 +23,7 @@ export async function findLatestPublishedBillsForFeed(limit: number) {
     .eq("bill_contents.difficulty_level", "normal")
     .not("published_at", "is", null)
     .order("published_at", { ascending: false })
+    .order("id", { ascending: true })
     .limit(limit);
 
   if (error) {
@@ -241,7 +243,8 @@ export async function findPublishedBillsByDietSession(
     .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
     .order("status_order", { ascending: true })
-    .order("published_at", { ascending: false });
+    .order("published_at", { ascending: false })
+    .order("id", { ascending: true });
 
   if (error) {
     throw new Error(
@@ -249,7 +252,7 @@ export async function findPublishedBillsByDietSession(
     );
   }
 
-  return data;
+  return orderSameDayBills(data);
 }
 
 /**
@@ -261,6 +264,28 @@ export async function findPreviousSessionBills(
   limit: number
 ) {
   const supabase = createAdminClient();
+  // 定例会の一覧と同じ並びの先頭を選ぶ。本文まで全件読むと重いので、先に並びに要る列だけ読む
+  const { data: keys, error: keysError } = await supabase
+    .from("bills")
+    .select(
+      "id, status_order, published_at, bill_number, bill_contents!inner ()"
+    )
+    .eq("council_session_id", councilSessionId)
+    .eq("publish_status", "published")
+    .eq("bill_contents.difficulty_level", difficultyLevel)
+    .order("status_order", { ascending: true })
+    .order("published_at", { ascending: false })
+    .order("id", { ascending: true });
+  if (keysError) {
+    throw new Error(
+      `Failed to fetch previous session bill order: ${keysError.message}`
+    );
+  }
+  const ids = orderSameDayBills(keys ?? [])
+    .slice(0, limit)
+    .map((bill) => bill.id);
+  if (ids.length === 0) return [];
+
   const { data, error } = await supabase
     .from("bills")
     .select(
@@ -278,18 +303,15 @@ export async function findPreviousSessionBills(
       )
     `
     )
-    .eq("council_session_id", councilSessionId)
+    .in("id", ids)
     .eq("publish_status", "published")
-    .eq("bill_contents.difficulty_level", difficultyLevel)
-    .order("status_order", { ascending: true })
-    .order("published_at", { ascending: false })
-    .limit(limit);
+    .eq("bill_contents.difficulty_level", difficultyLevel);
 
   if (error) {
     throw new Error(`Failed to fetch previous session bills: ${error.message}`);
   }
 
-  return data ?? [];
+  return (data ?? []).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 }
 
 /**
@@ -397,7 +419,8 @@ export async function findFeaturedBillsWithContents(
     .eq("is_featured", true)
     .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
-    .order("published_at", { ascending: false });
+    .order("published_at", { ascending: false })
+    .order("id", { ascending: true });
 
   if (councilSessionId) {
     query = query.eq("council_session_id", councilSessionId);
@@ -438,7 +461,8 @@ export async function findComingSoonBills(councilSessionId: string | null) {
     `
     )
     .eq("publish_status", "coming_soon")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: true });
 
   if (councilSessionId) {
     query = query.eq("council_session_id", councilSessionId);
