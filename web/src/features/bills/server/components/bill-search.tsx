@@ -111,7 +111,11 @@ async function SearchResults({ read, page }: { read: Read; page: number }) {
   const councilWord = q ? findCouncilWord(q) : null;
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+      {/* 条件を変えたときも「しぼる」の欄へ戻るときも、何の議案が何件かが見えるように、題の所へ移る */}
+      <div
+        id={BILL_FILTERS_ANCHOR}
+        className="flex flex-wrap items-baseline justify-between gap-x-3"
+      >
         <Title>{heading}</Title>
         {result.total > 0 && (
           // 条件を変えたあと、キーボードと読み上げの位置をここへ移す（FilterFocus）
@@ -438,7 +442,7 @@ async function ResultList({
       />
       {result.bills.length > 8 && (
         <JumpBackLink targetId={BILL_FILTERS_ANCHOR}>
-          「しぼる」の欄へ戻る
+          件数と「しぼる」の欄へ戻る
         </JumpBackLink>
       )}
     </div>

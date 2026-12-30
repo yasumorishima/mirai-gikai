@@ -66,7 +66,7 @@ export function BillShareButtonsClient({
         </Button>
       )}
       {reportUrl && (
-        <p className="text-center text-sm text-mirai-text">
+        <p className="text-center text-sm text-mirai-text print:hidden">
           横浜市会や市役所への連絡ではありません
         </p>
       )}

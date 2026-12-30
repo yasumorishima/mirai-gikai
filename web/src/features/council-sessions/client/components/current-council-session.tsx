@@ -62,7 +62,7 @@ export function CurrentCouncilSession({
         aria-hidden
         width={640}
         height={160}
-        className="pointer-events-none absolute right-24 bottom-0 -z-10 hidden w-72 opacity-20 md:block dark:opacity-35"
+        className="pointer-events-none absolute right-24 bottom-0 -z-10 hidden w-64 opacity-20 md:block dark:opacity-35"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 big-text:basis-40">
         <p className="flex items-center gap-2 text-base font-bold leading-snug">
@@ -112,7 +112,7 @@ export function CurrentCouncilSession({
       </div>
       <Link
         href={routes.schedule()}
-        className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full py-1 pr-2.5 pl-3.5 text-sm font-bold ${PRESS_CLASS}`}
+        className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full py-1 pr-2.5 pl-3.5 text-sm font-bold print:hidden ${PRESS_CLASS}`}
       >
         <span>日程</span>
         <ChevronRight className="size-4 shrink-0" aria-hidden />

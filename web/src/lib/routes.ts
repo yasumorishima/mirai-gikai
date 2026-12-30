@@ -14,7 +14,7 @@ export function scheduleSessionAnchor(slug: string) {
 /** 日程のページの「本会議を見るには」の見出しの id */
 export const WATCH_COUNCIL_ANCHOR = "watch-council-heading";
 
-/** 探すページの「しぼる」の欄の id */
+/** 探すページの、題と件数の行の id（すぐ下に「しぼる」の欄がある） */
 export const BILL_FILTERS_ANCHOR = "bill-filters";
 
 /** 「市の工事」の一覧の、その契約の行の id */
@@ -143,7 +143,7 @@ export const routes = {
   /** 条件（言葉・テーマ・区・種類・結果・年）の全部に合う議案 */
   searchBy: (conditions: SearchConditions) =>
     `/search${searchQuery(conditions)}` as "/search" | `/search?${string}`,
-  /** 条件を変えた結果（「しぼる」の欄と、その下の結果が見える所へ飛ぶ） */
+  /** 条件を変えた結果（題と件数の行へ飛ぶ。すぐ下に「しぼる」の欄と結果がある） */
   searchFiltered: (conditions: SearchConditions) =>
     (searchQuery(conditions)
       ? `/search${searchQuery(conditions)}#${BILL_FILTERS_ANCHOR}`
