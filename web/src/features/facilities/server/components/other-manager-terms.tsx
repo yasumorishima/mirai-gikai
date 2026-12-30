@@ -15,9 +15,9 @@ export function OtherManagerTerms({ terms }: { terms: readonly OtherTerm[] }) {
       aria-labelledby="other-terms"
       className="flex flex-col gap-3 rounded-2xl border border-mirai-panel bg-white p-4"
     >
-      <h2 id="other-terms" className="text-lg font-bold">
+      <h3 id="other-terms" className="text-lg font-bold">
         <Phrased text="同じ施設の、ほかの期間の議案" />
-      </h2>
+      </h3>
       <div role="list" className="flex flex-col gap-2">
         {terms.map((term) => (
           <div role="listitem" key={`${term.billId}-${term.facility}`}>

@@ -1,4 +1,5 @@
-import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
+import { ScrollText } from "lucide-react";
+import { FoldCard } from "@/components/fold-card";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
@@ -6,10 +7,7 @@ import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import type { BillOrdinance } from "../../../shared/utils/ordinance-history";
 
-export const BILL_ORDINANCES_ID = "bill-ordinances-heading";
-
-/** 初めに出す件数（ほかは畳む） */
-const SHOWN = 5;
+export const BILL_ORDINANCES_ID = "bill-ordinances";
 
 /** いくつもの条例が変わる議案の、条例の一覧。押すと、その条例の議案を年の順に見られる */
 export function BillOrdinances({
@@ -17,33 +15,20 @@ export function BillOrdinances({
 }: {
   ordinances: readonly BillOrdinance[];
 }) {
-  // 残りが 1 件だけなら、畳んでも短くならないので出しておく
-  const count = ordinances.length === SHOWN + 1 ? SHOWN + 1 : SHOWN;
-  const folded = ordinances.slice(count);
   return (
-    <section
-      aria-labelledby={BILL_ORDINANCES_ID}
-      className="flex flex-col gap-3"
+    <FoldCard
+      id={BILL_ORDINANCES_ID}
+      icon={ScrollText}
+      heading="この議案で変わる条例"
+      gist={`この議案1つで、${ordinances.length}本の条例が変わります`}
+      level={3}
+      size="lg"
     >
-      <h2 id={BILL_ORDINANCES_ID} className="text-[1.375rem] font-bold">
-        <Phrased text="この議案で変わる条例" />
-      </h2>
       <p className="text-sm text-mirai-text">
-        <Phrased
-          text={`この議案1つで、${ordinances.length}本の条例が変わります（つくる・なくすものも数えます）。条例を押すと、これまでの議案を年の順に見られます。`}
-        />
+        <Phrased text="つくる・なくすものも数えます。条例を押すと、これまでの議案を年の順に見られます。" />
       </p>
-      <Rows ordinances={ordinances.slice(0, count)} />
-      {folded.length > 0 && (
-        <details id="bill-ordinances-more">
-          <summary className={FOLD_SUMMARY_CLASS}>
-            <span>あと{folded.length}本の条例</span>
-            <FoldMark />
-          </summary>
-          <Rows ordinances={folded} />
-        </details>
-      )}
-    </section>
+      <Rows ordinances={ordinances} />
+    </FoldCard>
   );
 }
 

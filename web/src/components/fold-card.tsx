@@ -11,7 +11,9 @@ export function FoldCard({
   heading,
   gist,
   level = 2,
+  size = level === 2 ? "lg" : "base",
   open,
+  className = "",
   children,
 }: {
   /** 開け閉めを覚えておくための名前（FoldMemory） */
@@ -21,7 +23,10 @@ export function FoldCard({
   gist: string;
   /** 見出しの段 */
   level?: 2 | 3;
+  /** 見出しの字の大きさ（書かなければ、段に合わせる） */
+  size?: "base" | "lg";
   open?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   const Heading = `h${level}` as const;
@@ -29,11 +34,13 @@ export function FoldCard({
     <details
       id={id}
       open={open}
-      className="rounded-2xl border border-mirai-panel bg-white"
+      className={`rounded-2xl border border-mirai-panel bg-white ${className}`}
     >
       <summary className={FOLD_SUMMARY_GIST_CLASS}>
         <Heading
-          className={level === 2 ? "text-lg font-bold" : "text-base font-bold"}
+          className={
+            size === "lg" ? "text-lg font-bold" : "text-base font-bold"
+          }
         >
           {icon ? (
             <IconLabel icon={icon}>

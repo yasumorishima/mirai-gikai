@@ -14,8 +14,7 @@ import { useActiveSection } from "../../hooks/use-active-section";
 
 /**
  * 長い議案ページの、読みたい所へすぐ移るための目次。
- * 狭い画面では、本文の下に畳んでおく。
- * 幅の広い画面では本文の横に出たままになるので（SideRail）、いま読んでいる所に色を付ける。
+ * 幅の広い画面だけで、本文の横に出したままにし（SideRail）、いま読んでいる所に色を付ける。
  */
 export function BillContentsNav({ sections }: { sections: BillSection[] }) {
   const { active, press } = useActiveSection(sections.map((s) => s.id));

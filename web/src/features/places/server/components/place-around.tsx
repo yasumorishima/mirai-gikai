@@ -38,6 +38,8 @@ export async function PlaceAround({
       icon={Box}
       heading="まわりを、立体で見る"
       gist={name}
+      level={3}
+      size="lg"
     >
       {/* 一覧や地図から来ると、上の題名と要約を見ないままここが開く */}
       <div className="flex flex-col gap-1.5 rounded-xl bg-mirai-surface-grouped px-3 py-2.5">
@@ -94,7 +96,7 @@ export async function PlaceAround({
       </p>
       {others.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-base font-bold">{`この場所の、ほかの議案${others.length}件`}</h3>
+          <h4 className="text-base font-bold">{`この場所の、ほかの議案${others.length}件`}</h4>
           <div role="list" className="flex flex-col gap-2">
             {others.map((other) => (
               <BillLinkRow

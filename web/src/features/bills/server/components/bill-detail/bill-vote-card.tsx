@@ -1,7 +1,6 @@
 import "server-only";
-import { ExternalLink, Vote } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
-import { IconLabel } from "@/components/icon-label";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillVote } from "../../../shared/types/bill-vote";
@@ -21,6 +20,9 @@ import { FactionSeats, VoteArc } from "./vote-seats";
 const VOTE_INDEX_URL =
   "https://www.city.yokohama.lg.jp/shikai/kiroku/kekka/kaihabetsu.html";
 
+/** 題の下の「◯月◯日の本会議：…」から来る所 */
+export const BILL_VOTES_ID = "bill-votes";
+
 interface BillVoteCardProps {
   votes: BillVote[];
   billNumber: string;
@@ -29,7 +31,7 @@ interface BillVoteCardProps {
 }
 
 /**
- * 本会議で、会派ごとに賛成・反対のどちらだったか。
+ * 本会議で、会派ごとに賛成・反対のどちらだったか（「どう決まったか」の箱の中の行）。
  * 市の賛否一覧の PDF から取り込んだ事実だけを、PDF の会派の順に出す
  */
 export function BillVoteCard({
@@ -40,35 +42,31 @@ export function BillVoteCard({
   if (votes.length === 0) {
     if (!isBeforeVoteRecords(sessionStartDate, billNumber)) return null;
     return (
-      <section>
-        <h2 id="bill-votes" className="mb-4 text-[1.375rem] font-bold">
-          <IconLabel icon={Vote}>会派の賛否</IconLabel>
-        </h2>
-        <div className="rounded-2xl border border-mirai-panel bg-white px-6 py-5 text-sm leading-relaxed text-mirai-text">
-          <p>
-            <Phrased text="このころの会派ごとの賛否は、ここには載せていません。" />
-          </p>
-          <SourceLink
-            href={VOTE_INDEX_URL}
-            label="横浜市会の「会派別態度一覧」のページで見る"
-          />
-        </div>
-      </section>
+      <div
+        id={BILL_VOTES_ID}
+        className="px-4 py-4 text-sm leading-relaxed text-mirai-text md:px-6"
+      >
+        <p>
+          <Phrased text="このころの会派ごとの賛否は、ここには載せていません。" />
+        </p>
+        <SourceLink
+          href={VOTE_INDEX_URL}
+          label="横浜市会の「会派別態度一覧」のページで見る"
+        />
+      </div>
     );
   }
 
   return (
-    <section>
-      <h2 id="bill-votes" className="mb-4 text-[1.375rem] font-bold">
-        <IconLabel icon={Vote}>会派の賛否</IconLabel>
-      </h2>
-      <div className="flex flex-col gap-4">
+    <div id={BILL_VOTES_ID}>
+      <h3 className="sr-only">会派の賛否</h3>
+      <div className="divide-y divide-mirai-border">
         {votes.map((vote, i) => (
           // 同じ日に提出者の無い動議が 2 つあることもあるので、順番も鍵に入れる
           <VoteBlock key={`${vote.date}-${vote.motion}-${i}`} vote={vote} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -81,7 +79,7 @@ function VoteBlock({ vote }: { vote: BillVote }) {
   const { listed, othersNote } = minorityFactions(vote);
 
   return (
-    <div className="rounded-2xl border border-mirai-panel bg-white px-6 py-5 text-mirai-text">
+    <div className="px-4 py-4 text-mirai-text md:px-6">
       <p className="text-sm text-mirai-text-secondary">
         {voteDateLabel(vote.date)}
         {motion && (

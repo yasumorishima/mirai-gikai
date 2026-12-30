@@ -5,12 +5,29 @@ import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 
 /** AI でまとめた説明についての注意（トップと、議案のページの終わり） */
-export function BillDisclaimer() {
+export function BillDisclaimer({
+  reportHref,
+}: {
+  /** 誤りを知らせるフォーム（議案のページだけ。どの議案かを引き継ぐ） */
+  reportHref?: string;
+}) {
   return (
     <NoteCard
       icon={Info}
       heading="このサイトの説明について"
-      links={<NoteLink href={routes.faq()}>よくある質問</NoteLink>}
+      links={
+        <>
+          <NoteLink href={routes.faq()}>よくある質問</NoteLink>
+          {reportHref && (
+            <>
+              <NoteLink href={reportHref}>誤りを運営者に知らせる</NoteLink>
+              <span className="w-full pb-1 text-sm text-mirai-text">
+                横浜市会や市役所への連絡ではありません
+              </span>
+            </>
+          )}
+        </>
+      }
     >
       <p>
         <Phrased

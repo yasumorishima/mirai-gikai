@@ -25,7 +25,7 @@ function NeighborLink({
   return (
     <Link
       href={routes.billDetail(bill.id) as Route}
-      className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ${PRESS_CLASS}`}
+      className={`flex items-center justify-between gap-3 px-4 py-3 ${PRESS_CLASS}`}
     >
       <span className="flex min-w-0 flex-col items-start gap-1">
         {/* 同じ題の議案が並ぶことがあるので、番号も出す */}
@@ -59,15 +59,15 @@ export function BillNeighbors({
   const name = withWesternYear(sessionName);
   return (
     <nav aria-labelledby="neighbors-heading" className="print:hidden">
-      <h2 id="neighbors-heading" className="mb-2 text-[1.375rem] font-bold">
+      <h2 id="neighbors-heading" className="text-[1.375rem] font-bold">
         続けて読む
       </h2>
-      <p key={`${position}/${total}`} className="mb-4 text-sm text-mirai-text">
+      <p key={`${position}/${total}`} className="mb-3 text-sm text-mirai-text">
         <Phrased
-          text={`この${noun}は、${name}の一覧の${total}件のうち、${position}番目です。`}
+          text={`この${noun}は、${name}の${total}件のうち、${position}番目です。`}
         />
       </p>
-      <div className="flex flex-col gap-3">
+      <div className="joined-folds rounded-2xl border border-mirai-panel bg-white">
         {next && (
           <NeighborLink
             // 「詳しく」で題が変わったら作り直す（ふりがなの付いた字を書き換えないように）
@@ -85,15 +85,17 @@ export function BillNeighbors({
             icon={ArrowLeft}
           />
         )}
-        {sessionSlug && (
-          <Link
-            href={routes.sessionBills(sessionSlug) as Route}
-            className="flex min-h-12 items-center self-start text-base font-bold text-primary-accent underline underline-offset-4"
-          >
-            <Phrased text={`${name}の議案をすべて見る`} />
-          </Link>
-        )}
       </div>
+      {sessionSlug && (
+        <Link
+          href={routes.sessionBills(sessionSlug) as Route}
+          className="mt-1 inline-flex min-h-12 items-center text-base font-bold text-primary-accent underline underline-offset-4"
+        >
+          <span>
+            <Phrased text={`${name}の議案をすべて見る`} />
+          </span>
+        </Link>
+      )}
     </nav>
   );
 }
