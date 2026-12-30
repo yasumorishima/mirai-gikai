@@ -990,6 +990,80 @@ details[open] > summary .fold-mark-arrow {
   }
 }
 
+/* トップの「議案を探す」のボタン（home-search.tsx）。.chip-fold の中身を、2 列のボタンの下に横いっぱいで出す */
+.find-folds > .chip-fold[open] {
+  grid-column: 1 / -1;
+}
+.find-folds > .chip-fold[open]::details-content {
+  grid-column: 1 / -1;
+}
+/* 名前が 2 行になったボタンと、横のボタンの高さをそろえる */
+.find-folds > .chip-fold:not([open]) > summary {
+  height: 100%;
+}
+.find-folds > .chip-fold[open] > summary {
+  background: var(--mirai-press-hover);
+}
+
+/*
+ * トップのスマホの幅で、「ふりがな・詳しく・暗く」を名前だけのボタンにする（phone-switches.tsx の chips）。
+ * スイッチの絵は隠し、入っているときは青く塗る。読み上げとキーボードは、隠したスイッチがそのまま受ける。
+ * :has() が無いブラウザでは、入っているかが見えなくなるので、スイッチの絵のままにする
+ */
+@supports selector(:has(*)) {
+  .switch-chips label {
+    position: relative;
+    padding-inline: 0.4375rem;
+    border: 1px solid var(--mirai-press-border);
+    border-radius: 0.75rem;
+    background: var(--mirai-press);
+    color: var(--primary-accent);
+  }
+  .switch-chips label > :first-child {
+    font-size: 0.8125rem;
+  }
+  .switch-chips label > :last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .switch-chips label:has([data-state="checked"]) {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .switch-chips label:has(:focus-visible) {
+    outline: 2px solid var(--mirai-focus);
+    outline-offset: 2px;
+  }
+  .switch-chips label:has(:disabled) {
+    opacity: 0.6;
+  }
+  @media (forced-colors: active) {
+    .switch-chips label:has([data-state="checked"]) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}
+
+/* トップの「市会を見る・知る」。広い画面では 3 列に並べ、行き先は下線つきの名前だけにする（幅は wide: と同じ） */
+@media screen and (width >= 1240px) and (width >= 77.5em) {
+  .look-columns > * + * {
+    border-top-width: 0;
+  }
+  .look-columns .look-link {
+    padding: 0.375rem 0;
+    border-width: 0;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+}
+
 /* 地図の区を押せることを知らせる手の絵（一度押すと消える） */
 .ward-hint {
   fill: var(--color-white);

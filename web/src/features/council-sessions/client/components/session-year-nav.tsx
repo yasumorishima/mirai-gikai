@@ -107,13 +107,36 @@ export function SessionYearNav({
           </div>
         </details>
       )}
-      <Link
-        href={routes.sessions()}
-        className="flex min-h-12 items-center gap-1 border-t border-mirai-border text-base font-bold text-primary-accent underline underline-offset-4"
-      >
-        <span>全部の回を見くらべる</span>
-        <ChevronRight className="size-4 shrink-0" aria-hidden />
-      </Link>
+      <AllSessionsLink className="border-t border-mirai-border" />
     </nav>
+  );
+}
+
+function AllSessionsLink({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      href={routes.sessions()}
+      className={`flex min-h-12 items-center gap-1 text-base font-bold text-primary-accent underline underline-offset-4 ${className}`}
+    >
+      <span>全部の回を見くらべる</span>
+      <ChevronRight className="size-4 shrink-0" aria-hidden />
+    </Link>
+  );
+}
+
+/** いちばん新しい年の各回のボタンと、全部の回への入口（トップの「年・定例会」の中） */
+export function LatestYearSessions({
+  sessions,
+}: Pick<SessionYearNavProps, "sessions">) {
+  const [latest] = groupSessionsByYear(sessions);
+  if (!latest) return null;
+  return (
+    <div className="flex flex-col">
+      <h3 className="pb-2 text-base font-bold text-black">
+        {withWesternYear(latest.year)}の定例会
+      </h3>
+      <SessionButtons group={latest} />
+      <AllSessionsLink />
+    </div>
   );
 }

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { computeSummaryProgress } from "./summary-progress";
+import {
+  computeSummaryProgress,
+  summaryProgressLine,
+} from "./summary-progress";
 
 const sessions = [
   { id: "s1", name: "令和8年第2回定例会", start_date: "2026-05-01" },
@@ -64,5 +67,24 @@ describe("computeSummaryProgress", () => {
     expect(p.total).toBe(0);
     expect(p.newestSessionName).toBeNull();
     expect(p.inProgress).toBeNull();
+  });
+});
+
+describe("summaryProgressLine", () => {
+  it("全部そろっていれば「すべてに」と書く", () => {
+    expect(summaryProgressLine({ total: 2126, summarized: 2126 })).toBe(
+      "2,126件の議案すべてに要約があります。"
+    );
+  });
+
+  it("途中なら、要約がある数を書く", () => {
+    expect(summaryProgressLine({ total: 2130, summarized: 2126 })).toBe(
+      "2,130件の議案のうち、2,126件に要約があります。"
+    );
+  });
+
+  it("読めないとき・議案が無いときは何も書かない", () => {
+    expect(summaryProgressLine(null)).toBe("");
+    expect(summaryProgressLine({ total: 0, summarized: 0 })).toBe("");
   });
 });

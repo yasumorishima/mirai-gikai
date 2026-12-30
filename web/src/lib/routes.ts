@@ -28,6 +28,8 @@ export const FACILITIES_LIST_ANCHOR = "facilities-list";
 export const PLACE_ANCHOR = "place-around";
 /** 「立体で見る市の建物と工事」の、市全体の地図 */
 export const CITY_MAP_ANCHOR = "city-map";
+/** 「区のまとめ」の、区ごとの議案の数の立体地図 */
+export const WARD_MAP_ANCHOR = "ward-map";
 export const PLACE_PARAM = "place";
 export const WARD_PARAM = "ward";
 export const WORKS_LIST_ANCHOR = "works-list";
@@ -187,6 +189,8 @@ export const routes = {
     (ward ? `/wards?ward=${encodeURIComponent(ward)}` : "/wards") as
       | "/wards"
       | `/wards?${string}`,
+  /** 「区のまとめ」の立体地図（畳んだ欄が開く） */
+  wardMap: () => `/wards#${WARD_MAP_ANCHOR}` as const,
   /** 市の工事（市会で決めた契約）。kind は種類 */
   works: (kind?: string) =>
     (kind ? `/works?kind=${kind}` : "/works") as "/works" | `/works?${string}`,
