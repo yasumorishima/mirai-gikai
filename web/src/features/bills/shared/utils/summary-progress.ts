@@ -1,5 +1,5 @@
 /**
- * 要約の進み具合（トップページに出す）。
+ * 要約の進み具合（トップページの終わりの「このサイトの説明について」に、一文で出す）。
  * 要約は新しい定例会から順に足していく（要約 normal・hard がそろった議案だけが published）。
  */
 
@@ -78,4 +78,16 @@ export function computeSummaryProgress(
     completeSinceName,
     inProgress,
   };
+}
+
+/** 要約がある議案の数の一文。読めないとき・議案が無いときは空 */
+export function summaryProgressLine(
+  progress: Pick<SummaryProgress, "total" | "summarized"> | null
+): string {
+  if (!progress || progress.total === 0) return "";
+  const total = progress.total.toLocaleString("ja-JP");
+  if (progress.summarized === progress.total) {
+    return `${total}件の議案すべてに要約があります。`;
+  }
+  return `${total}件の議案のうち、${progress.summarized.toLocaleString("ja-JP")}件に要約があります。`;
 }

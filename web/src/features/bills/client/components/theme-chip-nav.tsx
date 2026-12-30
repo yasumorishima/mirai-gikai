@@ -47,7 +47,8 @@ export function ThemeChipNav({ chips }: { chips: ThemeChip[] }) {
   );
 }
 
-function ThemeChipList({ chips }: { chips: ThemeChip[] }) {
+/** テーマのボタンの並び */
+export function ThemeChipList({ chips }: { chips: ThemeChip[] }) {
   return (
     // 列の数は決めず、ボタンが 8.5rem より狭くならない数だけ並べる
     // md からは絵を文字の上に置いて幅を詰める。標準の字なら 10 のテーマが 5 つずつ 2 段にそろう（大きい字では列が減る）

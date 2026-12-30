@@ -7,7 +7,7 @@ import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 const WIDE_QUERY = "(width >= 1240px) and (width >= 77.5em)";
 
 /**
- * SideRail に入れる欄。狭い画面では畳んでおき、本文の横に出る広い画面では開いたままにする。
+ * SideRail に入れる欄と、トップの「市会を見る・知る」の欄。狭い画面では畳んでおき、広い画面では開いたままにする。
  * 見た目は globals.css の .rail-fold が初めから開いた形にし、ここでは読み上げとキーボードを合わせる
  */
 export function RailFold({
@@ -15,6 +15,8 @@ export function RailFold({
   heading,
   headingId,
   gist,
+  gistNode,
+  level = 2,
   children,
 }: {
   /** 開け閉めを覚えておくための名前（FoldMemory） */
@@ -24,8 +26,13 @@ export function RailFold({
   headingId?: string;
   /** 閉じたままでも、中に何があるか分かる一言 */
   gist: string;
+  /** gist を文節で折り返す形など、別の見せ方にするとき */
+  gistNode?: ReactNode;
+  /** 見出しの段（ほかの見出しの下に並べるときは 3） */
+  level?: 2 | 3;
   children: ReactNode;
 }) {
+  const Heading = level === 3 ? "h3" : "h2";
   const foldRef = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
 
@@ -54,18 +61,18 @@ export function RailFold({
       className="rail-fold rounded-2xl border border-mirai-panel bg-white"
     >
       <summary ref={summaryRef} className={FOLD_SUMMARY_GIST_CLASS}>
-        <h2
+        <Heading
           id={headingId}
-          className="text-lg font-bold text-black wide:text-base"
+          className={`font-bold text-black wide:text-base ${level === 3 ? "text-base" : "text-lg"}`}
         >
           {heading}
-        </h2>
+        </Heading>
         <span className="rail-fold-narrow row-span-2">
           <FoldMark />
         </span>
         {/* 言葉が変わったら作り直す（ふりがなの付いた字を書き換えないように） */}
         <span key={gist} className="rail-fold-narrow text-sm text-mirai-text">
-          {gist}
+          {gistNode ?? gist}
         </span>
       </summary>
       <div className="px-4 pb-4">{children}</div>

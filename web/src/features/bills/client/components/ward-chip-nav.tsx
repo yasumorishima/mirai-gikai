@@ -8,6 +8,10 @@ import { routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
 import type { WardChip } from "../../shared/utils/bill-wards";
 
+/** 区ごとの議案の数え方 */
+export const WARD_NOTE =
+  "要約に場所（施設・工事・道路など）の区が書かれた議案だけです。市の全体にかかる議案は入っていません。";
+
 interface WardChipNavProps {
   chips: WardChip[];
   /** いま見ている区（区の一覧のページで色を変える） */
@@ -21,13 +25,12 @@ interface WardChipNavProps {
 
 /**
  * 区のボタン（18 区）。数が多いので、いつも畳んでおく。
- * 1 件も無い区は押せない文字にする（押しても空の一覧になるだけなので）。
  */
 export function WardChipNav({
   chips,
   activeWard,
   heading = "住んでいる区で探す",
-  note = "要約に場所（施設・工事・道路など）の区が書かれた議案だけです。市の全体にかかる議案は入っていません。",
+  note = WARD_NOTE,
   hrefOf = routes.searchByWard,
 }: WardChipNavProps) {
   if (chips.length === 0) return null;
@@ -40,42 +43,64 @@ export function WardChipNav({
           <FoldMark />
         </summary>
         <p className="mb-2 text-sm text-mirai-text-secondary">{note}</p>
-        {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
-        <div
-          role="list"
-          className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2"
-        >
-          {chips.map(({ ward, count }) => {
-            const active = ward === activeWard;
-            const box =
-              "flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug";
-            return (
-              <div role="listitem" key={ward} className="flex">
-                {count === 0 ? (
-                  <span
-                    className={`${box} border border-dashed border-mirai-border text-mirai-text-secondary`}
-                  >
-                    <span className="whitespace-nowrap">{ward}</span>
-                    <span className="text-sm font-medium">ありません</span>
-                  </span>
-                ) : (
-                  <Link
-                    href={hrefOf(ward) as Route}
-                    rel={crawlRel(hrefOf(ward))}
-                    aria-current={active ? "page" : undefined}
-                    className={`${box} ${
-                      active ? PRESS_SELECTED_CLASS : PRESS_CLASS
-                    }`}
-                  >
-                    <span className="whitespace-nowrap">{ward}</span>
-                    <span className="text-sm font-medium">{count}件</span>
-                  </Link>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <WardChipList chips={chips} activeWard={activeWard} hrefOf={hrefOf} />
       </details>
     </nav>
+  );
+}
+
+/**
+ * 区のボタンの並び。
+ * 1 件も無い区は押せない文字にする（押しても空の一覧になるだけなので）。
+ */
+export function WardChipList({
+  chips,
+  activeWard,
+  hrefOf = routes.searchByWard,
+  dense = false,
+}: Pick<WardChipNavProps, "chips" | "activeWard" | "hrefOf"> & {
+  /** スマホの幅で 3 つずつ並べる（トップの箱の中） */
+  dense?: boolean;
+}) {
+  return (
+    // <li> だと、ふりがなが中身を書き換えて Link が効かなくなる
+    <div
+      role="list"
+      className={`grid gap-2 ${
+        dense
+          ? "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]"
+          : "grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]"
+      }`}
+    >
+      {chips.map(({ ward, count }) => {
+        const active = ward === activeWard;
+        const box =
+          "flex min-h-12 w-full flex-col justify-center gap-0.5 rounded-xl px-3 py-2 text-[0.9375rem] font-bold leading-snug";
+        return (
+          <div role="listitem" key={ward} className="flex">
+            {count === 0 ? (
+              <span
+                className={`${box} border border-dashed border-mirai-border text-mirai-text-secondary`}
+              >
+                <span className="whitespace-nowrap">{ward}</span>
+                <span className="text-sm font-medium">ありません</span>
+              </span>
+            ) : (
+              <Link
+                href={hrefOf(ward) as Route}
+                rel={crawlRel(hrefOf(ward))}
+                aria-current={active ? "page" : undefined}
+                className={`${box} ${
+                  active ? PRESS_SELECTED_CLASS : PRESS_CLASS
+                }`}
+              >
+                <span className="whitespace-nowrap">{ward}</span>
+                <span className="text-sm font-medium">{count}件</span>
+              </Link>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }

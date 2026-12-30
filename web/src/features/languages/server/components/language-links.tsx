@@ -4,6 +4,23 @@ import { routes } from "@/lib/routes";
 import { LANGUAGE_GUIDES } from "../../shared/language-guides";
 import { parseReadings } from "../../shared/parse-readings";
 
+/** トップのスマホの幅で、スイッチの右に置く短い入口（言葉ごとの案内は、開いた先で選ぶ） */
+export function LanguagesLink() {
+  return (
+    <Link
+      href={routes.languages()}
+      // 言葉の名前は、ブラウザの翻訳で訳さず、ふりがなも付けない（lang の付いた所は対象から外れる）
+      lang="en"
+      translate="no"
+      className="inline-flex min-h-11 items-center whitespace-nowrap text-[0.8125rem] font-bold text-primary-accent underline underline-offset-4 print:hidden"
+    >
+      <span>
+        English・<span lang="zh-Hans">中文</span>・<span lang="ko">한국어</span>
+      </span>
+    </Link>
+  );
+}
+
 /**
  * トップの上のほうに出す、それぞれの言葉の案内への入口。
  * メニューの中だけだと、日本語が読めない人は気づけない。
