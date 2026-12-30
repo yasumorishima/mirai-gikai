@@ -10,10 +10,13 @@ export function PageShareButton({
   shareMessage,
   shareUrl,
   thumbnailUrl,
+  compact = false,
 }: {
   shareMessage: string;
   shareUrl: string;
   thumbnailUrl?: string | null;
+  /** ほかのボタンと 1 段に並べるとき。短い言葉にし、欄の幅いっぱいにする */
+  compact?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
@@ -21,12 +24,18 @@ export function PageShareButton({
       <Button
         variant="default"
         onClick={() => setIsOpen(true)}
-        className="rounded-full px-6 py-3 h-auto whitespace-normal text-center font-bold text-base print:hidden"
+        className={`h-auto whitespace-normal rounded-full py-3 text-center text-base font-bold print:hidden ${compact ? "min-h-12 w-full px-2" : "px-6"}`}
       >
         <Share className="size-6 shrink-0" aria-hidden="true" />
         <span>
-          <span className="inline-block">このページを人に教える</span>
-          <span className="inline-block">（LINE・X など）</span>
+          {compact ? (
+            "人に教える"
+          ) : (
+            <>
+              <span className="inline-block">このページを人に教える</span>
+              <span className="inline-block">（LINE・X など）</span>
+            </>
+          )}
         </span>
       </Button>
       <BillShareModal

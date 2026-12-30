@@ -1,10 +1,12 @@
-import { FileText, List } from "lucide-react";
-import { ExternalButton } from "@/components/external-button";
+import { FileText } from "lucide-react";
 import { IconLabel } from "@/components/icon-label";
+import { NoteLink } from "@/components/top/note-card";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillSources } from "../../../shared/utils/bill-sources";
 
-/** 説明のもとになった、市のサイトの資料へ進む欄 */
+export const BILL_SOURCES_ID = "bill-sources";
+
+/** 説明のもとになった、市のサイトの資料へ進む所（「もっと知る」の箱の中の行） */
 export function BillSourcesCard({
   sources: { pdfUrl, listUrl },
   noun,
@@ -17,42 +19,33 @@ export function BillSourcesCard({
   notes: readonly string[];
 }) {
   return (
-    <section aria-labelledby="bill-sources">
-      <h2 id="bill-sources" className="mb-2 text-[1.375rem] font-bold">
-        <IconLabel icon={FileText}>もとの資料</IconLabel>
-      </h2>
-      <p className="mb-4 text-sm text-mirai-text">
-        <Phrased
-          text={
-            pdfUrl
-              ? "横浜市のサイトで、正式な文書を確かめられます。"
-              : `横浜市のサイトの一覧に、この${noun}の本文へのリンクはありません。一覧で、題名と結果を確かめられます。`
-          }
-        />
-      </p>
+    <section aria-labelledby={BILL_SOURCES_ID} className="px-4 pt-4 pb-2">
+      <h3 id={BILL_SOURCES_ID} className="text-lg font-bold">
+        <IconLabel icon={FileText}>
+          <Phrased text="もとの資料" />
+        </IconLabel>
+      </h3>
+      {!pdfUrl && (
+        <p className="mt-1 text-sm text-mirai-text">
+          <Phrased
+            text={`横浜市のサイトの一覧に、この${noun}の本文へのリンクはありません。一覧で、題名と結果を確かめられます。`}
+          />
+        </p>
+      )}
       {notes.map((note) => (
         <p
           // 「詳しく」で文が変わったら作り直す
           key={note}
           data-difficulty-content
-          className="mb-4 text-sm text-mirai-text"
+          className="mt-1 text-sm text-mirai-text"
         >
           <Phrased text={note} />
         </p>
       ))}
-      <div className="flex flex-col gap-3">
-        {pdfUrl && (
-          <ExternalButton
-            href={pdfUrl}
-            icon={FileText}
-            label="議案の本文を見る（PDF）"
-          />
-        )}
-        <ExternalButton
-          href={listUrl}
-          icon={List}
-          label="この回の議案の一覧を見る"
-        />
+      {/* どちらも、横浜市のサイトを新しいタブで開く */}
+      <div className="flex flex-wrap gap-x-5">
+        {pdfUrl && <NoteLink href={pdfUrl}>議案の本文（PDF）</NoteLink>}
+        <NoteLink href={listUrl}>この回の議案の一覧（市のサイト）</NoteLink>
       </div>
     </section>
   );

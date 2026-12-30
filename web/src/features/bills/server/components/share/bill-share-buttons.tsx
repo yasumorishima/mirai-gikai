@@ -1,26 +1,17 @@
 import { getBillShareData } from "@/features/bills/client/utils/share";
 import type { BillWithContent } from "@/features/bills/shared/types";
-import { BillShareButtonsClient } from "../../../client/components/share/bill-share-buttons-client";
+import { PageShareButton } from "../../../client/components/share/page-share-button";
 
-interface BillShareButtonsProps {
-  bill: BillWithContent;
-  className?: string;
-}
-
-export async function BillShareButtons({
-  bill,
-  className,
-}: BillShareButtonsProps) {
+/** 議案のページの終わりの「人に教える」。しおりのボタンと 1 段に並べる */
+export async function BillShareButtons({ bill }: { bill: BillWithContent }) {
   const { shareUrl, shareMessage, thumbnailUrl } = await getBillShareData(bill);
 
   return (
-    <div className={`flex flex-col gap-3 ${className || ""}`}>
-      <BillShareButtonsClient
-        billId={bill.id}
-        shareMessage={shareMessage}
-        shareUrl={shareUrl}
-        thumbnailUrl={thumbnailUrl}
-      />
-    </div>
+    <PageShareButton
+      compact
+      shareMessage={shareMessage}
+      shareUrl={shareUrl}
+      thumbnailUrl={thumbnailUrl}
+    />
   );
 }

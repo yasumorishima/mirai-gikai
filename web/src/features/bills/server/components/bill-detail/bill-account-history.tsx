@@ -1,6 +1,6 @@
 import { Coins } from "lucide-react";
 import type { Route } from "next";
-import { IconLabel } from "@/components/icon-label";
+import { FoldCard } from "@/components/fold-card";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -10,7 +10,7 @@ import type {
   AccountLink,
 } from "../../../shared/utils/account-history";
 
-export const ACCOUNT_HISTORY_ID = "account-history-heading";
+export const ACCOUNT_HISTORY_ID = "account-history";
 
 function Links({
   heading,
@@ -22,9 +22,9 @@ function Links({
   if (links.length === 0) return null;
   return (
     <div>
-      <h3 className="mb-2 text-base font-bold">
+      <h4 className="mb-2 text-base font-bold">
         <Phrased text={heading} />
-      </h3>
+      </h4>
       <div role="list" className="flex flex-wrap gap-2">
         {links.map(({ id, label }) => (
           <div role="listitem" key={id}>
@@ -50,19 +50,16 @@ export function BillAccountHistory({
   otherYearsLabel,
 }: AccountHistory) {
   return (
-    <section aria-labelledby={ACCOUNT_HISTORY_ID}>
-      <h2 id={ACCOUNT_HISTORY_ID} className="mb-2 text-[1.375rem] font-bold">
-        <IconLabel icon={Coins}>同じ会計のほかの議案</IconLabel>
-      </h2>
-      <p className="mb-4 text-sm text-mirai-text">
-        <Phrased
-          text={`「${account}」の、ほかの予算や決算を見比べられます。`}
-        />
-      </p>
-      <div className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4">
-        <Links heading={sameYearLabel} links={sameYear} />
-        <Links heading={otherYearsLabel} links={otherYears} />
-      </div>
-    </section>
+    <FoldCard
+      id={ACCOUNT_HISTORY_ID}
+      icon={Coins}
+      heading="同じ会計のほかの議案"
+      gist={`「${account}」の、ほかの予算や決算`}
+      level={3}
+      size="lg"
+    >
+      <Links heading={sameYearLabel} links={sameYear} />
+      <Links heading={otherYearsLabel} links={otherYears} />
+    </FoldCard>
   );
 }

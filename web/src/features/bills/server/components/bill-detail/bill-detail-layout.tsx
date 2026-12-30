@@ -36,6 +36,8 @@ import {
   getBundledContracts,
   getContractOfBill,
 } from "@/features/works/server/loaders/get-works";
+import { Phrased } from "@/lib/phrase/phrased";
+import { routes } from "@/lib/routes";
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
@@ -54,7 +56,6 @@ import {
 import {
   decidedWithoutCommittee,
   decisionLine,
-  isBeforeVoteRecords,
 } from "../../../shared/utils/bill-vote-summary";
 import { findNeighborBills } from "../../../shared/utils/neighbor-bills";
 import { ordinancesOfBill } from "../../../shared/utils/ordinance-history";
@@ -75,11 +76,26 @@ import { ACCOUNT_HISTORY_ID, BillAccountHistory } from "./bill-account-history";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
-import { BillOrdinanceHistory } from "./bill-ordinance-history";
+import {
+  BillOrdinanceHistory,
+  ORDINANCE_HISTORY_ID,
+} from "./bill-ordinance-history";
 import { BILL_ORDINANCES_ID, BillOrdinances } from "./bill-ordinances";
-import { BillSourcesCard } from "./bill-sources-card";
+import { BILL_SOURCES_ID, BillSourcesCard } from "./bill-sources-card";
 import { BillThemeNeighbors, THEME_NEIGHBORS_ID } from "./bill-theme-neighbors";
 import { BillVoteCard } from "./bill-vote-card";
+
+const BILL_DECISION_ID = "bill-decision";
+
+/** 本文の下の、まとまりごとの見出し */
+const GROUP_HEADING_CLASS = "mb-3 text-[1.375rem] font-bold";
+
+/** 誤りを知らせる先。このサイトのフォームなら、どの議案かを引き継ぐ（未設定なら出さない） */
+function billReportHref(billId: string): string | undefined {
+  const report: string = siteConfig.externalLinks.report;
+  if (!report) return undefined;
+  return report === routes.contact() ? routes.contactAboutBill(billId) : report;
+}
 
 interface BillDetailLayoutProps {
   bill: BillWithContent;
@@ -222,19 +238,21 @@ export async function BillDetailLayout({
       )
     : null;
 
+  const decisionHeading = isUndecided(bill.status)
+    ? "いまどこまで進んだか"
+    : "どう決まったか";
+
   // 本文の見出しと、本文の下の欄（出ているものだけ）
   const sections = [
     ...listBillSections(body),
-    ...(votes.length > 0 ||
-    isBeforeVoteRecords(sessionStartDate, bill.bill_number)
-      ? [{ id: "bill-votes", label: "会派の賛否" }]
-      : []),
-    ...(sources ? [{ id: "bill-sources", label: "もとの資料" }] : []),
+    { id: BILL_DECISION_ID, label: decisionHeading },
+    { id: "bill-more", label: "もっと知る" },
+    ...(sources ? [{ id: BILL_SOURCES_ID, label: "もとの資料" }] : []),
     ...(ordinances.length > 1
       ? [{ id: BILL_ORDINANCES_ID, label: "この議案で変わる条例" }]
       : []),
     ...(ordinanceHistory
-      ? [{ id: "ordinance-history-heading", label: "同じ条例のほかの議案" }]
+      ? [{ id: ORDINANCE_HISTORY_ID, label: "同じ条例のほかの議案" }]
       : []),
     ...(accountHistory
       ? [{ id: ACCOUNT_HISTORY_ID, label: "同じ会計のほかの議案" }]
@@ -252,7 +270,7 @@ export async function BillDetailLayout({
   };
 
   return (
-    <div className="container mx-auto pb-8 max-w-4xl">
+    <div className="container mx-auto max-w-4xl">
       {/* 目次から「同じテーマの議案」へ来たら開き、戻ったときも同じ形にする */}
       <FoldMemory />
       {/*
@@ -284,8 +302,16 @@ export async function BillDetailLayout({
             difficulty={currentDifficulty}
           />
           <GlossaryPeek />
-          {/* 議案ステータス進捗 */}
-          <div className="my-8">
+        </Container>
+      </BillDetailClient>
+
+      <Container>
+        {/* どこまで進み、どう決まったか */}
+        <section aria-labelledby={BILL_DECISION_ID} className="my-8">
+          <h2 id={BILL_DECISION_ID} className={GROUP_HEADING_CLASS}>
+            <Phrased text={decisionHeading} />
+          </h2>
+          <div className="joined-folds rounded-2xl border border-mirai-panel bg-white">
             <BillStatusProgress
               status={bill.status}
               statusNote={bill.status_note}
@@ -296,60 +322,22 @@ export async function BillDetailLayout({
               noun={noun}
               committee={committee}
             />
-          </div>
-
-          {sections.length >= 2 && (
-            <SideRail className="my-8">
-              <BillContentsNav sections={sections} />
-            </SideRail>
-          )}
-          <div className="my-8">
-            <BillAbout
-              bill={bill}
-              opinionCount={publicReportsResult.totalCount}
+            {/* 会派の賛否（市の賛否一覧から。無い議案は出さない） */}
+            <BillVoteCard
+              votes={votes}
+              billNumber={bill.bill_number}
+              sessionStartDate={sessionStartDate}
             />
           </div>
+        </section>
 
-          {contract && (
-            <div className="my-8 empty:hidden">
-              <ContractNow contract={contract} billId={bill.id} />
-            </div>
-          )}
+        {/* 広い画面で本文の横に出す目次。狭い画面では、下の欄が短いので出さない */}
+        {sections.length >= 2 && (
+          <SideRail className="hidden wide:block">
+            <BillContentsNav sections={sections} />
+          </SideRail>
+        )}
 
-          {bundled.length > 0 && (
-            <div className="my-8">
-              <BundledContracts contracts={bundled} />
-            </div>
-          )}
-
-          {place && (
-            <div className="my-8">
-              <PlaceAround
-                place={place}
-                bill={{
-                  id: bill.id,
-                  title: bill.bill_content?.title ?? bill.name,
-                  summary: bill.bill_content?.summary,
-                }}
-              />
-            </div>
-          )}
-
-          {facilityKind && (
-            <div className="my-8">
-              <FacilityListLink kind={facilityKind} />
-            </div>
-          )}
-
-          {managerTerms.others.length > 0 && (
-            <div className="my-8">
-              <OtherManagerTerms terms={managerTerms.others} />
-            </div>
-          )}
-        </Container>
-      </BillDetailClient>
-
-      <Container>
         {publicReportsResult.totalCount > 0 && (
           <div className="my-8">
             <BillInterviewOpinionsSection
@@ -364,53 +352,65 @@ export async function BillDetailLayout({
             <InterviewLandingSection billId={bill.id} />
           </div>
         )}
-        {/* 会派の賛否（市の賛否一覧から。無い議案は出さない） */}
-        <div className="my-8 empty:hidden">
-          <BillVoteCard
-            votes={votes}
-            billNumber={bill.bill_number}
-            sessionStartDate={sessionStartDate}
-          />
-        </div>
-        {sources && (
-          <div className="my-8">
-            <BillSourcesCard
-              sources={sources}
-              noun={noun}
-              notes={sourceNotes}
+
+        {/* 似た形の欄が続くと見分けにくいので、1 つの箱の行にする。長いものは畳んでおく */}
+        <section aria-labelledby="bill-more" className="my-8">
+          <h2 id="bill-more" className={GROUP_HEADING_CLASS}>
+            <Phrased text="もっと知る" />
+          </h2>
+          <div className="joined-folds rounded-2xl border border-mirai-panel bg-white">
+            <BillAbout
+              bill={bill}
+              opinionCount={publicReportsResult.totalCount}
             />
+            {contract && <ContractNow contract={contract} billId={bill.id} />}
+            {sources && (
+              <BillSourcesCard
+                sources={sources}
+                noun={noun}
+                notes={sourceNotes}
+              />
+            )}
+            {bundled.length > 0 && <BundledContracts contracts={bundled} />}
+            {place && (
+              <PlaceAround
+                place={place}
+                bill={{
+                  id: bill.id,
+                  title: bill.bill_content?.title ?? bill.name,
+                  summary: bill.bill_content?.summary,
+                }}
+              />
+            )}
+            {facilityKind && <FacilityListLink kind={facilityKind} />}
+            {managerTerms.others.length > 0 && (
+              <OtherManagerTerms terms={managerTerms.others} />
+            )}
+            {ordinances.length > 1 && (
+              <BillOrdinances ordinances={ordinances} />
+            )}
+            {ordinanceHistory && (
+              <BillOrdinanceHistory
+                ordinances={ordinanceHistory.ordinances}
+                items={ordinanceHistory.items}
+                titles={ordinanceTitles}
+              />
+            )}
+            {accountHistory && <BillAccountHistory {...accountHistory} />}
+            {theme && themeNeighbors.length > 0 && (
+              <BillThemeNeighbors
+                theme={theme}
+                bills={themeNeighbors}
+                sessionNameById={
+                  new Map(
+                    allSessions.map((s) => [s.id, withWesternYear(s.name)])
+                  )
+                }
+              />
+            )}
           </div>
-        )}
-        {ordinances.length > 1 && (
-          <div className="my-8">
-            <BillOrdinances ordinances={ordinances} />
-          </div>
-        )}
-        {ordinanceHistory && (
-          <div className="my-8">
-            <BillOrdinanceHistory
-              ordinances={ordinanceHistory.ordinances}
-              items={ordinanceHistory.items}
-              titles={ordinanceTitles}
-            />
-          </div>
-        )}
-        {accountHistory && (
-          <div className="my-8">
-            <BillAccountHistory {...accountHistory} />
-          </div>
-        )}
-        {theme && themeNeighbors.length > 0 && (
-          <div className="my-8">
-            <BillThemeNeighbors
-              theme={theme}
-              bills={themeNeighbors}
-              sessionNameById={
-                new Map(allSessions.map((s) => [s.id, withWesternYear(s.name)]))
-              }
-            />
-          </div>
-        )}
+        </section>
+
         {session && neighbors && (
           <div className="my-8">
             <BillNeighbors
@@ -421,21 +421,23 @@ export async function BillDetailLayout({
             />
           </div>
         )}
-        {/* シェアボタン */}
-        <div className="my-8">
-          <BillShareButtons bill={bill} />
-        </div>
-        {/* 読み終えてからも、はさめるように */}
-        <div className="my-8 flex flex-wrap items-center justify-center gap-2 print:hidden">
-          <SaveBillButton bill={savedBill} />
-          <RecordRecentBill {...savedBill} />
-        </div>
-
-        {/* データの出典と免責事項 */}
-        <div className="my-8">
-          <BillDisclaimer />
-        </div>
       </Container>
+
+      {/* ここから下は、議案ではなくこのページのこと（トップの終わりと同じ帯で分ける） */}
+      <div className="about-band mt-10 bg-mirai-about py-7 print:bg-transparent">
+        <Container>
+          <div className="flex flex-col gap-3">
+            {/* 読み終えてからも、教えたり、はさんだりできるように */}
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] items-start gap-3 print:hidden">
+              <BillShareButtons bill={bill} />
+              <SaveBillButton compact bill={savedBill} />
+            </div>
+            <RecordRecentBill {...savedBill} />
+            {/* データの出典と免責事項 */}
+            <BillDisclaimer reportHref={billReportHref(bill.id)} />
+          </div>
+        </Container>
+      </div>
     </div>
   );
 }

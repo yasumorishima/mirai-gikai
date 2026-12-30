@@ -894,13 +894,25 @@ details[open] > summary .fold-mark-arrow {
  * 畳んだ欄が続くとき、1 つずつ箱にせず、1 つの箱の中の行にする（トップの図と記録の並び）。
  * 中の欄はほかのページでは 1 つで箱になっているので、ここで枠を外す
  */
-.joined-folds > section {
+.joined-folds > * {
   border-width: 0;
   border-radius: 0;
   background: transparent;
 }
-.joined-folds > section + section {
+.joined-folds > * + * {
   border-top: 1px solid var(--mirai-border);
+}
+/* 行そのものがリンクのとき。角の行は、箱の丸みに合わせる */
+.joined-folds > a:hover {
+  background: var(--mirai-press-hover);
+}
+.joined-folds > :first-child {
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+.joined-folds > :last-child {
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
 }
 
 /* 線で区切った畳んだ欄を開いたとき、中の最後のボタンが次の線に付かないように */

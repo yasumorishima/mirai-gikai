@@ -1,4 +1,6 @@
+import { History } from "lucide-react";
 import type { Route } from "next";
+import { FoldCard } from "@/components/fold-card";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import Link from "@/components/link";
 import { TextLink } from "@/components/text-link";
@@ -9,6 +11,8 @@ import { BillStatusBadge } from "../../../client/components/bill-list/bill-statu
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import type { OrdinanceHistoryItem } from "../../../shared/utils/ordinance-history";
 
+export const ORDINANCE_HISTORY_ID = "ordinance-history";
+
 interface BillOrdinanceHistoryProps {
   ordinances: string[];
   items: OrdinanceHistoryItem[];
@@ -17,7 +21,7 @@ interface BillOrdinanceHistoryProps {
 }
 
 /** 初めに出す件数（ほかは畳む） */
-const SHOWN = 2;
+const SHOWN = 5;
 
 function Item({ item, title }: { item: OrdinanceHistoryItem; title: string }) {
   const where = [
@@ -81,23 +85,24 @@ export function BillOrdinanceHistory({
   const shown = items.slice(0, shownCount);
   const folded = items.slice(shownCount);
   return (
-    <section aria-labelledby="ordinance-history-heading">
-      <h2
-        id="ordinance-history-heading"
-        className="mb-2 text-[1.375rem] font-bold"
-      >
-        同じ条例のほかの議案
-      </h2>
-      <p className="mb-4 text-sm text-mirai-text">
+    <FoldCard
+      id={ORDINANCE_HISTORY_ID}
+      icon={History}
+      heading="同じ条例のほかの議案"
+      gist={`${ordinances.length > 1 ? "これらの条例" : "この条例"}を変えたり作ったりした${items.length}件`}
+      level={3}
+      size="lg"
+    >
+      <p className="text-sm text-mirai-text">
         <Phrased
-          text={`${ordinances.map((o) => `「${o}」`).join("と")}を変えたり作ったりした、ほかの議案です（新しい定例会から）。`}
+          text={`${ordinances.map((o) => `「${o}」`).join("と")}の議案です（新しい定例会から）。`}
         />
       </p>
       <div role="list" className="flex flex-col gap-3">
         {shown.map(row)}
       </div>
       {folded.length > 0 && (
-        <details className="mt-3">
+        <details>
           <summary className={FOLD_SUMMARY_CLASS}>
             <span>あと{folded.length}件の議案</span>
             <FoldMark />
@@ -107,13 +112,13 @@ export function BillOrdinanceHistory({
           </div>
         </details>
       )}
-      <div className="mt-2 flex flex-col">
+      <div className="flex flex-col">
         {ordinances.map((name) => (
           <TextLink key={name} href={routes.ordinance(name)}>
             {`「${name}」の議案を年の順に見る`}
           </TextLink>
         ))}
       </div>
-    </section>
+    </FoldCard>
   );
 }

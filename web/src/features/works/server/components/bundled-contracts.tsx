@@ -23,6 +23,8 @@ export function BundledContracts({
       icon={FilePenLine}
       heading="もとの議案が見られる契約"
       gist={`${contracts.length}件の契約の議案へ`}
+      level={3}
+      size="lg"
     >
       <div role="list" className="flex flex-col gap-2">
         {contracts.map((contract) => (
