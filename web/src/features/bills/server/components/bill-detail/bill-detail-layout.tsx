@@ -47,6 +47,7 @@ import { billNoun } from "../../../shared/utils/bill-noun";
 import {
   isUndecided,
   plenarySessionsForBill,
+  skipsDeliberation,
 } from "../../../shared/utils/bill-progress";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import {
@@ -238,9 +239,12 @@ export async function BillDetailLayout({
       )
     : null;
 
+  // 報告の了承や撤回は、採決をしていないので「決まった」とは言わない
   const decisionHeading = isUndecided(bill.status)
     ? "いまどこまで進んだか"
-    : "どう決まったか";
+    : skipsDeliberation(bill.status, getResultLabel(bill))
+      ? "どうなったか"
+      : "どう決まったか";
 
   // 本文の見出しと、本文の下の欄（出ているものだけ）
   const sections = [
@@ -426,6 +430,7 @@ export async function BillDetailLayout({
       {/* ここから下は、議案ではなくこのページのこと（トップの終わりと同じ帯で分ける） */}
       <div className="about-band mt-10 bg-mirai-about py-7 print:bg-transparent">
         <Container>
+          <h2 className="sr-only">このページについて</h2>
           <div className="flex flex-col gap-3">
             {/* 読み終えてからも、教えたり、はさんだりできるように */}
             <div className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] items-start gap-3 print:hidden">

@@ -903,8 +903,10 @@ details[open] > summary .fold-mark-arrow {
   border-top: 1px solid var(--mirai-border);
 }
 /* 行そのものがリンクのとき。角の行は、箱の丸みに合わせる */
-.joined-folds > a:hover {
-  background: var(--mirai-press-hover);
+@media (hover: hover) {
+  .joined-folds > a:hover {
+    background: var(--mirai-press-hover);
+  }
 }
 .joined-folds > :first-child {
   border-top-left-radius: 1rem;

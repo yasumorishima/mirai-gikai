@@ -22,7 +22,7 @@ export function BillSourcesCard({
     <section aria-labelledby={BILL_SOURCES_ID} className="px-4 pt-4 pb-2">
       <h3 id={BILL_SOURCES_ID} className="text-lg font-bold">
         <IconLabel icon={FileText}>
-          <Phrased text="もとの資料" />
+          <Phrased text="もとの資料（市のサイト）" />
         </IconLabel>
       </h3>
       {!pdfUrl && (
@@ -45,7 +45,7 @@ export function BillSourcesCard({
       {/* どちらも、横浜市のサイトを新しいタブで開く */}
       <div className="flex flex-wrap gap-x-5">
         {pdfUrl && <NoteLink href={pdfUrl}>議案の本文（PDF）</NoteLink>}
-        <NoteLink href={listUrl}>この回の議案の一覧（市のサイト）</NoteLink>
+        <NoteLink href={listUrl}>この回の議案の一覧</NoteLink>
       </div>
     </section>
   );

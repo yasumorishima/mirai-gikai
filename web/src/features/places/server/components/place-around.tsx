@@ -96,7 +96,7 @@ export async function PlaceAround({
       </p>
       {others.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-base font-bold">{`この場所の、ほかの議案${others.length}件`}</h3>
+          <h4 className="text-base font-bold">{`この場所の、ほかの議案${others.length}件`}</h4>
           <div role="list" className="flex flex-col gap-2">
             {others.map((other) => (
               <BillLinkRow
