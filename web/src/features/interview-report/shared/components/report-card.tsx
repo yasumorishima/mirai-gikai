@@ -1,6 +1,6 @@
 import type { Route } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/link";
 import { getPublicReportLink } from "@/features/interview-config/shared/utils/interview-links";
 import { cn } from "@/lib/utils";
 import {
@@ -62,7 +62,6 @@ export function ReportCard({
     <article className="relative bg-white rounded-lg p-4 hover:bg-gray-50 transition-colors">
       <Link
         href={(href ?? getPublicReportLink(report.id)) as Route}
-        prefetch={false}
         className="absolute inset-0 rounded-lg"
         aria-label={
           [stanceLabel, report.role_title || roleLabel, truncatedSummary]

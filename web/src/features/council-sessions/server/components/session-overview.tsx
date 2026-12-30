@@ -1,7 +1,7 @@
 import type { Route } from "next";
-import Link from "next/link";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";

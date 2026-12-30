@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   LegalList,
   LegalPageLayout,
   LegalParagraph,
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
+import Link from "@/components/link";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";

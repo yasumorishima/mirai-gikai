@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";

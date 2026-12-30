@@ -1,8 +1,8 @@
 import "server-only";
 
 import type { Route } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import Link from "@/components/link";
 import { getBillDetailLink } from "@/features/interview-config/shared/utils/interview-links";
 import { ReactionButtons } from "@/features/report-reaction/client/components/reaction-buttons";
 import { getReportReactions } from "@/features/report-reaction/server/loaders/get-report-reactions";

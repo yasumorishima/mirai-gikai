@@ -10,7 +10,6 @@ import {
   Square,
 } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import {
   type CSSProperties,
   type MouseEvent,
@@ -23,6 +22,7 @@ import {
 } from "react";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/lib/routes";

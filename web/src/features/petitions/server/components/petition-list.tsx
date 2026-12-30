@@ -8,11 +8,11 @@ import {
   Pointer,
 } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import { FoldCard } from "@/components/fold-card";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { TextLink } from "@/components/text-link";
 import { siteConfig } from "@/config/site.config";

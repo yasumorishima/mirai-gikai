@@ -1,6 +1,6 @@
 import { Route } from "lucide-react";
-import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import type { NextPlenary } from "@/features/council-sessions/shared/utils/council-schedule";
 import { routes } from "@/lib/routes";
 import type { BillStatusEnum } from "../../../shared/types";

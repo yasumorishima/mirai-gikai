@@ -1,6 +1,6 @@
 import { Box } from "lucide-react";
-import Link from "next/link";
 import { FoldCard } from "@/components/fold-card";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 import { latestBillOf, PLACES, type Place } from "../../shared/utils/places";

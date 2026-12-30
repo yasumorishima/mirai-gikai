@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { KeyMark } from "@/components/key-mark";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { routes } from "@/lib/routes";

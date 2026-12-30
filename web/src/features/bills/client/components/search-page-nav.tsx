@@ -2,8 +2,8 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import { useEffect } from "react";
+import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
 import { crawlRel } from "@/lib/seo/crawl-rules";
 import {

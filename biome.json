@@ -58,6 +58,28 @@
     {
       "includes": ["packages/supabase/types/**/*"],
       "linter": { "enabled": false }
+    },
+    {
+      "includes": [
+        "web/src/**/*",
+        "!web/src/components/link.tsx",
+        "!web/src/components/form.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "next/link": "画面に入っただけで先読みするので、@/components/link を使う",
+                  "next/form": "画面に入っただけで先読みするので、@/components/form を使う"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

@@ -11,10 +11,10 @@ import {
   Tv,
   UsersRound,
 } from "lucide-react";
-import Link from "next/link";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { getAllBillVotes } from "@/features/bills/server/loaders/get-bill-votes";

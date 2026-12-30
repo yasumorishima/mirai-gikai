@@ -1,6 +1,6 @@
 import { FilePenLine } from "lucide-react";
-import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { formatYen } from "@/features/money/shared/utils/budget-view";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";

@@ -7,8 +7,8 @@ import {
   Shapes,
 } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { getBudgetPlace } from "@/features/money/server/loaders/get-budgets";
 import { fiscalYearName } from "@/features/money/shared/utils/budget-view";

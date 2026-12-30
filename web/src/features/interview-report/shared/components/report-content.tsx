@@ -1,7 +1,7 @@
 import { MessageSquareMore } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "@/components/link";
 import { SpeechBubble } from "@/components/ui/speech-bubble";
 import { getInterviewChatLogLink } from "@/features/interview-config/shared/utils/interview-links";
 import { ReactionButtonsInline } from "@/features/report-reaction/client/components/reaction-buttons-inline";

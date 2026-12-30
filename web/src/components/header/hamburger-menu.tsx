@@ -1,10 +1,10 @@
 "use client";
 
 import { Languages, Library, Mail, Menu } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { LOOK_GROUPS } from "@/components/look-pages";
 import { PRESS_CLASS } from "@/components/press-style";
 import { Button } from "@/components/ui/button";

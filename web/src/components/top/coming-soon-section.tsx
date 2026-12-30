@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import type { ComingSoonBill } from "@/features/bills/shared/types";

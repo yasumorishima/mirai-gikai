@@ -1,9 +1,9 @@
 "use client";
 
 import { Bookmark, Search, X } from "lucide-react";
-import Link from "next/link";
 import { useRef } from "react";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { Button } from "@/components/ui/button";

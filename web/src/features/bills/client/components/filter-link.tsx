@@ -1,9 +1,9 @@
 "use client";
 
 import type { Route } from "next";
-import Form from "next/form";
-import Link from "next/link";
 import { type ReactNode, useEffect } from "react";
+import Form from "@/components/form";
+import Link from "@/components/link";
 import { routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
 
@@ -37,8 +37,6 @@ export function FilterLink({
       href={href as Route}
       aria-current={current ? "true" : undefined}
       rel={crawlRel(href)}
-      // 数が多いので、押す前に読みに行かない
-      prefetch={false}
       onNavigate={() => {
         // いまの条件の押し直しでは、欄が作り直されない
         if (!current) pressedHref = href;

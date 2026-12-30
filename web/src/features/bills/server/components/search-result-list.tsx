@@ -1,7 +1,7 @@
 import { FileText } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { ShowMoreResults } from "../../client/components/show-more-results";

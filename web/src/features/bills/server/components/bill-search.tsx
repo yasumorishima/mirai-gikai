@@ -1,9 +1,9 @@
 import { MapPin, Search } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { Suspense } from "react";
 import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";

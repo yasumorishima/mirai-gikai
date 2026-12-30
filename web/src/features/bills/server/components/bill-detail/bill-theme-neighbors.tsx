@@ -1,6 +1,6 @@
 import type { Route } from "next";
-import Link from "next/link";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
+import Link from "@/components/link";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { BillStatusBadge } from "../../../client/components/bill-list/bill-status-badge";

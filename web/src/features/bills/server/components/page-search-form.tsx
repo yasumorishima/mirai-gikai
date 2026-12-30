@@ -1,5 +1,5 @@
 import type { Route } from "next";
-import Form from "next/form";
+import Form from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { SEARCH_QUERY_MAX_LENGTH } from "@/features/bills/shared/utils/search-query";
 import { Phrased } from "@/lib/phrase/phrased";

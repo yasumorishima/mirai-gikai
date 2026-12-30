@@ -1,8 +1,8 @@
 import { Shapes } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { IconLabel } from "@/components/icon-label";
+import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { routes } from "@/lib/routes";
 

@@ -1,8 +1,8 @@
 import { ChevronRight, ExternalLink } from "lucide-react";
-import Link from "next/link";
 import { FOLD_SUMMARY_GIST_CLASS, FoldMark } from "@/components/fold-mark";
 import { FoldMemory } from "@/components/fold-memory";
 import { LegalPageLayout } from "@/components/layouts/legal-page-layout";
+import Link from "@/components/link";
 import { routes } from "@/lib/routes";
 import {
   CITY_LANGUAGE_PAGE_URL,

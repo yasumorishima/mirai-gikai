@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import type { Route } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { Button } from "@/components/ui/button";
 import { billCardKey } from "@/features/bills/shared/utils/bill-card-key";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
