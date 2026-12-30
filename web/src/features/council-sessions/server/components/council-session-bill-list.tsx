@@ -17,7 +17,6 @@ import type {
 } from "@/features/bills/shared/types";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { Phrased } from "@/lib/phrase/phrased";
-import { routes } from "@/lib/routes";
 import { BillListWithStatusFilter } from "../../client/components/bill-list-with-status-filter";
 import { SessionYearNav } from "../../client/components/session-year-nav";
 import type { CouncilSession } from "../../shared/types";
@@ -31,6 +30,7 @@ import {
 import { buildSessionPicks } from "../../shared/utils/session-pick";
 import { getSessionResult } from "../loaders/get-session-results";
 import { AboutCouncilSessions } from "./about-council-sessions";
+import { NewestSessionLink } from "./newest-session-link";
 import { SessionFactionSides } from "./session-faction-sides";
 import { SessionResultsSummary } from "./session-results-summary";
 
@@ -106,15 +106,15 @@ export function CouncilSessionBillList({
 
       {/* フィルター付き議案リスト（coming soon含む） */}
       {bills.length === 0 && comingSoonBills.length === 0 ? (
-        <p className="text-center py-12 text-muted-foreground">
-          <Phrased
-            text={
-              unsummarized > 0
-                ? "要約ができしだい、ここに載せます"
-                : "この定例会の議案は、まだありません"
-            }
-          />
-        </p>
+        <div className="flex flex-col gap-4">
+          {/* 要約がまだのときは、上の説明に書いてある */}
+          {unsummarized === 0 && (
+            <p className="py-6 text-center text-muted-foreground">
+              <Phrased text="この定例会の議案は、まだありません" />
+            </p>
+          )}
+          {isOpen && <NewestSessionLink lead="もう読める、" />}
+        </div>
       ) : (
         <BillListWithStatusFilter
           bills={bills}

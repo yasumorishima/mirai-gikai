@@ -1,4 +1,4 @@
-import { Landmark, MapPin, Search } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,10 +6,12 @@ import { IconLabel } from "@/components/icon-label";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { RowArrow } from "@/components/row-arrow";
+import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
+import { NewestSessionLink } from "@/features/council-sessions/server/components/newest-session-link";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
-import { getNewestSessionWithBills } from "@/features/council-sessions/server/loaders/get-newest-session-with-bills";
 import { firstItemCount } from "@/features/council-sessions/shared/utils/first-items";
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
+import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { SearchedWordNote } from "@/features/words/server/components/council-words";
 import { findCouncilWord } from "@/features/words/shared/utils/find-council-word";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -18,6 +20,7 @@ import { crawlRel } from "@/lib/seo/crawl-rules";
 import { BillSearchForm } from "../../client/components/bill-search-form";
 import { FilterFocus } from "../../client/components/filter-link";
 import { KindChipNav } from "../../client/components/kind-chip-nav";
+import { SearchInDetailButton } from "../../client/components/search-in-detail-button";
 import { SearchPageNav } from "../../client/components/search-page-nav";
 import { ThemeChipNav } from "../../client/components/theme-chip-nav";
 import { WardChipNav } from "../../client/components/ward-chip-nav";
@@ -25,6 +28,7 @@ import { WardMap3d } from "../../client/components/ward-map-3d";
 import { countFilters, filterHeading } from "../../shared/utils/bill-filters";
 import { formatWardPlace } from "../../shared/utils/bill-wards";
 import { findSearchKind } from "../../shared/utils/search-kinds";
+import { eraYear } from "../../shared/utils/ward-years";
 import { getKindChips } from "../loaders/get-bill-kinds";
 import {
   getAllBillWards,
@@ -36,6 +40,7 @@ import type { readBillFilters } from "../loaders/read-bill-filters";
 import {
   type BillSearchResult,
   countBills,
+  countBillsInDetail,
   findBills,
   getBillFacets,
 } from "../loaders/search-published-bills";
@@ -49,7 +54,7 @@ type Read = Awaited<ReturnType<typeof readBillFilters>>;
 const TITLE_ID = "search-title";
 
 /** 議案を探すページの中身。条件が無ければ入口、あれば「しぼる」のボタンと結果 */
-export function BillSearch({ read, page }: { read: Read; page: number }) {
+export async function BillSearch({ read, page }: { read: Read; page: number }) {
   const { filters } = read;
   return (
     <>
@@ -60,6 +65,7 @@ export function BillSearch({ read, page }: { read: Read; page: number }) {
       )}
       <FilterFocus
         href={routes.searchFiltered(filters)}
+        level={await getDifficultyLevel()}
         targetIds={`${COUNT_ID} results ${TITLE_ID}`}
       />
     </>
@@ -136,7 +142,7 @@ async function SearchResults({ read, page }: { read: Read; page: number }) {
       {result.total === 0 && (
         <NotFound
           heading={heading}
-          q={q}
+          filters={filters}
           single={single}
           suggestions={result.suggestions}
         />
@@ -249,34 +255,40 @@ function WordSearch({
 
 async function NotFound({
   heading,
-  q,
+  filters,
   single,
   suggestions = [],
 }: {
   heading: string;
-  q?: string;
+  filters: Read["filters"];
   /** 条件が 1 つだけか */
   single: boolean;
   suggestions?: BillSearchResult["suggestions"];
 }) {
+  const { q, year } = filters;
+  // ふつうの説明には無くても、「詳しく」の説明にはあるか
+  const inDetail = await countBillsInDetail(filters).catch(() => 0);
+  // 始まったばかりの年は、議案が無いのではなく、まだ載せていない
+  const isThisYear = year === Number(todayInJapan().slice(0, 4));
   // 言葉のせいで 1 件も無いのか、組み合わせのせいか
   const wordOnly = q && !single ? await countBills({ q }) : 0;
-  // 1 件も無いときの、次の行き先（読めなければ出さない）
-  const newest = single
-    ? await getNewestSessionWithBills().catch(() => null)
-    : null;
-  const hint = !single
-    ? "下の「しぼる」の、×の付いた青い札を押すと、条件を1つずつ外せます。"
-    : !q
-      ? "下のテーマや年からも探せます。"
-      : suggestions.length > 0
-        ? "次の言葉なら見つかります。下のテーマや区からも探せます。"
-        : "短い言葉や、ほかの言い方にすると、見つかることがあります。下のテーマや区からも探せます。";
+  const hint =
+    inDetail > 0
+      ? "「詳しく」の説明から探すと、見つかります。"
+      : !single
+        ? "下の「しぼる」の、×の付いた青い札を押すと、条件を1つずつ外せます。"
+        : single && isThisYear
+          ? "説明ができたものから順に載せます。"
+          : !q
+            ? "下のテーマや年からも探せます。"
+            : suggestions.length > 0
+              ? "次の言葉なら見つかります。下のテーマや区からも探せます。"
+              : "短い言葉や、ほかの言い方にすると、見つかることがあります。下のテーマや区からも探せます。";
   return (
     <>
       <div
         // 「詳しく」を切り替えると件数が変わるので、件数も入れる
-        key={`empty-${heading}-${suggestions.map((s) => s.word + s.count).join()}`}
+        key={`empty-${heading}-${inDetail}-${suggestions.map((s) => s.word + s.count).join()}`}
         className="flex items-center gap-4 rounded-2xl border border-mirai-panel bg-white p-4"
       >
         <Image
@@ -291,16 +303,23 @@ async function NotFound({
             <Phrased
               text={
                 !single
-                  ? "この条件に全部合う議案は、ありません。"
-                  : q
-                    ? `「${q}」が入った議案は、見つかりませんでした。`
-                    : "この条件に合う議案は、ありません。"
+                  ? inDetail > 0
+                    ? "ふつうの説明では、この条件に全部合う議案は、見つかりませんでした。"
+                    : "この条件に全部合う議案は、ありません。"
+                  : isThisYear
+                    ? `${eraYear(year)}（${year}年）の議案は、まだ載せていません。`
+                    : q
+                      ? inDetail > 0
+                        ? `ふつうの説明では、「${q}」は見つかりませんでした。`
+                        : `「${q}」が入った議案は、見つかりませんでした。`
+                      : "この条件に合う議案は、ありません。"
               }
             />
           </p>
           <p className="text-sm text-mirai-text">
             <Phrased text={hint} />
           </p>
+          {inDetail > 0 && <SearchInDetailButton count={inDetail} />}
           {(suggestions.length > 0 || (q && wordOnly > 0)) && (
             <div role="list" className="flex flex-wrap gap-2">
               {(suggestions.length > 0
@@ -324,23 +343,7 @@ async function NotFound({
           )}
         </div>
       </div>
-      {newest && (
-        <Link
-          href={routes.sessionBills(newest.slug)}
-          className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ${PRESS_CLASS}`}
-        >
-          <Landmark
-            className="size-5 shrink-0 text-primary-accent"
-            aria-hidden
-          />
-          <span className="min-w-0 flex-1">
-            <Phrased
-              text={`いちばん新しい${withWesternYear(newest.session.name)}の議案を見る（${newest.count}件）`}
-            />
-          </span>
-          <RowArrow />
-        </Link>
-      )}
+      {single && <NewestSessionLink />}
     </>
   );
 }

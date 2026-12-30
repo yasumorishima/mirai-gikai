@@ -21,6 +21,11 @@ describe("splitSentence", () => {
     expect(splitSentence(query)).toEqual(expected);
   });
 
+  it("1 字でも、対応表の言葉は切り出す（崖）", () => {
+    expect(splitSentence("崖対策")).toContain("崖");
+    expect(splitSentence("崖の工事")).toContain("崖");
+  });
+
   it("空白で分けてあるときも、それぞれを見る", () => {
     expect(splitSentence("公園の トイレ")).toEqual(["公園", "トイレ"]);
   });

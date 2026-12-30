@@ -81,7 +81,9 @@ function SessionTitle({
 }) {
   return (
     <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold text-black">
-      <span>{withWesternYear(name)}</span>
+      <span>
+        <Phrased text={withWesternYear(name)} />
+      </span>
       <span
         className={`rounded-full px-2 py-0.5 text-xs font-bold ${
           status === "open"

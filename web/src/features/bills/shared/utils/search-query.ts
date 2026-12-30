@@ -35,6 +35,35 @@ export function splitSearchTerms(query: string): string[] {
   return [...new Set(terms)].slice(0, SEARCH_TERMS_MAX);
 }
 
+const CLIFF = ["がけや", "がけ緊", "がけ崩", "がけ地", "崖"];
+/**
+ * ひらがなの短い語で、ほかの言葉の中の字に当たってしまうもの
+ * （「思いがけない」「護岸（ごがん）」「どうつくる」）。続きの字まで付けて探す
+ */
+const PARTIAL_WORDS: Readonly<Record<string, readonly string[]>> = {
+  がけ: CLIFF,
+  崖: CLIFF,
+  がん: [
+    "がん検診",
+    "がん撲滅",
+    "がん診療",
+    "がん治療",
+    "がん対策",
+    "がん患者",
+    "がんゲノム",
+    "がんなど",
+    "がんの",
+    "がんや",
+    "がん、",
+  ],
+  うつ: ["うつ病", "抑うつ", "産後うつ"],
+};
+
+/** 1 つの語を探すときの、文字の並び（ふつうは、その語のまま） */
+export function searchForms(word: string): readonly string[] {
+  return PARTIAL_WORDS[word] ?? [word];
+}
+
 /**
  * 説明の本文を探すときの、語の書き方（半角と全角）。
  *

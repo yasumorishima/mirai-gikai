@@ -20,6 +20,11 @@ interface FilterLinkProps {
   children: ReactNode;
 }
 
+/** ページの中身が変わったら、位置を結果へ移すよう FilterFocus に知らせる */
+export function expectNewResults() {
+  pressedHref = ANY_HREF;
+}
+
 /** 条件を変えるリンク。押したあとのキーボードの位置は FilterFocus が移す */
 export function FilterLink({
   href,
@@ -80,13 +85,17 @@ export function SearchForm({
  */
 export function FilterFocus({
   href,
+  level,
   targetIds,
 }: {
   /** いまの条件の住所 */
   href: string;
+  /** 「詳しく」かどうか（切り替えて探し直したときも移す） */
+  level: string;
   /** 移す先（空白区切り。初めに見つかったもの） */
   targetIds: string;
 }) {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: level は、切り替わったときにもう一度見るため
   useEffect(() => {
     if (pressedHref !== href && pressedHref !== ANY_HREF) return;
     pressedHref = null;
@@ -95,6 +104,6 @@ export function FilterFocus({
       .map((id) => document.getElementById(id))
       .find((el) => el !== null)
       ?.focus({ preventScroll: true });
-  }, [href, targetIds]);
+  }, [href, level, targetIds]);
   return null;
 }
