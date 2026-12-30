@@ -191,7 +191,7 @@ async function WardContents({ ward }: { ward: string }) {
     <>
       <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-mirai-panel bg-white p-4">
         <WardLocator ward={ward} />
-        <dl className="flex min-w-36 flex-1 flex-col gap-2">
+        <dl className="flex min-w-[min(9rem,100%)] flex-1 flex-col gap-2">
           <Count label="議案" count={bills.total} />
           <Count label="運営をまかせる施設" count={facilities.length} />
           <Count label="大きな工事など" count={works.length} />
@@ -218,6 +218,12 @@ async function WardContents({ ward }: { ward: string }) {
             <MoreLink href={routes.searchByWard(ward)}>
               {`${ward}の議案を全部見る（${bills.total}件）`}
             </MoreLink>
+            <p className="text-sm leading-relaxed">
+              <Phrased
+                text={`${ward}に場所があるものだけです。市の全体にかかる議案（条例や予算など）は、入っていません。`}
+              />
+            </p>
+            <MoreLink href={routes.search()}>市の全体の議案を探す</MoreLink>
           </>
         )}
       </Section>

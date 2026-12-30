@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import contracts from "../../../../../../data/yokohama/contracts.json";
 import {
   type Contract,
+  contractsOfBill,
   deadlineYears,
   describeRemaining,
   findContract,
@@ -29,6 +30,20 @@ const contract = (over: Partial<Contract> = {}): Contract => ({
   ...over,
 });
 const work = (over: Partial<Contract> = {}) => toWork(contract(over));
+
+describe("contractsOfBill", () => {
+  it("まとめた報告の契約を全部返す（findContract は 1 つのときだけ）", () => {
+    const change = { billId: "r", yen: 1, until: null };
+    const list = [
+      contract({ billId: "a", changes: [change] }),
+      contract({ billId: "b", changes: [change] }),
+      contract({ billId: "c" }),
+    ];
+    expect(contractsOfBill(list, "r").map((c) => c.billId)).toEqual(["a", "b"]);
+    expect(findContract(list, "r")).toBeNull();
+    expect(findContract(list, "c")?.billId).toBe("c");
+  });
+});
 
 describe("deadlineYears", () => {
   const at = (until: string | null) => ({ until });

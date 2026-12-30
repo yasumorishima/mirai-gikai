@@ -59,6 +59,17 @@ const PARTIAL_WORDS: Readonly<Record<string, readonly string[]>> = {
   うつ: ["うつ病", "抑うつ", "産後うつ"],
 };
 
+/**
+ * 「水道料金」が「下水道料金」の中の字に当たったもの。別の話なので、語がそれだけで出てくる議案に絞る。
+ * 当たった文のどれかに、前に「下」の付かない語があれば true
+ */
+export const WATER = /^水道/;
+export function hasOwnWord(texts: readonly string[], word: string): boolean {
+  return texts.some((text) =>
+    text.normalize("NFKC").replaceAll(`下${word}`, "").includes(word)
+  );
+}
+
 /** 1 つの語を探すときの、文字の並び（ふつうは、その語のまま） */
 export function searchForms(word: string): readonly string[] {
   return PARTIAL_WORDS[word] ?? [word];

@@ -221,13 +221,20 @@ export function describeRemaining(until: string, today: string): string | null {
   return `あと約${years > 0 ? `${years}年` : ""}${rest > 0 ? `${rest}か月` : ""}`;
 }
 
+/** その議案（結ぶ・変える議案）が扱う契約の全部 */
+export const contractsOfBill = (
+  contracts: readonly Contract[],
+  billId: string
+): Contract[] =>
+  contracts.filter(
+    (c) => c.billId === billId || c.changes.some((ch) => ch.billId === billId)
+  );
+
 /** その議案（結ぶ・変える議案）の契約。いくつもの契約の変更をまとめた報告なら null */
 export function findContract(
   contracts: readonly Contract[],
   billId: string
 ): Contract | null {
-  const found = contracts.filter(
-    (c) => c.billId === billId || c.changes.some((ch) => ch.billId === billId)
-  );
+  const found = contractsOfBill(contracts, billId);
   return found.length === 1 ? found[0] : null;
 }

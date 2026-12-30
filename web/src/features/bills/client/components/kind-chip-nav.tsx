@@ -23,7 +23,7 @@ export function KindChipNav({
         {/* <li> だと、ふりがなが中身を書き換えて Link が効かなくなる */}
         <div
           role="list"
-          className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 pt-1"
+          className="grid grid-cols-[repeat(auto-fill,minmax(min(8.5rem,100%),1fr))] gap-2 pt-1"
         >
           {chips.map(({ kind, label, count }) => (
             <div role="listitem" key={kind} className="flex">

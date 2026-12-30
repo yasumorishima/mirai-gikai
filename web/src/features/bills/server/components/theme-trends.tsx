@@ -50,7 +50,7 @@ export async function ThemeTrends() {
           </span>
         </p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {trends.map((trend) => (
           <ThemeTrendCard key={trend.id} trend={trend} max={max} />
         ))}
@@ -81,12 +81,15 @@ function ThemeTrendCard({ trend, max }: { trend: ThemeTrend; max: number }) {
         <h2 id={headingId} className="text-lg font-bold">
           <ThemeLabelText label={trend.label} />
         </h2>
-        <span className="ml-auto flex shrink-0 items-center text-sm font-bold text-primary-accent underline underline-offset-4">
+        <span className="ml-auto flex items-center text-sm font-bold text-primary-accent underline underline-offset-4">
           <span>全部の{trend.total.toLocaleString()}件</span>
-          <ChevronRight className="size-4" aria-hidden />
+          <ChevronRight className="size-4 shrink-0" aria-hidden />
         </span>
       </Link>
-      <div role="list" className="flex items-stretch gap-0.5 overflow-x-auto">
+      <div
+        role="list"
+        className="relative flex items-stretch gap-0.5 overflow-x-auto"
+      >
         {trend.years.map((y) => (
           <div
             role="listitem"

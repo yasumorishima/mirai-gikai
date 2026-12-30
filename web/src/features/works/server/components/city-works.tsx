@@ -453,7 +453,7 @@ function KindNav({
                 aria-current={selected ? "page" : undefined}
                 className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-sm ${
                   selected
-                    ? "border-primary-accent bg-white ring-2 ring-primary-accent ring-inset"
+                    ? "border-primary-accent bg-white ring-2 ring-primary-accent ring-inset forced-colors:border-4 forced-colors:border-[Highlight]"
                     : "border-mirai-press-border bg-mirai-press hover:bg-mirai-press-hover"
                 }`}
               >

@@ -104,7 +104,7 @@ export function FactionSeats({ faction }: { faction: FactionVote }) {
       >
         <SeatMarks marks={marks} />
       </svg>
-      <span className="text-mirai-text-secondary">
+      <span className="min-w-0 text-mirai-text-secondary">
         {factionSizeLabel(faction)}
       </span>
     </span>

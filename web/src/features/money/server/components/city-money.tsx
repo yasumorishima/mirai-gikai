@@ -225,7 +225,7 @@ function YearNav({
                 {...KEEP_FOLDS}
                 className={`flex min-h-12 flex-col justify-center gap-1 rounded-xl border px-3 py-1.5 text-sm font-bold ${
                   selected
-                    ? "border-primary-accent bg-white ring-2 ring-primary-accent ring-inset"
+                    ? "border-primary-accent bg-white ring-2 ring-primary-accent ring-inset forced-colors:border-4 forced-colors:border-[Highlight]"
                     : "border-mirai-press-border bg-mirai-press hover:bg-mirai-press-hover"
                 }`}
               >
@@ -307,7 +307,7 @@ function Trends({ trends }: { trends: readonly GroupTrend[] }) {
             </p>
           )}
         </div>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {trends.map(({ label, years }) => (
             <section
               key={label}
@@ -423,7 +423,7 @@ function ChangeLink({ change, max }: { change: BudgetChange; max: number }) {
       href={routes.billDetail(change.billId)}
       className={`flex break-inside-avoid flex-col gap-1 rounded-xl px-3 py-2 ${PRESS_CLASS}`}
     >
-      <span className="flex flex-wrap items-baseline justify-between gap-x-3 font-bold">
+      <span className="flex flex-wrap items-baseline justify-between gap-x-3 font-bold big-text:[overflow-wrap:anywhere]">
         <span>{`第${change.number}号`}</span>
         <span>
           {`約${formatOku(Math.abs(change.yen))}${change.yen < 0 ? "減らす" : "増やす"}`}
@@ -651,7 +651,7 @@ function Groups({
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <h3 className="text-base font-bold">{label}</h3>
-            <p className="ml-auto flex items-baseline gap-3">
+            <p className="ml-auto flex flex-wrap items-baseline justify-end gap-x-3">
               <span className="text-base">{formatOku(yen)}</span>
               <span className="min-w-[5rem] text-right text-lg font-bold">
                 <span className="sr-only">1万円のうち</span>

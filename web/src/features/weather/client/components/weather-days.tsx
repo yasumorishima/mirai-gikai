@@ -62,9 +62,9 @@ function DayCard({
       </span>
       {day.rain !== null && (
         <span className="mt-1 block w-full">
-          <span className="block h-2 overflow-hidden rounded-full bg-mirai-progress-track">
+          <span className="block h-2 overflow-hidden rounded-full bg-mirai-progress-track forced-colors:border forced-colors:border-[CanvasText]">
             <span
-              className="block h-full rounded-full bg-mirai-mark"
+              className="block h-full rounded-full bg-mirai-mark forced-colors:bg-[CanvasText]"
               style={{ width: `${day.rain}%` }}
             />
           </span>

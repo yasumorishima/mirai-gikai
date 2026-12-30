@@ -337,7 +337,7 @@ export function BillListWithStatusFilter({
                   すべてのテーマ
                 </Button>
                 {/* 棒の長さで、どのテーマの議案が多い回かも分かるように */}
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2 md:grid-cols-2">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(8.5rem,100%),1fr))] gap-2 md:grid-cols-2">
                   {themeCounts.map(({ tag, count }) => (
                     <Button
                       // 件数が変わったら作り直す（ふりがなの付いた字を書き換えないように）

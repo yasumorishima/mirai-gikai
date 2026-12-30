@@ -75,7 +75,7 @@ function FooterPrimaryLinks() {
       <div className="flex flex-col divide-y divide-mirai-border border-y border-mirai-border">
         {linkGroups.map(({ heading, links }) => (
           <details key={heading}>
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-left text-[0.875rem] [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 big-text:flex-wrap big-text:py-2 text-left text-[0.875rem] [&::-webkit-details-marker]:hidden">
               <h2 className="font-bold">{heading}</h2>
               <FoldMark />
             </summary>

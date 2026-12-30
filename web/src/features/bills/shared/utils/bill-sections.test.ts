@@ -52,6 +52,10 @@ describe("dropShownResult", () => {
   it("上に出ていないことが書いてあれば残す", () => {
     const md = `${body}\n\n結果：附帯意見を付し可決\n`;
     expect(dropShownResult(md, "approved", null)).toBe(md);
+    // 進み具合の備考に同じ原文が出ているときは外す
+    expect(dropShownResult(md, "approved", null, "附帯意見を付し可決")).toBe(
+      `${body}\n`
+    );
   });
 
   it("結果の行が無い・まだ決まっていないなら、そのまま", () => {

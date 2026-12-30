@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { ArrowDown, CalendarRange, Clock } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,9 +17,14 @@ import { BillStatusBadge } from "../../../client/components/bill-list/bill-statu
 import { getBillShareData } from "../../../client/utils/share";
 import type { BillWithContent } from "../../../shared/types";
 import type { BillStart } from "../../../shared/types/bill-start";
+import { billNoun } from "../../../shared/utils/bill-noun";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
 import { BILL_TOP_ID } from "../../../shared/utils/bill-sections";
 import { readingMinutes } from "../../../shared/utils/reading-minutes";
+import {
+  dropResultSentence,
+  startPhrase,
+} from "../../../shared/utils/split-bill-content";
 import {
   getBillImage,
   getBillImageLabel,
@@ -35,6 +40,10 @@ interface BillDetailHeaderProps {
   starts?: BillStart[];
   /** 場所のある区（要約に書かれたものだけ） */
   wards?: readonly string[];
+  /** いつ・どう決まったかの一行（decisionLine）。賛否の記録が無ければ null */
+  decision?: string | null;
+  /** 市の施設をまかせる議案の、まかせる期間 */
+  period?: { from: string; until: string } | null;
   /** 今の詳しさ。変わる文の所を、切り替えたときに作り直すための key */
   difficulty: DifficultyLevelEnum;
 }
@@ -45,10 +54,23 @@ export async function BillDetailHeader({
   hasInterviewConfig,
   starts = [],
   wards = [],
+  decision = null,
+  period = null,
   difficulty,
 }: BillDetailHeaderProps) {
   const displayTitle = bill.bill_content?.title;
-  const displaySummary = bill.bill_content?.summary;
+  const resultLabel = getResultLabel(bill);
+  const displaySummary =
+    bill.bill_content?.summary &&
+    dropResultSentence(
+      bill.bill_content.summary,
+      resultLabel ?? (bill.status === "adopted" ? "採択" : null)
+    );
+  // 始まる日の無い議案は、「公布された日から」のような始まり方だけを出す
+  const start =
+    starts.length === 0 && bill.status === "approved"
+      ? startPhrase(bill.bill_content?.content ?? "")
+      : null;
   const minutes = readingMinutes(bill.bill_content?.content);
   // 議案の写真が無ければ種別の絵、それも無ければテーマの絵
   const image = getBillImage(bill);
@@ -75,7 +97,11 @@ export async function BillDetailHeader({
       )}
 
       <Breadcrumb
-        items={buildSessionBreadcrumb(session, "bill")}
+        items={buildSessionBreadcrumb(
+          session,
+          "bill",
+          billNoun(bill.bill_number)
+        )}
         currentName={displayTitle ?? bill.name}
         className="px-4 sm:px-6 lg:px-8 pt-2 md:pt-6 print:hidden"
       />
@@ -92,11 +118,11 @@ export async function BillDetailHeader({
           </h1>
         )}
         {/* 絵は目印なので小さくして右に置き、題名と説明が早く見えるようにする */}
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4 big-text:flex-wrap">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <BillStatusBadge
               status={bill.status}
-              resultLabel={getResultLabel(bill)}
+              resultLabel={resultLabel}
               className="w-fit text-sm"
             />
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
@@ -148,6 +174,29 @@ export async function BillDetailHeader({
 
       {/* 始まる日と区は難易度で変わらないので、切り替えの対象（data-difficulty-content）の外に置く */}
       <div className="px-4 sm:px-6 lg:px-8 mb-4 flex flex-col gap-3 empty:hidden">
+        {decision && (
+          <div className="flex print:hidden">
+            <a
+              href="#bill-votes"
+              className="flex min-h-11 items-center gap-2 text-sm font-bold text-primary-accent underline underline-offset-4"
+            >
+              <span>
+                <Phrased text={decision} />
+              </span>
+              <ArrowDown className="size-4 shrink-0" aria-hidden />
+            </a>
+          </div>
+        )}
+        {period && (
+          <TopFact label="まかせる期間">
+            {`${formatDateJa(period.from)}から${formatDateJa(period.until)}まで`}
+          </TopFact>
+        )}
+        {start && (
+          <div key={`start-${difficulty}`} data-difficulty-content>
+            <TopFact label="いつから">{start}</TopFact>
+          </div>
+        )}
         <BillStartDates starts={starts} status={bill.status} />
         <BillWards wards={wards} />
       </div>
@@ -190,6 +239,24 @@ export async function BillDetailHeader({
             </Button>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** 題と要約の下に出す、短い事実 */
+function TopFact({ label, children }: { label: string; children: string }) {
+  return (
+    <div className="flex gap-2 text-sm">
+      <CalendarRange
+        className="size-5 shrink-0 text-primary-accent"
+        aria-hidden
+      />
+      <div>
+        <p className="font-bold">{label}</p>
+        <p className="mt-1">
+          <Phrased text={children} />
+        </p>
       </div>
     </div>
   );

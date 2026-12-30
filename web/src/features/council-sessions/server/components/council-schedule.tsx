@@ -300,13 +300,15 @@ async function EndedSessionFallback({ slug }: { slug: string }) {
 /** いちばん近い本会議まで、あと何日か（数字を大きく見せる） */
 function NextPlenaryNote({ next }: { next: NextPlenary }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-mirai-panel bg-white p-5 text-black">
+    <div className="flex items-center gap-4 rounded-2xl border border-mirai-panel bg-white p-5 text-black big-text:flex-wrap">
       <CalendarDays
         className="size-10 shrink-0 text-primary-accent"
         aria-hidden
       />
-      <p className="flex flex-col">
-        <span className="text-sm">{`次の本会議は ${next.dateLabel}`}</span>
+      <p className="flex min-w-0 flex-col">
+        <span className="text-sm">
+          <Phrased text={`次の本会議は ${next.dateLabel}`} />
+        </span>
         <span className="text-2xl font-bold">
           <KeyMark>
             {next.daysLeft === 0 ? "今日です" : `あと${next.daysLeft}日`}

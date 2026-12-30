@@ -3,6 +3,7 @@ import type { BillVote, FactionVote } from "../types/bill-vote";
 import {
   committeeReportNote,
   decidedWithoutCommittee,
+  decisionLine,
   isBeforeVoteRecords,
   isUnanimous,
   minorityFactions,
@@ -108,6 +109,26 @@ describe("orderVotes", () => {
     const a = vote({ motion: "amendment" });
     const m = vote();
     expect(orderVotes([a, m])).toEqual([m, a]);
+  });
+});
+
+describe("decisionLine", () => {
+  it("議案そのものの、いちばん新しい採決の日と結果を書く", () => {
+    const line = decisionLine([
+      vote({ date: "2025-12-23" }),
+      vote({ date: "2026-03-24", motion: "amendment" }),
+    ]);
+    expect(line).toBe(
+      `2025年12月23日の本会議：${voteHeadline(vote({ date: "2025-12-23" }))}`
+    );
+    expect(decisionLine([])).toBeNull();
+  });
+  it("委員会の報告が「不採択」のときは、何への賛成かを書く", () => {
+    const v = vote({ result: "不採択", committeeReport: "不採択" });
+    v.factions = [faction("a", 73, 0), faction("b", 0, 11)];
+    expect(decisionLine([v])).toMatch(
+      /：不採択（委員会の「不採択」の報告に賛成73・反対11）$/
+    );
   });
 });
 

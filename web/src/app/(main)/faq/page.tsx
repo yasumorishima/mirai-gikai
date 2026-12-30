@@ -35,7 +35,7 @@ const usesAiInput =
 const isContactForm = siteConfig.operator.contactUrl.startsWith("/");
 
 function ContactLink() {
-  const className = "whitespace-nowrap underline underline-offset-2";
+  const className = "underline underline-offset-2";
   if (isContactForm) {
     return (
       <Link href={routes.contact()} className={className}>

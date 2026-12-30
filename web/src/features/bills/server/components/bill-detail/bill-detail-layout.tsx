@@ -14,7 +14,11 @@ import {
 import { withWesternYear } from "@/features/council-sessions/shared/utils/group-sessions-by-year";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { FacilityListLink } from "@/features/facilities/server/components/facility-list-link";
-import { getFacilityKindOfBill } from "@/features/facilities/server/loaders/get-facilities";
+import { OtherManagerTerms } from "@/features/facilities/server/components/other-manager-terms";
+import {
+  getFacilityKindOfBill,
+  getManagerTerms,
+} from "@/features/facilities/server/loaders/get-facilities";
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { BillInterviewOpinionsSection } from "@/features/interview-report/server/components/bill-interview-opinions-section";
@@ -26,25 +30,37 @@ import { PlaceAround } from "@/features/places/server/components/place-around";
 import { findPlace } from "@/features/places/shared/utils/places";
 import { RecordRecentBill } from "@/features/saved-bills/client/components/record-recent-bill";
 import { SaveBillButton } from "@/features/saved-bills/client/components/save-bill-button";
+import { BundledContracts } from "@/features/works/server/components/bundled-contracts";
 import { ContractNow } from "@/features/works/server/components/contract-now";
-import { getContractOfBill } from "@/features/works/server/loaders/get-works";
+import {
+  getBundledContracts,
+  getContractOfBill,
+} from "@/features/works/server/loaders/get-works";
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import { GlossaryPeek } from "../../../client/components/bill-detail/glossary-peek";
 import type { BillWithContent } from "../../../shared/types";
+import { billNoun } from "../../../shared/utils/bill-noun";
 import {
   isUndecided,
   plenarySessionsForBill,
 } from "../../../shared/utils/bill-progress";
 import { getResultLabel } from "../../../shared/utils/bill-result-label";
-import { listBillSections } from "../../../shared/utils/bill-sections";
+import {
+  dropShownResult,
+  listBillSections,
+} from "../../../shared/utils/bill-sections";
 import {
   decidedWithoutCommittee,
+  decisionLine,
   isBeforeVoteRecords,
 } from "../../../shared/utils/bill-vote-summary";
 import { findNeighborBills } from "../../../shared/utils/neighbor-bills";
 import { ordinancesOfBill } from "../../../shared/utils/ordinance-history";
+import { splitBillContent } from "../../../shared/utils/split-bill-content";
+import { getAccountHistory } from "../../loaders/get-account-history";
+import { getBillHeadlines } from "../../loaders/get-bill-headlines";
 import { getBillSources } from "../../loaders/get-bill-sources";
 import { getBillStarts } from "../../loaders/get-bill-starts";
 import { getBillVotes } from "../../loaders/get-bill-votes";
@@ -55,6 +71,7 @@ import { getOrdinanceHistory } from "../../loaders/get-ordinance-history";
 import { getThemeNeighbors } from "../../loaders/search-published-bills";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillAbout } from "./bill-about";
+import { ACCOUNT_HISTORY_ID, BillAccountHistory } from "./bill-account-history";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
 import { BillNeighbors } from "./bill-neighbors";
@@ -75,6 +92,17 @@ export async function BillDetailLayout({
 }: BillDetailLayoutProps) {
   const votes = getBillVotes(bill.id);
   const contract = getContractOfBill(bill.id);
+  const bundled = getBundledContracts(bill.id);
+  const managerTerms = getManagerTerms(bill.id);
+  const noun = billNoun(bill.bill_number);
+  const { body, sourceNotes, committee } = splitBillContent(
+    dropShownResult(
+      bill.bill_content?.content ?? "",
+      bill.status,
+      getResultLabel(bill),
+      bill.status_note
+    )
+  );
   const place = findPlace(bill.id);
   const facilityKind = getFacilityKindOfBill(bill.id);
   // 議案が出た定例会（パンくずと、賛否の欄で使う。ヘッダーと同じキャッシュ）
@@ -100,6 +128,27 @@ export async function BillDetailLayout({
     return null;
   });
 
+  // 同じ条例のほかの議案の、要約の題（読めなければ正式な名前を出す）
+  const ordinanceTitlesPromise = ordinanceHistoryPromise
+    .then((history) =>
+      getBillHeadlines(
+        (history?.items ?? []).filter((i) => i.published).map((i) => i.id)
+      )
+    )
+    .then((found) => new Map([...found].map(([id, b]) => [id, b.title])))
+    .catch((e) => {
+      unstable_rethrow(e);
+      console.error("同じ条例の議案の題を読めませんでした", e);
+      return new Map<string, string>();
+    });
+
+  // 予算・決算なら、同じ会計のほかの議案（読めなくてもページは出す）
+  const accountHistoryPromise = getAccountHistory(bill).catch((e) => {
+    unstable_rethrow(e);
+    console.error("同じ会計の議案を読めませんでした", e);
+    return null;
+  });
+
   // 同じ定例会の前後の議案（定例会の一覧と同じキャッシュ。読めなくてもページは出す）
   const neighborsPromise = session
     ? getBillsByCouncilSession(session.id)
@@ -115,6 +164,8 @@ export async function BillDetailLayout({
   const [
     [interviewConfig, publicReportsResult],
     ordinanceHistory,
+    ordinanceTitles,
+    accountHistory,
     neighbors,
     sources,
   ] = await Promise.all([
@@ -128,6 +179,8 @@ export async function BillDetailLayout({
           { reports: [] as PublicInterviewReport[], totalCount: 0 },
         ] as const),
     ordinanceHistoryPromise,
+    ordinanceTitlesPromise,
+    accountHistoryPromise,
     neighborsPromise,
     getBillSources(session?.slug, bill.bill_number),
   ]);
@@ -140,6 +193,10 @@ export async function BillDetailLayout({
         bill.id,
         new Set([
           ...(ordinanceHistory?.items ?? []).map((item) => item.id),
+          ...[
+            ...(accountHistory?.sameYear ?? []),
+            ...(accountHistory?.otherYears ?? []),
+          ].map((item) => item.id),
           ...[neighbors?.previous, neighbors?.next].flatMap((b) => b?.id ?? []),
         ])
       ).catch((e) => {
@@ -167,7 +224,7 @@ export async function BillDetailLayout({
 
   // 本文の見出しと、本文の下の欄（出ているものだけ）
   const sections = [
-    ...listBillSections(bill.bill_content?.content ?? ""),
+    ...listBillSections(body),
     ...(votes.length > 0 ||
     isBeforeVoteRecords(sessionStartDate, bill.bill_number)
       ? [{ id: "bill-votes", label: "会派の賛否" }]
@@ -178,6 +235,9 @@ export async function BillDetailLayout({
       : []),
     ...(ordinanceHistory
       ? [{ id: "ordinance-history-heading", label: "同じ条例のほかの議案" }]
+      : []),
+    ...(accountHistory
+      ? [{ id: ACCOUNT_HISTORY_ID, label: "同じ会計のほかの議案" }]
       : []),
     ...(themeNeighbors.length > 0
       ? [{ id: THEME_NEIGHBORS_ID, label: "同じテーマの議案" }]
@@ -212,11 +272,17 @@ export async function BillDetailLayout({
           hasInterviewConfig={interviewConfig != null}
           starts={getBillStarts(bill.id)}
           wards={getBillWards(bill.id)}
+          decision={decisionLine(votes)}
+          period={managerTerms.period}
           difficulty={currentDifficulty}
         />
         <Container>
           {/* 説明の本文を、進み具合や目次より先に見せる */}
-          <BillContent bill={bill} difficulty={currentDifficulty} />
+          <BillContent
+            // もとの資料の欄が出ないときは、断り書きを本文に残す
+            markdown={sources ? body : [body, ...sourceNotes].join("\n\n")}
+            difficulty={currentDifficulty}
+          />
           <GlossaryPeek />
           {/* 議案ステータス進捗 */}
           <div className="my-8">
@@ -227,6 +293,8 @@ export async function BillDetailLayout({
               billName={bill.name}
               noCommittee={decidedWithoutCommittee(votes)}
               nextPlenary={nextPlenary}
+              noun={noun}
+              committee={committee}
             />
           </div>
 
@@ -248,6 +316,12 @@ export async function BillDetailLayout({
             </div>
           )}
 
+          {bundled.length > 0 && (
+            <div className="my-8">
+              <BundledContracts contracts={bundled} />
+            </div>
+          )}
+
           {place && (
             <div className="my-8">
               <PlaceAround
@@ -264,6 +338,12 @@ export async function BillDetailLayout({
           {facilityKind && (
             <div className="my-8">
               <FacilityListLink kind={facilityKind} />
+            </div>
+          )}
+
+          {managerTerms.others.length > 0 && (
+            <div className="my-8">
+              <OtherManagerTerms terms={managerTerms.others} />
             </div>
           )}
         </Container>
@@ -294,7 +374,11 @@ export async function BillDetailLayout({
         </div>
         {sources && (
           <div className="my-8">
-            <BillSourcesCard sources={sources} />
+            <BillSourcesCard
+              sources={sources}
+              noun={noun}
+              notes={sourceNotes}
+            />
           </div>
         )}
         {ordinances.length > 1 && (
@@ -307,7 +391,13 @@ export async function BillDetailLayout({
             <BillOrdinanceHistory
               ordinances={ordinanceHistory.ordinances}
               items={ordinanceHistory.items}
+              titles={ordinanceTitles}
             />
+          </div>
+        )}
+        {accountHistory && (
+          <div className="my-8">
+            <BillAccountHistory {...accountHistory} />
           </div>
         )}
         {theme && themeNeighbors.length > 0 && (
@@ -324,6 +414,7 @@ export async function BillDetailLayout({
         {session && neighbors && (
           <div className="my-8">
             <BillNeighbors
+              noun={noun}
               sessionName={session.name}
               sessionSlug={session.slug}
               neighbors={neighbors}

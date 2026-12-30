@@ -115,6 +115,21 @@ export function voteDateLabel(date: string): string {
   return `${y}年${m}月${d}日の本会議`;
 }
 
+/** 議案ページの頭に出す、いつ・どう決まったか（継続した議案で採決が 2 回あれば新しい方）。賛否の記録が無ければ null */
+export function decisionLine(votes: readonly BillVote[]): string | null {
+  const main = votes.filter((v) => v.motion === "main");
+  if (main.length === 0) return null;
+  const vote = main.reduce((a, b) => (b.date > a.date ? b : a));
+  const report = negativeReportOf(vote);
+  const { yes, no } = countVotes(vote);
+  // 賛否の欄と違ってここには説明が無いので、何への賛成かを文の中に書く
+  const headline =
+    report && !isUnanimous(vote)
+      ? `${vote.result}（委員会の「${report}」の報告に賛成${yes}・反対${no}）`
+      : voteHeadline(vote);
+  return `${voteDateLabel(vote.date)}：${headline}`;
+}
+
 /** 議案そのものの採決を先に、動議はあとに（同じ種類の中は元の順） */
 export function orderVotes(votes: BillVote[]): BillVote[] {
   const rank = (v: BillVote) => (v.motion === "main" ? 0 : 1);

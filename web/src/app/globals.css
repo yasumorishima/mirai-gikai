@@ -1008,3 +1008,15 @@ details[open] > summary .fold-mark-arrow {
     break-after: avoid;
   }
 }
+
+/* 強いコントラストの表示。部品のクラスに勝つように、layer の外に置く */
+@media (forced-colors: active) {
+  /* outline-hidden は、この表示では透明な枠が見える色になる。フォーカスしている物だけに出す */
+  .outline-hidden:not(:focus) {
+    outline: none;
+  }
+  /* 絵や矢印の色は OS の色に替わらないので、まわりの字と同じ色にする */
+  svg.lucide {
+    color: inherit;
+  }
+}

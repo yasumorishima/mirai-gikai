@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bodySearchForms,
   combineSearchTerms,
+  hasOwnWord,
   normalizeSearchQuery,
   rankSearchCandidates,
   SEARCH_QUERY_MAX_LENGTH,
@@ -9,6 +10,15 @@ import {
   splitSearchTerms,
   toIlikePattern,
 } from "./search-query";
+
+describe("hasOwnWord", () => {
+  it("「下水道料金」の中の字だけなら false", () => {
+    expect(hasOwnWord(["下水道料金の減免"], "水道料金")).toBe(false);
+    expect(
+      hasOwnWord(["下水道料金の減免", "水道料金と下水道料金"], "水道料金")
+    ).toBe(true);
+  });
+});
 
 describe("normalizeSearchQuery", () => {
   it("空・空白だけなら null", () => {

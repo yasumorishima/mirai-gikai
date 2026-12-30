@@ -57,6 +57,13 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
         className="w-60 max-w-[calc(100vw-1rem)] max-h-(--radix-popover-content-available-height) overflow-y-auto"
         align="end"
         aria-label="メニュー"
+        // 既定では行き先のリンクを飛ばして、下の折りたたみに入ってしまう
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          if (event.target instanceof HTMLElement) {
+            event.target.querySelector("a")?.focus();
+          }
+        }}
       >
         <div className="flex flex-col gap-3">
           {MAIN_LINKS.map((link) => (

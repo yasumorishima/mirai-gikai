@@ -28,6 +28,10 @@ interface BillStatusProgressProps {
   noCommittee?: boolean;
   /** まだ決まっていない議案で出す、次の本会議の日（分からなければ null） */
   nextPlenary?: NextPlenary | null;
+  /** 呼び方（請願なら「請願」） */
+  noun?: string;
+  /** 審査を任された委員会の名前 */
+  committee?: string | null;
 }
 
 interface ProgressStepProps {
@@ -88,7 +92,7 @@ function ProgressStep({
       {/* ラベル */}
       <div className="mt-2">
         <span
-          className={`flex flex-col text-sm leading-6 whitespace-pre-line text-center ${
+          className={`flex flex-col text-sm leading-6 big-text:text-xs whitespace-pre-line text-center ${
             isActive && !isPreparing ? "text-black" : "text-gray-500"
           } ${isCurrentStep ? "font-bold" : "font-normal"}`}
         >
@@ -106,6 +110,8 @@ export function BillStatusProgress({
   billName,
   noCommittee,
   nextPlenary,
+  noun = "議案",
+  committee,
 }: BillStatusProgressProps) {
   const isPreparing = status === "preparing";
   const currentStep = getCurrentStep(status);
@@ -118,7 +124,9 @@ export function BillStatusProgress({
     return isStepDone(stepNumber, currentStep, skipped) ? "active" : "inactive";
   };
 
-  const orderedSteps = getOrderedSteps(BASE_STEPS);
+  const orderedSteps = getOrderedSteps(
+    BASE_STEPS.map(({ label }) => ({ label: label.replace("議案", noun) }))
+  );
   // 撤回・取り下げ・報告の了承は、線を上程の段までにする（審査・採決を通っていない）
   const progressWidth = calculateProgressWidth(
     skipped === "deliberation" ? 1 : currentStep
@@ -178,6 +186,14 @@ export function BillStatusProgress({
           </div>
 
           {/* ステータス備考 */}
+          {committee && (
+            <p className="w-full text-center text-sm text-mirai-text">
+              <span className="inline-block">審査を任された委員会：</span>
+              <span className="inline-block max-w-full [overflow-wrap:anywhere]">
+                {committee}
+              </span>
+            </p>
+          )}
           {note && <p className="text-sm text-gray-600 text-center">{note}</p>}
           {skipped === "committee" && (
             <p className="text-sm text-gray-600 text-center">

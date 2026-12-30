@@ -58,7 +58,7 @@ export function BillAbout({
           {kind && (
             <Link
               href={routes.searchByKind(kind.kind) as Route}
-              className={`inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-medium ${PRESS_CLASS}`}
+              className={`inline-flex min-h-11 max-w-full items-center gap-1 rounded-full px-4 text-sm font-medium big-text:rounded-2xl big-text:px-3 big-text:[overflow-wrap:anywhere] ${PRESS_CLASS}`}
             >
               <Shapes className="size-4 shrink-0" aria-hidden />
               <span>{kind.heading}</span>

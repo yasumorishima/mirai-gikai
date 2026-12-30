@@ -81,16 +81,31 @@ export function cluster(values: number[], tol: number): number[] {
   return out.map((g) => g.reduce((a, b) => a + b, 0) / g.length);
 }
 
+const LEGEND_ENTRY = /^(\S)\s*(?:･{2,}|・{2,}|…+)\s*(.+)$/;
+/** 1 人だけの会派の「太･･･太田 正孝」は、姓と名が別の文字のまとまりになっている。その名のほう */
+const GIVEN_NAME =
+  /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]{1,5}$/u;
+
 /** 凡例「自･･･自由民主党」「維・・・日本維新の会」から 略称 → 名前 */
 export function parseLegend(items: PdfTextItem[]): Map<string, string> {
   const legend = new Map<string, string>();
-  for (const it of items) {
-    const m = it.s.match(/^(\S)\s*(?:･{2,}|・{2,}|…+)\s*(.+)$/);
+  for (const [i, it] of items.entries()) {
+    const m = it.s.match(LEGEND_ENTRY);
     if (!m) continue;
     // 市の PDF に「憲･･･憲･･･立憲…」と略称が重なったものがあるので、重なった分を除く
     let name = m[2].trim();
     const again = new RegExp(`^${m[1]}\\s*(?:･{2,}|・{2,}|…+)\\s*`);
     while (again.test(name)) name = name.replace(again, "");
+    const next = items[i + 1];
+    if (
+      next &&
+      GIVEN_NAME.test(next.s.trim()) &&
+      GIVEN_NAME.test(name) &&
+      Math.abs(next.x - it.x) < 1 &&
+      next.y > it.y
+    ) {
+      name += next.s.trim();
+    }
     legend.set(m[1], name);
   }
   return legend;
