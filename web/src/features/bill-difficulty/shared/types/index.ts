@@ -18,6 +18,8 @@ export const DIFFICULTY_DESCRIPTIONS: Record<DifficultyLevelEnum, string> = {
 
 // Cookie名とデフォルト値
 export const DIFFICULTY_COOKIE_NAME = "bill_difficulty_level";
+// 画面のスイッチが読むための写し（httpOnly にしない）
+export const DIFFICULTY_VIEW_COOKIE_NAME = "bill_difficulty_view";
 export const DEFAULT_DIFFICULTY: DifficultyLevelEnum = "normal";
 
 // 有効な難易度レベルの配列

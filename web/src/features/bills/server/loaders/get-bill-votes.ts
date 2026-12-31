@@ -19,9 +19,18 @@ export function getBillVotes(billId: string): BillVote[] {
 export const getAllBillVotes = (): BillVote[][] =>
   Object.values(billVotes as Record<string, BillVote[]>);
 
+let splitVotes: ReadonlySet<string> | null = null;
+
 /** 本会議の採決で、賛成と反対の両方があった議案か（賛否の記録が無ければ false） */
-export const isSplitVote = (billId: string): boolean =>
-  oppositionNote(getBillVotes(billId)) !== null;
+export function isSplitVote(billId: string): boolean {
+  // 探すページは全部の議案について聞く。記録は動いている間に変わらないので、1 回だけ調べる
+  splitVotes ??= new Set(
+    Object.keys(billVotes).filter(
+      (id) => oppositionNote(getBillVotes(id)) !== null
+    )
+  );
+  return splitVotes.has(billId);
+}
 
 /** その会派の名前が、カードの賛否の一行で「ほか◯」に隠れる議案なら、先頭に出した一行 */
 export function hiddenFactionNote(

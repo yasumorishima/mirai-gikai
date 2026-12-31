@@ -77,6 +77,8 @@ export const routes = {
 
   // ── 議案 ──────────────────────────────────────────
   billDetail: (billId: string) => `/bills/${billId}` as const,
+  /** 「詳しく」の議案ページの置き場所。リンクには使わない（proxy.ts が /bills/[id] から振り分ける） */
+  billDetailInDepth: (billId: string) => `/bills/${billId}/detail` as const,
   billOpinions: (billId: string) => `/bills/${billId}/opinions` as const,
 
   // ── インタビュー ──────────────────────────────────

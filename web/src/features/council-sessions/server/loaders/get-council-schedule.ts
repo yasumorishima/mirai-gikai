@@ -11,5 +11,10 @@ import type { UpcomingSession } from "../../shared/utils/council-schedule";
  */
 export async function getUpcomingSessions(): Promise<UpcomingSession[]> {
   await connection();
+  return readUpcomingSessions();
+}
+
+/** ためるページ用。使う側が、そばに UntilMidnight を置いて、日が変わったら作り直させる */
+export function readUpcomingSessions(): UpcomingSession[] {
   return (schedule as { upcoming?: UpcomingSession[] }).upcoming ?? [];
 }

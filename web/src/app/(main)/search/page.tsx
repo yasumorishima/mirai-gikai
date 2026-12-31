@@ -19,6 +19,9 @@ import { parseSearchPage } from "@/features/bills/shared/utils/search-page";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
+// ためずに、開くたびに作る（条件や今日の日付で中身が変わる）
+export const dynamic = "force-dynamic";
+
 type Props = { searchParams: Promise<SearchParams> };
 
 async function readParams(searchParams: Props["searchParams"]) {

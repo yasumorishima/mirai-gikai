@@ -4,6 +4,7 @@ import {
   type DifficultyLevelEnum,
 } from "../../shared/types";
 import { parseDifficultyLevel } from "../../shared/utils/parse-difficulty-level";
+import { fixedPageLevel } from "../utils/page-level";
 
 /**
  * 現在の難易度設定をCookieから取得
@@ -14,6 +15,8 @@ import { parseDifficultyLevel } from "../../shared/utils/parse-difficulty-level"
  * この関数は常にCookieから取得するだけでOK
  */
 export async function getDifficultyLevel(): Promise<DifficultyLevelEnum> {
+  const fixed = fixedPageLevel();
+  if (fixed) return fixed;
   const cookieStore = await cookies();
   const difficulty = cookieStore.get(DIFFICULTY_COOKIE_NAME);
   return parseDifficultyLevel(difficulty?.value);

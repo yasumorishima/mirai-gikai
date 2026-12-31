@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { ReportChatLogPage } from "@/features/interview-report/server/components/report-chat-log-page";
 
+// ためずに、開くたびに作る（条件や今日の日付で中身が変わる）
+export const dynamic = "force-dynamic";
+
 interface ChatLogPageProps {
   params: Promise<{
     reportId: string;

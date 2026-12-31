@@ -12,15 +12,17 @@ function parseYmd(date: string): Ymd {
   return { y, m, d };
 }
 
+// 作るのが重いので、1 つを使い回す
+const TODAY_FORMAT = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 /** 日本時間の今日（YYYY-MM-DD） */
 export function todayInJapan(now: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Tokyo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
-  return parts;
+  return TODAY_FORMAT.format(now);
 }
 
 /** 「2026年10月29日〜12月15日」（同じ年なら終わりの年は書かない） */

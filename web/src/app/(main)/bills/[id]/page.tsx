@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { siteConfig } from "@/config/site.config";
-import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
-import { BillDetailLayout } from "@/features/bills/server/components/bill-detail/bill-detail-layout";
-import {
-  getBillById,
-  getBillByIdInPlainWords,
-} from "@/features/bills/server/loaders/get-bill-by-id";
+import { BillPage } from "@/features/bills/server/components/bill-detail/bill-page";
+import { getBillByIdInPlainWords } from "@/features/bills/server/loaders/get-bill-by-id";
 import { billPageTexts } from "@/features/bills/shared/utils/bill-page-texts";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { env } from "@/lib/env";
+import { retrySoon } from "@/lib/refresh-at-midnight";
 import { routes } from "@/lib/routes";
 import { FEED_ALTERNATES } from "@/lib/seo/page-metadata";
 
@@ -19,6 +15,14 @@ interface BillDetailPageProps {
   }>;
 }
 
+// 7 日ためる（DATA_CACHE_SECONDS と同じ。ここは数字で書く決まり）。
+// 議案を取り込んだときは /api/revalidate が、公開し直したときは Vercel が、すぐに捨てる
+export const revalidate = 604800;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: BillDetailPageProps): Promise<Metadata> {
@@ -26,7 +30,10 @@ export async function generateMetadata({
   const [bill, sessions] = await Promise.all([
     getBillByIdInPlainWords(id),
     // 定例会の名前は添えるだけなので、読めなくてもページは出す
-    getAllCouncilSessions().catch(() => []),
+    getAllCouncilSessions().catch(async () => {
+      await retrySoon();
+      return [];
+    }),
   ]);
 
   if (!bill) {
@@ -79,20 +86,5 @@ export async function generateMetadata({
 }
 
 export default async function BillDetailPage({ params }: BillDetailPageProps) {
-  const { id } = await params;
-  const [billWithContent, currentDifficulty] = await Promise.all([
-    getBillById(id),
-    getDifficultyLevel(),
-  ]);
-
-  if (!billWithContent) {
-    notFound();
-  }
-
-  return (
-    <BillDetailLayout
-      bill={billWithContent}
-      currentDifficulty={currentDifficulty}
-    />
-  );
+  return <BillPage id={(await params).id} level="normal" />;
 }

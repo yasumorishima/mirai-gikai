@@ -15,6 +15,7 @@ import type { Metadata, Viewport } from "next";
 import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site.config";
+import { EARLY_LEVEL_INIT_SCRIPT } from "@/features/bill-difficulty/shared/utils/early-level";
 import {
   COLOR_SCHEME_INIT_SCRIPT,
   PRINT_SCRIPT,
@@ -84,6 +85,11 @@ export default function RootLayout({
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
           dangerouslySetInnerHTML={{ __html: FONT_SIZE_INIT_SCRIPT }}
+        />
+        {/* 同じく、「詳しく」の人のスイッチを、描く前に「入」の見た目にする */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
+          dangerouslySetInnerHTML={{ __html: EARLY_LEVEL_INIT_SCRIPT }}
         />
         {/* 同じく、覚えている明るさ（ダーク）を描く前に付ける */}
         <script

@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
-import { getOrigin } from "@/lib/utils/url";
+import { env } from "@/lib/env";
 import type { BillWithContent } from "../../shared/types";
 
 /**
@@ -30,12 +30,11 @@ export async function getShareContext(): Promise<{
   origin: string;
   difficulty: DifficultyLevelEnum;
 }> {
-  const [origin, difficulty] = await Promise.all([
-    getOrigin(),
-    getDifficultyLevel(),
-  ]);
-
-  return { origin, difficulty };
+  // 開いた人のヘッダーは読まない（読むと、ためられない）
+  return {
+    origin: new URL(env.webUrl).origin,
+    difficulty: await getDifficultyLevel(),
+  };
 }
 
 /**

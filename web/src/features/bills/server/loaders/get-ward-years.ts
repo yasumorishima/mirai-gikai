@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { cache } from "react";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import {
   type BillYears,
   billYearsOf,
@@ -29,7 +29,7 @@ const _getCachedYears = unstable_cache(
   },
   ["ward-bill-years"],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );

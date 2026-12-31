@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import {
   DIFFICULTY_COOKIE_NAME,
   DIFFICULTY_COOKIE_OPTIONS,
+  DIFFICULTY_VIEW_COOKIE_NAME,
   type DifficultyLevelEnum,
 } from "../../shared/types/index";
 
@@ -24,4 +25,8 @@ export async function setDifficultyLevelCore(
   const getCookies = deps?.getCookies ?? cookies;
   const cookieStore = await getCookies();
   cookieStore.set(DIFFICULTY_COOKIE_NAME, level, DIFFICULTY_COOKIE_OPTIONS);
+  cookieStore.set(DIFFICULTY_VIEW_COOKIE_NAME, level, {
+    ...DIFFICULTY_COOKIE_OPTIONS,
+    httpOnly: false,
+  });
 }

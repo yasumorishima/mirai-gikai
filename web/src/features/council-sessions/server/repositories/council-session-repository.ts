@@ -4,7 +4,7 @@ import { createAdminClient } from "@mirai-gikai/supabase";
 import type { CouncilSession } from "../../shared/types";
 
 // 読めなかったときは throw する。null や空を返すと、呼び出し元の unstable_cache が
-// 「定例会なし」として最大 1 時間残してしまう
+// 「定例会なし」として、次の同期まで（最大 7 日）残してしまう
 
 /**
  * アクティブな定例会を取得

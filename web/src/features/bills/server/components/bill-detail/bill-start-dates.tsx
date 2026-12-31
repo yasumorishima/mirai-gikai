@@ -1,6 +1,7 @@
 import { CalendarDays } from "lucide-react";
 import { FOLD_SUMMARY_CLASS, FoldMark } from "@/components/fold-mark";
 import { KeyMark } from "@/components/key-mark";
+import { UntilMidnight } from "@/components/until-midnight";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
 import { Phrased } from "@/lib/phrase/phrased";
 import type { BillStatusEnum } from "../../../shared/types";
@@ -88,6 +89,8 @@ export function BillStartDates({ starts, status }: BillStartDatesProps) {
         aria-hidden
       />
       <div>
+        {/* 「今日から」も、次の日には消える */}
+        {view.lines.some((line) => line.countdown) && <UntilMidnight />}
         <p className="font-bold">いつから</p>
         {/* 採決前の一言は、読み上げでも日付より先に聞こえるよう前に置く */}
         {view.note && (

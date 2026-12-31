@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, CODE_VERSION, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import { type ThemeChip, toThemeChips } from "../../shared/utils/theme-chips";
 import {
   findFeaturedTags,
@@ -18,9 +18,9 @@ export const getThemeChips = unstable_cache(
     ]);
     return toThemeChips(tags, links);
   },
-  ["theme-chips"],
+  ["theme-chips", CODE_VERSION],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );
