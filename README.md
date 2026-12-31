@@ -21,13 +21,15 @@
 | 市の予算・工事・施設・区ごとのまとめ | [市のお金](https://mirai-gikai-yokohama.vercel.app/money)・[市の工事](https://mirai-gikai-yokohama.vercel.app/works)・[市の施設](https://mirai-gikai-yokohama.vercel.app/facilities)・[区ごと](https://mirai-gikai-yokohama.vercel.app/wards) |
 | 議案が決まるまでの流れと、市会のことば | [しくみ](https://mirai-gikai-yokohama.vercel.app/guide)・[ことば](https://mirai-gikai-yokohama.vercel.app/words) |
 
-ふりがな・大きな文字・暗い画面・くわしい説明に切り替えられます。議案のページは、ブラウザの機能で読み上げたり、しおりをはさんだりできます（しおりはそのブラウザの中だけに残ります）。サイトの使い方は[英語・中国語・韓国語](https://mirai-gikai-yokohama.vercel.app/languages)でも案内しています。サイトの中で、見る人のために AI を動かすことはしていません。
+ふりがな・大きな文字・暗い画面・くわしい説明に切り替えられます。議案のページは、ブラウザの機能で読み上げたり、しおりをはさんだりできます（しおりはそのブラウザの中だけに残ります）。議案のページや、探した結果の一覧は、リンクで人に送れます。サイトの使い方は[英語・中国語・韓国語](https://mirai-gikai-yokohama.vercel.app/languages)でも案内しています。サイトの中で、見る人のために AI を動かすことはしていません。
 
 ### 使っているデータ
 
 | もの | 出典 |
 |---|---|
 | 議案・結果・賛否・日程 | 横浜市会のサイト |
+| 市の予算・工事・条例・施設をまかせる相手 | 横浜市会のサイトにある議案などの PDF から、数字や名前を読み取ったもの |
+| 施設のある区・使った人の数・管理費など | 横浜市「[公共建築物の施設情報（令和6年度末時点）](https://data.city.yokohama.lg.jp/dataset/zaisei_manejiment_hakusho)」（クリエイティブ・コモンズ 表示）と、横浜市「都市公園一覧表」。使う所だけを写しています |
 | 立体の建物 | [3D都市モデル（横浜市・2024年度）](https://www.geospatial.jp/ckan/dataset/plateau-14100-yokohama-shi-2024)（国土交通省 PLATEAU、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を加工して作成 |
 | 立体の地面の写真 | [地理院タイル（全国最新写真）](https://maps.gsi.go.jp/development/ichiran.html)（国土地理院）を加工して作成 |
 | 区の形 | 国土交通省「[国土数値情報（行政区域データ）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2024.html)」（CC BY 4.0）を加工して作成 |
