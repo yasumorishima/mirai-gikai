@@ -4,6 +4,9 @@ import { getPublicReportById } from "@/features/interview-report/server/loaders/
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
 
+// ためずに、開くたびに作る（条件や今日の日付で中身が変わる）
+export const dynamic = "force-dynamic";
+
 interface PublicReportRouteProps {
   params: Promise<{
     reportId: string;

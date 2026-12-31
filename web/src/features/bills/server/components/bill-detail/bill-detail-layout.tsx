@@ -2,11 +2,12 @@ import { unstable_rethrow } from "next/navigation";
 import { FoldMemory } from "@/components/fold-memory";
 import { Container } from "@/components/layouts/container";
 import { SideRail } from "@/components/layouts/side-rail";
+import { UntilMidnight } from "@/components/until-midnight";
 import { siteConfig } from "@/config/site.config";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { BillContentsNav } from "@/features/bills/client/components/bill-detail/bill-contents-nav";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
-import { getUpcomingSessions } from "@/features/council-sessions/server/loaders/get-council-schedule";
+import { readUpcomingSessions } from "@/features/council-sessions/server/loaders/get-council-schedule";
 import {
   buildScheduleView,
   findNextPlenary,
@@ -37,6 +38,7 @@ import {
   getContractOfBill,
 } from "@/features/works/server/loaders/get-works";
 import { Phrased } from "@/lib/phrase/phrased";
+import { retrySoon } from "@/lib/refresh-at-midnight";
 import { routes } from "@/lib/routes";
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
@@ -124,9 +126,10 @@ export async function BillDetailLayout({
   const facilityKind = getFacilityKindOfBill(bill.id);
   // 議案が出た定例会（パンくずと、賛否の欄で使う。ヘッダーと同じキャッシュ）
   // 読めなくてもページは出す（パンくずの定例会を省くだけ）
-  const allSessions = await getAllCouncilSessions().catch((e) => {
+  const allSessions = await getAllCouncilSessions().catch(async (e) => {
     unstable_rethrow(e);
     console.error("定例会の一覧を読めませんでした", e);
+    await retrySoon();
     return [];
   });
   const session =
@@ -139,9 +142,10 @@ export async function BillDetailLayout({
   const ordinances = ordinancesOfBill(bill, ordinanceSource);
 
   // 同じ条例のほかの議案（読めなくてもページは出す。欄を出さないだけ）
-  const ordinanceHistoryPromise = getOrdinanceHistory(bill).catch((e) => {
+  const ordinanceHistoryPromise = getOrdinanceHistory(bill).catch(async (e) => {
     unstable_rethrow(e);
     console.error("同じ条例の議案を読めませんでした", e);
+    await retrySoon();
     return null;
   });
 
@@ -153,16 +157,18 @@ export async function BillDetailLayout({
       )
     )
     .then((found) => new Map([...found].map(([id, b]) => [id, b.title])))
-    .catch((e) => {
+    .catch(async (e) => {
       unstable_rethrow(e);
       console.error("同じ条例の議案の題を読めませんでした", e);
+      await retrySoon();
       return new Map<string, string>();
     });
 
   // 予算・決算なら、同じ会計のほかの議案（読めなくてもページは出す）
-  const accountHistoryPromise = getAccountHistory(bill).catch((e) => {
+  const accountHistoryPromise = getAccountHistory(bill).catch(async (e) => {
     unstable_rethrow(e);
     console.error("同じ会計の議案を読めませんでした", e);
+    await retrySoon();
     return null;
   });
 
@@ -170,9 +176,10 @@ export async function BillDetailLayout({
   const neighborsPromise = session
     ? getBillsByCouncilSession(session.id)
         .then((bills) => findNeighborBills(bills, bill.id))
-        .catch((e) => {
+        .catch(async (e) => {
           unstable_rethrow(e);
           console.error("同じ定例会の議案を読めませんでした", e);
+          await retrySoon();
           return null;
         })
     : null;
@@ -216,9 +223,10 @@ export async function BillDetailLayout({
           ].map((item) => item.id),
           ...[neighbors?.previous, neighbors?.next].flatMap((b) => b?.id ?? []),
         ])
-      ).catch((e) => {
+      ).catch(async (e) => {
         unstable_rethrow(e);
         console.error("同じテーマの議案を読めませんでした", e);
+        await retrySoon();
         return [];
       })
     : [];
@@ -229,7 +237,7 @@ export async function BillDetailLayout({
     ? findNextPlenary(
         buildScheduleView(
           plenarySessionsForBill(
-            await getUpcomingSessions(),
+            readUpcomingSessions(),
             bill.status,
             session?.slug
           ),
@@ -315,6 +323,7 @@ export async function BillDetailLayout({
           <h2 id={BILL_DECISION_ID} className={GROUP_HEADING_CLASS}>
             <Phrased text={decisionHeading} />
           </h2>
+          {isUndecided(bill.status) && <UntilMidnight />}
           <div className="joined-folds rounded-2xl border border-mirai-panel bg-white">
             <BillStatusProgress
               status={bill.status}

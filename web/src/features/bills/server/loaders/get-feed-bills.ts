@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, CODE_VERSION, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import { routes } from "@/lib/routes";
 import type { RssFeedItem } from "@/lib/seo/rss-feed";
 import { findLatestPublishedBillsForFeed } from "../repositories/bill-repository";
@@ -28,6 +28,6 @@ export const getFeedBills = unstable_cache(
       };
     });
   },
-  ["feed-bills"],
-  { revalidate: 600, tags: [CACHE_TAGS.BILLS] }
+  ["feed-bills", CODE_VERSION],
+  { revalidate: DATA_CACHE_SECONDS, tags: [CACHE_TAGS.BILLS] }
 );

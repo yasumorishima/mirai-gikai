@@ -2,6 +2,7 @@ import { Box } from "lucide-react";
 import { FoldCard } from "@/components/fold-card";
 import { JumpBackLink } from "@/components/jump-back-link";
 import { TextLink } from "@/components/text-link";
+import { UntilMidnight } from "@/components/until-midnight";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
 import { BILL_TOP_ID } from "@/features/bills/shared/utils/bill-sections";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -41,6 +42,8 @@ export async function PlaceAround({
       level={3}
       size="lg"
     >
+      {/* 地図の印の色と期限の一行は、今日の日付で変わる */}
+      <UntilMidnight />
       {/* 一覧や地図から来ると、上の題名と要約を見ないままここが開く */}
       <div className="flex flex-col gap-1.5 rounded-xl bg-mirai-surface-grouped px-3 py-2.5">
         <span className="text-sm">いま見ている議案</span>

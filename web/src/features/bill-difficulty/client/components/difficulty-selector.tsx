@@ -20,6 +20,8 @@ import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { setDifficultyLevel } from "../../server/actions/set-difficulty-level";
 import type { DifficultyLevelEnum } from "../../shared/types";
 import { getDifficultyNoticeLines } from "../../shared/utils/difficulty-notice";
+import { EARLY_LEVEL_ATTR } from "../../shared/utils/early-level";
+import { DIFFICULTY_SAVED_EVENT } from "../hooks/use-difficulty-level";
 import {
   type ReadingPosition,
   readReadingPosition,
@@ -124,6 +126,13 @@ export function DifficultySelector({
     setSelectedLevel(currentLevel);
   }, [currentLevel]);
 
+  // スイッチが本当に「入」になったら、描く前の見た目の印は要らない
+  useEffect(() => {
+    if (selectedLevel === "hard") {
+      document.documentElement.removeAttribute(EARLY_LEVEL_ATTR);
+    }
+  }, [selectedLevel]);
+
   // 切り替えの間はスイッチが押せなくなり、キーボードの位置が外れる。終わったら戻す
   // （そのあいだに、ほかの所へ移っていたら動かさない）
   useEffect(() => {
@@ -164,10 +173,12 @@ export function DifficultySelector({
     setIsSaving(true);
     setSelectedLevel(newLevel);
     root.removeAttribute(CHANGED_ATTR);
+    root.removeAttribute(EARLY_LEVEL_ATTR);
     root.setAttribute(CHANGING_ATTR, "true");
 
     try {
       await setDifficultyLevel(newLevel);
+      window.dispatchEvent(new Event(DIFFICULTY_SAVED_EVENT));
       setNotice(
         getDifficultyNoticeLines(
           newLevel,

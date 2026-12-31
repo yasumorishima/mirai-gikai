@@ -7,7 +7,7 @@ import Link from "@/components/link";
 import { PRESS_CLASS, PRESS_SELECTED_CLASS } from "@/components/press-style";
 import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
-import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
+import { useDifficultyLevel } from "@/features/bill-difficulty/client/hooks/use-difficulty-level";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
 import { ColorSchemeToggle } from "@/lib/color-scheme/color-scheme-toggle";
@@ -34,11 +34,11 @@ function SiteName({ name }: { name: string }) {
 }
 
 interface HeaderClientProps {
-  difficultyLevel: DifficultyLevelEnum;
   sessions: CouncilSession[];
 }
 
-export function HeaderClient({ difficultyLevel, sessions }: HeaderClientProps) {
+export function HeaderClient({ sessions }: HeaderClientProps) {
+  const difficultyLevel = useDifficultyLevel();
   const pathname = usePathname();
   // 「詳しく」はどのページでも同じ所に出す（ページで有ったり無かったりすると
   // 迷う）。議案の説明が無いページで切り替えたら、議案のページで変わると知らせる

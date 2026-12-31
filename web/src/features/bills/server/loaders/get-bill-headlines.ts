@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import {
   type BillHeadline,
   findPublishedBillHeadlines,
@@ -10,7 +10,7 @@ import {
 const _getCachedHeadlines = unstable_cache(
   findPublishedBillHeadlines,
   ["published-bill-headlines-with-session"],
-  { revalidate: 600, tags: [CACHE_TAGS.BILLS] }
+  { revalidate: DATA_CACHE_SECONDS, tags: [CACHE_TAGS.BILLS] }
 );
 
 /** id で選んだ公開議案の、題名と結果（いま選ばれている説明の題名）。読めなかったときは投げる */

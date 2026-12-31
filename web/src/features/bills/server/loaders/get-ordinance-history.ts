@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import {
   buildOrdinanceHistory,
   namedOrdinances,
@@ -36,7 +36,7 @@ const _getCachedBillsOfOrdinance = unstable_cache(
     }));
   },
   ["bills-of-ordinance-changes"],
-  { revalidate: 600, tags: [CACHE_TAGS.BILLS] }
+  { revalidate: DATA_CACHE_SECONDS, tags: [CACHE_TAGS.BILLS] }
 );
 
 /** 議案ページの「同じ条例のほかの議案」（条例の議案でない・ほかに無いときは null） */

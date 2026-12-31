@@ -4,7 +4,7 @@ import { env } from "@/lib/env";
 import { feedPath } from "@/lib/routes";
 import { buildRssFeed } from "@/lib/seo/rss-feed";
 
-// 読むたびに作る（中身は getFeedBills が 10 分ためる。ビルドのときはデータベースを読まない）
+// 読むたびに作る（中身は getFeedBills がためる。ビルドのときはデータベースを読まない）
 export const dynamic = "force-dynamic";
 
 export async function GET() {

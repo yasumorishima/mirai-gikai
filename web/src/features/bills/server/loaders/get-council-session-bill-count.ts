@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import { countAllBillsByCouncilSession } from "../repositories/bill-repository";
 
 /**
@@ -23,7 +23,7 @@ const _getCachedCount = unstable_cache(
     countAllBillsByCouncilSession(councilSessionId),
   ["council-session-bill-count"],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );

@@ -8,6 +8,9 @@ import { isUuid } from "@/features/bills/shared/utils/is-uuid";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 
+// ためずに、開くたびに作る（条件や今日の日付で中身が変わる）
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: `この機能はご利用いただけません | ${siteConfig.siteName}`,
   robots: { index: false },

@@ -3,7 +3,19 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
+// proxy.ts は、いまは一部のページでしか動かない。Basic 認証を設定しても掛からないので、
+// 掛かっているつもりで公開しないように、ここで止める
+if (process.env.BASIC_AUTH_USER && process.env.BASIC_AUTH_PASSWORD) {
+  throw new Error(
+    "Basic 認証を使うときは、web/src/proxy.ts の matcher を全部のページに広げてから、この確認を外してください"
+  );
+}
+
 const nextConfig: NextConfig = {
+  // ビルドのときに埋め込む（src/lib/cache-tags.ts の CODE_VERSION）
+  env: {
+    CODE_VERSION: process.env.VERCEL_GIT_COMMIT_SHA ?? String(Date.now()),
+  },
   // アドレスを途中まで打った・後ろを消した人を、いちばん近いページへ送る
   async redirects() {
     return [

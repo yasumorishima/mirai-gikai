@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { findAllCouncilSessions } from "@/features/council-sessions/server/repositories/council-session-repository";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, CODE_VERSION, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import {
   computeSummaryProgress,
   type SummaryProgress,
@@ -26,14 +26,14 @@ const _getCachedSummaryProgress = unstable_cache(
       findAllCouncilSessions(),
       findAllBillPublishStatuses(),
     ]);
-    // 読めなかったときは throw（null をキャッシュすると 10 分間表示が消える）
+    // 読めなかったときは throw（null をキャッシュすると表示が消えたまま残る）
     if (!bills) throw new Error("bills could not be read");
     if (sessions.length === 0) throw new Error("council sessions empty");
     return computeSummaryProgress(sessions, bills);
   },
-  ["summary-progress"],
+  ["summary-progress", CODE_VERSION],
   {
-    revalidate: 600,
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );

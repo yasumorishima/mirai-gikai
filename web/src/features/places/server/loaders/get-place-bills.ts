@@ -3,6 +3,7 @@ import { unstable_rethrow } from "next/navigation";
 import { getBillHeadlines } from "@/features/bills/server/loaders/get-bill-headlines";
 import type { BillHeadline } from "@/features/bills/server/repositories/bill-repository";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
+import { retrySoon } from "@/lib/refresh-at-midnight";
 
 export type PlaceBill = BillHeadline & {
   /** 出された定例会の名前（分からなければ空） */
@@ -19,9 +20,10 @@ export async function getPlaceBills(
   try {
     const [headlines, sessions] = await Promise.all([
       getBillHeadlines(ids),
-      getAllCouncilSessions().catch((e) => {
+      getAllCouncilSessions().catch(async (e) => {
         unstable_rethrow(e);
         console.error("定例会の一覧を読めませんでした", e);
+        await retrySoon();
         return [];
       }),
     ]);
@@ -38,6 +40,7 @@ export async function getPlaceBills(
   } catch (e) {
     unstable_rethrow(e);
     console.error("場所の議案の題名を読めませんでした", e);
+    await retrySoon();
     return new Map();
   }
 }

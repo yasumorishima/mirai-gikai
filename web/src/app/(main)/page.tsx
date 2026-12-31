@@ -37,6 +37,9 @@ import {
 import { routes } from "@/lib/routes";
 import { FEED_ALTERNATES, OG_IMAGE } from "@/lib/seo/page-metadata";
 
+// ためずに、開くたびに作る（条件や今日の日付で中身が変わる）
+export const dynamic = "force-dynamic";
+
 const TOP_TITLE = `${siteConfig.siteName} | 横浜市会の議案をやさしい言葉で`;
 // 「市議会」で探す人もいるので、説明には両方の呼び方を入れる
 const TOP_DESCRIPTION =

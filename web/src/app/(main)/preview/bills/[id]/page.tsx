@@ -6,6 +6,9 @@ import { getBillByIdAdmin } from "@/features/bills/server/loaders/get-bill-by-id
 import { validatePreviewToken } from "@/features/bills/server/loaders/validate-preview-token";
 import { env } from "@/lib/env";
 
+// ためずに、開くたびに作る（条件や今日の日付で中身が変わる）
+export const dynamic = "force-dynamic";
+
 interface PreviewBillPageProps {
   params: Promise<{
     id: string;

@@ -1045,6 +1045,25 @@ details[open] > summary .fold-mark-arrow {
   }
 }
 
+/* 「詳しく」の人のスイッチを、動き始める前から「入」の見た目にする（early-level.ts が html に印を付ける） */
+[data-early-level="hard"] [id$="-difficulty-toggle"] {
+  background: var(--mirai-switch-on);
+  transition: none;
+}
+[data-early-level="hard"] [id$="-difficulty-toggle"] > * {
+  background: var(--mirai-on-switch);
+  translate: calc(100% - 2px) 0;
+  transition: none;
+}
+@media (forced-colors: active) {
+  [data-early-level="hard"] [id$="-difficulty-toggle"] {
+    background: Highlight;
+  }
+  [data-early-level="hard"] [id$="-difficulty-toggle"] > * {
+    background: HighlightText;
+  }
+}
+
 /* トップの「市会を見る・知る」。広い画面では 3 列に並べ、行き先は下線つきの名前だけにする（幅は wide: と同じ） */
 @media screen and (width >= 1240px) and (width >= 77.5em) {
   .look-columns > * + * {

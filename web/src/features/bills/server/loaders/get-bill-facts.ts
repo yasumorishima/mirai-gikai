@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import {
   findFeaturedTags,
   findPublishedBillFacts,
@@ -11,7 +11,7 @@ export const getBillFacts = unstable_cache(
   () => findPublishedBillFacts(),
   ["published-bill-facts-status"],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );
@@ -21,7 +21,7 @@ export const getThemeTags = unstable_cache(
   () => findFeaturedTags(),
   ["featured-theme-tags"],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );

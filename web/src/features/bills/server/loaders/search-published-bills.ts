@@ -4,7 +4,7 @@ import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/ge
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { todayInJapan } from "@/features/council-sessions/shared/utils/session-period";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, CODE_VERSION, DATA_CACHE_SECONDS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
 import {
   type BillFilters,
@@ -205,9 +205,9 @@ const getFacetBills = cache(async (): Promise<FacetBill[]> => {
 /** 全部の公開議案の並び（2,000 件を超えるので、開くたびに並べ直さない） */
 const _getCachedRankedBills = unstable_cache(
   async (): Promise<BillYear[]> => toRankedBillYears(await getBillFacts()),
-  ["ranked-published-bills"],
+  ["ranked-published-bills", CODE_VERSION],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );
@@ -378,10 +378,9 @@ const _getCachedSearchBills = unstable_cache(
       suggestions,
     };
   },
-  // 返す形を変えたら名前も変える（前の形のキャッシュは、デプロイをまたいで残る）
-  ["search-published-bills-number-year-water"],
+  ["search-published-bills-number-year-water", CODE_VERSION],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [
       CACHE_TAGS.BILLS,
       CACHE_TAGS.INTERVIEW_CONFIGS,
@@ -512,7 +511,7 @@ const _getCachedBills = unstable_cache(
   },
   ["search-result-bills"],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_SECONDS,
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
   }
 );
