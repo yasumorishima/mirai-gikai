@@ -202,19 +202,26 @@ export function lastStepLabel(
 /**
  * 議案ページの進み具合の札の下に出す備考。札の言葉と同じ意味の原文
  * （「撤回」や、「異議なしと答申」に対する「異議のない旨答申」）は重ねて出さない。
+ * 「継続審査」だけでは何のことか分からないので、文にする。
  */
 export function progressNote(
   statusNote: string | null | undefined,
-  resultLabel: string | null | undefined
+  resultLabel: string | null | undefined,
+  undecided: boolean
 ): string | null {
-  if (!statusNote || statusNote === resultLabel) return null;
-  if (
-    resultLabel === NO_OBJECTION_LABEL &&
-    statusNote === NO_OBJECTION_RESULT
-  ) {
-    return null;
-  }
-  return statusNote;
+  const parts = (statusNote ?? "").split("／").filter(Boolean);
+  const isContinued = (part: string) =>
+    part.includes("継続") && !part.startsWith("修正の動議");
+  const rest = parts.filter(
+    (part) =>
+      !isContinued(part) &&
+      part !== resultLabel &&
+      !(resultLabel === NO_OBJECTION_LABEL && part === NO_OBJECTION_RESULT)
+  );
+  const continued = undecided
+    ? "この回では決めず、続けて話し合うことになりました（継続審査）。"
+    : "この回では決めず、続けて話し合うことになり、あとの回で結果が出ました（継続審査）。";
+  return (parts.some(isContinued) ? continued : "") + rest.join("／") || null;
 }
 
 /**

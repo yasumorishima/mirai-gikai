@@ -116,7 +116,7 @@ export function BillStatusProgress({
   const currentStep = getCurrentStep(status);
   const skipped = getSkippedStages(status, resultLabel, billName, noCommittee);
   const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
-  const note = progressNote(statusNote, resultLabel);
+  const note = progressNote(statusNote, resultLabel, isUndecided(status));
 
   const getStepState = (stepNumber: number): "active" | "inactive" => {
     if (isPreparing) return "inactive";
