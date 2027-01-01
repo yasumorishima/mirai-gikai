@@ -1,3 +1,4 @@
+import { compareJa } from "@/lib/utils/compare-ja";
 import { COUNCIL_WORD_GROUPS, type CouncilWord } from "../data/council-words";
 
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase().trim();
@@ -60,7 +61,7 @@ export function wordsByKana(
 ): { row: string; words: CouncilWord[] }[] {
   const sorted = words
     .map((word) => ({ word, key: sortKey(word) }))
-    .sort((a, b) => a.key.localeCompare(b.key, "ja"));
+    .sort((a, b) => compareJa(a.key, b.key));
   return ROWS.map(([row, letters]) => ({
     row,
     words: sorted

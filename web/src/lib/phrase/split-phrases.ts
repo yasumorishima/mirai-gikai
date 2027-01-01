@@ -1,6 +1,10 @@
-import { loadDefaultJapaneseParser } from "budoux";
+// "budoux" の入口から読むと、使わない HTML の解析器とほかの言語の表（合わせて 400KB）まで
+// 全部のページのサーバーに載り、起動のたびに計算がかかる。要る 2 つのファイルだけを読む。
+// budoux の版を上げるときは、loadDefaultJapaneseParser の使う表が同じかを見る
+import { model as jaModel } from "../../../node_modules/budoux/module/data/models/ja.js";
+import { Parser } from "../../../node_modules/budoux/module/parser.js";
 
-const parser = loadDefaultJapaneseParser();
+const parser = new Parser(jaModel);
 
 /** 行の頭に来ると読みにくい記号（前の文節に付ける） */
 const NOT_AT_LINE_START = /^[：:、。，．！？・ー）)」』】〕》〉]+/;

@@ -1,3 +1,5 @@
+import { compareJa } from "@/lib/utils/compare-ja";
+
 type TagRow = {
   id: string;
   label: string;
@@ -22,7 +24,7 @@ export function sortTagsByPriority(
     .sort((a, b) => {
       const pa = a.featured_priority ?? Number.POSITIVE_INFINITY;
       const pb = b.featured_priority ?? Number.POSITIVE_INFINITY;
-      return pa !== pb ? pa - pb : a.label.localeCompare(b.label, "ja");
+      return pa !== pb ? pa - pb : compareJa(a.label, b.label);
     })
     .map(({ id, label }) => ({ id, label }));
 }

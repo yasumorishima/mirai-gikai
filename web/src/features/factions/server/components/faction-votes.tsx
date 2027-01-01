@@ -43,6 +43,7 @@ import {
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { crawlRel } from "@/lib/seo/crawl-rules";
+import { compareJaNumeric } from "@/lib/utils/compare-ja";
 import { FactionCells } from "../../client/components/faction-cells";
 import { buildFactionCells } from "../../shared/utils/faction-cells";
 import { lastMainVote } from "../../shared/utils/split-votes";
@@ -80,11 +81,7 @@ export async function FactionVotes({
     getDifficultyLevel(),
   ]);
   const split = [...headlines.values()]
-    .sort((a, b) =>
-      (a.bill_number ?? "").localeCompare(b.bill_number ?? "", "ja", {
-        numeric: true,
-      })
-    )
+    .sort((a, b) => compareJaNumeric(a.bill_number ?? "", b.bill_number ?? ""))
     .flatMap((bill): SplitBill[] => {
       const vote = lastMainVote(getBillVotes(bill.id));
       return vote ? [{ bill, vote }] : [];

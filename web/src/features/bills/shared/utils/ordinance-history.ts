@@ -1,3 +1,4 @@
+import { compareJaNumeric } from "@/lib/utils/compare-ja";
 import type { BillStatusEnum } from "../types";
 import { NO_ORDINANCE_SOURCE, type OrdinanceSource } from "./ordinance-source";
 
@@ -152,9 +153,7 @@ export function buildOrdinanceHistory(
       (a, b) =>
         startOf(b).localeCompare(startOf(a)) ||
         Number(isReport(a)) - Number(isReport(b)) ||
-        (a.bill_number ?? "").localeCompare(b.bill_number ?? "", "ja", {
-          numeric: true,
-        })
+        compareJaNumeric(a.bill_number ?? "", b.bill_number ?? "")
     )
     .map((b) => ({
       ...b,
