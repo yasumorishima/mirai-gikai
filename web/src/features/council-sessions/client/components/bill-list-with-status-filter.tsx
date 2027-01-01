@@ -50,7 +50,7 @@ type Props = {
 
 /** 絞り込みのボタン。色は press-style.ts の決まり */
 function filterButtonClass(active: boolean) {
-  return `h-auto min-h-11 rounded-full px-4 py-1.5 text-sm font-bold whitespace-normal ${
+  return `h-auto min-h-11 max-w-full big-text:[overflow-wrap:anywhere] rounded-full px-4 py-1.5 text-sm font-bold whitespace-normal ${
     active ? PRESS_SELECTED_CLASS : PRESS_CLASS
   }`;
 }

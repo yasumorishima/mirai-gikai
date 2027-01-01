@@ -46,7 +46,10 @@ export function UpcomingCalendar({ years }: { years: CalendarYear[] }) {
             <h3 className="text-base font-bold">
               {year.label}　{year.total}件
             </h3>
-            <div role="list" className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+            <div
+              role="list"
+              className="grid grid-cols-4 gap-2 sm:grid-cols-6 big-text:grid-cols-3"
+            >
               {year.months.map((month) => (
                 <MonthCell key={month.key} month={month} />
               ))}

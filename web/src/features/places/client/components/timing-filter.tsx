@@ -28,11 +28,13 @@ export function TimingFilter({
               variant="outline"
               aria-pressed={only === timing}
               onClick={() => onPick(timing)}
-              className={`h-auto min-h-11 justify-start whitespace-normal px-3 py-1.5 text-left ${only === timing ? PRESS_SELECTED_CLASS : ""}`}
+              className={`h-auto min-h-11 justify-start whitespace-normal px-3 py-1.5 text-left big-text:flex-wrap big-text:rounded-2xl ${only === timing ? PRESS_SELECTED_CLASS : ""}`}
             >
               <TimingMark timing={timing} />
-              <span className="min-w-0 flex-1">{label}</span>
-              <span className="shrink-0">{`${countOf(timing)}か所`}</span>
+              <span className="min-w-0 flex-1 big-text:basis-[5rem]">
+                {label}
+              </span>
+              <span className="ml-auto shrink-0">{`${countOf(timing)}か所`}</span>
             </Button>
           )
         )}

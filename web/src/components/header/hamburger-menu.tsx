@@ -54,7 +54,7 @@ export function HamburgerMenu({ sessions }: HamburgerMenuProps) {
       </PopoverTrigger>
       <PopoverContent
         // 字を大きくしていても画面からはみ出さず、中を送って最後まで選べるように
-        className="w-60 max-w-[calc(100vw-1rem)] max-h-(--radix-popover-content-available-height) overflow-y-auto"
+        className="w-60 big-text:w-[15rem] max-w-[calc(100vw-1rem)] max-h-(--radix-popover-content-available-height) overflow-y-auto"
         align="end"
         aria-label="メニュー"
         // 既定では行き先のリンクを飛ばして、下の折りたたみに入ってしまう

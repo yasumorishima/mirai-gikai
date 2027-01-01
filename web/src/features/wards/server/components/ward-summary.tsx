@@ -135,7 +135,7 @@ function WardPicker({ ward }: { ward?: string }) {
       </h2>
       <div
         role="list"
-        className="grid grid-cols-3 gap-2 md:grid-cols-6 big-text:grid-cols-2 large-font:max-[359px]:grid-cols-2"
+        className="grid grid-cols-3 gap-2 md:grid-cols-6 big-text:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] large-font:max-[359px]:grid-cols-2"
       >
         {getWards().map((w) => (
           <div role="listitem" key={w} className="flex">
@@ -365,7 +365,11 @@ function WardYearsChart({
         className="relative flex items-stretch gap-1 overflow-x-auto"
       >
         {years.map((y) => (
-          <div role="listitem" key={y.year} className="flex min-w-7 flex-1">
+          <div
+            role="listitem"
+            key={y.year}
+            className="flex min-w-7 flex-1 big-text:min-w-[1.75rem]"
+          >
             {y.count > 0 ? (
               <Link
                 href={routes.searchFiltered({ ward, year: y.year }) as Route}

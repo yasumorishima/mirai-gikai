@@ -221,9 +221,9 @@ export function CityMapView({
       <p className="text-base">
         色の付いた印が、立体で見られる{places.length}か所です。
       </p>
-      <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold">
+      <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold big-text:flex-col">
         <Pointer className="size-6 shrink-0 text-primary-accent" aria-hidden />
-        <span>
+        <span className="min-w-0 big-text:[overflow-wrap:anywhere]">
           <span className="inline-block">地図の、見たい区を</span>
           <span className="inline-block">押してください</span>
         </span>
@@ -296,7 +296,7 @@ export function CityMapView({
           id="city-map-select"
           value={ward ?? ""}
           onChange={(e) => select(e.target.value)}
-          className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
+          className="h-12 big-text:h-[3rem] min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
         >
           <option value="" disabled>
             区をえらぶ

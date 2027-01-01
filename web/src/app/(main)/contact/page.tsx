@@ -82,6 +82,8 @@ export default async function ContactPage({ searchParams }: Props) {
           >
             プライバシーポリシー
           </Link>
+          {/* 字を大きくしたとき、リンクのあとで折り返せるように */}
+          <wbr />
           に書いています。
         </LegalParagraph>
         {bill && (
