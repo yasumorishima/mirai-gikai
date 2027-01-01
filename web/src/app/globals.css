@@ -819,8 +819,9 @@ html[data-difficulty-changed] [data-difficulty-content] {
   padding-right: 2.5rem;
   white-space: nowrap;
 }
-/* 止めたとき（data-paused）と動きを減らす設定の人には、流れる帯の代わりに見出しと詳しい並びを出す */
+/* 止めたとき（data-paused）は、流れる帯の代わりに見出しと詳しい並びを出す */
 .weather-band-title,
+.weather-band-still,
 .weather-band-detail {
   display: none;
 }
@@ -835,8 +836,7 @@ html[data-difficulty-changed] [data-difficulty-content] {
   .weather-marquee-track {
     animation: none;
   }
-  .weather-band .weather-band-title,
-  .weather-band .weather-band-detail {
+  .weather-band:not([data-paused]) .weather-band-still {
     display: block;
   }
   .weather-band .weather-band-running {
