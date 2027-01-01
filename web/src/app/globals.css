@@ -40,6 +40,11 @@ body {
   @variant big-text {
     --spacing: 4px;
   }
+  /* スマホのブラウザで画面ごと 1.5 倍より大きく拡大したとき。ページから見た幅が縮み、
+     4px のままでは余白も拡大されて見えるので、さらに詰める（見た目では 4〜5px になる） */
+  @media screen and (width < 240px) {
+    --spacing: 2.5px;
+  }
 }
 
 /* 文節の切れ目（<wbr>）でだけ折り返す。1 つの文節が行より長いときだけ、その中で折り返す */
@@ -1025,7 +1030,9 @@ details[open] > summary .fold-mark-arrow {
   .switch-chips label > :first-child {
     font-size: 0.8125rem;
   }
-  .switch-chips label > :last-child {
+  /* :last-child にしない。サーバーの HTML では、動き始めるまでスイッチの後ろに入力欄がもう 1 つ付くので、
+     スイッチの絵が隠れず、そのぶん広くなって折り返し、動き始めたときに本文が 1 段ぶん動く */
+  .switch-chips label > :not(:first-child) {
     position: absolute;
     width: 1px;
     height: 1px;

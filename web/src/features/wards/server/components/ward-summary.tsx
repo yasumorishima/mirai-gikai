@@ -135,7 +135,7 @@ function WardPicker({ ward }: { ward?: string }) {
       </h2>
       <div
         role="list"
-        className="grid grid-cols-3 gap-2 md:grid-cols-6 big-text:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] large-font:max-[359px]:grid-cols-2"
+        className="grid grid-cols-3 gap-2 md:grid-cols-6 big-text:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] large-font:max-[359px]:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))]"
       >
         {getWards().map((w) => (
           <div role="listitem" key={w} className="flex">

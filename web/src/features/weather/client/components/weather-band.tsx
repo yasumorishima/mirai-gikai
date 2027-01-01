@@ -39,11 +39,13 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
       className="weather-band print:hidden"
       data-paused={paused ? "" : undefined}
     >
-      <div className="relative flex min-h-12 items-center gap-2 wide:rounded-xl bg-mirai-ticker mirai-on-dark pr-2 pl-4 text-base sm:pl-6 md:text-lg">
-        <h2 className="weather-band-title min-w-0 flex-1 py-1.5 font-bold">
+      {/* 字を大きくしている狭い画面では、横に並べると流れる字が 1〜3 文字しか見えないので、ボタンを下の行に置く。
+          min-h は、あとから出るボタンの分を空けておくため */}
+      <div className="relative flex min-h-12 items-center gap-2 big-text:max-md:flex-col big-text:max-md:items-stretch big-text:max-md:gap-1 big-text:max-md:pb-2 motion-safe:big-text:max-md:min-h-[3.85rem] wide:rounded-xl bg-mirai-ticker mirai-on-dark pr-2 pl-4 text-base sm:pl-6 md:text-lg">
+        <h2 className="weather-band-title min-w-0 flex-1 big-text:max-md:flex-none py-1.5 font-bold">
           横浜駅のあたりの天気
         </h2>
-        <div className="weather-band-running min-w-0 flex-1">
+        <div className="weather-band-running min-w-0 flex-1 big-text:max-md:flex-none">
           <p className="sr-only">{sentence}</p>
           <div className="overflow-hidden" aria-hidden>
             {/* 同じ中身を 2 つ並べて、半分ずらしたら最初に戻る（切れ目なく回る） */}
@@ -62,7 +64,7 @@ export function WeatherBand({ sentence, ticker, detail }: WeatherBandProps) {
             aria-controls={detailId}
             // 動きを減らす設定の人には、はじめから止めた並びを出すのでボタンは要らない
             // after: で押せる範囲を帯の全体に広げる（流れている字を押しても効くように）
-            className="shrink-0 big-text:h-auto big-text:shrink big-text:whitespace-normal border-mirai-on-ticker after:absolute after:inset-0 after:content-[''] motion-reduce:hidden"
+            className="shrink-0 big-text:h-auto big-text:shrink big-text:max-md:self-end big-text:whitespace-normal border-mirai-on-ticker after:absolute after:inset-0 after:content-[''] motion-reduce:hidden"
           >
             {paused ? (
               <Play className="size-4" aria-hidden />
