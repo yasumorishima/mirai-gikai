@@ -1,4 +1,5 @@
 import type { BillStatusEnum } from "../types";
+import { getBillKind } from "./bill-kind";
 import {
   CONSENT_LABEL,
   DROPPED_LABEL,
@@ -182,6 +183,27 @@ export function plenarySessionsForBill<T extends { slug: string }>(
 ): T[] {
   if (status === "in_committee") return [...sessions];
   return sessions.filter((s) => s.slug === sessionSlug);
+}
+
+/**
+ * まだ決まっていないときの最後の段の文字。請願は採択か不採択。
+ * 決算（認定）・人事（同意）・報告（了承・承認）・諮問（答申）は可決・否決と言わないので「結果」
+ */
+export function pendingResultLabel(
+  billName: string,
+  billNumber: string | null | undefined
+): string {
+  const number = billNumber ?? "";
+  const kind = getBillKind({ name: billName, bill_number: number });
+  if (kind === "petition") return "採択\n/不採択";
+  if (
+    kind === "settlement" ||
+    kind === "personnel" ||
+    /報第|諮問/.test(number)
+  ) {
+    return "結果";
+  }
+  return "可決\n/否決";
 }
 
 /**
