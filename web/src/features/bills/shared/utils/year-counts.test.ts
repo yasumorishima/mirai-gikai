@@ -41,13 +41,13 @@ describe("partialYearNote", () => {
   it("1 年分より少ない年が並ぶときだけ断る", () => {
     const years = [2019, 2026].map((year) => ({ year, count: 1 }));
     expect(partialYearNote(years, 2026)).toBe(
-      "令和元年は5月の定例会からの数です。令和8年は、これまでに出された分です。"
+      "令和元年は5月の定例会からの数です。令和8年は、これまでに出された議案のうち、要約を載せた分です。"
     );
     expect(partialYearNote(years, 2027)).toBe(
       "令和元年は5月の定例会からの数です。"
     );
     expect(partialYearNote(years.slice(1), 2026)).toBe(
-      "令和8年は、これまでに出された分です。"
+      "令和8年は、これまでに出された議案のうち、要約を載せた分です。"
     );
     expect(partialYearNote(years.slice(1), 2027)).toBe("");
   });
