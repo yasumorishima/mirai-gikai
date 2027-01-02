@@ -25,6 +25,7 @@ import { EarlyPressReplay } from "@/lib/early-press/early-press-replay";
 import { ScriptFailedNotice } from "@/lib/early-press/script-failed-notice";
 import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
+import { OfflineGuard } from "@/lib/offline/offline-guard";
 import { SAVED_RUBY_INIT_SCRIPT } from "@/lib/rubyful/storage";
 import { FEED_ALTERNATES, OG_IMAGE } from "@/lib/seo/page-metadata";
 
@@ -122,6 +123,7 @@ export default function RootLayout({
         {children}
         <EarlyPressReplay />
         <ScriptFailedNotice />
+        <OfflineGuard />
       </body>
     </html>
   );

@@ -23,6 +23,9 @@ export function getDifficultyNoticeLines(
   ];
 }
 
+/** 画面の下の知らせを 1 枚だけにするため、ほかの知らせが出たことを伝える */
+export const NOTICE_EVENT = "difficulty-notice-shown";
+
 /** 電波が切れたなどで、切り替えが届かなかったとき */
 export const DIFFICULTY_FAILED_LINES: readonly string[] = [
   "切り替えられませんでした。",

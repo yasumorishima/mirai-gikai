@@ -22,6 +22,7 @@ import type { DifficultyLevelEnum } from "../../shared/types";
 import {
   DIFFICULTY_FAILED_LINES,
   getDifficultyNoticeLines,
+  NOTICE_EVENT,
 } from "../../shared/utils/difficulty-notice";
 import { EARLY_LEVEL_ATTR } from "../../shared/utils/early-level";
 import { DIFFICULTY_SAVED_EVENT } from "../hooks/use-difficulty-level";
@@ -45,9 +46,6 @@ const CHANGED_ATTR = "data-difficulty-changed";
 // difficulty-changed と同じ）。× を押すか、スクロールして本文を読み始めたら
 // 知らせだけ先に閉じる（本文に重なったまま残らないように。光るのは続ける）
 const HIGHLIGHT_MS = 8000;
-// 同じ画面にスイッチが複数ある（ヘッダー・議案の説明カードなど）。
-// どれかで切り替えたら、ほかのスイッチの知らせは閉じて 1 枚だけにする
-const NOTICE_EVENT = "difficulty-notice-shown";
 
 export function DifficultySelector({
   currentLevel,
@@ -112,6 +110,7 @@ export function DifficultySelector({
     dismissNotice();
   }, [pathname, dismissNotice]);
 
+  // 同じ画面にスイッチが複数ある（ヘッダー・議案の説明カードなど）。
   // ほかのスイッチで切り替えたら、こちらの知らせは閉じる（光はそちらに任せる）
   useEffect(() => {
     const onOtherNotice = (event: Event) => {
