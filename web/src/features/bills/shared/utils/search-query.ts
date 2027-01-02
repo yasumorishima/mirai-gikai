@@ -1,3 +1,5 @@
+import { compareJaNumeric } from "@/lib/utils/compare-ja";
+
 /** 1 回の検索で受け付ける長さと語の数。長い貼り付けで問い合わせが増えないように切る。 */
 export const SEARCH_QUERY_MAX_LENGTH = 50;
 export const SEARCH_TERMS_MAX = 3;
@@ -157,7 +159,7 @@ export function rankSearchCandidates(
   return [...candidates].sort((a, b) => {
     const byDate = startOf(b).localeCompare(startOf(a));
     if (byDate !== 0) return byDate;
-    const byName = a.name.localeCompare(b.name, "ja", { numeric: true });
+    const byName = compareJaNumeric(a.name, b.name);
     if (byName !== 0) return byName;
     return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
   });

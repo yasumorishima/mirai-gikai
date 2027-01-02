@@ -614,7 +614,7 @@ export function WardMap3d({ chips, years }: WardMap3dProps) {
               id="ward-map-select"
               value={selected}
               onChange={(e) => select(e.target.value)}
-              className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
+              className="h-12 big-text:h-[3rem] min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
             >
               {SHAPES.map(({ ward }) => (
                 <option key={ward} value={ward}>

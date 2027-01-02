@@ -64,7 +64,7 @@ export function BillNeighbors({
       </h2>
       <p key={`${position}/${total}`} className="mb-3 text-sm text-mirai-text">
         <Phrased
-          text={`この${noun}は、${name}の${total}件のうち、${position}番目です。`}
+          text={`この${noun}は、${name}で載せている${total}件のうち、${position}番目です。`}
         />
       </p>
       <div className="joined-folds rounded-2xl border border-mirai-panel bg-white">

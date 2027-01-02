@@ -6,6 +6,7 @@ import {
   LegalParagraph,
 } from "@/components/layouts/legal-page-layout";
 import Link from "@/components/link";
+import { NoScriptNote } from "@/components/no-script-note";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { getBillByIdInPlainWords } from "@/features/bills/server/loaders/get-bill-by-id";
@@ -82,6 +83,8 @@ export default async function ContactPage({ searchParams }: Props) {
           >
             プライバシーポリシー
           </Link>
+          {/* 字を大きくしたとき、リンクのあとで折り返せるように */}
+          <wbr />
           に書いています。
         </LegalParagraph>
         {bill && (
@@ -107,6 +110,10 @@ export default async function ContactPage({ searchParams }: Props) {
             </Link>
           </div>
         )}
+        <NoScriptNote>
+          このブラウザでは JavaScript
+          が止まっているため、ここから送れません。ブラウザの設定で動くようにしてから、もう一度開いてください。
+        </NoScriptNote>
         <ContactForm
           // 別の議案から来たら、入れておく件名も作り直す
           key={bill?.id ?? "none"}

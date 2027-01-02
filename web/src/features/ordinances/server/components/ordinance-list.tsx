@@ -196,7 +196,7 @@ export async function OrdinanceList({
           ) : (
             <p className="text-sm">
               <Phrased
-                text={`小さな棒は、その年に出された議案の数です（下の数字は西暦の終わり2けた。${years[0]}年から${years[years.length - 1]}年まで）。どの条例も、いちばん新しい${act ? `「${act.label}」` : ""}議案の年に入れています。`}
+                text={`小さな棒は、載せている議案の年ごとの数です（下の数字は西暦の終わり2けた。${years[0]}年から${years[years.length - 1]}年まで）。どの条例も、いちばん新しい${act ? `「${act.label}」` : ""}議案の年に入れています。`}
               />
             </p>
           )}

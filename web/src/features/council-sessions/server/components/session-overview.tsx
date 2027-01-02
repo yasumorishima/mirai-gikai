@@ -6,6 +6,8 @@ import { PageBody } from "@/components/layouts/page-body";
 import Link from "@/components/link";
 import { PRESS_CLASS } from "@/components/press-style";
 import { PageShare } from "@/features/bills/server/components/share/page-share";
+import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
+import { waitingSessionNote } from "@/features/bills/shared/utils/summary-progress";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
 import { withWesternYear } from "../../shared/utils/group-sessions-by-year";
@@ -18,14 +20,23 @@ import { getSessionOverview } from "../loaders/get-session-overview";
 
 /** 「これまでの定例会」のページの中身 */
 export async function SessionOverview() {
-  return <SessionOverviewView years={await getSessionOverview()} />;
+  const [years, progress] = await Promise.all([
+    getSessionOverview(),
+    getSummaryProgress(),
+  ]);
+  return (
+    <SessionOverviewView years={years} note={waitingSessionNote(progress)} />
+  );
 }
 
 /** 各回の議案の数を棒で見せ、押すとその回の一覧へ行く。新しい年だけ開き、過去の年は畳む */
 export function SessionOverviewView({
   years,
+  note,
 }: {
   years: SessionOverviewYear[];
+  /** 要約がまだの議案がある回の断り書き（無ければ空） */
+  note: string;
 }) {
   const max = Math.max(
     1,
@@ -45,7 +56,7 @@ export function SessionOverviewView({
           <h1 className="text-2xl font-bold">これまでの定例会</h1>
           <p className="leading-relaxed">
             <Phrased
-              text={`${times}回分の議案${total.toLocaleString()}件を載せています。棒の長さは議案の数です。押すと、その回の議案を見られます。`}
+              text={`${times}回分の議案${total.toLocaleString()}件を載せています。棒の長さは議案の数です。押すと、その回の議案を見られます。${note}`}
             />
           </p>
         </div>

@@ -18,8 +18,6 @@ import { keepReadingPosition } from "./keep-reading-position";
 const RUBY_WAIT_LIMIT_MS = 45000;
 /** 付け終わった（付けられなかった）知らせを出しておく時間 */
 const NOTICE_MS = 3000;
-/** オンに切り替えて読み直したことを、読み直したあとのページに伝える印 */
-const JUST_ENABLED_KEY = "rubyful-just-enabled";
 
 export type RubyNotice = "done" | "failed" | null;
 
@@ -33,7 +31,7 @@ function hasAutoRuby(): boolean {
  */
 export function useRubyToggle() {
   const [rubyEnabled, setRubyEnabled] = useState(false);
-  // 保存された設定を読むまではスイッチを見せない（開いた直後に左→右と動かさない）
+  // 保存された設定を読んだか（読むまでは、スイッチの見た目を CSS が合わせる）
   const [ready, setReady] = useState(false);
   // ふりがなを付けている途中か（押してから付くまで、動いていると分かるように）
   const [applying, setApplying] = useState(false);
@@ -46,16 +44,8 @@ export function useRubyToggle() {
     // LocalStorageから初期状態を取得
     const enabled = rubyfulClient.getIsEnabledFromStorage();
     setRubyEnabled(enabled);
-    // オンで開いた（オンに切り替えて読み直した）ときも、付くまでは知らせる
+    // オンで開いたときも、付くまでは知らせる
     if (enabled && !hasAutoRuby()) setApplying(true);
-    try {
-      if (sessionStorage.getItem(JUST_ENABLED_KEY)) {
-        sessionStorage.removeItem(JUST_ENABLED_KEY);
-        announceRef.current = enabled;
-      }
-    } catch {
-      // 保存を全部止めているブラウザ。知らせが出ないだけなので、そのまま続ける
-    }
     setReady(true);
     // ヘッダーの 2 か所（幅で出し分け）を揃える
     const sync = (e: Event) => {
@@ -83,7 +73,8 @@ export function useRubyToggle() {
       finish("done");
       return;
     }
-    if (hasRubyfulLoadFailed()) {
+    // 電波が無いと分かっているときは、長く待たずに知らせる
+    if (hasRubyfulLoadFailed() || !navigator.onLine) {
       finish("failed");
       return;
     }
@@ -128,17 +119,10 @@ export function useRubyToggle() {
     setApplying(true);
     rubyfulClient.show();
     announceRubyChange(true);
-    // スクリプトが読み込み済みなら、その場でふりがなを付ける。まだ届いていない
-    // だけなら、届いたときに付く（RubyfulInitializer の onLoad）
-    if (initRubyful() || !hasRubyfulLoadFailed()) return;
-    // スクリプトを読み込めなかったときだけ、読み直して取り直す
-    try {
-      sessionStorage.setItem(JUST_ENABLED_KEY, "1");
-    } catch {
-      // 保存できなければ、読み直してもオンにならない
-      return;
-    }
-    window.location.reload();
+    // スクリプトが読み込み済みなら、その場でふりがなを付ける。まだ届いていないか、
+    // 前に読み込めなかったときは、届いたときに付く（RubyfulInitializer）。ページは読み直さない
+    // （電波が無いと、読んでいたページが消える）
+    initRubyful();
   };
 
   return {

@@ -28,6 +28,8 @@ export type SummaryProgress = {
   completeSinceName: string | null;
   /** その次に古い、まだ全部はそろっていない定例会（作成中）。全部そろっていれば null */
   inProgress: SessionProgress | null;
+  /** 要約がまだの議案がある定例会のすべて（新しい順） */
+  waiting: SessionProgress[];
 };
 
 export function computeSummaryProgress(
@@ -77,6 +79,13 @@ export function computeSummaryProgress(
     newestSessionName: ordered[0]?.name ?? null,
     completeSinceName,
     inProgress,
+    waiting: ordered
+      .map((s) => ({
+        name: s.name,
+        done: counts.get(s.id)?.done ?? 0,
+        total: counts.get(s.id)?.total ?? 0,
+      }))
+      .filter((s) => s.done < s.total),
   };
 }
 
@@ -90,4 +99,33 @@ export function summaryProgressLine(
     return `${total}件の議案すべてに要約があります。`;
   }
   return `${total}件の議案のうち、${progress.summarized.toLocaleString("ja-JP")}件に要約があります。`;
+}
+
+/**
+ * ある定例会の議案の数。会期の途中で要約がまだの議案があるときは、
+ * 載せた数だけを「全◯件」と書かず、出された数も書く。
+ * 読めないときは、全部かどうか分からないので「全」を付けない
+ */
+export function sessionCountText(
+  sessionName: string,
+  shown: number,
+  progress: Pick<SummaryProgress, "waiting"> | null
+): string {
+  if (!progress) return `${shown}件を載せています`;
+  const waiting = progress.waiting.find((s) => s.name === sessionName);
+  if (!waiting) return `全${shown}件`;
+  return `${waiting.total}件のうち、要約ができた${waiting.done}件`;
+}
+
+/** 定例会の一覧に添える文（要約がまだの議案がある回だけ） */
+export function waitingSessionNote(
+  progress: Pick<SummaryProgress, "waiting"> | null
+): string {
+  return (progress?.waiting ?? [])
+    .map(({ name, done, total }) =>
+      done === 0
+        ? `${name}は、要約がまだなので載せていません。`
+        : `${name}は、要約がまだの${total - done}件を数えていません。`
+    )
+    .join("");
 }

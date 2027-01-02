@@ -16,6 +16,8 @@ interface CurrentSessionBillsSectionProps {
   sessionName: string;
   sessionSlug: string | null;
   bills: BillWithContent[];
+  /** 議案の数の言葉（「全103件」など） */
+  countText: string;
   /** 注目の議案（注目セクションに出るので、ここでは出さない） */
   featuredBillIds: Set<string>;
 }
@@ -28,6 +30,7 @@ export function CurrentSessionBillsSection({
   sessionName,
   sessionSlug,
   bills: allBills,
+  countText,
   featuredBillIds,
 }: CurrentSessionBillsSectionProps) {
   const bills = excludeFeaturedBills(allBills, featuredBillIds);
@@ -44,9 +47,7 @@ export function CurrentSessionBillsSection({
           いちばん新しい議案
         </h2>
         <p className="text-sm text-mirai-text-secondary">
-          <Phrased
-            text={`${withWesternYear(sessionName)}　全${bills.length}件`}
-          />
+          <Phrased text={`${withWesternYear(sessionName)}　${countText}`} />
         </p>
       </div>
 

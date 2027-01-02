@@ -1,4 +1,5 @@
 import { kindOfBill } from "@/features/bills/shared/utils/search-kinds";
+import { compareJaNumeric } from "@/lib/utils/compare-ja";
 
 /** 採決がまだの議案に添える言葉 */
 export const NOT_DECIDED = "まだ決まっていない";
@@ -55,9 +56,7 @@ export function groupYearBills(
   const sorted = [...bills].sort(
     (a, b) =>
       orderOf(a) - orderOf(b) ||
-      (a.bill_number ?? "").localeCompare(b.bill_number ?? "", "ja", {
-        numeric: true,
-      })
+      compareJaNumeric(a.bill_number ?? "", b.bill_number ?? "")
   );
   for (const bill of sorted) {
     const key = yearGroupOf(bill);

@@ -9,7 +9,7 @@ import Link from "@/components/link";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { siteConfig } from "@/config/site.config";
 import { isInterviewPage } from "@/lib/page-layout-utils";
-import { routes } from "@/lib/routes";
+import { routes, SITE_LINKS_ANCHOR } from "@/lib/routes";
 import {
   type FooterLink,
   linkGroups,
@@ -67,6 +67,7 @@ function FooterLogoSection() {
 function FooterPrimaryLinks() {
   return (
     <nav
+      id={SITE_LINKS_ANCHOR}
       aria-label="主要リンク"
       className="mb-3 flex w-full flex-col gap-3 print:hidden"
     >

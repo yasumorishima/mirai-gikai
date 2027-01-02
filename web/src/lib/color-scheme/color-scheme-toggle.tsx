@@ -56,17 +56,15 @@ export function ColorSchemeToggle() {
     <div className="flex items-center gap-2">
       <SwitchLabel htmlFor={id}>
         <span className="whitespace-nowrap text-sm font-bold">暗く</span>
-        {/* 読むまでは同じ大きさの空きだけ置く（開いた直後にスイッチが動いて見えない） */}
-        {ready ? (
-          <Switch
-            id={id}
-            checked={scheme === "dark"}
-            onCheckedChange={onChange}
-            aria-label="画面を暗くする"
-          />
-        ) : (
-          <span className="inline-block h-[1.5rem] w-10 shrink-0" aria-hidden />
-        )}
+        <Switch
+          id={id}
+          checked={scheme === "dark"}
+          onCheckedChange={onChange}
+          aria-label="画面を暗くする"
+          // 覚えている明るさを読むまでの印。globals.css が、初めから「入」の見た目にする
+          data-saved-switch={ready ? undefined : "dark"}
+          suppressHydrationWarning
+        />
       </SwitchLabel>
     </div>
   );

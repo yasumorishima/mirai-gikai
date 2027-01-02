@@ -330,6 +330,7 @@ export async function BillDetailLayout({
               statusNote={bill.status_note}
               resultLabel={getResultLabel(bill)}
               billName={bill.name}
+              billNumber={bill.bill_number}
               noCommittee={decidedWithoutCommittee(votes)}
               nextPlenary={nextPlenary}
               noun={noun}

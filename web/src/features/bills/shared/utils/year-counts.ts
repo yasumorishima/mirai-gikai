@@ -53,7 +53,8 @@ export function partialYearNote(
   const has = (year: number) => years.some((y) => y.year === year);
   return [
     has(FIRST_YEAR) && `${eraYear(FIRST_YEAR)}は5月の定例会からの数です。`,
-    has(thisYear) && `${eraYear(thisYear)}は、これまでに出された分です。`,
+    has(thisYear) &&
+      `${eraYear(thisYear)}は、これまでに出された議案のうち、要約を載せた分です。`,
   ]
     .filter(Boolean)
     .join("");

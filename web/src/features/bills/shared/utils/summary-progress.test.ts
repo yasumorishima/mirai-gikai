@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   computeSummaryProgress,
+  sessionCountText,
   summaryProgressLine,
+  waitingSessionNote,
 } from "./summary-progress";
 
 const sessions = [
@@ -36,6 +38,10 @@ describe("computeSummaryProgress", () => {
       newestSessionName: "令和8年第4回定例会",
       completeSinceName: "令和8年第4回定例会",
       inProgress: { name: "令和8年第3回定例会", done: 1, total: 65 },
+      waiting: [
+        { name: "令和8年第3回定例会", done: 1, total: 65 },
+        { name: "令和8年第2回定例会", done: 0, total: 50 },
+      ],
     });
   });
 
@@ -86,5 +92,49 @@ describe("summaryProgressLine", () => {
   it("読めないとき・議案が無いときは何も書かない", () => {
     expect(summaryProgressLine(null)).toBe("");
     expect(summaryProgressLine({ total: 0, summarized: 0 })).toBe("");
+  });
+});
+
+describe("要約がまだの議案がある定例会の数", () => {
+  const progress = {
+    waiting: [
+      { name: "令和9年第1回臨時会", done: 0, total: 4 },
+      { name: "令和9年第1回定例会", done: 30, total: 103 },
+    ],
+  };
+
+  it("要約がまだの議案がある回を、新しい順にすべて返す", () => {
+    const p = computeSummaryProgress(sessions, [
+      ...bills("s3", 0, 2),
+      ...bills("s1", 3, 1),
+    ]);
+    expect(p.waiting.map((s) => [s.done, s.total])).toEqual([
+      [0, 2],
+      [3, 4],
+    ]);
+  });
+
+  it("その回なら、いちばん新しい回でなくても、出された数を書く", () => {
+    expect(sessionCountText("令和9年第1回定例会", 30, progress)).toBe(
+      "103件のうち、要約ができた30件"
+    );
+  });
+
+  it("そろっている回は「全◯件」", () => {
+    expect(sessionCountText("令和8年第4回定例会", 70, progress)).toBe("全70件");
+  });
+
+  it("読めないときは「全」と書かない", () => {
+    expect(sessionCountText("令和9年第1回定例会", 30, null)).toBe(
+      "30件を載せています"
+    );
+  });
+
+  it("一覧の文は、まだの回のぶんだけ", () => {
+    expect(waitingSessionNote(progress)).toBe(
+      "令和9年第1回臨時会は、要約がまだなので載せていません。令和9年第1回定例会は、要約がまだの73件を数えていません。"
+    );
+    expect(waitingSessionNote({ waiting: [] })).toBe("");
+    expect(waitingSessionNote(null)).toBe("");
   });
 });

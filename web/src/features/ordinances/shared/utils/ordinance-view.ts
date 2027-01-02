@@ -7,6 +7,7 @@ import {
   NO_ORDINANCE_SOURCE,
   type OrdinanceSource,
 } from "@/features/bills/shared/utils/ordinance-source";
+import { compareJa, compareJaNumeric } from "@/lib/utils/compare-ja";
 
 export type OrdinanceBill = {
   id: string;
@@ -72,16 +73,14 @@ export function buildOrdinances(
       bills: own.sort(
         (a, b) =>
           b.startDate.localeCompare(a.startDate) ||
-          (a.bill_number ?? "").localeCompare(b.bill_number ?? "", "ja", {
-            numeric: true,
-          })
+          compareJaNumeric(a.bill_number ?? "", b.bill_number ?? "")
       ),
       tags: tagsOf(own),
     }))
     .sort(
       (a, b) =>
         b.bills[0].startDate.localeCompare(a.bills[0].startDate) ||
-        a.name.localeCompare(b.name, "ja")
+        compareJa(a.name, b.name)
     );
 }
 

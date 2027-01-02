@@ -50,7 +50,7 @@ type Props = {
 
 /** 絞り込みのボタン。色は press-style.ts の決まり */
 function filterButtonClass(active: boolean) {
-  return `h-auto min-h-11 rounded-full px-4 py-1.5 text-sm font-bold whitespace-normal ${
+  return `h-auto min-h-11 max-w-full big-text:[overflow-wrap:anywhere] rounded-full px-4 py-1.5 text-sm font-bold whitespace-normal ${
     active ? PRESS_SELECTED_CLASS : PRESS_CLASS
   }`;
 }
@@ -250,7 +250,7 @@ export function BillListWithStatusFilter({
         議案の一覧
       </h2>
       {/* 絞り込みのボタン。結果のボタンの続きに、テーマを開くボタンを並べる */}
-      <div className="flex flex-wrap items-start gap-2 print:hidden">
+      <div className="flex flex-wrap items-start gap-2 print:hidden noscript:hidden">
         {(statusFilters.length > 0 || activePick) && (
           <div
             role="group"
@@ -415,8 +415,12 @@ export function BillListWithStatusFilter({
               {filteredBills.map((bill, i) => (
                 <div
                   role="listitem"
-                  // 印刷では全部出す
-                  className={i < firstCount ? undefined : "hidden print:block"}
+                  // 印刷と、「残りも見る」を押せない（スクリプトが動かない）ときは全部出す
+                  className={
+                    i < firstCount
+                      ? undefined
+                      : "hidden print:block noscript:block"
+                  }
                   // 会派の賛否の一行もカードの中の文なので、外側のこの key に足す
                   key={`${billCardKey(bill)}\n${activePick?.notes?.[bill.id] ?? ""}`}
                 >
@@ -491,9 +495,11 @@ export function BillListWithStatusFilter({
           )}
 
           {filteredBills.length + filteredComingSoon.length > LONG_LIST && (
-            <JumpBackLink targetId="session-bills">
-              しぼり込みへ戻る
-            </JumpBackLink>
+            <div className="noscript:hidden">
+              <JumpBackLink targetId="session-bills">
+                しぼり込みへ戻る
+              </JumpBackLink>
+            </div>
           )}
         </>
       )}

@@ -12,6 +12,7 @@ import {
   lastStepLabel,
   miniProgressLabel,
   NO_COMMITTEE_NOTE,
+  pendingResultLabel,
   progressNote,
 } from "../../../shared/utils/bill-progress";
 
@@ -22,6 +23,8 @@ interface BillStatusProgressProps {
   resultLabel?: string | null;
   /** 議案の正式な名前（委員会にかけない議案を見分けるのに使う） */
   billName: string;
+  /** 議案の番号（請願・決算・報告などで、最後の段の言葉を変える） */
+  billNumber?: string | null;
   /** 賛否の記録に委員会の報告が無い（decidedWithoutCommittee） */
   noCommittee?: boolean;
   /** まだ決まっていない議案で出す、次の本会議の日（分からなければ null） */
@@ -45,7 +48,7 @@ const BASE_STEPS = [
   { label: "議案\n上程" },
   { label: "委員会\n審査" },
   { label: "本会議\n採決" },
-  { label: "可決\n/否決" },
+  { label: "結果" },
 ] as const;
 
 // ステータスラベル
@@ -107,6 +110,7 @@ export function BillStatusProgress({
   statusNote,
   resultLabel,
   billName,
+  billNumber,
   noCommittee,
   nextPlenary,
   noun = "議案",
@@ -116,7 +120,7 @@ export function BillStatusProgress({
   const currentStep = getCurrentStep(status);
   const skipped = getSkippedStages(status, resultLabel, billName, noCommittee);
   const statusMessage = resultLabel ?? STATUS_LABELS[status] ?? "";
-  const note = progressNote(statusNote, resultLabel);
+  const note = progressNote(statusNote, resultLabel, isUndecided(status));
 
   const getStepState = (stepNumber: number): "active" | "inactive" => {
     if (isPreparing) return "inactive";
@@ -167,7 +171,11 @@ export function BillStatusProgress({
                   key={stepNumber}
                   label={
                     stepNumber === orderedSteps.length
-                      ? lastStepLabel(status, resultLabel, step.label)
+                      ? lastStepLabel(
+                          status,
+                          resultLabel,
+                          pendingResultLabel(billName, billNumber)
+                        )
                       : step.label
                   }
                   stepNumber={stepNumber}

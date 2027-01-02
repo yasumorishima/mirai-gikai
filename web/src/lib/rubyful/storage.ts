@@ -5,6 +5,16 @@
 
 const STORAGE_KEY = "rubyful-enabled";
 
+/** ふりがなを付ける人の印（html に付ける） */
+export const SAVED_RUBY_ATTR = "data-saved-ruby";
+
+/** 画面を描く前に印を付け、スイッチを初めから「入」の見た目にする（globals.css） */
+export const SAVED_RUBY_INIT_SCRIPT = `try{if(localStorage.getItem(${JSON.stringify(
+  STORAGE_KEY
+)})==="true")document.documentElement.setAttribute(${JSON.stringify(
+  SAVED_RUBY_ATTR
+)},"")}catch(e){}`;
+
 /**
  * LocalStorageからルビ表示設定を取得
  */

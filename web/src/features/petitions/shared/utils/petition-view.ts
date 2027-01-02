@@ -2,6 +2,7 @@ import {
   describeCounts,
   NOT_DECIDED,
 } from "@/features/years/shared/utils/year-view";
+import { compareJaNumeric } from "@/lib/utils/compare-ja";
 
 export type Petition = {
   id: string;
@@ -49,9 +50,7 @@ export function groupPetitionsByYear(
   const sorted = [...petitions].sort(
     (a, b) =>
       b.startDate.localeCompare(a.startDate) ||
-      (a.bill_number ?? "").localeCompare(b.bill_number ?? "", "ja", {
-        numeric: true,
-      })
+      compareJaNumeric(a.bill_number ?? "", b.bill_number ?? "")
   );
   for (const petition of sorted) {
     const year = petitionYear(petition);

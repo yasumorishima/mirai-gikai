@@ -34,6 +34,19 @@
   }
 }
 
+/* ブラウザの設定で字を大きくしている狭い画面では、余白・絵・矢印まで一緒に大きくなると、
+   文字の入る幅が 2〜3 文字しか残らない。字だけを大きくし、余白はふつうの大きさ（4px 刻み）にする */
+body {
+  @variant big-text {
+    --spacing: 4px;
+  }
+  /* スマホのブラウザで画面ごと 1.5 倍より大きく拡大したとき。ページから見た幅が縮み、
+     4px のままでは余白も拡大されて見えるので、さらに詰める（見た目では 4〜5px になる） */
+  @media screen and (width < 240px) {
+    --spacing: 2.5px;
+  }
+}
+
 /* 文節の切れ目（<wbr>）でだけ折り返す。1 つの文節が行より長いときだけ、その中で折り返す */
 @utility phrased {
   word-break: keep-all;
@@ -806,8 +819,9 @@ html[data-difficulty-changed] [data-difficulty-content] {
   padding-right: 2.5rem;
   white-space: nowrap;
 }
-/* 止めたとき（data-paused）と動きを減らす設定の人には、流れる帯の代わりに見出しと詳しい並びを出す */
+/* 止めたとき（data-paused）は、流れる帯の代わりに見出しと詳しい並びを出す */
 .weather-band-title,
+.weather-band-still,
 .weather-band-detail {
   display: none;
 }
@@ -822,8 +836,7 @@ html[data-difficulty-changed] [data-difficulty-content] {
   .weather-marquee-track {
     animation: none;
   }
-  .weather-band .weather-band-title,
-  .weather-band .weather-band-detail {
+  .weather-band:not([data-paused]) .weather-band-still {
     display: block;
   }
   .weather-band .weather-band-running {
@@ -1017,14 +1030,19 @@ details[open] > summary .fold-mark-arrow {
   .switch-chips label > :first-child {
     font-size: 0.8125rem;
   }
-  .switch-chips label > :last-child {
+  /* :last-child にしない。サーバーの HTML では、動き始めるまでスイッチの後ろに入力欄がもう 1 つ付くので、
+     スイッチの絵が隠れず、そのぶん広くなって折り返し、動き始めたときに本文が 1 段ぶん動く */
+  .switch-chips label > :not(:first-child) {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .switch-chips label:has([data-state="checked"]) {
+  .switch-chips label:has([data-state="checked"]),
+  [data-early-level="hard"] .switch-chips label:has([id$="-difficulty-toggle"]),
+  [data-saved-ruby] .switch-chips label:has([data-saved-switch="ruby"]),
+  .dark .switch-chips label:has([data-saved-switch="dark"]) {
     border-color: var(--primary);
     background: var(--primary);
     color: var(--primary-foreground);
@@ -1045,21 +1063,40 @@ details[open] > summary .fold-mark-arrow {
   }
 }
 
-/* 「詳しく」の人のスイッチを、動き始める前から「入」の見た目にする（early-level.ts が html に印を付ける） */
-[data-early-level="hard"] [id$="-difficulty-toggle"] {
+/* 覚えている設定が「入」の人のスイッチを、動き始める前から「入」の見た目にする
+   （開いた直後のスクリプトが html に印を付ける。early-level.ts・rubyful/storage.ts・color-scheme.ts） */
+:is(
+    [data-early-level="hard"] [id$="-difficulty-toggle"],
+    [data-saved-ruby] [data-saved-switch="ruby"],
+    .dark [data-saved-switch="dark"]
+  ) {
   background: var(--mirai-switch-on);
   transition: none;
 }
-[data-early-level="hard"] [id$="-difficulty-toggle"] > * {
+:is(
+    [data-early-level="hard"] [id$="-difficulty-toggle"],
+    [data-saved-ruby] [data-saved-switch="ruby"],
+    .dark [data-saved-switch="dark"]
+  )
+  > * {
   background: var(--mirai-on-switch);
   translate: calc(100% - 2px) 0;
   transition: none;
 }
 @media (forced-colors: active) {
-  [data-early-level="hard"] [id$="-difficulty-toggle"] {
+  :is(
+      [data-early-level="hard"] [id$="-difficulty-toggle"],
+      [data-saved-ruby] [data-saved-switch="ruby"],
+      .dark [data-saved-switch="dark"]
+    ) {
     background: Highlight;
   }
-  [data-early-level="hard"] [id$="-difficulty-toggle"] > * {
+  :is(
+      [data-early-level="hard"] [id$="-difficulty-toggle"],
+      [data-saved-ruby] [data-saved-switch="ruby"],
+      .dark [data-saved-switch="dark"]
+    )
+    > * {
     background: HighlightText;
   }
 }
@@ -1138,5 +1175,30 @@ details[open] > summary .fold-mark-arrow {
   /* 絵や矢印の色は OS の色に替わらないので、まわりの字と同じ色にする */
   svg.lucide {
     color: inherit;
+  }
+}
+
+/* スクリプトが届く前に押したボタン。動き始めるのを待っていると分かるように薄くする */
+[data-early-press] {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+/* ページのスクリプトが届かなかったときの知らせ（script-failed-notice.tsx） */
+.script-failed {
+  display: none;
+}
+[data-script-failed] .script-failed {
+  display: flex;
+}
+
+/* JavaScript が動かないブラウザでは、押しても何も起きないボタンを出さない（探す欄の「探す」は動く） */
+@media (scripting: none) {
+  button:not([type="submit"]) {
+    display: none !important;
+  }
+  /* 「人に教える」だけだった帯は、中身が無くなるので帯ごと消す */
+  .about-band:not(:has(details, a, p)) {
+    display: none;
   }
 }

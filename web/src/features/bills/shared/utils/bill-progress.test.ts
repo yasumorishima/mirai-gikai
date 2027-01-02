@@ -330,15 +330,36 @@ describe("lastStepLabel", () => {
 
 describe("progressNote", () => {
   test("札の言葉と同じ意味の原文は出さない", () => {
-    expect(progressNote("撤回", "撤回")).toBeNull();
-    expect(progressNote("異議のない旨答申", "異議なしと答申")).toBeNull();
-    expect(progressNote(null, null)).toBeNull();
+    expect(progressNote("撤回", "撤回", false)).toBeNull();
+    expect(
+      progressNote("異議のない旨答申", "異議なしと答申", false)
+    ).toBeNull();
+    expect(progressNote(null, null, false)).toBeNull();
   });
 
   test("ほかの備考はそのまま出す", () => {
-    expect(progressNote("附帯意見を付し可決", null)).toBe("附帯意見を付し可決");
-    expect(progressNote("継続審査／異議のない旨答申", "異議なしと答申")).toBe(
-      "継続審査／異議のない旨答申"
+    expect(progressNote("附帯意見を付し可決", null, false)).toBe(
+      "附帯意見を付し可決"
+    );
+  });
+
+  test("継続審査は、決まる前と後で文を分け、ほかの備考は残す", () => {
+    expect(progressNote("継続審査", null, true)).toBe(
+      "この回では決めず、続けて話し合うことになりました（継続審査）。"
+    );
+    const after =
+      "この回では決めず、続けて話し合うことになり、あとの回で結果が出ました（継続審査）。";
+    expect(progressNote("継続審査", "不採択", false)).toBe(after);
+    expect(progressNote("継続審査／附帯意見を付し可決", null, false)).toBe(
+      `${after}附帯意見を付し可決`
+    );
+    // 札の言葉と同じものは、継続のあとでも重ねて出さない
+    expect(progressNote("継続審査／撤回", "撤回", false)).toBe(after);
+    expect(
+      progressNote("継続審査／異議のない旨答申", "異議なしと答申", false)
+    ).toBe(after);
+    expect(progressNote("閉会中継続審査", null, true)).toContain(
+      "続けて話し合う"
     );
   });
 });

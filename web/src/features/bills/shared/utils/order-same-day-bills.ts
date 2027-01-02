@@ -1,3 +1,5 @@
+import { compareJaNumeric } from "@/lib/utils/compare-ja";
+
 interface OrderableBill {
   id: string;
   status_order?: number | null;
@@ -22,9 +24,7 @@ export function orderSameDayBills<T extends OrderableBill>(
     (a, b) =>
       (groups.get(dayOf(a)) ?? 0) - (groups.get(dayOf(b)) ?? 0) ||
       Number(!a.bill_number) - Number(!b.bill_number) ||
-      (a.bill_number ?? "").localeCompare(b.bill_number ?? "", "ja", {
-        numeric: true,
-      }) ||
+      compareJaNumeric(a.bill_number ?? "", b.bill_number ?? "") ||
       (a.id < b.id ? -1 : 1)
   );
 }

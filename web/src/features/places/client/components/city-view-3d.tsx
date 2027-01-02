@@ -710,7 +710,7 @@ export function CityView3d({
   const homeName = places.find((p) => p.id === home)?.name;
 
   return (
-    <div className="flex flex-col gap-3 print:hidden">
+    <div className="noscript:hidden flex flex-col gap-3 print:hidden">
       {!home && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <label htmlFor="city-3d-select" className="shrink-0 text-base">
@@ -721,7 +721,7 @@ export function CityView3d({
             value={choice}
             disabled={status !== "ready"}
             onChange={(e) => (e.target.value ? go(e.target.value) : showAll())}
-            className="h-12 min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
+            className="h-12 big-text:h-[3rem] min-w-0 flex-1 basis-44 rounded-2xl border border-input bg-white px-3 text-base"
           >
             <option value="">横浜市の全体</option>
             {wards.map(({ ward }) => (
@@ -802,7 +802,7 @@ export function CityView3d({
             variant="outline"
             aria-label="地図の向きを45度回す"
             onClick={() => turn(COMPASS_STEP)}
-            className="absolute top-2 right-2 z-20 size-11 rounded-full p-0"
+            className="absolute top-2 right-2 z-20 size-11 rounded-full p-0 big-text:size-[3.5rem]"
           >
             <div
               ref={northRef}
@@ -873,7 +873,7 @@ export function CityView3d({
             <Button
               key={label}
               variant="outline"
-              className="h-12 px-2"
+              className="h-12 big-text:h-[3rem] px-2"
               onClick={onClick}
             >
               <Icon aria-hidden />

@@ -95,7 +95,7 @@ export function WeatherDays({ days }: { days: DayWeather[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2 big-text:max-md:grid-cols-1">
         {days.map((d, i) => (
           <DayCard
             key={d.date}
@@ -122,7 +122,7 @@ export function WeatherDays({ days }: { days: DayWeather[] }) {
           {DAY_NAMES[days.indexOf(day)]}（{shortDayLabel(day.date)}）の3時間ごと
         </h3>
         {day.hours.length > 0 ? (
-          <div className="grid grid-cols-4 gap-x-1 gap-y-3 pb-1 sm:flex sm:justify-around">
+          <div className="grid grid-cols-4 big-text:max-md:grid-cols-3 gap-x-1 gap-y-3 pb-1 sm:flex sm:justify-around">
             {day.hours.map((h) => (
               <div
                 key={h.time}

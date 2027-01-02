@@ -113,7 +113,7 @@ export function HeaderClient({ sessions }: HeaderClientProps) {
             aria-label="補助ナビゲーション"
           >
             {/* 幅のある画面では 1 行に並べる */}
-            <div className="hidden md:flex items-center gap-4 big-text:flex-wrap big-text:justify-end">
+            <div className="hidden md:flex noscript:hidden items-center gap-4 big-text:flex-wrap big-text:justify-end">
               <RubyToggle compact />
               <DifficultySelector currentLevel={difficultyLevel} />
               <ColorSchemeToggle />
@@ -129,7 +129,7 @@ export function HeaderClient({ sessions }: HeaderClientProps) {
         {!switchesInPage && (
           <div
             data-header-switches={compact ? "folded" : "open"}
-            className={`grid md:hidden transition-[grid-template-rows] duration-200 motion-reduce:transition-none big-text:grid-rows-[1fr] ${
+            className={`grid md:hidden noscript:hidden transition-[grid-template-rows] duration-200 motion-reduce:transition-none big-text:grid-rows-[1fr] ${
               compact ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
             }`}
           >

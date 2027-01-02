@@ -21,17 +21,17 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
   const translated = usePageTranslated();
   if (translated) return null;
 
-  // 保存された設定を読むまでは同じ大きさの空きだけ置く。読んだあとに
-  // 初めてスイッチを出すので、開いた直後に左→右と動いて見えない
-  const control = ready ? (
+  const control = (
     <Switch
       id={id}
       checked={rubyEnabled}
       onCheckedChange={handleRubyToggle}
       aria-label="ふりがな表示の切り替え"
+      // 保存された設定を読むまでの印。globals.css が、初めから「入」の見た目にする
+      // （開いた直後に左→右と動いて見えない）
+      data-saved-switch={ready ? undefined : "ruby"}
+      suppressHydrationWarning
     />
-  ) : (
-    <span className="inline-block h-[1.5rem] w-10 shrink-0" aria-hidden />
   );
 
   // ふりがなは付くまで数秒かかるので、そのあいだ画面の下に出しておく
@@ -58,7 +58,7 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
               ? "ふりがなを付けています…"
               : notice === "done"
                 ? "ふりがなを付けました"
-                : "ふりがなを付けられませんでした。時間をおいて開き直してください"}
+                : "ふりがなを付けられませんでした。電波を確かめて、もう一度入れてください"}
           </span>
         </span>
       )}

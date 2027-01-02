@@ -1,6 +1,7 @@
 import { Box } from "lucide-react";
 import { FoldCard } from "@/components/fold-card";
 import { JumpBackLink } from "@/components/jump-back-link";
+import { NoScriptNote } from "@/components/no-script-note";
 import { TextLink } from "@/components/text-link";
 import { UntilMidnight } from "@/components/until-midnight";
 import { BillLinkRow } from "@/features/bills/server/components/bill-link-row";
@@ -65,6 +66,9 @@ export async function PlaceAround({
         )}
         <JumpBackLink targetId={BILL_TOP_ID}>この議案の説明を読む</JumpBackLink>
       </div>
+      <NoScriptNote>
+        このブラウザでは JavaScript が止まっているため、立体の絵は出せません。
+      </NoScriptNote>
       <CityView3d
         // 印からほかの議案へ移ったら、その場所から始め直す
         key={place.id}

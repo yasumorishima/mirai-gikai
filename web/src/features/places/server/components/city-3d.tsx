@@ -1,6 +1,7 @@
 import { Info } from "lucide-react";
 import { FoldCard } from "@/components/fold-card";
 import { FoldMemory } from "@/components/fold-memory";
+import { NoScriptNote } from "@/components/no-script-note";
 import { TextLink } from "@/components/text-link";
 import { Phrased } from "@/lib/phrase/phrased";
 import { routes } from "@/lib/routes";
@@ -19,10 +20,13 @@ export async function City3d() {
       <FoldMemory />
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold">横浜市の全体を立体で見る</h1>
-        <p className="leading-relaxed">
+        <p className="leading-relaxed noscript:hidden">
           <Phrased text="市の土地と、86万を超える建物です。なぞると動き、2本の指で広げると近づきます。色の付いた所が、議案の場所です。印を押すと、その議案が出ます。" />
         </p>
       </div>
+      <NoScriptNote>
+        このブラウザでは JavaScript が止まっているため、立体の絵は出せません。
+      </NoScriptNote>
       <CityView3d
         wards={getCityWards()}
         places={PLACES.map((place) => ({

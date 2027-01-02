@@ -65,6 +65,9 @@ function searchQuery(
   return query && `?${query}`;
 }
 
+/** いちばん下の、行き先の一覧（スクリプトが動かないときのメニュー） */
+export const SITE_LINKS_ANCHOR = "site-links";
+
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,

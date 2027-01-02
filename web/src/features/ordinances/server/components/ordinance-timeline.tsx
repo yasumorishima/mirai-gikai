@@ -76,7 +76,7 @@ export async function OrdinanceTimeline({
           </h1>
           <p className="leading-relaxed">
             <Phrased
-              text={`令和元年の第2回定例会からあとに、この条例をつくる・変える・なくす議案は、${bills.length}件出されました。`}
+              text={`令和元年の第2回定例会からあとに出された、この条例をつくる・変える・なくす議案を、${bills.length}件載せています。`}
             />
           </p>
           {formerNames.length > 0 && (

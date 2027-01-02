@@ -1,4 +1,5 @@
 import type { BillStatusEnum } from "../types";
+import { getBillKind } from "./bill-kind";
 import {
   CONSENT_LABEL,
   DROPPED_LABEL,
@@ -185,6 +186,27 @@ export function plenarySessionsForBill<T extends { slug: string }>(
 }
 
 /**
+ * まだ決まっていないときの最後の段の文字。請願は採択か不採択。
+ * 決算（認定）・人事（同意）・報告（了承・承認）・諮問（答申）は可決・否決と言わないので「結果」
+ */
+export function pendingResultLabel(
+  billName: string,
+  billNumber: string | null | undefined
+): string {
+  const number = billNumber ?? "";
+  const kind = getBillKind({ name: billName, bill_number: number });
+  if (kind === "petition") return "採択\n/不採択";
+  if (
+    kind === "settlement" ||
+    kind === "personnel" ||
+    /報第|諮問/.test(number)
+  ) {
+    return "結果";
+  }
+  return "可決\n/否決";
+}
+
+/**
  * 議案ページの進み具合の、最後の段の文字。結果の言葉を差し替えたとき（撤回・不採択など）は
  * その言葉。報告の「了承」は可決・否決のどちらでもないので「了承」と出す
  */
@@ -202,19 +224,26 @@ export function lastStepLabel(
 /**
  * 議案ページの進み具合の札の下に出す備考。札の言葉と同じ意味の原文
  * （「撤回」や、「異議なしと答申」に対する「異議のない旨答申」）は重ねて出さない。
+ * 「継続審査」だけでは何のことか分からないので、文にする。
  */
 export function progressNote(
   statusNote: string | null | undefined,
-  resultLabel: string | null | undefined
+  resultLabel: string | null | undefined,
+  undecided: boolean
 ): string | null {
-  if (!statusNote || statusNote === resultLabel) return null;
-  if (
-    resultLabel === NO_OBJECTION_LABEL &&
-    statusNote === NO_OBJECTION_RESULT
-  ) {
-    return null;
-  }
-  return statusNote;
+  const parts = (statusNote ?? "").split("／").filter(Boolean);
+  const isContinued = (part: string) =>
+    part.includes("継続") && !part.startsWith("修正の動議");
+  const rest = parts.filter(
+    (part) =>
+      !isContinued(part) &&
+      part !== resultLabel &&
+      !(resultLabel === NO_OBJECTION_LABEL && part === NO_OBJECTION_RESULT)
+  );
+  const continued = undecided
+    ? "この回では決めず、続けて話し合うことになりました（継続審査）。"
+    : "この回では決めず、続けて話し合うことになり、あとの回で結果が出ました（継続審査）。";
+  return (parts.some(isContinued) ? continued : "") + rest.join("／") || null;
 }
 
 /**

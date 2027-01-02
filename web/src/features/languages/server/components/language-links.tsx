@@ -12,10 +12,14 @@ export function LanguagesLink() {
       // 言葉の名前は、ブラウザの翻訳で訳さず、ふりがなも付けない（lang の付いた所は対象から外れる）
       lang="en"
       translate="no"
-      className="inline-flex min-h-11 items-center whitespace-nowrap text-[0.8125rem] font-bold text-primary-accent underline underline-offset-4 print:hidden"
+      className="inline-flex min-h-11 items-center whitespace-nowrap big-text:whitespace-normal text-[0.8125rem] font-bold text-primary-accent underline underline-offset-4 print:hidden"
     >
       <span>
-        English・<span lang="zh-Hans">中文</span>・<span lang="ko">한국어</span>
+        English・
+        <wbr />
+        <span lang="zh-Hans">中文</span>・
+        <wbr />
+        <span lang="ko">한국어</span>
       </span>
     </Link>
   );

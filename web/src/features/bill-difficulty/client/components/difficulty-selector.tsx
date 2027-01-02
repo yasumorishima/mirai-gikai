@@ -19,7 +19,11 @@ import { SwitchLabel } from "@/components/ui/switch-label";
 import { useDismissOnScroll } from "@/hooks/use-dismiss-on-scroll";
 import { setDifficultyLevel } from "../../server/actions/set-difficulty-level";
 import type { DifficultyLevelEnum } from "../../shared/types";
-import { getDifficultyNoticeLines } from "../../shared/utils/difficulty-notice";
+import {
+  DIFFICULTY_FAILED_LINES,
+  getDifficultyNoticeLines,
+  NOTICE_EVENT,
+} from "../../shared/utils/difficulty-notice";
 import { EARLY_LEVEL_ATTR } from "../../shared/utils/early-level";
 import { DIFFICULTY_SAVED_EVENT } from "../hooks/use-difficulty-level";
 import {
@@ -42,9 +46,6 @@ const CHANGED_ATTR = "data-difficulty-changed";
 // difficulty-changed と同じ）。× を押すか、スクロールして本文を読み始めたら
 // 知らせだけ先に閉じる（本文に重なったまま残らないように。光るのは続ける）
 const HIGHLIGHT_MS = 8000;
-// 同じ画面にスイッチが複数ある（ヘッダー・議案の説明カードなど）。
-// どれかで切り替えたら、ほかのスイッチの知らせは閉じて 1 枚だけにする
-const NOTICE_EVENT = "difficulty-notice-shown";
 
 export function DifficultySelector({
   currentLevel,
@@ -58,7 +59,7 @@ export function DifficultySelector({
   const uniqueId = useId();
   const [isSaving, setIsSaving] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const [notice, setNotice] = useState<string[] | null>(null);
+  const [notice, setNotice] = useState<readonly string[] | null>(null);
   const waitingForRefresh = useRef(false);
   const readingPosition = useRef<ReadingPosition | null>(null);
   // 押したときにスイッチにいたら、そのときのページ（いなければ null）
@@ -109,6 +110,7 @@ export function DifficultySelector({
     dismissNotice();
   }, [pathname, dismissNotice]);
 
+  // 同じ画面にスイッチが複数ある（ヘッダー・議案の説明カードなど）。
   // ほかのスイッチで切り替えたら、こちらの知らせは閉じる（光はそちらに任せる）
   useEffect(() => {
     const onOtherNotice = (event: Event) => {
@@ -178,6 +180,8 @@ export function DifficultySelector({
 
     try {
       await setDifficultyLevel(newLevel);
+      // 電波が無いまま読み直すと、読んでいたページがブラウザのエラーの画面に替わる
+      if (!navigator.onLine) throw new Error("offline");
       window.dispatchEvent(new Event(DIFFICULTY_SAVED_EVENT));
       setNotice(
         getDifficultyNoticeLines(
@@ -215,8 +219,9 @@ export function DifficultySelector({
     } catch (error) {
       console.error("Failed to update difficulty level:", error);
       root.removeAttribute(CHANGING_ATTR);
-      setSelectedLevel(currentLevel);
-      setNotice(null);
+      setSelectedLevel(checked ? "normal" : "hard");
+      setNotice(DIFFICULTY_FAILED_LINES);
+      noticeTimer.current = window.setTimeout(dismissNotice, HIGHLIGHT_MS);
     } finally {
       setIsSaving(false);
     }
@@ -248,6 +253,8 @@ export function DifficultySelector({
           onCheckedChange={handleToggle}
           disabled={isSaving || isPending}
           aria-label="説明をもっと詳しく"
+          // 動き始める前に、early-press.ts が aria-checked を合わせることがある
+          suppressHydrationWarning
         />
       </SwitchLabel>
       {/* 何が起きたかを文字でも出す（読み上げにも届く）。文ごとに改行する。

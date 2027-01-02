@@ -37,9 +37,9 @@ export function PageSearchForm({
           defaultValue={query}
           maxLength={SEARCH_QUERY_MAX_LENGTH}
           // 16px 未満だと iPhone が入力時に拡大する
-          className="h-12 min-w-0 flex-1 basis-40 rounded-full border border-input bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
+          className="h-12 big-text:h-[3rem] min-w-0 flex-1 basis-40 rounded-full border border-input bg-white px-5 text-base outline-hidden focus:border-black focus-visible:ring-[3px] focus-visible:ring-mirai-focus"
         />
-        <Button type="submit" className="h-12 px-6 text-base">
+        <Button type="submit" className="h-12 big-text:h-[3rem] px-6 text-base">
           探す
         </Button>
       </div>

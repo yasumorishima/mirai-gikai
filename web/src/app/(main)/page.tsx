@@ -14,7 +14,10 @@ import { HomeSearch } from "@/features/bills/server/components/home-search";
 import { getSummaryProgress } from "@/features/bills/server/loaders/get-summary-progress";
 import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import type { BillWithContent } from "@/features/bills/shared/types";
-import { summaryProgressLine } from "@/features/bills/shared/utils/summary-progress";
+import {
+  sessionCountText,
+  summaryProgressLine,
+} from "@/features/bills/shared/utils/summary-progress";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { getUpcomingSessions } from "@/features/council-sessions/server/loaders/get-council-schedule";
@@ -150,6 +153,11 @@ export default async function Home() {
               sessionName={activeSessionName}
               sessionSlug={activeSessionSlug}
               bills={activeSessionBills}
+              countText={sessionCountText(
+                activeSessionName,
+                activeSessionBills.length,
+                summaryProgress
+              )}
               featuredBillIds={featuredBillIds}
             />
           )}

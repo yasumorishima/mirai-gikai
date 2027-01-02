@@ -52,11 +52,30 @@ function Ticker({ weather }: { weather: StationWeather }) {
   );
 }
 
+/** 動きを減らす設定の人に出す、流さない 1 行 */
+function Now({ weather }: { weather: StationWeather }) {
+  return (
+    <>
+      <div className="text-xs leading-tight">横浜駅のあたり</div>
+      <div className="flex items-center gap-1.5 leading-tight">
+        <KindIcon
+          kind={weather.now.kind}
+          className="size-5 shrink-0 text-mirai-ticker-icon"
+        />
+        <span className="tabular-nums">
+          <span className="font-bold">いま</span> {weather.now.label}{" "}
+          <span className="font-bold">{weather.now.temperature}℃</span>
+        </span>
+      </div>
+    </>
+  );
+}
+
 function Detail({ weather }: { weather: StationWeather }) {
   return (
     <Container className="wide:max-w-none wide:px-0">
       <div className="flex flex-col gap-4 rounded-2xl border border-mirai-panel bg-white p-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 big-text:max-md:flex-wrap">
           <KindIcon
             kind={weather.now.kind}
             className="size-12 text-primary-accent"
@@ -103,6 +122,7 @@ export async function WeatherStrip() {
     <WeatherBand
       sentence={weatherSentence(weather)}
       ticker={<Ticker weather={weather} />}
+      now={<Now weather={weather} />}
       detail={<Detail weather={weather} />}
     />
   );
@@ -112,7 +132,7 @@ export async function WeatherStrip() {
 export function WeatherStripSkeleton() {
   return (
     <div
-      className="min-h-12 bg-mirai-ticker wide:rounded-xl print:hidden"
+      className="min-h-12 big-text:max-md:min-h-[3.85rem] motion-reduce:big-text:max-md:min-h-[4.25rem] bg-mirai-ticker wide:rounded-xl print:hidden noscript:hidden"
       aria-hidden
     />
   );

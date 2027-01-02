@@ -14,6 +14,30 @@ function textOf(props: Partial<Parameters<typeof BillStatusProgress>[0]>) {
   return container.textContent;
 }
 
+describe("BillStatusProgress の、まだ決まっていないときの最後の段", () => {
+  it("請願は採択・不採択、決算・人事・報告・諮問は結果、ほかは可決・否決", () => {
+    expect(textOf({ billNumber: "請願第1号" })).toContain("採択\n/不採択");
+    expect(textOf({ billNumber: "請願第1号" })).not.toContain("可決");
+    expect(textOf({ billNumber: "市報第30号" })).not.toContain("可決");
+    expect(textOf({ billNumber: "諮問市第1号" })).not.toContain("可決");
+    expect(textOf({ billNumber: "決算市第1号" })).not.toContain("可決");
+    expect(
+      textOf({ billNumber: "市第9号議案", billName: "教育委員会委員の任命" })
+    ).not.toContain("可決");
+    expect(textOf({ billNumber: "市第5号議案" })).toContain("可決\n/否決");
+  });
+
+  it("決まったら、結果の言葉だけ", () => {
+    const text = textOf({
+      billNumber: "請願第1号",
+      status: "rejected",
+      resultLabel: "不採択",
+    });
+    expect(text).toContain("不採択");
+    expect(text).not.toContain("/不採択");
+  });
+});
+
 describe("BillStatusProgress の、まだ決まっていない議案の案内", () => {
   it("次の本会議の日を出す", () => {
     const text = textOf({ nextPlenary: NEXT });
