@@ -710,7 +710,7 @@ export function CityView3d({
   const homeName = places.find((p) => p.id === home)?.name;
 
   return (
-    <div className="flex flex-col gap-3 print:hidden">
+    <div className="noscript:hidden flex flex-col gap-3 print:hidden">
       {!home && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <label htmlFor="city-3d-select" className="shrink-0 text-base">

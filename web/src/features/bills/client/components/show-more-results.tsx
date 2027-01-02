@@ -49,7 +49,7 @@ export function ShowMoreResults({
       )}
       <div
         ref={restRef}
-        className={`flex-col gap-4 ${opened ? "flex" : "hidden print:flex"}`}
+        className={`flex-col gap-4 ${opened ? "flex" : "hidden print:flex noscript:flex"}`}
       >
         {children}
       </div>

@@ -44,7 +44,7 @@ export function WeatherBand({
 
   return (
     <div
-      className="weather-band print:hidden"
+      className="weather-band print:hidden noscript:hidden"
       data-paused={paused ? "" : undefined}
     >
       {/* 字を大きくしている狭い画面では、横に並べると流れる字が 1〜3 文字しか見えないので、ボタンを下の行に置く。

@@ -132,7 +132,7 @@ export async function WeatherStrip() {
 export function WeatherStripSkeleton() {
   return (
     <div
-      className="min-h-12 big-text:max-md:min-h-[3.85rem] motion-reduce:big-text:max-md:min-h-[4.25rem] bg-mirai-ticker wide:rounded-xl print:hidden"
+      className="min-h-12 big-text:max-md:min-h-[3.85rem] motion-reduce:big-text:max-md:min-h-[4.25rem] bg-mirai-ticker wide:rounded-xl print:hidden noscript:hidden"
       aria-hidden
     />
   );

@@ -33,7 +33,7 @@ function hasAutoRuby(): boolean {
  */
 export function useRubyToggle() {
   const [rubyEnabled, setRubyEnabled] = useState(false);
-  // 保存された設定を読むまではスイッチを見せない（開いた直後に左→右と動かさない）
+  // 保存された設定を読んだか（読むまでは、スイッチの見た目を CSS が合わせる）
   const [ready, setReady] = useState(false);
   // ふりがなを付けている途中か（押してから付くまで、動いていると分かるように）
   const [applying, setApplying] = useState(false);

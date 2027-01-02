@@ -1039,7 +1039,10 @@ details[open] > summary .fold-mark-arrow {
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .switch-chips label:has([data-state="checked"]) {
+  .switch-chips label:has([data-state="checked"]),
+  [data-early-level="hard"] .switch-chips label:has([id$="-difficulty-toggle"]),
+  [data-saved-ruby] .switch-chips label:has([data-saved-switch="ruby"]),
+  .dark .switch-chips label:has([data-saved-switch="dark"]) {
     border-color: var(--primary);
     background: var(--primary);
     color: var(--primary-foreground);
@@ -1060,21 +1063,40 @@ details[open] > summary .fold-mark-arrow {
   }
 }
 
-/* 「詳しく」の人のスイッチを、動き始める前から「入」の見た目にする（early-level.ts が html に印を付ける） */
-[data-early-level="hard"] [id$="-difficulty-toggle"] {
+/* 覚えている設定が「入」の人のスイッチを、動き始める前から「入」の見た目にする
+   （開いた直後のスクリプトが html に印を付ける。early-level.ts・rubyful/storage.ts・color-scheme.ts） */
+:is(
+    [data-early-level="hard"] [id$="-difficulty-toggle"],
+    [data-saved-ruby] [data-saved-switch="ruby"],
+    .dark [data-saved-switch="dark"]
+  ) {
   background: var(--mirai-switch-on);
   transition: none;
 }
-[data-early-level="hard"] [id$="-difficulty-toggle"] > * {
+:is(
+    [data-early-level="hard"] [id$="-difficulty-toggle"],
+    [data-saved-ruby] [data-saved-switch="ruby"],
+    .dark [data-saved-switch="dark"]
+  )
+  > * {
   background: var(--mirai-on-switch);
   translate: calc(100% - 2px) 0;
   transition: none;
 }
 @media (forced-colors: active) {
-  [data-early-level="hard"] [id$="-difficulty-toggle"] {
+  :is(
+      [data-early-level="hard"] [id$="-difficulty-toggle"],
+      [data-saved-ruby] [data-saved-switch="ruby"],
+      .dark [data-saved-switch="dark"]
+    ) {
     background: Highlight;
   }
-  [data-early-level="hard"] [id$="-difficulty-toggle"] > * {
+  :is(
+      [data-early-level="hard"] [id$="-difficulty-toggle"],
+      [data-saved-ruby] [data-saved-switch="ruby"],
+      .dark [data-saved-switch="dark"]
+    )
+    > * {
     background: HighlightText;
   }
 }
@@ -1153,5 +1175,22 @@ details[open] > summary .fold-mark-arrow {
   /* 絵や矢印の色は OS の色に替わらないので、まわりの字と同じ色にする */
   svg.lucide {
     color: inherit;
+  }
+}
+
+/* スクリプトが届く前に押したボタン。動き始めるのを待っていると分かるように薄くする */
+[data-early-press] {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+/* JavaScript が動かないブラウザでは、押しても何も起きないボタンを出さない（探す欄の「探す」は動く） */
+@media (scripting: none) {
+  button:not([type="submit"]) {
+    display: none !important;
+  }
+  /* 「人に教える」だけだった帯は、中身が無くなるので帯ごと消す */
+  .about-band:not(:has(details, a, p)) {
+    display: none;
   }
 }

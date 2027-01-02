@@ -110,7 +110,9 @@ export async function WardSummary({ ward }: { ward?: string }) {
         ) : (
           <>
             <WardPicker />
-            <WardMap3d chips={getWardChips()} years={await getWardYears()} />
+            <div className="noscript:hidden">
+              <WardMap3d chips={getWardChips()} years={await getWardYears()} />
+            </div>
           </>
         )}
       </div>

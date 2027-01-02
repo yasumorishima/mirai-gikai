@@ -1,9 +1,16 @@
 "use client";
 
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import {
+  type FormEvent,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { NEEDS_SCRIPT_ATTR } from "@/lib/early-press/early-press";
 import {
   CONTACT_CATEGORIES,
   CONTACT_LIMITS,
@@ -20,6 +27,8 @@ type Status =
   | { kind: "sending" }
   | { kind: "sent" }
   | { kind: "error"; message: string };
+
+const EMAIL_ID = "contact-email";
 
 const labelClass = "block text-sm font-bold text-mirai-text";
 
@@ -41,6 +50,7 @@ export function ContactForm({
   // 足りない欄にもうフォーカスがあって移れないとき、読み上げで知らせ直すための番号
   const [repeatNotice, setRepeatNotice] = useState(0);
   const sentRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const needsConsent = replyEmail.trim() !== "";
   const missing = missingContactFields({
@@ -63,6 +73,19 @@ export function ContactForm({
   useEffect(() => {
     if (status.kind === "sent") sentRef.current?.focus();
   }, [status.kind]);
+
+  // スクリプトが届く前に書かれた文や、読み直したときにブラウザが戻した文を引き継ぐ
+  // （しないと、欄には文があるのに「0 文字」「入力してください」になる）
+  useLayoutEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const written = (id: string) =>
+      form.querySelector<HTMLInputElement>(`#${id}`)?.value;
+    setCategory((v) => written(CONTACT_FIELD_IDS.category) || v);
+    setSubject((v) => written(CONTACT_FIELD_IDS.subject) ?? v);
+    setDetail((v) => written(CONTACT_FIELD_IDS.detail) ?? v);
+    setReplyEmail((v) => written(EMAIL_ID) ?? v);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -132,7 +155,13 @@ export function ContactForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      {...{ [NEEDS_SCRIPT_ATTR]: "" }}
+      className="group space-y-6 noscript:hidden"
+      noValidate
+    >
       <div className="space-y-2">
         <label htmlFor={CONTACT_FIELD_IDS.category} className={labelClass}>
           お問い合わせの種類（必須）
@@ -193,11 +222,11 @@ export function ContactForm({
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="contact-email" className={labelClass}>
+        <label htmlFor={EMAIL_ID} className={labelClass}>
           返信先のメールアドレス（返信が必要な場合のみ）
         </label>
         <Input
-          id="contact-email"
+          id={EMAIL_ID}
           className="h-12 big-text:h-[3rem] bg-white"
           type="email"
           autoComplete="email"
@@ -259,12 +288,20 @@ export function ContactForm({
           key={missingIdsKey}
           id="contact-missing"
           // 押した後は赤く太く。読み上げでは、移った先の欄の説明としてこの文が読まれる
-          className={`text-sm ${showMissing ? "font-bold text-mirai-error" : "text-mirai-text-subtle"}`}
+          className={`text-sm group-has-[[data-early-press]]:hidden ${showMissing ? "font-bold text-mirai-error" : "text-mirai-text-subtle"}`}
         >
           {/* 1 つの文字列にする（分けると、ふりがなが付いたあと React が書き換えられない） */}
           {`送信するには、${missing.map((f) => f.label).join("・")}を入力してください。`}
         </p>
       )}
+
+      {/* ページのスクリプトが届く前に「送信する」を押したときだけ、CSS で出る（書き直すと送信は取り消し） */}
+      <div
+        role="status"
+        className="hidden text-sm font-bold group-has-[[data-early-press]]:block"
+      >
+        準備ができしだい送ります。電波が弱いと、少し時間がかかります。
+      </div>
 
       <Button
         type="submit"

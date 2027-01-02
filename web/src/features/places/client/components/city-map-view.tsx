@@ -221,7 +221,7 @@ export function CityMapView({
       <p className="text-base">
         色の付いた印が、立体で見られる{places.length}か所です。
       </p>
-      <p className="flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold big-text:flex-col">
+      <p className="noscript:hidden flex items-center justify-center gap-2 rounded-2xl bg-mirai-surface-grouped px-4 py-3 text-base font-bold big-text:flex-col">
         <Pointer className="size-6 shrink-0 text-primary-accent" aria-hidden />
         <span className="min-w-0 big-text:[overflow-wrap:anywhere]">
           <span className="inline-block">地図の、見たい区を</span>
@@ -288,7 +288,7 @@ export function CityMapView({
 
       <TimingFilter places={places} only={only} onPick={pickTiming} />
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="noscript:hidden flex flex-wrap items-center gap-x-3 gap-y-1">
         <label htmlFor="city-map-select" className="shrink-0 text-base">
           <span>区の名前で選ぶ</span>
         </label>

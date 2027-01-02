@@ -20,8 +20,11 @@ import {
   COLOR_SCHEME_INIT_SCRIPT,
   PRINT_SCRIPT,
 } from "@/lib/color-scheme/color-scheme";
+import { EARLY_PRESS_SCRIPT } from "@/lib/early-press/early-press";
+import { EarlyPressReplay } from "@/lib/early-press/early-press-replay";
 import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
+import { SAVED_RUBY_INIT_SCRIPT } from "@/lib/rubyful/storage";
 import { FEED_ALTERNATES, OG_IMAGE } from "@/lib/seo/page-metadata";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -91,6 +94,11 @@ export default function RootLayout({
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
           dangerouslySetInnerHTML={{ __html: EARLY_LEVEL_INIT_SCRIPT }}
         />
+        {/* 同じく、ふりがなを付ける人のスイッチを「入」の見た目にする */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
+          dangerouslySetInnerHTML={{ __html: SAVED_RUBY_INIT_SCRIPT }}
+        />
         {/* 同じく、覚えている明るさ（ダーク）を描く前に付ける */}
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
@@ -101,11 +109,17 @@ export default function RootLayout({
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
           dangerouslySetInnerHTML={{ __html: PRINT_SCRIPT }}
         />
+        {/* ページのスクリプトが届く前に押したボタンを覚えておく（EarlyPressReplay が押し直す） */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 中身はこのリポジトリの決まった文字列だけ
+          dangerouslySetInnerHTML={{ __html: EARLY_PRESS_SCRIPT }}
+        />
       </head>
       <body className="font-sans antialiased bg-mirai-surface-light">
         {/* 色は globals.css の --mirai-loader（ダークでは明るい青、スマホの幅では黄） */}
         <NextTopLoader showSpinner={false} color="var(--mirai-loader)" />
         {children}
+        <EarlyPressReplay />
       </body>
     </html>
   );

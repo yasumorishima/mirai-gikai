@@ -18,7 +18,7 @@ export function TimingFilter({
   const countOf = (timing: Timing) =>
     places.filter((p) => p.timing === timing).length;
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-3">
+    <div className="noscript:hidden flex flex-col gap-2 rounded-2xl border border-mirai-panel bg-white p-3">
       <div className="text-base font-bold">色の意味（押すと、しぼれます）</div>
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {TIMINGS.filter(({ timing }) => countOf(timing) > 0).map(

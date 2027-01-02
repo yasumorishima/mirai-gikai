@@ -2,6 +2,7 @@ import { Bookmark } from "lucide-react";
 import type { Metadata } from "next";
 import { IconLabel } from "@/components/icon-label";
 import { Container } from "@/components/layouts/container";
+import { NoScriptNote } from "@/components/no-script-note";
 import { RecentBillList } from "@/features/saved-bills/client/components/recent-bill-list";
 import { SavedBillList } from "@/features/saved-bills/client/components/saved-bill-list";
 import { Phrased } from "@/lib/phrase/phrased";
@@ -30,7 +31,14 @@ export default function Page() {
             <Phrased text="しおりと、最近見た議案は、いまお使いのブラウザの中にだけ残ります。運営者には送りません。ほかの機器では見られません。" />
           </p>
         </div>
-        <section aria-labelledby="saved-bills" className="flex flex-col gap-3">
+        <NoScriptNote>
+          このブラウザでは JavaScript
+          が止まっているため、しおりと、最近見た議案は出せません。
+        </NoScriptNote>
+        <section
+          aria-labelledby="saved-bills"
+          className="noscript:hidden flex flex-col gap-3"
+        >
           <h2 id="saved-bills" className="text-lg font-bold">
             <IconLabel icon={Bookmark}>しおりをはさんだ議案</IconLabel>
           </h2>
