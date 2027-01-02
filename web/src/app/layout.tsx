@@ -22,6 +22,7 @@ import {
 } from "@/lib/color-scheme/color-scheme";
 import { EARLY_PRESS_SCRIPT } from "@/lib/early-press/early-press";
 import { EarlyPressReplay } from "@/lib/early-press/early-press-replay";
+import { ScriptFailedNotice } from "@/lib/early-press/script-failed-notice";
 import { env } from "@/lib/env";
 import { FONT_SIZE_INIT_SCRIPT } from "@/lib/font-size/font-size";
 import { SAVED_RUBY_INIT_SCRIPT } from "@/lib/rubyful/storage";
@@ -120,6 +121,7 @@ export default function RootLayout({
         <NextTopLoader showSpinner={false} color="var(--mirai-loader)" />
         {children}
         <EarlyPressReplay />
+        <ScriptFailedNotice />
       </body>
     </html>
   );

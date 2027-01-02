@@ -22,3 +22,9 @@ export function getDifficultyNoticeLines(
     "変わった所を光らせました。",
   ];
 }
+
+/** 電波が切れたなどで、切り替えが届かなかったとき */
+export const DIFFICULTY_FAILED_LINES: readonly string[] = [
+  "切り替えられませんでした。",
+  "電波を確かめて、もう一度押してください。",
+];

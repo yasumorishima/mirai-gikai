@@ -9,10 +9,13 @@ import {
 } from "@/lib/translation/page-translation";
 import { rubyfulClient } from "./index";
 import {
+  getRubyfulRetries,
+  hasRubyfulLoadFailed,
   initRubyful,
   isRubySuspended,
   markRubyfulLoadFailed,
   RUBY_CHANGE_EVENT,
+  retryRubyfulLoad,
 } from "./init-rubyful";
 import {
   addsRubyResult,
@@ -41,10 +44,15 @@ function stripMain() {
 export function RubyfulInitializer() {
   // 部品は外のサービスから届くので、ふりがなを使う人だけが読み込む（/privacy に書いた約束）
   const [wanted, setWanted] = useState(false);
+  // 読み込めなかったあとにまたオンにしたら、取り直す。同じ住所だと next/script が
+  // 前の結果を使い回すので、# の後ろだけ変える（サーバーへの頼みは同じ）
+  const [retries, setRetries] = useState(getRubyfulRetries);
 
   useEffect(() => {
     const want = () => {
-      if (rubyfulClient.getIsEnabledFromStorage()) setWanted(true);
+      if (!rubyfulClient.getIsEnabledFromStorage()) return;
+      setWanted(true);
+      if (hasRubyfulLoadFailed()) setRetries(retryRubyfulLoad());
     };
     want();
     window.addEventListener(RUBY_CHANGE_EVENT, want);
@@ -91,7 +99,8 @@ export function RubyfulInitializer() {
   if (!wanted) return null;
   return (
     <Script
-      src="https://rubyful-v2.s3.ap-northeast-1.amazonaws.com/v2/rubyful.js?t=20250507022654"
+      key={retries}
+      src={`https://rubyful-v2.s3.ap-northeast-1.amazonaws.com/v2/rubyful.js?t=20250507022654${retries ? `#${retries}` : ""}`}
       strategy="afterInteractive"
       onLoad={handleLoad}
       onError={markRubyfulLoadFailed}

@@ -179,7 +179,7 @@ describe("useRubyToggle", () => {
   });
 
   // 読み込みに失敗した印はページを読み直すまで残るので、最後に確かめる
-  it("スクリプトを読み込めなかったら、待つのをやめて知らせ、押し直したら読み直す", () => {
+  it("スクリプトを読み込めなかったら、待つのをやめて知らせる。押し直してもページは読み直さない", () => {
     const { result } = renderHook(() => useRubyToggle());
     act(() => {
       result.current.handleRubyToggle(true);
@@ -196,6 +196,6 @@ describe("useRubyToggle", () => {
     act(() => {
       result.current.handleRubyToggle(true);
     });
-    expect(window.location.reload).toHaveBeenCalledTimes(1);
+    expect(window.location.reload).not.toHaveBeenCalled();
   });
 });

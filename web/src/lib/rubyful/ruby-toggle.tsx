@@ -30,6 +30,7 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
       // 保存された設定を読むまでの印。globals.css が、初めから「入」の見た目にする
       // （開いた直後に左→右と動いて見えない）
       data-saved-switch={ready ? undefined : "ruby"}
+      suppressHydrationWarning
     />
   );
 
@@ -57,7 +58,7 @@ export function RubyToggle({ className, compact }: RubyToggleProps) {
               ? "ふりがなを付けています…"
               : notice === "done"
                 ? "ふりがなを付けました"
-                : "ふりがなを付けられませんでした。時間をおいて開き直してください"}
+                : "ふりがなを付けられませんでした。電波を確かめて、もう一度入れてください"}
           </span>
         </span>
       )}

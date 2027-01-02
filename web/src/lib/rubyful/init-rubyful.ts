@@ -41,6 +41,20 @@ export function hasRubyfulLoadFailed(): boolean {
   return loadFailed;
 }
 
+let retries = 0;
+
+/** 取り直した回数（next/script の控えと同じく、ページを読み直すまで残す） */
+export function getRubyfulRetries(): number {
+  return retries;
+}
+
+/** もう一度読み込むために、読み込めなかった印を消して、新しい番号を返す */
+export function retryRubyfulLoad(): number {
+  loadFailed = false;
+  retries += 1;
+  return retries;
+}
+
 /** スイッチでオン・オフを切り替えた知らせ（detail はオンなら true） */
 export const RUBY_CHANGE_EVENT = "rubyful-change";
 

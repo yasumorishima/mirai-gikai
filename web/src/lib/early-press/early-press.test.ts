@@ -4,6 +4,8 @@ import {
   EARLY_PRESS_ATTR,
   EARLY_PRESS_SCRIPT,
   replayEarlyPresses,
+  SCRIPT_FAILED_ATTR,
+  TYPED_KEY,
 } from "./early-press";
 
 const take = () => window.__takeEarlyPresses?.() ?? [];
@@ -18,7 +20,7 @@ describe("届く前に押したボタン", () => {
       <button id="big" type="button">大きく</button>
       <a id="link" href="#x">行き先</a>
       <select id="ward"><option value=""></option><option value="西区">西区</option></select>
-      <form id="contact" data-needs-script><button id="send" type="submit">送信する</button></form>
+      <form id="contact" data-needs-script><textarea id="body"></textarea><button id="send" type="submit">送信する</button></form>
       <input id="text"><form id="search"><button id="find" type="submit">探す</button></form>`;
     new Function(EARLY_PRESS_SCRIPT)();
   });
@@ -108,5 +110,36 @@ describe("届く前に押したボタン", () => {
     get("text").focus();
     replayEarlyPresses(presses);
     expect(clicked).not.toHaveBeenCalled();
+  });
+
+  it("スクリプトが届かなかったら、覚えたものを捨てて知らせを出し、動けば消す", () => {
+    const root = document.documentElement;
+    const fail = (src: string) => {
+      const script = document.createElement("script");
+      script.type = "text/plain";
+      script.src = src;
+      document.body.append(script);
+      script.dispatchEvent(new Event("error"));
+    };
+    get("menu").click();
+    fail("https://example.com/other.js");
+    expect(root.hasAttribute(SCRIPT_FAILED_ATTR)).toBe(false);
+    fail("/_next/static/chunks/a.js");
+    expect(root.hasAttribute(SCRIPT_FAILED_ATTR)).toBe(true);
+    expect(get("menu").hasAttribute(EARLY_PRESS_ATTR)).toBe(false);
+    get("big").click();
+    expect(get("big").hasAttribute(EARLY_PRESS_ATTR)).toBe(false);
+    expect(take()).toEqual([]);
+    expect(root.hasAttribute(SCRIPT_FAILED_ATTR)).toBe(false);
+  });
+
+  it("「読み直す」の前に書いた文を 1 回だけ戻す", () => {
+    sessionStorage.setItem(TYPED_KEY, JSON.stringify({ body: "書いた文" }));
+    window.__restoreTyped?.();
+    expect(get<HTMLTextAreaElement>("body").value).toBe("書いた文");
+    expect(sessionStorage.getItem(TYPED_KEY)).toBeNull();
+    get<HTMLTextAreaElement>("body").value = "続き";
+    window.__restoreTyped?.();
+    expect(get<HTMLTextAreaElement>("body").value).toBe("続き");
   });
 });

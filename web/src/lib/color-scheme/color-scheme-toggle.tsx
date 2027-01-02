@@ -63,6 +63,7 @@ export function ColorSchemeToggle() {
           aria-label="画面を暗くする"
           // 覚えている明るさを読むまでの印。globals.css が、初めから「入」の見た目にする
           data-saved-switch={ready ? undefined : "dark"}
+          suppressHydrationWarning
         />
       </SwitchLabel>
     </div>

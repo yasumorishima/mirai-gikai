@@ -1184,6 +1184,14 @@ details[open] > summary .fold-mark-arrow {
   opacity: 0.55;
 }
 
+/* ページのスクリプトが届かなかったときの知らせ（script-failed-notice.tsx） */
+.script-failed {
+  display: none;
+}
+[data-script-failed] .script-failed {
+  display: flex;
+}
+
 /* JavaScript が動かないブラウザでは、押しても何も起きないボタンを出さない（探す欄の「探す」は動く） */
 @media (scripting: none) {
   button:not([type="submit"]) {

@@ -79,6 +79,7 @@ export function ContactForm({
   useLayoutEffect(() => {
     const form = formRef.current;
     if (!form) return;
+    window.__restoreTyped?.();
     const written = (id: string) =>
       form.querySelector<HTMLInputElement>(`#${id}`)?.value;
     setCategory((v) => written(CONTACT_FIELD_IDS.category) || v);
